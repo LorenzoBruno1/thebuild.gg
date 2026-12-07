@@ -41,7 +41,7 @@ def get(host, path):
             if e.code == 429 or e.code >= 500:
                 time.sleep(int(e.headers.get("Retry-After", 10)))
                 continue
-            if e.code == 404:
+            if e.code in (400, 404):  # 400: a malformed Riot ID in a list; skip it, not the whole run
                 return None
             print(f"STOP {e.code} on {host}{path}: {e.read().decode()[:200]} (key expired? update .env and rerun)", flush=True)
             os._exit(1)
