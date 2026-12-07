@@ -78,7 +78,17 @@ npx next build          # la compilation
 
 Les parties brutes sont trop lourdes pour passer d'un ordinateur à l'autre : elles restent sur le PC de Lorenzo. Cette liste dit ce que l'interface attend et où le déposer. Emma produit ces fichiers depuis le PC de Lorenzo, puis les envoie sur une branche comme le reste. Quand un besoin est rempli, cocher sa case.
 
-**Où en sont les parties (Lorenzo, 7 décembre)** : environ 72 000 parties collectées, réparties sur tous les rangs, soit à peu près 15 000 par rang. Les fichiers actuels de `web/data/builds/` ne viennent encore que du Master+ (42 100 parties, patchs 16.22 et 16.23). Prochaine étape envisagée par Lorenzo : un stockage partagé chez Cloudflare (base D1 ou fichiers R2) pour les parties brutes, afin que les deux ordinateurs lisent les mêmes données. Rien n'est décidé ; c'est son domaine.
+**Où en sont les parties (Lorenzo, 7 décembre)** : environ 130 000 parties sur le PC de Lorenzo.
+- Master+ : 53 600 parties avec leur déroulé minute par minute (`data/raw`).
+- Fer à Diamant : environ 11 000 parties par rang, sans ce déroulé (`data/ranked`).
+- Pros : toutes les parties du patch 16.23 des comptes listés dans `web/data/pros.json` (`data/pros`), collecte en cours.
+
+Les fichiers actuels de `web/data/builds/` ne viennent encore que du Master+.
+
+**Récupérer les parties sur un autre ordinateur** : elles sont en ligne dans le stockage R2 de Cloudflare (bucket `pixelbuild-data`, environ 4 Go), regroupées en paquets par dossier et par jour.
+1. Une seule fois : Lorenzo t'ajoute à son compte Cloudflare avec un accès au stockage R2. Ensuite, depuis `web/` : `npx wrangler login`.
+2. Depuis la racine du dépôt : `python3 data_sync.py pull`. Ne télécharge que ce qui manque. La première fois, compter quelques minutes.
+3. Lorenzo lance `python3 data_sync.py push` après chaque collecte.
 
 **Par ordre de priorité**, ce dont l'interface a besoin :
 
