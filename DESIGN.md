@@ -1,5 +1,5 @@
 ---
-name: pixelbuild.gg
+name: thebuild.gg
 description: The build for the game you're about to play, drawn as a broadcast pick-and-ban graphic.
 colors:
   night: "#0a0f1e"
@@ -117,7 +117,7 @@ components:
     size: "32px"
 ---
 
-# Design System: pixelbuild.gg
+# Design System: thebuild.gg
 
 ## Overview
 

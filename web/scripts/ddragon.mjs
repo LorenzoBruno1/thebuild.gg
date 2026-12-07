@@ -5,7 +5,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const DD = "https://ddragon.leagueoflegends.com";
-const UA = { "User-Agent": "pixelbuild-build/1.0" };
+const UA = { "User-Agent": "thebuild-build/1.0" };
 const root = path.resolve(import.meta.dirname, "..");
 const outJson = path.join(root, "data/ddragon.json");
 const outImg = path.join(root, "public/dd");

@@ -85,7 +85,7 @@ Les parties brutes sont trop lourdes pour passer d'un ordinateur à l'autre : el
 
 Les fichiers actuels de `web/data/builds/` ne viennent encore que du Master+.
 
-**Récupérer les parties sur un autre ordinateur** : elles sont en ligne dans le stockage R2 de Cloudflare (bucket `pixelbuild-data`, environ 4 Go), regroupées en paquets par dossier et par jour.
+**Récupérer les parties sur un autre ordinateur** : elles sont en ligne dans le stockage R2 de Cloudflare (bucket `thebuild-data`, environ 4 Go), regroupées en paquets par dossier et par jour.
 1. Une seule fois : Lorenzo t'ajoute à son compte Cloudflare avec un accès au stockage R2. Ensuite, depuis `web/` : `npx wrangler login`.
 2. Depuis la racine du dépôt : `python3 data_sync.py pull`. Ne télécharge que ce qui manque. La première fois, compter quelques minutes.
 3. Lorenzo lance `python3 data_sync.py push` après chaque collecte.

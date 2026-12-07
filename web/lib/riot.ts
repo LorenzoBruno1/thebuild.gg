@@ -4,7 +4,7 @@ import { mockRiot } from "./mock";
 import { remember, rememberIcon, rememberRank } from "./players";
 
 // Dev key: 100 req / 2 min per region. Every call goes through here.
-const UA = "pixelbuild.gg/0.1 (+https://pixelbuild.gg)";
+const UA = "thebuild.gg/0.1 (+https://thebuild.gg)";
 
 export class RiotError extends Error {
   constructor(public kind: "rate" | "key" | "down", public retryAfter = 0) {

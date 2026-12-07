@@ -1,14 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "pixelbuild",
+  "name": "thebuild",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "pixelbuild" }]
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "thebuild" }]
   // Player profile prefs (lib/userPrefs.ts). Create the database, paste its id, then apply migrations/0001_prefs.sql:
   // ,"d1_databases": [{ "binding": "DB", "database_name": "thebuild-prefs", "database_id": "<id from wrangler d1 create>", "migrations_dir": "migrations" }]
 }

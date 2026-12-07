@@ -4,20 +4,20 @@ Texte prêt à coller sur developer.riotgames.com → Register Product → Produ
 La fiche est en anglais, comme le portail. Les passages entre crochets sont à compléter.
 
 ## Avant d'envoyer
-- [ ] Site en ligne sur https://pixelbuild.gg, page de partie fonctionnelle
+- [ ] Site en ligne sur https://thebuild.gg, page de partie fonctionnelle
 - [ ] `web/public/riot.txt` : remplacer le contenu par le code donné par le portail, puis redéployer
-- [ ] Boîte `contact@pixelbuild.gg` créée (affichée sur /privacy et /terms), ou adresse changée dans `web/lib/brand.ts`
+- [ ] Boîte `contact@thebuild.gg` créée (affichée sur /privacy et /terms), ou adresse changée dans `web/lib/brand.ts`
 - [ ] Clé configurée chez l'hébergeur (`RIOT_API_KEY`)
 
 ## Product name
-pixelbuild.gg
+thebuild.gg
 
 ## Product URL
-https://pixelbuild.gg
+https://thebuild.gg
 
 ## Product description
 
-pixelbuild.gg is a free League of Legends build website. A player enters their Riot ID; if they are in a game, the site shows both teams and a recommended build for their champion that takes into account the enemy composition and their own team. If they are not in a game, the site shows their profile: ranked tiers, and their last 20 games with champion, score, items and both teams. A player can also pick a champion and an enemy composition by hand and get the same build page.
+thebuild.gg is a free League of Legends build website. A player enters their Riot ID; if they are in a game, the site shows both teams and a recommended build for their champion that takes into account the enemy composition and their own team. If they are not in a game, the site shows their profile: ranked tiers, and their last 20 games with champion, score, items and both teams. A player can also pick a champion and an enemy composition by hand and get the same build page.
 
 What a build page shows:
 - Runes, summoner spells and skill order, with win rate, play rate and game count.
@@ -49,7 +49,7 @@ The site is free and has no ads, accounts or paid features today. [If planned: W
 
 ## Policies
 - The Riot Games legal notice is shown on every page (footer) and in the terms of use.
-- Privacy policy: https://pixelbuild.gg/privacy · Terms of use: https://pixelbuild.gg/terms
+- Privacy policy: https://thebuild.gg/privacy · Terms of use: https://thebuild.gg/terms
 - No use of Riot logos or trademarks in the site name or logo.
 
 ## Contact

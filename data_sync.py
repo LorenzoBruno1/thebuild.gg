@@ -1,4 +1,4 @@
-"""Share the scraped games (data/) through the R2 bucket pixelbuild-data, so every computer reads the same games.
+"""Share the scraped games (data/) through the R2 bucket thebuild-data, so every computer reads the same games.
 
 Usage: python3 data_sync.py push     upload what is new on this computer (the one that collects)
        python3 data_sync.py pull     download what this computer is missing
@@ -11,7 +11,7 @@ import datetime, glob, json, os, subprocess, sys, tarfile, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
-BUCKET = "pixelbuild-data"
+BUCKET = "thebuild-data"
 PULLED = os.path.join(DATA, ".pulled.json")  # bundles this computer already has: {key: signature}
 CHUNK = 200 * 1024 * 1024  # wrangler uploads one object in one request: stay well under its limit
 SHARED = ["raw/*/*.json.gz", "ranked/*/*.json.gz", "pros/*.json.gz"]

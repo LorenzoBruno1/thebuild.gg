@@ -5,10 +5,10 @@ import { allChampions, loadBuild } from "@/lib/dd";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const withData = (await Promise.all(allChampions().map(async (c) => ((await loadBuild(c.id)) ? c.id : null)))).filter(Boolean);
   return [
-    { url: "https://pixelbuild.gg/", priority: 1 },
-    { url: "https://pixelbuild.gg/build", priority: 0.8 },
-    { url: "https://pixelbuild.gg/privacy", priority: 0.2 },
-    { url: "https://pixelbuild.gg/terms", priority: 0.2 },
-    ...withData.map((id) => ({ url: `https://pixelbuild.gg/build/${id}`, priority: 0.7 })),
+    { url: "https://thebuild.gg/", priority: 1 },
+    { url: "https://thebuild.gg/build", priority: 0.8 },
+    { url: "https://thebuild.gg/privacy", priority: 0.2 },
+    { url: "https://thebuild.gg/terms", priority: 0.2 },
+    ...withData.map((id) => ({ url: `https://thebuild.gg/build/${id}`, priority: 0.7 })),
   ];
 }

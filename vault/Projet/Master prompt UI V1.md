@@ -3,12 +3,12 @@ type: projet
 maj: 2026-11-27
 pour: la session Claude qui construit le site (UI)
 ---
-# Master prompt : UI de pixelbuild.gg, V1
+# Master prompt : UI de thebuild.gg, V1
 
 > À coller dans la session UI : « Lis et exécute `vault/Projet/Master prompt UI V1.md` ».
 
 ## Contexte
-Tu construis la V1 du site **pixelbuild.gg**, un site de builds League of Legends au format tracker. Le dépôt est le dossier courant (remote `github.com/LorenzoBruno1/pixelbuild`). Une autre session s'occupe de la collecte de données (`collect.py`, `data/`) : **n'y touche pas**. Le contexte produit est dans `vault/` : lis [[Kill list]], [[Idées]] et [[Règles Riot]] avant de commencer.
+Tu construis la V1 du site **thebuild.gg**, un site de builds League of Legends au format tracker. Le dépôt est le dossier courant (remote `github.com/LorenzoBruno1/thebuild.gg`). Une autre session s'occupe de la collecte de données (`collect.py`, `data/`) : **n'y touche pas**. Le contexte produit est dans `vault/` : lis [[Kill list]], [[Idées]] et [[Règles Riot]] avant de commencer.
 
 Le but : une interface **bien plus belle qu'OP.GG ou dpm.lol**, légère, très rapide et moderne. Elle vivra de la publicité.
 
@@ -99,7 +99,7 @@ La session données produira ces fichiers. En attendant, crée des **données fa
 - Pas de clone visuel d'OP.GG, dpm.lol ni d'aucun autre site, et aucun logo ou élément de marque Riot (assets Data Dragon uniquement).
 - Utilise le skill `impeccable` (ou `awwwards`) pour la direction artistique et la passe de polish, puis `jury` pour noter le résultat.
 - **Emplacements de pub réservés dès maintenant** : composant `<AdSlot size="..."/>` avec une hauteur fixe (pas de saut de page, CLS ≈ 0). Un en haut, un sur le côté en desktop, un dans le contenu. Pour l'instant, un simple placeholder.
-- Footer obligatoire : « pixelbuild.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. »
+- Footer obligatoire : « thebuild.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. »
 
 ## Performance (objectifs)
 - LCP < 1,5 s en 4G, CLS < 0,05, JS de l'accueil < 80 Ko gzip.
