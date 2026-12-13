@@ -59,34 +59,36 @@ export default async function MatchupPage(props: Props) {
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
           { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <header className="space-y-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <Icon kind="champion" id={a.id} alt="" size={64} className="ring-1 ring-white/15" />
-            <span className="font-cond text-2xl font-bold text-mute">VS</span>
-            <Icon kind="champion" id={b.id} alt="" size={64} className="ring-1 ring-enemy/40" />
-            <div className="min-w-0">
-              <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{a.name} vs {b.name}</h1>
-              <p className="mt-1 text-sm text-mute">{ROLE_LABEL[role]} · Patch {riotPatch(m.patch)} · {n(d.g)} games, all ranks · Updated {dayLabel(m.updated)}</p>
-            </div>
-          </div>
-          <dl className="grid max-w-3xl grid-cols-2 gap-px bg-line ring-1 ring-line sm:grid-cols-4">
+          <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{a.name} vs {b.name}</h1>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-line ring-1 ring-line lg:grid-cols-5">
             {[
-              [`${a.name} win rate, all ranks`, <span key="wr" className={tone}>{pct(wr)}</span>],
-              ["Games", n(d.g)],
-              [`${a.name} KDA`, `${d.k} / ${d.d} / ${d.a}`],
-              [`${b.name} KDA`, back ? `${back.k} / ${back.d} / ${back.a}` : "—"],
-            ].map(([k, val]) => (
-              <div key={String(k)} className="bg-night px-4 py-3">
+              [`${a.name} win rate`, <span key="wr" className={tone}>{pct(wr)}</span>, "all ranks"],
+              ["Games", n(d.g), `${ROLE_LABEL[role]} lane`],
+              ["Patch", riotPatch(m.patch), `Updated ${dayLabel(m.updated)}`],
+              [`${a.name} KDA`, `${d.k} / ${d.d} / ${d.a}`, "average"],
+              [`${b.name} KDA`, back ? `${back.k} / ${back.d} / ${back.a}` : "—", "average"],
+            ].map(([k, val, sub]) => (
+              <div key={String(k)} className="bg-night px-4 py-3 last:col-span-2 lg:last:col-span-1">
                 <dt className="text-xs text-mute">{k}</dt>
                 <dd className="mt-1 font-cond text-xl font-bold">{val}</dd>
+                <dd className="text-xs text-mute">{sub}</dd>
               </div>
             ))}
           </dl>
-          <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{answer(x)}</p>
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {back && back.g >= MIN_DUEL && <Link href={`/matchup/${pairSlug(b.id, a.id)}`} className="text-label hover:underline">{b.name} vs {a.name} →</Link>}
-            <Link href={`/counters/${a.id}`} className="text-label hover:underline">All {a.name} counters →</Link>
-            <Link href={`/counters/${b.id}`} className="text-label hover:underline">All {b.name} counters →</Link>
-          </p>
+          <p className="text-[15px] leading-relaxed text-ink/90">{answer(x)}</p>
+          <nav aria-label="Related pages" className="flex flex-wrap gap-2 text-sm">
+            {[
+              back && back.g >= MIN_DUEL && [`/matchup/${pairSlug(b.id, a.id)}`, b.id, `${b.name} vs ${a.name}`],
+              [`/counters/${a.id}`, a.id, `All ${a.name} counters`],
+              [`/counters/${b.id}`, b.id, `All ${b.name} counters`],
+            ].filter((l): l is string[] => !!l).map(([href, id, label]) => (
+              <Link key={href} href={href} className="inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3.5 font-medium text-ink ring-1 ring-white/10 transition hover:bg-white/10 hover:ring-label/50">
+                <Icon kind="champion" id={id} alt="" size={24} className="rounded-full" />
+                {label}
+                <span aria-hidden className="text-label">→</span>
+              </Link>
+            ))}
+          </nav>
         </header>
         <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} build against {b.name}, high elo</h2>
         <BuildBody champion={a.id} vs={b.id} roleParam={role} />
