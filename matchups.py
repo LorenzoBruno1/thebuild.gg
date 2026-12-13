@@ -1,8 +1,11 @@
 """Lane matchups from every ranked game we hold (Master+ raw, per-rank summaries, pro games).
 
 Usage: python3 matchups.py
-Writes web/data/matchups/{ChampionId}.json: per role, per lane opponent (Data Dragon id), games, wins, kills, deaths,
-assists and gold. Read by /counters and /matchup pages. Same patch window as analyze.py (last 2 patches).
+Writes web/data/matchups/{ChampionId}.json: per rank tier, per role, per lane opponent (Data Dragon id), summed games,
+wins, kills, deaths, assists and gold. Read by /counters and /matchup pages through web/lib/matchups.ts, which adds tiers
+up into the rank filter's buckets. Same patch window as analyze.py (last 2 patches).
+Tier MASTER is exactly analyze.py's sample (data/raw games with a timeline), so a duel's Master+ numbers match the
+build card's. OTHER holds what fits no tier (raw games without a timeline, pro games): counted in "All ranks" only.
 """
 import collections, datetime, glob, gzip, json, os
 from concurrent.futures import ProcessPoolExecutor
@@ -12,11 +15,18 @@ OUT = os.path.join(ROOT, "web", "data", "matchups")
 KEEP_PATCHES = 2
 MIN_DURATION = 600  # remakes and early surrenders say nothing about a lane
 MIN_PAIR = 20  # fewer games than this is noise: left out of the files
-FILES = [*glob.glob(f"{ROOT}/data/raw/*/*.json.gz"), *glob.glob(f"{ROOT}/data/ranked/*/*.json.gz"), *glob.glob(f"{ROOT}/data/pros/*.json.gz")]
+FILES = [*glob.glob(f"{ROOT}/data/raw/*/*.json.gz"), *glob.glob(f"{ROOT}/data/ranked/*/*.json.gz"), *glob.glob(f"{ROOT}/data/pros/*.json.gz")]  # raw first: a game seen twice keeps its raw tier
+
+
+def tier_of(path, d):
+    parts = path.split(os.sep)
+    if parts[-3] == "raw":
+        return "MASTER" if d.get("timeline") else "OTHER"
+    return parts[-2] if parts[-3] == "ranked" else "OTHER"
 
 
 def read(path):
-    """One game -> (match id, patch, [(champ, role, team, win, k, d, a, gold)]) or None."""
+    """One game -> (match id, patch, tier, [(champ, role, team, win, k, d, a, gold)]) or None."""
     try:
         d = json.load(gzip.open(path))
     except (OSError, ValueError, EOFError):
@@ -26,7 +36,7 @@ def read(path):
         return None
     mid = (d.get("match") or d)["metadata"]["matchId"]
     patch = ".".join(info["gameVersion"].split(".")[:2])
-    return mid, patch, [(p["championId"], p["teamPosition"], p["teamId"], p["win"], p["kills"], p["deaths"], p["assists"], p["goldEarned"])
+    return mid, patch, tier_of(path, d), [(p["championId"], p["teamPosition"], p["teamId"], p["win"], p["kills"], p["deaths"], p["assists"], p["goldEarned"])
                         for p in info["participants"] if p.get("teamPosition")]
 
 
@@ -53,28 +63,29 @@ def main():
                 games.append(g)
                 patches[g[1]] += 1
     keep = sorted(patches, key=lambda p: tuple(map(int, p.split("."))))[-KEEP_PATCHES:]
-    stats = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])))
-    for _, patch, players in games:
+    # champ -> role -> foe -> tier -> [games, wins, kills, deaths, assists, gold] (sums)
+    stats = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0]))))
+    for _, patch, tier, players in games:
         if patch not in keep:
             continue
         for me, foe in pairs(players):
             if me[0] in ids and foe[0] in ids:
-                s = stats[ids[me[0]]][me[1]][ids[foe[0]]]
+                s = stats[ids[me[0]]][me[1]][ids[foe[0]]][tier]
                 s[0] += 1; s[1] += me[3]; s[2] += me[4]; s[3] += me[5]; s[4] += me[6]; s[5] += me[7]
     os.makedirs(OUT, exist_ok=True)
     today = datetime.date.today().isoformat()
     patch = keep[-1]
     for champ, roles in stats.items():
-        out = {r: {foe: {"g": s[0], "w": s[1], "k": round(s[2] / s[0], 1), "d": round(s[3] / s[0], 1), "a": round(s[4] / s[0], 1), "gold": round(s[5] / s[0])}
-                   for foe, s in sorted(v.items(), key=lambda x: -x[1][0]) if s[0] >= MIN_PAIR} for r, v in roles.items()}
+        out = {r: {foe: dict(t) for foe, t in v.items() if sum(x[0] for x in t.values()) >= MIN_PAIR} for r, v in roles.items()}
         with open(os.path.join(OUT, f"{champ}.json"), "w") as f:
-            json.dump({"patch": patch, "patches": {p: patches[p] for p in keep}, "updated": today, "champion": champ, "roles": out}, f, separators=(",", ":"))
+            json.dump({"patch": patch, "patches": {p: patches[p] for p in keep}, "updated": today, "champion": champ, "tiers": out}, f, separators=(",", ":"))
     n = collections.Counter()
     for roles in stats.values():
         for v in roles.values():
-            for s in v.values():
-                n[next((k for k in (500, 200, 100) if s[0] >= k), 0)] += 1
-    print(f"{len(games)} games read, kept patches {keep}, {len(stats)} champions; matchups by size: {dict(n)}")
+            for t in v.values():
+                g = t["MASTER"][0] if "MASTER" in t else 0
+                n[next((k for k in (500, 200, 100, 50) if g >= k), 0)] += 1
+    print(f"{len(games)} games read, kept patches {keep}, {len(stats)} champions; Master+ matchups by size: {dict(n)}")
 
 
 if __name__ == "__main__":

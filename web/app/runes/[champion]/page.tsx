@@ -26,7 +26,7 @@ async function load(props: Props) {
   const asked = (await props.searchParams).role?.toUpperCase() as Role | undefined;
   const role = asked && roles.includes(asked) ? asked : roles[0];
   if (!role) return null;
-  const [stats, m, pros] = await Promise.all([loadRunes(c.id), loadMatchups(c.id), loadProIndex()]);
+  const [stats, m, pros] = await Promise.all([loadRunes(c.id), loadMatchups(c.id, "all"), loadProIndex()]);
   return { c, build, roles, role, r: build.roles[role]!, s: stats?.roles[role] ?? null, duels: m?.roles[role] ?? {}, pros: pros.pros };
 }
 

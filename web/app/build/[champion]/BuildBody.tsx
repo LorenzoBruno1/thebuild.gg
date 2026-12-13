@@ -41,7 +41,8 @@ export const T = dict({
 const NEW_CHAMPIONS = new Set(["Locke"]);
 
 /** The champion page's content under its title: shared by /build/X and the duel page /matchup/X-vs-Y. */
-export async function BuildBody({ champion, vs, roleParam }: { champion: string; vs?: string; roleParam?: string }) {
+/** record: the duel page's numbers for the chosen rank, shown on the face-off card in place of the build's Master+ record. */
+export async function BuildBody({ champion, vs, roleParam, record }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number } }) {
   const me = championById(champion);
   if (!me) notFound();
   const lang = await getLang();
@@ -54,7 +55,9 @@ export async function BuildBody({ champion, vs, roleParam }: { champion: string;
   const role = build ? pickRole(build, askedRole) : null;
   const foes = enemies as NonNullable<(typeof enemies)[number]>[];
   const rec = build ? recommend(build, role, foes, lang) : null;
-  const data = rec ? (rec.picks.data as RealRole) : null;
+  const real = rec ? (rec.picks.data as RealRole) : null;
+  const foeKey = enemies[0]?.key;
+  const data = real && record && foeKey ? { ...real, vs: { ...real.vs, [foeKey]: { ...real.vs[foeKey], ...record } } } : real;
   // A 1v1 matchup: the opponent picked is the direct one, so it plays my role whatever its habits are
   // (guessing its role from habits sent a jungler picked against a jungler to another lane, and the VS banner never showed).
   const foeRoles = rec ? foes.map(() => rec.picks.role) : deduceRoles(foes.map((c) => ({ championId: Number(c.key), spell1Id: 0, spell2Id: 0, tags: c.tags })), rolePriors);

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { allChampions, loadBuild } from "@/lib/dd";
 import { allItemIds, itemInfo } from "@/lib/items";
 import { SITE } from "@/lib/seo";
-import { MIN_DUEL_INDEX, loadMatchups, pairSlug } from "@/lib/matchups";
+import { MIN_DUEL, MIN_DUEL_INDEX, duelOf, loadMatchups, pairSlug } from "@/lib/matchups";
 import { loadAram, loadAramTierList } from "@/lib/aram";
 import { loadProIndex } from "@/lib/pro";
 
@@ -12,13 +12,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Items bought in the high-elo games we read; the others have no stats on their page.
   const items = allItemIds().filter((id) => itemInfo(id)?.games);
   const champs = allChampions().map((c) => c.id);
-  const matchups = (await Promise.all(champs.map(loadMatchups))).filter((m) => m !== null);
-  // Duels with enough games to be an answer; each direction is its own page (Jinx vs Caitlyn, Caitlyn vs Jinx).
-  const duels = matchups.flatMap((m) => {
-    const best = new Map<string, number>();
-    for (const r of Object.values(m.roles)) for (const [foe, d] of Object.entries(r ?? {})) best.set(foe, Math.max(best.get(foe) ?? 0, d.g));
-    return [...best].filter(([, g]) => g >= MIN_DUEL_INDEX).map(([foe]) => ({ url: `${SITE}/matchup/${pairSlug(m.champion, foe)}`, lastModified: m.updated, priority: 0.4 }));
-  });
+  const matchups = (await Promise.all(champs.map((c) => loadMatchups(c, "all")))).filter((m) => m !== null);
+  // Duels whose default view (Master+) has enough games to be an answer, the same rule as the page's robots tag.
+  // Each direction is its own page (Jinx vs Caitlyn, Caitlyn vs Jinx).
+  const duels = (await Promise.all(matchups.map(async (all) => {
+    const master = await loadMatchups(all.champion, "master");
+    const foes = new Set(Object.values(all.roles).flatMap((r) => Object.keys(r ?? {})));
+    return [...foes].filter((foe) => {
+      const d = duelOf(all, foe);
+      return d && d.d.g >= MIN_DUEL && (master?.roles[d.role]?.[foe]?.g ?? 0) >= MIN_DUEL_INDEX;
+    }).map((foe) => ({ url: `${SITE}/matchup/${pairSlug(all.champion, foe)}`, lastModified: all.updated, priority: 0.4 }));
+  }))).flat();
   const pros = await loadProIndex();
   const aram = await loadAramTierList();
   const aramChamps = aram ? (await Promise.all(champs.map(loadAram))).filter((a) => a !== null) : [];
