@@ -569,6 +569,40 @@ function LaneSketch({ at, fr, caption }: { at: "me" | "mid" | "them"; fr: boolea
   );
 }
 
+/**
+ * The bot lane seen from above (public/map/botlane.webp: my tower bottom left, theirs top right, the lane on the diagonal),
+ * with the stretch where the wave tip wants the player lit up and their champion standing in it. `big`: the hover card's
+ * version, with the towers named and the zone said in words.
+ */
+function LaneMap({ at, champ, fr, big }: { at: "me" | "mid" | "them"; champ: string; fr: boolean; big?: boolean }) {
+  const [cx, cy] = at === "me" ? [335, 585] : at === "them" ? [672, 262] : [512, 425];
+  const words = fr
+    ? { me: "Reste ici, près de ta tour : laisse leur vague venir à toi.", mid: "Tiens le milieu de la lane : ni sous ta tour, ni sous la leur.", them: "Avance jusqu'ici : ta vague arrive sous leur tour." }
+    : { me: "Stay here, near your tower: let their wave come to you.", mid: "Hold the middle of the lane: under neither tower.", them: "Walk up to here: your wave reaches their tower." };
+  const id = `lm-${at}-${big ? "b" : "s"}`;
+  return (
+    <span className={`lm ${big ? "is-big" : ""}`}>
+      <svg viewBox="0 0 922 721" role="img" aria-label={words[at]}>
+        <defs>
+          <clipPath id={`${id}-c`}><circle cx={cx} cy={cy} r="50" /></clipPath>
+          <radialGradient id={`${id}-g`}><stop offset="0" stopColor="var(--c)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--c)" stopOpacity="0.2" /></radialGradient>
+        </defs>
+        <image href="/map/botlane.webp" width="922" height="721" preserveAspectRatio="xMidYMid slice" className="lm-img" />
+        <rect width="922" height="721" className="lm-veil" />
+        {/* The towers, so the picture has a "mine" and a "theirs". */}
+        <circle cx="190" cy="686" r="34" fill="none" stroke="var(--color-ally)" strokeWidth="7" /><circle cx="772" cy="112" r="34" fill="none" stroke="var(--color-enemy)" strokeWidth="7" />
+        {big && <text x="240" y="700" className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>}
+        {big && <text x="722" y="124" className="lm-t" textAnchor="end" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>}
+        {/* The stretch to stand in, along the lane's diagonal. */}
+        <ellipse cx={cx} cy={cy} rx="190" ry="118" transform={`rotate(-45 ${cx} ${cy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
+        <image href={`/dd/champion/${champ}.webp`} x={cx - 50} y={cy - 50} width="100" height="100" clipPath={`url(#${id}-c)`} />
+        <circle cx={cx} cy={cy} r="50" fill="none" stroke="var(--c)" strokeWidth="7" />
+      </svg>
+      {big && <span>{words[at]}</span>}
+    </span>
+  );
+}
+
 /** Colour per lane verdict; the words are in T.verdict. */
 const VERDICT_TONE = { favoured: "text-ally", even: "text-ink", hard: "text-enemy", unknown: "text-mute" } as const;
 
@@ -973,7 +1007,7 @@ export async function BuildView({
             <span className="lp-title">{p.title}</span>
           </span>
           {/* For someone new to the game, "the push" means nothing: a wave tip draws where the two waves meet. */}
-          {p.at && <LaneSketch at={p.at} fr={lang === "fr"} />}
+          {p.at && !waveAt && <LaneSketch at={p.at} fr={lang === "fr"} />}
           <span className="lp-blurb">{p.text}</span>
         </>
       ) : (
@@ -985,7 +1019,7 @@ export async function BuildView({
       )}
       <span role="tooltip" className="lp-tip">
         <span className="lp-label">{p.label}</span>
-        {p.at && <LaneSketch at={p.at} fr={lang === "fr"} caption />}
+        {p.at && (waveAt ? <LaneMap at={p.at} champ={championId} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
         <span className="lp-text">{p.text}</span>
         {p.stats && (
           <span className="lp-stats">
@@ -996,7 +1030,14 @@ export async function BuildView({
     </li>
   );
   // The lane plan's tips. As chips (junglers): the short order, the why opens on hover or focus. As cards (inside "before the game"): the why is written out.
-  const planList = plan.length > 0 && <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>;
+  // Bot lane: the lane's own picture stands beside the tips, with the stretch to stand in lit up (the other lanes have no picture yet and keep the cards).
+  const waveAt = (role === "BOTTOM" || role === "UTILITY") && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
+  const planList = plan.length > 0 && (waveAt ? (
+    <div className="lp-duo">
+      <LaneMap at={waveAt} champ={championId} fr={lang === "fr"} />
+      <ol className="lp-rows">{plan.map((p, i) => planItem(p, i, true))}</ol>
+    </div>
+  ) : <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>);
   const planInKit = !!planList && !hasJungle;
   return (
     <div className="bv space-y-5">
