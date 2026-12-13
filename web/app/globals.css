@@ -1019,9 +1019,10 @@ main { counter-reset: hud; }
 .kit-title b { font-family: var(--font-display); font-size: 13px; font-weight: 800; line-height: 20px; }
 .kit-body { padding: 6px 0; align-self: center; width: 100%; }
 /* With the lane plan inside: skill order and summoner spells share the top row, the plan runs under both. */
-.kit-stack.has-plan { grid-template-rows: auto; gap: 14px 24px; align-content: center; }
-.kit-plan .lp-list { justify-content: center; }
-.kit-plan .kit-body { padding: 10px 0 4px; }
+.kit-stack.has-plan { grid-template-rows: auto; gap: 26px 24px; align-content: start; }
+.kit-plan { display: block; }
+.kit-plan .lp-list { justify-content: flex-start; }
+.kit-plan .kit-body { padding: 14px 0 4px; }
 .sko-stat { margin-top: 8px; text-align: center; font-size: 11px; color: var(--color-mute); }
 @media (min-width: 700px) {
   .kit-stack.has-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -2704,3 +2705,13 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pn-mode { padding: 22px 24px; }
 .pn-mode h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
 
+
+/* "Before the game" titles (runes, skill order, spells): a size up, they name what matters. */
+.kit-title { font-size: 12px; }
+/* Two rune pages on a wide screen: the two tabs stack on the left of the trees instead of lying above them, so the runes start right under the title. */
+@media (min-width: 700px) {
+  .kit-col.rp-switch { grid-template-columns: 204px minmax(0, 1fr); column-gap: 12px; }
+  .kit-col.rp-switch > .kit-title, .kit-col.rp-switch > .kit-foot { grid-column: 1 / -1; }
+  .rp-switch > .rp-tabs { grid-column: 1; grid-row: 2; grid-template-columns: 1fr; align-self: center; width: auto; margin: 0; }
+  .kit-col.rp-switch > .rp { grid-column: 2; grid-row: 2; }
+}

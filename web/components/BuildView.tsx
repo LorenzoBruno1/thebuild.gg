@@ -1054,7 +1054,8 @@ export async function BuildView({
           )}
           {planInKit && (
             <div className="kit-col kit-plan">
-              <h4 className="kit-title">{t.lanePlan}</h4>
+              {/* Its own section title, like "before the game": the plan is played during the lane, and counts for more than the two blocks above it. */}
+              <h3 className="hud"><span className="hud-n auto" />{t.lanePlan}</h3>
               <div className="kit-body">{planList}</div>
             </div>
           )}
