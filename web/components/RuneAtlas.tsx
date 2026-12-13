@@ -61,6 +61,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
             <img src={hd(id)} alt="" width={r.row === 0 ? 168 : 112} height={r.row === 0 ? 168 : 112} />
           </div>
           <div className="rn-text">
+            <div className="rn-head">
             <p className="rn-kicker">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={hd(r.tree.id)} alt="" width={18} height={18} />
@@ -68,6 +69,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
             </p>
             <h2>{r.name}</h2>
             {r.short && r.short !== r.long && <p className="rn-short">{r.short}</p>}
+            </div>
             <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</div>
           </div>
         </div>
@@ -106,7 +108,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
                 return c && (
                   <li key={`${b.champ}-${b.role}`}>
                     <Link href={`/runes/${c.id}?role=${b.role.toLowerCase()}`} title={fr ? `Runes de ${c.name}` : `${c.name} runes`}>
-                      <Icon kind="champion" id={c.id} alt="" size={46} className="rounded-xl" />
+                      <Icon kind="champion" id={c.id} alt="" size={52} className="rounded-xl" />
                       <span className="rn-user-name">
                         <b>{c.name}</b>
                         <span>
@@ -115,7 +117,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
                           {roleName[b.role]}
                         </span>
                       </span>
-                      <span className="rn-user-num"><b>{pct(b.share, 0)}</b><em className={b.wr >= 0.51 ? "is-good" : b.wr < 0.49 ? "is-bad" : ""}>{pct(b.wr)}</em></span>
+                      <span className="rn-user-num"><b>{pct(b.share, 0)}</b><em className={b.wr >= 0.51 ? "is-good" : b.wr < 0.49 ? "is-bad" : ""}>{pct(b.wr)} {fr ? "vict." : "wins"}</em></span>
                       <span className="rn-bar" aria-hidden><i style={{ width: `${Math.max(3, (b.share / byMax) * 100)}%` }} /></span>
                     </Link>
                   </li>
