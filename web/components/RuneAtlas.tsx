@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { championById, rune } from "@/lib/dd";
+import { RuneChampSearch } from "@/components/RuneChampSearch";
+import { allChampions, championById, rune } from "@/lib/dd";
 import { COMMON, fmt, type Lang } from "@/lib/i18n";
 import { TREES, rowsOf, runeData, runeInfo, useOf } from "@/lib/runeAtlas";
 import { riotPatch } from "@/lib/seo";
@@ -130,6 +131,8 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
           )}
         </section>
       </article>
+
+      <RuneChampSearch fr={fr} champions={allChampions().map((c) => ({ id: c.id, name: c.name }))} />
     </div>
   );
 }

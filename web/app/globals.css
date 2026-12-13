@@ -2879,6 +2879,23 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-legend span:first-child { grid-column: 2; white-space: nowrap; }
 /* Used by: its own section on the full width, under a rule both columns end on. Seven champions per line, most frequent first. */
 .rn-users { grid-column: 1 / -1; grid-row: 3; padding-top: 42px; border-top: 1px solid var(--color-line); }
+/* Foot of the page: look a champion up to open its rune page. Title and field share one line, the faces sit under it. */
+.rn-find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 22px 48px; margin-top: 46px; padding-top: 42px; border-top: 1px solid var(--color-line); }
+.rn-find h3 { font-family: var(--font-cond); font-size: 26px; font-weight: 800; line-height: 1.1; color: color-mix(in srgb, var(--rn) 45%, #fff); }
+.rn-find-say p { margin-top: 6px; font-size: 14.5px; color: var(--color-mute); }
+.rn-find-form { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 99px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); color: var(--color-mute); transition: box-shadow 0.15s ease-out; }
+.rn-find-form:focus-within { box-shadow: inset 0 0 0 1.5px var(--rn), 0 0 24px -8px var(--rn); color: var(--rn); }
+.rn-find-form input { flex: 1; min-width: 0; height: 100%; background: none; font-size: 15px; color: var(--color-ink); outline: none; }
+.rn-find-form input::placeholder { color: var(--color-mute); }
+.rn-find-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.rn-find-list a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background 0.15s, transform 0.16s ease-out; }
+.rn-find-list a:hover { background: rgb(255 255 255 / 0.05); transform: translateY(-2px); }
+.rn-find-list a:active { transform: scale(0.97); }
+.rn-find-list img { flex: none; width: 44px; height: 44px; border-radius: 12px; }
+.rn-find-list span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rn-find-none { grid-column: 1 / -1; padding: 12px 0; font-size: 14px; color: var(--color-mute); }
+@media (max-width: 980px) { .rn-find { grid-template-columns: minmax(0, 1fr); } .rn-find-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rn-find-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rn-users ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 0; margin-top: 18px; }
 .rn-users li { padding: 0 14px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
 .rn-users li:nth-child(7n + 1) { padding-left: 0; border-left: 0; }
