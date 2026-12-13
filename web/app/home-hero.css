@@ -1,0 +1,110 @@
+/* The home page's first screen: the name and the search in a field of floating items, and at the foot a champion's build that re-forms for each enemy team. */
+.r-dock { background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04)); -webkit-backdrop-filter: blur(26px) saturate(1.8) brightness(1.08); backdrop-filter: blur(26px) saturate(1.8) brightness(1.08); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 -20px 30px -22px rgb(255 255 255 / 0.2), 0 26px 60px -22px rgb(0 0 0 / 0.8); }
+.e-go { display: inline-flex; align-items: center; gap: 8px; padding: 14px 18px; border-radius: 18px; background: rgb(255 255 255 / 0.12); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background-color 150ms ease, transform 150ms var(--ease-out); }
+.e-go:hover { background: rgb(255 255 255 / 0.22); }
+.e-go:active { transform: scale(0.97); }
+.q-stage { position: relative; isolation: isolate; display: grid; place-items: center; height: max(100svh, 620px); padding: 64px 20px 0; overflow: hidden; font-family: var(--font-display); }
+.q-center { display: flex; flex-direction: column; align-items: center; width: min(100%, 44rem); margin-top: -4svh; text-align: center; }
+.q-word { display: inline-flex; align-items: center; gap: 0.2em; margin: 0; font-size: clamp(3.4rem, min(9vw, 15svh), 7.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: var(--color-ink); text-shadow: 0 10px 60px rgb(14 18 16 / 0.55); }
+.q-mark { display: block; flex: none; width: 0.98em; height: 0.98em; margin-block: -0.04em; }
+.q-slogan { margin: clamp(14px, 2.6svh, 24px) 0 0; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 500; letter-spacing: -0.01em; color: rgb(242 245 241 / 0.9); text-shadow: 0 2px 24px rgb(14 18 16 / 0.8); }
+.q-stage .mq-hint { color: rgb(242 245 241 / 0.7); text-shadow: 0 1px 14px rgb(14 18 16 / 0.9); }
+.r-stage { grid-template-rows: 1fr auto; padding-bottom: 26px; }
+.r-stage .q-center { margin-top: -2svh; }
+.r-field { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.r-field::before { content: ""; position: absolute; left: 50%; top: 44%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(93 179 95 / 0.26), rgb(47 138 79 / 0.08) 55%, transparent); }
+.r-spot { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: var(--o); animation: r-drift var(--d) ease-in-out calc(var(--i) * -0.9s) infinite alternate; will-change: transform; }
+.r-orb { position: relative; display: block; width: 100%; height: 100%; animation: r-pop 700ms var(--ease-out) calc(var(--i) * 35ms) both; }
+.r-orb img { width: 100%; height: 100%; }
+@keyframes r-drift { from { transform: translate3d(calc(var(--dx) * -1), calc(var(--dy) * -1), 0); } to { transform: translate3d(var(--dx), var(--dy), 0); } }
+@keyframes r-pop { from { opacity: 0; transform: scale(0.5); } }
+
+.r-dock { position: relative; z-index: 1; display: flex; align-items: center; gap: 22px; max-width: calc(100% - 8px); padding: 10px 10px 10px 12px; border-radius: 28px; animation: r-up 600ms var(--ease-out) 380ms both; }
+@keyframes r-up { from { opacity: 0; transform: translateY(14px); } }
+.r-who { display: flex; align-items: center; gap: 12px; min-width: 172px; }
+.r-face { width: 56px; height: 56px; border-radius: 18px; box-shadow: 0 0 0 2px var(--color-accent-hi), 0 0 24px -4px rgb(124 191 110 / 0.8); animation: r-swap 380ms var(--ease-out) both; }
+.r-who p { display: grid; margin: 0; line-height: 1.3; text-align: left; animation: r-swap 380ms var(--ease-out) both; }
+.r-who b { font-size: 16px; font-weight: 700; }
+.r-who span { font-size: 12.5px; color: rgb(242 245 241 / 0.7); }
+.r-vs { display: flex; align-items: center; gap: 10px; padding-left: 22px; box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.1); align-self: stretch; }
+.r-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(242 245 241 / 0.55); }
+.r-foes { display: flex; }
+.r-foes img { width: 34px; height: 34px; margin-left: -7px; border-radius: 50%; box-shadow: 0 0 0 2px #1a211d; animation: r-foe 320ms var(--ease-out) calc(var(--i) * 35ms) both; }
+.r-foes img:first-child { margin-left: 0; }
+@keyframes r-foe { from { opacity: 0; transform: translateY(-10px) scale(0.8); } }
+@keyframes r-swap { from { opacity: 0; transform: translateX(-8px); } }
+.r-build { display: flex; gap: 6px; margin: 0; padding: 0 0 0 22px; list-style: none; box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.1); }
+.r-build li { position: relative; width: 56px; height: 56px; }
+.r-item { position: absolute; inset: 0; display: block; }
+.r-item img { width: 100%; height: 100%; }
+/* A changed item flies in from the field and lands with a short green ring; the one it replaces drops away. */
+.r-in { animation: r-in 520ms var(--ease-out) calc(120ms + var(--i) * 45ms) both; }
+.r-one::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-accent-hi), 0 0 22px rgb(124 191 110 / 0.9); opacity: 0; animation: r-ring 900ms ease-out calc(520ms + var(--i) * 45ms) both; }
+.r-out { animation: r-out 260ms ease-in both; pointer-events: none; }
+@keyframes r-in { from { opacity: 0; transform: translate3d(var(--fx), var(--fy), 0) scale(1.9); filter: blur(6px); } 60% { opacity: 1; filter: blur(0); } }
+@keyframes r-out { to { opacity: 0; transform: translateY(18px) scale(0.6); } }
+@keyframes r-ring { 0% { opacity: 1; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.25); } }
+.r-go { margin-left: 4px; }
+@media (max-width: 900px) {
+  .r-dock { flex-wrap: wrap; justify-content: center; gap: 12px 16px; padding: 12px; border-radius: 24px; margin-bottom: 52px; }
+  .r-who { min-width: 0; } .r-face { width: 44px; height: 44px; border-radius: 14px; }
+  .r-vs { padding-left: 16px; } .r-tag { display: none; } .r-foes img { width: 28px; height: 28px; }
+  .r-build { flex-basis: 100%; justify-content: center; padding: 0; box-shadow: none; } .r-build li { width: 46px; height: 46px; }
+  .r-go { display: none; }
+  .r-stage .q-center { margin-top: 0; }
+  .r-spot:nth-child(1) { left: 17% !important; top: 17% !important; } .r-spot:nth-child(2) { left: 80% !important; top: 18% !important; } .r-spot:nth-child(3) { left: 7% !important; top: 61% !important; } .r-spot:nth-child(4) { left: 93% !important; top: 59% !important; }
+  .r-spot { --k: 0.55; width: calc(var(--s) * 0.55); height: calc(var(--s) * 0.55); }
+}
+@media (prefers-reduced-motion: reduce) { .r-spot, .r-orb, .r-in, .r-one::before, .r-out, .r-foes img, .r-face, .r-who p, .r-dock { animation: none; } .r-out { display: none; } }
+
+/* On the home page the stage runs under the sticky top bar and fills the first screen. */
+.home-stage { height: max(100svh, 640px); margin-top: -4rem; grid-template-rows: 1fr auto auto; padding-bottom: 14px; }
+/* The invitation to scroll: what waits below, and an arrow that nods. */
+.home-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; color: rgb(242 245 241 / 0.85); transition: color 150ms ease, background-color 150ms ease; animation: r-up 600ms var(--ease-out) 700ms both; }
+.home-more:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.07); }
+.home-more:active { transform: scale(0.97); }
+.home-more svg { color: var(--color-accent-hi); animation: home-nod 1.8s var(--ease-in-out) infinite; }
+@keyframes home-nod { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+#infos { scroll-margin-top: 4rem; }
+/* The tier list and patch block keeps the height it had when it shared the first screen, instead of stretching over a whole one. */
+@media (min-width: 1120px) { #infos.first-screen { height: clamp(400px, 52svh, 520px); min-height: 0; } }
+/* Below the first screen: a few tiny, very blurred items adrift behind the sections, so the field does not stop dead. */
+.home-main { position: relative; isolation: isolate; }
+.home-motes { position: absolute; inset: 100svh 0 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.home-motes a { position: absolute; width: var(--s); height: var(--s); opacity: var(--o); filter: blur(var(--b)); animation: r-drift var(--d) ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
+.home-motes img { width: 100%; height: 100%; border-radius: 50%; }
+@media (max-width: 900px) { .home-stage .r-dock { margin-bottom: 0; } }
+@media (prefers-reduced-motion: reduce) { .home-more, .home-more svg, .home-motes a { animation: none; } }
+
+
+/* The mascot on its bubble: an empty glass sphere adrift like the items, on the right above the end of the build. It is mirrored to face the page. */
+.r-perch { position: absolute; right: 10px; bottom: calc(100% + 26px); width: 104px; pointer-events: none; --dx: 8px; --dy: 11px; animation: r-drift 7.5s ease-in-out -2s infinite alternate; }
+.r-perch-m { position: relative; z-index: 2; width: 104px; margin: 0 auto -15px; transform: scaleX(-1); animation: r-pop 700ms var(--ease-out) 650ms both; }
+.r-perch-m { animation: none; }
+.r-glass { position: relative; display: block; width: 76px; height: 76px; margin: 0 auto; background: radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1) 22%, transparent 40%), radial-gradient(circle at 50% 50%, rgb(124 191 110 / 0.1) 40%, rgb(157 209 140 / 0.34) 86%, rgb(214 240 190 / 0.55) 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), inset 0 -10px 18px -8px rgb(157 209 140 / 0.5), 0 0 22px rgb(124 191 110 / 0.22), 0 16px 30px -12px rgb(0 0 0 / 0.8); animation: r-pop 700ms var(--ease-out) 500ms both; }
+.sg { display: block; width: 100%; overflow: visible; }
+.sg-body { transform-origin: 150px 214px; animation: sg-breathe 3.2s var(--ease-in-out) infinite; }
+.sg-tail { transform-origin: 110px 206px; animation: sg-tail 3.6s var(--ease-in-out) infinite; }
+.sg-head { transform-origin: 168px 152px; }
+.sg-ear { transform-origin: 128px 108px; animation: sg-ear 5.2s infinite; }
+.sg-sprout { transform-origin: 190px 32px; animation: sg-sprout 2.8s var(--ease-in-out) infinite; }
+.sg-glint { opacity: 0; transform-origin: 100px 36px; }
+.sg-cast .sg-head { animation: sg-nod 640ms var(--ease-out) both; }
+.sg-cast .sg-sprout { animation: sg-flick 640ms var(--ease-out) both; }
+.sg-spark .sg-glint { animation: sg-glint 700ms var(--ease-out) 100ms both; }
+@keyframes sg-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 0.985); } }
+@keyframes sg-tail { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
+@keyframes sg-ear { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-6deg); } 96% { transform: rotate(3deg); } }
+@keyframes sg-sprout { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes sg-nod { 0% { transform: rotate(0); } 40% { transform: rotate(7deg) translateY(3px); } 100% { transform: rotate(0); } }
+@keyframes sg-flick { 0% { transform: rotate(0); } 30% { transform: rotate(16deg); } 60% { transform: rotate(-14deg); } 100% { transform: rotate(0); } }
+@keyframes sg-glint { 0% { opacity: 0; transform: scale(0.5); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) translateY(-6px); } }
+@media (max-width: 900px) { .r-perch { right: 0; bottom: calc(100% + 6px); width: 74px; } .r-perch-m { width: 74px; margin-bottom: -11px; } .r-glass { width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { .r-perch, .r-glass, .sg-body, .sg-tail, .sg-ear, .sg-sprout, .sg-cast .sg-head, .sg-cast .sg-sprout, .sg-spark .sg-glint { animation: none; } }
+
+/* Every floating item opens its page. */
+.r-spot { display: block; cursor: pointer; }
+.r-spot .r-orb { transition: scale 180ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .r-spot:hover .r-orb { scale: 1.08; } }
+.r-spot:active .r-orb { scale: 0.96; }
+.home-motes a { pointer-events: auto; }

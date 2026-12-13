@@ -46,13 +46,16 @@ for (const p of players) {
     const champ = (n) => (n === "FiddleSticks" ? "Fiddlesticks" : n);
     games.push({
       player: p.name, ...(p.team ? { team: p.team } : {}), region: p.region,
+      // For the links: the account as Riot spells it now, and the game.
+      riotId: `${acc.gameName}#${acc.tagLine}`, match: id,
       at: new Date(info.gameEndTimestamp ?? info.gameCreation).toISOString(),
       champion: champ(me.championName), ...(foe ? { vs: champ(foe.championName) } : {}),
-      win: me.win, kda: [me.kills, me.deaths, me.assists],
+      role: me.teamPosition || undefined, win: me.win, kda: [me.kills, me.deaths, me.assists],
       keystone: me.perks?.styles?.[0]?.selections?.[0]?.perk,
       items: [me.item0, me.item1, me.item2, me.item3, me.item4, me.item5].filter((x) => x > 0),
     });
-    patch ||= info.gameVersion.split(".").slice(0, 2).join(".");
+    // The newest patch any of these games was played on.
+    patch = [patch, info.gameVersion.split(".").slice(0, 2).join(".")].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
   } catch (e) {
     console.warn(`${p.name} (${p.riotId}): ${e.message}`);
   }
@@ -63,7 +66,9 @@ for (const p of players) {
 if (!games.length && players.length) {
   console.warn("no game fetched: data/probuilds.json left as it was");
 } else {
+  // A player with several accounts keeps only his latest game.
   games.sort((a, b) => b.at.localeCompare(a.at));
-  fs.writeFileSync(out, JSON.stringify({ patch: patch || before.patch, updated: new Date().toISOString(), games }, null, 2) + "\n");
-  console.log(`probuilds: ${games.length} games from ${players.length} accounts`);
+  const latest = games.filter((g, i) => games.findIndex((x) => x.player === g.player) === i);
+  fs.writeFileSync(out, JSON.stringify({ patch: patch || before.patch, updated: new Date().toISOString(), games: latest }, null, 2) + "\n");
+  console.log(`probuilds: ${latest.length} players, ${games.length} games from ${players.length} accounts`);
 }

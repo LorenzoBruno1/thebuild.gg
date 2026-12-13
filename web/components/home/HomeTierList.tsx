@@ -13,12 +13,19 @@ const ROLES: { id: TierRole; slug: string }[] = [
 ];
 
 /**
- * The home tier list as one table with role tabs (all roles, or one), like the big stats sites:
+ * The home tier list as one table, the best champion of each role, like the big stats sites:
  * rank, champion, tier, win rate with a bar, pick rate, games. Up to ten rows, no scrolling; the full page has the rest.
  * Rows come ranked from the server (score order); numbers are pre-formatted there for the reader's locale.
  */
-export function HomeTierList({ rows, labels, fmt }: { rows: HomeTierRow[]; labels: Labels; fmt: { wr: string[]; pr: string[]; g: string[] } }) {
-  const [role, setRole] = useState<TierRole | "ALL">("ALL");
+type Fmt = { wr: string[]; pr: string[]; g: string[] };
+export type HomeTierRank = { id: string; label: string; games: string; rows: HomeTierRow[]; fmt: Fmt };
+export function HomeTierList({ rows: allRows, labels, fmt: allFmt, ranks, defaultRank, rankLabel }: { rows: HomeTierRow[]; labels: Labels; fmt: Fmt; ranks?: HomeTierRank[]; defaultRank?: string; rankLabel?: string }) {
+  // The rank the table is read from (each rank has its own games); Master+ is the high-elo table.
+  const [rank] = useState(ranks?.some((r) => r.id === defaultRank) ? defaultRank! : ranks?.[0]?.id);
+  const set = ranks?.find((r) => r.id === rank);
+  const rows = set?.rows ?? allRows, fmt = set?.fmt ?? allFmt;
+  // The home shows every role at once; picking a role or a rank happens on the full tier list.
+  const role = "ALL" as TierRole | "ALL";
   const [max, setMax] = useState(10);
   // Height of one row. On a short window the five "all roles" rows shrink a little rather than the last one being cut by the footer.
   const [rh, setRh] = useState(44);
@@ -44,24 +51,11 @@ export function HomeTierList({ rows, labels, fmt }: { rows: HomeTierRow[]; label
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [role]);
+  }, [role, rank]);
   const slug = ROLES.find((x) => x.id === role)?.slug;
-
-  const tab = (active: boolean) =>
-    `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1 font-cond text-[13px] font-bold uppercase tracking-[0.08em] transition-colors ${active ? "bg-white/[0.14] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]" : "text-mute hover:text-ink"}`;
 
   return (
     <div className="glass" style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden", borderRadius: 16 }}>
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-white/[0.05] p-1.5" role="tablist" style={{ justifyContent: "safe center" }}>
-        <button type="button" role="tab" aria-selected={role === "ALL"} onClick={() => setRole("ALL")} className={tab(role === "ALL")}>{labels.all}</button>
-        {ROLES.map((x) => (
-          <button key={x.id} type="button" role="tab" aria-selected={role === x.id} onClick={() => setRole(x.id)} className={tab(role === x.id)}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/dd/position/${x.id}.svg`} alt="" width={14} height={14} className="size-3.5" />
-            {labels.roles[x.id]}
-          </button>
-        ))}
-      </div>
       {/* No scrolling: on wide screens the card has a fixed height (first screen), so show exactly the rows that fit. */}
       <div className="tl-scroll" ref={box}>
         {/* Fixed layout: every column keeps its place whatever the champion names are; a long name is cut with an ellipsis. */}
@@ -106,7 +100,7 @@ export function HomeTierList({ rows, labels, fmt }: { rows: HomeTierRow[]; label
           </tbody>
         </table>
       </div>
-      <Link href={slug ? `/tier-list?role=${slug}` : "/tier-list"} className="block border-t border-white/[0.05] py-2.5 text-center font-cond text-xs font-bold uppercase tracking-[0.08em] text-mute transition-colors hover:bg-white/[0.05] hover:text-ink">
+      <Link href={slug ? `/tier-list?role=${slug}` : "/tier-list"} title={set ? `${set.label} · ${set.games}` : undefined} className="block border-t border-white/[0.05] py-2.5 text-center font-cond text-xs font-bold uppercase tracking-[0.08em] text-mute transition-colors hover:bg-white/[0.05] hover:text-ink">
         {labels.full} <span aria-hidden>→</span>
       </Link>
     </div>

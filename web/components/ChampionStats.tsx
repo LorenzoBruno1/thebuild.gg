@@ -170,7 +170,7 @@ export function ChampionStats({ championId, role, data, roles, points, lang }: {
           <ul>
             {items.map((i) => (
               <ShareRow key={i.item} name={itemText(i.item, lang)?.name ?? String(i.item)} share={f.pct(i.share, 0)} max={i.share / topShare} extra={f.pct(i.winRate)} tone={wrTone(i.winRate)}
-                icon={<Icon kind="item" id={i.item} alt="" size={24} className="rounded-md ring-1 ring-white/10" />} />
+                icon={<Link href={`/item/${i.item}`} className="item-link rounded-md"><Icon kind="item" id={i.item} alt="" size={24} className="rounded-md ring-1 ring-white/10" /></Link>} />
             ))}
           </ul>
         </Card>

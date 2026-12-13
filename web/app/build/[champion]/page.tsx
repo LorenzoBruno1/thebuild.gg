@@ -39,6 +39,8 @@ const T = dict({
   },
 });
 
+/** Champions released recently enough to be flagged as new on their page. Remove a name once it has a full patch of games behind it. */
+const NEW_CHAMPIONS = new Set(["Locke"]);
 type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ vs?: string; role?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -102,9 +104,13 @@ export default async function BuildPage({ params, searchParams }: Props) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-5 px-3 pb-12 pt-5 sm:px-6">
         <h1 className="sr-only">{t.h1(me.name)}</h1>
+        {/* A champion just released: a small "new" tag above the page, never on the splash art. */}
+        {NEW_CHAMPIONS.has(me.id) && (
+          <p className="new-champ"><span>{lang === "fr" ? "Nouveau champion" : "New champion"}</span></p>
+        )}
         {rec && build ? (
           <BuildView championId={me.id} championName={me.name} patch={build.patch} role={rec.picks.role} data={data!} fullArt standing={standing}
-            changeFoeHref={enemies.length ? href([]) : undefined}
+            changeFoeHref={enemies.length ? href([]) : undefined} enemies={foes}
             afterHero={enemies.length ? undefined :
               <MatchupPicker me={{ id: me.id, name: me.name }}
                 suggestions={Object.entries(data!.vs).sort((a, b) => b[1].games - a[1].games).flatMap(([key, m]) => { const c = championByKey(Number(key)); return c && c.id !== me.id ? [{ id: c.id, name: c.name, games: String(m.games) }] : []; }).slice(0, 5)} champions={allChampions().map((c) => ({ id: c.id, name: c.name }))} hrefTemplate={href([...enemyIds, "{id}"])}

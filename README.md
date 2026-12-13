@@ -99,6 +99,7 @@ Les fichiers actuels de `web/data/builds/` ne viennent encore que du Master+.
 | 3 | Pro builds | Une liste de comptes pros vérifiés et une clé Riot permanente. | Lorenzo |
 | 4 | E-sport | Le choix d'une source. | Lorenzo et Emma |
 | 5 | Chemins de jungle | Livré, sauf l'ordre des camps, impossible à mesurer. | Fait |
+| 6 | Moyennes par rang pour l'analyse de partie | Livré pour Fer → Diamant (Master+ manque). Voir la section 6. | Fait |
 
 Seuls les fichiers résumés vont dans le dépôt (quelques Ko à quelques Mo, dans `web/data/`), jamais les parties brutes. Les formats ci-dessous sont des propositions : s'ils changent, le dire dans la demande de fusion pour que l'interface suive.
 
@@ -157,3 +158,23 @@ Seuls les fichiers résumés vont dans le dépôt (quelques Ko à quelques Mo, d
 - **Ce qu'il faut produire** : le même format, un dossier par rang : `web/data/builds/<RANG>/<Champion>.json` (rangs nommés comme pour la tier list), plus un dossier `ALL` pour tous les rangs réunis. Le dossier actuel reste en place tant que l'interface n'a pas basculé.
 - **Attention au poids** : 8 rangs × 176 champions, c'est environ 1 400 fichiers. Si c'est trop lourd pour le dépôt, c'est le bon moment pour le stockage partagé (D1 ou R2) : l'interface lira alors les builds depuis là, et on en reparle avant de changer le format.
 - **Tant que c'est vide** : la fiche champion garde le build Master+ et ne propose pas de choix de rang.
+
+### 6. Moyennes par rang (analyse de partie)
+
+- [x] **Besoin** : en haut de l'analyse d'une partie, le menu « Comparé à » doit pouvoir comparer le joueur à la moyenne d'un rang (par exemple : ton score de vision de Platine face à celui d'un Émeraude).
+- **Aujourd'hui** : les cartes Combat, Vision et Économie (ou Utilité pour un support) comparent le joueur aux neuf autres joueurs de la partie. Les rangs sont dans le menu, grisés avec la mention « bientôt ».
+- **Ce qu'il faut produire** : un fichier `web/data/benchmarks/<RANG>.json` par rang (rangs nommés comme pour la tier list). Pour chaque poste (`TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM`, `UTILITY`), des valeurs par minute de jeu et les centiles 25, 50 et 75 des chiffres suivants :
+  - dégâts aux champions ;
+  - participation aux kills ;
+  - morts ;
+  - score de vision ;
+  - balises posées ;
+  - balises de contrôle achetées ;
+  - CS ;
+  - or ;
+  - dégâts aux bâtiments ;
+  - soins et boucliers sur les alliés ;
+  - temps de contrôle infligé.
+- **Format proposé** : `{ "UTILITY": { "visionScore": { "p25": 1.6, "p50": 2.0, "p75": 2.5 }, ... }, ... }`, avec le nombre de parties par poste.
+- **Livré (7 décembre)** : `web/scripts/benchmarks.py` lit les archives `ranked/<RANG>/*.tar` du stockage R2 `thebuild-data` et écrit `web/data/benchmarks/<RANG>.json` (centiles 5 à 95 de chaque chiffre, par poste, par minute de jeu sauf la participation aux kills ; environ 10 900 parties par rang). Il manque le Master+ : le stockage n'a pas encore de dossier `ranked/MASTER`.
+

@@ -17,11 +17,11 @@ export function HomeHeader({ children }: { children: React.ReactNode }) {
     return () => io.disconnect();
   }, []);
   return (
-    <header className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${docked ? "border-line bg-deep/85 backdrop-blur-xl" : "border-transparent"}`}>
+    <header data-docked={docked} className={`group sticky top-0 z-50 border-b transition-[background-color,border-color] duration-200 ease-(--ease-out) ${docked ? "border-line bg-deep/85 backdrop-blur-xl" : "border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-3 sm:gap-5 sm:px-6">
         <Logo />
         <div inert={!docked} aria-hidden={!docked}
-          className={`min-w-0 flex-1 transition-[opacity,transform] duration-300 lg:mx-auto lg:max-w-[30rem] ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
+          className={`min-w-0 flex-1 transition-[opacity,transform] duration-200 ease-(--ease-out) lg:mx-auto lg:max-w-[30rem] ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
           {/* No shared morph name: the hero search keeps it (two at once is not allowed). */}
           <SearchForm variant="compact" morph={false} />
         </div>

@@ -1,15 +1,14 @@
 /**
- * Gold, as the game's shop shows it: two flat coins overlapping, in the shop's pale gold, before the amount (never the word "gold").
- * Drawn as SVG so it stays sharp at every size. No hooks: usable from server and client components.
+ * Gold, as the game draws it: one solid coin resting on a second one seen as a ring, in a single flat dark gold. Always
+ * placed before the amount, never the word "gold" or "PO". Drawn as SVG so it stays sharp at every size. No hooks:
+ * usable from server and client components.
  */
 export function GoldIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 22 18" width={(size * 22) / 18} height={size} aria-hidden className={`shrink-0 ${className}`}>
-      {/* Back coin, then the front one with a dark rim that cuts into it. */}
-      <ellipse cx="13.6" cy="7.2" rx="7" ry="6.2" fill="#b99f63" />
-      <ellipse cx="8.4" cy="10.6" rx="8.6" ry="7.6" fill="#0d110f" />
-      <ellipse cx="8.4" cy="10.6" rx="7" ry="6.2" fill="#d2ba7c" />
-      <ellipse cx="8.4" cy="10.6" rx="4.2" ry="3.6" fill="none" stroke="#b99f63" strokeWidth="1" />
+      {/* The ring below and to the left, then the solid coin over its top right. */}
+      <ellipse cx="8.1" cy="11.7" rx="6.3" ry="4.5" fill="none" stroke="#a37d38" strokeWidth="2.7" transform="rotate(-8 8.1 11.7)" />
+      <ellipse cx="13.3" cy="7.1" rx="7.3" ry="5.7" fill="#a37d38" transform="rotate(-8 13.3 7.1)" />
     </svg>
   );
 }

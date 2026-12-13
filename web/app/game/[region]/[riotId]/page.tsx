@@ -13,6 +13,7 @@ import { GameClock } from "@/components/GameClock";
 import { parseRiotId, regionInfo } from "@/lib/regions";
 import { RiotError, getAccount, getActiveGame, getSoloRank, getSummoner, hasSummoner, type Participant } from "@/lib/riot";
 import { NotInGame } from "@/components/NotInGame";
+import { WinOdds } from "@/components/WinOdds";
 import { getPrefs } from "@/lib/userPrefs";
 import { isSkin } from "@/lib/skins";
 import { allChampions, antiHeal, championById, championByKey, ddVersion, compModel, loadBuild, offense, profiles, rolePriors, rune, spell } from "@/lib/dd";
@@ -279,6 +280,8 @@ export default async function GamePage({ params, searchParams }: Props) {
 
   return shell(
     <main className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-4 px-3 pb-12 pt-5 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+      {/* The same green and blue halos as the profile page, so this page is not darker than the one the reader came from. */}
+      <div className="pf-backdrop" aria-hidden />
       <h1 className="sr-only">{t.liveGameOf(`${account.gameName}#${account.tagLine}`)}</h1>
       {/* When the game ends, its analysis opens by itself. */}
       <GameEndWatcher region={region} puuid={account.puuid} gameId={game.gameId} profile={`/player/${region}/${riotId}`}
@@ -297,6 +300,12 @@ export default async function GamePage({ params, searchParams }: Props) {
           <Link href={`/player/${region}/${riotId}`} className="rounded-full bg-white/[0.06] px-2.5 py-1 font-semibold text-ink ring-1 ring-white/10 hover:bg-white/[0.12]">{t.profile}</Link>
           {classic && <span className="ml-auto text-mute underline decoration-dotted underline-offset-2" title={t.rolesGuessedTip}>{t.rolesGuessed}</span>}
         </div>
+        {/* Ranks and mastery are looked up for ten players: streamed in, so nothing waits for them. */}
+        {classic && allies.length === 5 && enemies.length === 5 && (
+          <Suspense fallback={<div className="wo is-wait" aria-hidden />}>
+            <WinOdds allies={allies} enemies={enemies} roles={allies.map((p) => roleMap.get(p))} platform={reg.platform} blueSide={me.teamId === 100} lang={lang} />
+          </Suspense>
+        )}
         <Teams allies={allySlots} enemies={enemySlots} />
         {game.bannedChampions.some((b) => b.championId > 0) && (
           <div className="flex shrink-0 flex-wrap items-center gap-1 text-xs text-mute">
@@ -321,6 +330,8 @@ export default async function GamePage({ params, searchParams }: Props) {
             roleHref={(r) => `${self}?role=${r}`}
             build={bestBuild(data!, compLifts(compModel, data!, enemyChamps, profiles, players(allies).map((p) => p.champ).filter((c) => c.id !== myChamp.id), lang), offense, rec.picks.boots, antiHeal, lang)}
             style={playstyle({ champ: myChamp, role: rec.picks.role }, players(allies), players(enemies), data!.vs, profiles, lang)}
+            enemies={enemyChamps}
+            start={game.gameStartTime > 0 ? game.gameStartTime : undefined}
           />
         ) : (
           <NoBuildData championName={myChamp?.name ?? t.thisChampion}>

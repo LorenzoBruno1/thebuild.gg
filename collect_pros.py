@@ -1,4 +1,4 @@
-"""Collect every ranked solo game of the current patch played on the pro accounts of web/data/pros.json (pros_list.py).
+"""Collect every ranked solo game of the current patch played on the pro accounts of web/data/pros-all.json (pros_list.py).
 
 Usage: python3 collect_pros.py [patch] [since]      e.g. python3 collect_pros.py 16.23 2026-11-17
 One thread per routing cluster, strongest players first. Each game is saved with its timeline (item order) to
@@ -78,7 +78,7 @@ def main(patch="16.23", since="2026-11-17"):
         puuids.update(json.load(open(PUUIDS)))
     seen.update(os.path.basename(p)[:-8] for p in glob.glob(os.path.join(OUT, "*.json.gz")))
     start = int(datetime.datetime.fromisoformat(since).replace(tzinfo=datetime.timezone.utc).timestamp())
-    players = json.load(open(os.path.join(ROOT, "web", "data", "pros.json")))["players"]
+    players = json.load(open(os.path.join(ROOT, "web", "data", "pros-all.json")))["players"]
     by = {}
     for a in players:
         if a["region"] in CLUSTER:

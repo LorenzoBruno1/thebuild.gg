@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export type PatchTag = { label: string; dir: "up" | "down" | "same"; good: boolean | null };
 export type PatchChamp = { id: string; name: string; kind: "buff" | "nerf" | "adjust"; text: string; changes: { k: string; name: string; tags: PatchTag[] }[] };
@@ -15,7 +15,10 @@ const verdict = (tags: PatchTag[]) => (tags.every((g) => g.good === true) ? "up"
  * Each champion is its face and the touched abilities, with a small green up or red down arrow on each. The detail shows on hover or focus.
  */
 export function PatchChampions({ list, labels }: { list: PatchChamp[]; labels: Labels }) {
-  const [on, setOn] = useState<{ c: PatchChamp; low: boolean } | null>(null);
+  const [on, setOn] = useState<{ c: PatchChamp; low: boolean; instant: boolean } | null>(null);
+  // When the pointer goes from one champion straight to the next, the card swaps without replaying its entrance.
+  const hiddenAt = useRef(0);
+  const hide = () => { hiddenAt.current = Date.now(); setOn(null); };
   const of = (kind: PatchChamp["kind"]) => list.filter((c) => c.kind === kind);
   const buffs = of("buff"), nerfs = of("nerf"), adjusted = of("adjust");
   // Two equal halves, one champion per line; the longer side scrolls on its own.
@@ -29,13 +32,13 @@ export function PatchChampions({ list, labels }: { list: PatchChamp[]; labels: L
   const row = (c: PatchChamp) => {
     const show = (e: React.SyntheticEvent<HTMLElement>) => {
       const box = e.currentTarget.closest("[data-patch]")?.getBoundingClientRect(), r = e.currentTarget.getBoundingClientRect();
-      setOn({ c, low: !!box && r.top + r.height / 2 > box.top + box.height / 2 });
+      setOn({ c, low: !!box && r.top + r.height / 2 > box.top + box.height / 2, instant: Date.now() - hiddenAt.current < 250 });
     };
     const v = TONE[verdict(c.changes.flatMap((ch) => ch.tags))];
     return (
       <li key={c.id}>
-        <Link href={`/build/${c.id}`} aria-label={`${c.name}: ${c.text}`} onMouseEnter={show} onFocus={show} onMouseLeave={() => setOn(null)} onBlur={() => setOn(null)}
-          className="flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-white/[0.07]">
+        <Link href={`/patch#c-${c.id}`} aria-label={`${c.name}: ${c.text}`} onMouseEnter={show} onFocus={show} onMouseLeave={hide} onBlur={hide}
+          className="flex items-center gap-2 rounded-lg px-2 py-1.5 transition-[background-color,transform] duration-150 ease-(--ease-out) hover:bg-white/[0.07] active:scale-[0.98]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/dd/champion/${c.id}.webp`} alt="" width={36} height={36} className="rounded-lg ring-1 ring-white/10" style={{ width: 36, height: 36, flexShrink: 0 }} />
           {/* One square for every touched ability: a single icon, or the icons cut into equal slices side by side. One arrow for the lot. */}
@@ -69,7 +72,7 @@ export function PatchChampions({ list, labels }: { list: PatchChamp[]; labels: L
       </div>
       {/* The detail of the hovered champion, on the half of the card the pointer is not in. */}
       {on && (
-        <div role="status" className="pointer-events-none absolute inset-x-2 z-10 rounded-xl bg-night/95 p-3 shadow-[0_10px_28px_rgb(0_0_0/0.55)] ring-1 ring-white/15 backdrop-blur-xl" style={on.low ? { top: 8 } : { bottom: 8 }}>
+        <div role="status" data-instant={on.instant || undefined} className="pop pointer-events-none absolute inset-x-2 z-10 rounded-xl bg-night/95 p-3 shadow-[0_10px_28px_rgb(0_0_0/0.55)] ring-1 ring-white/15 backdrop-blur-xl" style={on.low ? { top: 8, transformOrigin: "top center" } : { bottom: 8, transformOrigin: "bottom center" }}>
           <p className="text-sm font-bold leading-tight">{on.c.name}</p>
           <ul className="mt-2 space-y-1.5">
             {on.c.changes.map((ch) => (

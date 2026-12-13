@@ -54,7 +54,8 @@ export function Header({ riotId, region }: { riotId?: string; region?: string })
           <NavPill href="/item">{t.items}</NavPill>
         </nav>
         <AccountLink />
-        <LangSwitch />
+        {/* Signed in, the language sits in the account menu: this switch hides (globals.css, .hdr-lang). */}
+        <LangSwitch className="hdr-lang" />
       </div>
     </header>
   );

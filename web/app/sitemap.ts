@@ -7,6 +7,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: "https://thebuild.gg/", priority: 1 },
     { url: "https://thebuild.gg/build", priority: 0.8 },
+    { url: "https://thebuild.gg/esport", priority: 0.6 },
+    { url: "https://thebuild.gg/faq", priority: 0.4 },
     { url: "https://thebuild.gg/privacy", priority: 0.2 },
     { url: "https://thebuild.gg/terms", priority: 0.2 },
     ...withData.map((id) => ({ url: `https://thebuild.gg/build/${id}`, priority: 0.7 })),

@@ -1,4 +1,6 @@
 import "server-only";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { REGIONS } from "./regions";
 
 // Riot has no "search by name prefix" endpoint: only an exact Name#TAG lookup.
@@ -46,6 +48,33 @@ export function rememberIcon(puuid: string, icon: number | undefined) {
  * then names with a word starting with fak, then names containing it.
  * "faker#k" narrows to that name and tags starting with k.
  */
+// The players met in the ranked archives (scripts/players-index.py): lines "normalised name, name, tag, platform",
+// sorted on the normalised name. Read once; absent (production, a fresh checkout) it is simply skipped.
+// shortcut: a 19 MB file read into memory; in production this list belongs in the database.
+let SEED: string[] | null = null;
+function seed(): string[] {
+  if (SEED) return SEED;
+  try {
+    SEED = readFileSync(join(process.cwd(), "data", "players-seed.tsv"), "utf8").split("\n").filter(Boolean);
+  } catch {
+    SEED = [];
+  }
+  return SEED;
+}
+/** Seed players whose name starts with `prefix` (normalised), at most `max`, by bisection. */
+function seedPrefix(prefix: string, max: number): Seen[] {
+  const list = seed();
+  let lo = 0, hi = list.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (list[mid] < prefix) lo = mid + 1; else hi = mid; }
+  const out: Seen[] = [];
+  for (let i = lo; i < list.length && out.length < max; i++) {
+    const [k, name, tag, platform] = list[i].split("\t");
+    if (!k.startsWith(prefix)) break;
+    out.push({ name, tag, region: regionOfPlatform(platform), seen: 0 });
+  }
+  return out;
+}
+
 export function suggest(q: string, region: string | undefined, limit = 6): Seen[] {
   const raw = norm(q);
   if (raw.length < 2) return [];
@@ -66,6 +95,14 @@ export function suggest(q: string, region: string | undefined, limit = 6): Seen[
     else continue;
     if (region && e.region && e.region !== region) score += 0.5; // other servers after
     hits.push({ e, score: score - e.seen / 1e15 });
+  }
+  // Then the archived players whose name starts with what was typed, the reader's server first.
+  if (hits.length < limit && hash < 0) {
+    const have = new Set(hits.map((h) => `${norm(h.e.name)}#${norm(h.e.tag)}@${h.e.region}`));
+    for (const e of seedPrefix(qName, 400)) {
+      if (have.has(`${norm(e.name)}#${norm(e.tag)}@${e.region}`)) continue;
+      hits.push({ e, score: (norm(e.name) === qName ? 0.6 : 1.6) + (region && e.region !== region ? 0.5 : 0) + e.name.length / 1000 });
+    }
   }
   return hits.sort((a, b) => a.score - b.score).slice(0, limit).map((h) => h.e);
 }

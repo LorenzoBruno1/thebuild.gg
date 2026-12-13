@@ -20,12 +20,20 @@ const get = async (url, type = "json") => {
   throw new Error(`failed ${url}`);
 };
 
+// Data Dragon only has 64 px item icons, which blur on the large item tiles. assets/item-hd/ holds sharper 160 px versions
+// of some of them (same artwork, named by item id): they replace the 64 px files.
+const sharper = async () => {
+  const dir = path.join(root, "assets/item-hd");
+  for (const f of await fs.readdir(dir).catch(() => [])) await fs.copyFile(path.join(dir, f), path.join(outImg, "item", f)).catch(() => {});
+};
+
 const [version] = await get(`${DD}/api/versions.json`);
 const current = await fs.readFile(outJson, "utf8").then(JSON.parse).catch(() => null);
 const marker = path.join(outImg, ".version");
 const SCHEMA = 3; // bump when the shape of ddragon.json changes
 if (current?.schema === SCHEMA && current?.version === version && (await fs.readFile(marker, "utf8").catch(() => "")) === version) {
   console.log(`ddragon ${version} already present`);
+  await sharper();
   process.exit(0);
 }
 
@@ -163,5 +171,6 @@ for (const t of ["iron", "bronze", "silver", "gold", "platinum", "emerald", "dia
     console.warn(String(e.message ?? e));
   }
 }
+await sharper();
 await fs.writeFile(marker, version);
 console.log(`ddragon ${version}: ${Object.keys(champions).length} champions, ${Object.keys(items).length} items, ${n} icons`);

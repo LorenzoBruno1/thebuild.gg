@@ -1,27 +1,32 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 type It = { id: number; name: string };
 type Props = {
   pct: number; perfect: boolean;
+  /** The game's analysis page, open at its build review. */
+  href?: string; more?: string;
   mine: (It & { v: number })[]; best: (It & { have: boolean })[];
-  labels: { perfect: string; perfectTip: string; score: string; scoreTip: string; why: string; yours: string; ours: string; close: string; cap: string; perfectShort: string; verdict: [string, string, string, string]; note: string };
+  labels: { perfect: string; perfectTip: string; score: string; scoreTip: string; why: string; yours: string; ours: string; close: string; cap: string; perfectShort: string; verdict: [string, string, string, string, string]; note: string };
 };
 
 const icon = (id: number, name: string, size: number) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img src={`/dd/item/${id}.webp`} alt={name} width={size} height={size} style={{ borderRadius: 6, flex: "none" }} />
+  <Link href={`/item/${id}`} className="item-link" style={{ display: "block", flex: "none", borderRadius: 6 }}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={`/dd/item/${id}.webp`} alt={name} width={size} height={size} style={{ display: "block", borderRadius: 6 }} />
+  </Link>
 );
 /** 0 recommended, 1 offered swap, 2 common pick, 3 neither. */
-const rank = (v: number) => (v >= 1 ? 0 : v >= 0.9 ? 1 : v >= 0.5 ? 2 : 3);
-const TONE = ["#7fd6a0", "#9fc3ee", "#e6c98a", "#e2a6a0"];
+const rank = (v: number) => (v < 0 ? 4 : v >= 1 ? 0 : v >= 0.9 ? 1 : v >= 0.5 ? 2 : 3);
+const TONE = ["#7fd6a0", "#9fc3ee", "#e6c98a", "#e2a6a0", "#8b938f"];
 
 /**
  * The build verdict of a game, beside its items: a slim vertical meter, gold and full for a perfect build, otherwise
  * filled to the score with the percentage. Hover says what it is; a click opens the reasons, item by item. It lives inside the row's
  * <summary>, so its clicks are kept from toggling the row.
  */
-export function BuildCell({ pct, perfect, mine, best, labels }: Props) {
+export function BuildCell({ pct, perfect, mine, best, labels, href, more }: Props) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const show = () => { setOpen(true); dlg.current?.showModal(); };
@@ -29,7 +34,7 @@ export function BuildCell({ pct, perfect, mine, best, labels }: Props) {
   return (
     <span className="bcell-wrap" onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
       {/* The same slim meter as before, for the build: gold and full when perfect, otherwise filled to the score. */}
-      <button type="button" onClick={show} aria-label={perfect ? labels.perfect : `${labels.score} ${pct} %`} className={`bcell ${perfect ? "is-perfect" : ""}`} style={{ "--c": tone } as React.CSSProperties}>
+      <button type="button" onClick={() => (href ? window.location.assign(href) : show())} aria-label={perfect ? labels.perfect : `${labels.score} ${pct} %`} className={`bcell ${perfect ? "is-perfect" : ""}`} style={{ "--c": tone } as React.CSSProperties}>
         <span className="bcell-meter" aria-hidden><span style={{ height: `${Math.max(6, pct)}%` }} /></span>
         <span className="bcell-text">
           <span className="bcell-cap">{labels.cap}</span>
@@ -73,6 +78,7 @@ export function BuildCell({ pct, perfect, mine, best, labels }: Props) {
               ))}
             </ul>
             <p className="text-mute" style={{ marginTop: 14, fontSize: 12, lineHeight: 1.45 }}>{labels.note}</p>
+            {href && <a href={href} className="bcell-more">{more}<svg aria-hidden viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>}
           </div>
         )}
       </dialog>

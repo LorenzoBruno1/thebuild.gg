@@ -28,6 +28,10 @@ export const allChampions = () =>
 
 export type Item = { name: string; gold: number; plaintext: string; stats: string[]; effects: { kind: string; name: string; text: string }[] };
 export const item = (id: number): Item | undefined => (dd.items as unknown as Record<string, Item>)[id];
+const itemIds = new Map<string, number>();
+for (const id of Object.keys(dd.items).map(Number).sort((a, b) => a - b)) { const n = item(id)!.name; if (!itemIds.has(n)) itemIds.set(n, id); }
+/** Item id for an English Data Dragon name (the Summoner's Rift one when other modes reuse the name). */
+export const itemIdByName = (name: string) => itemIds.get(name);
 /** True for items that apply Grievous Wounds (anti-heal). */
 export const antiHeal = (id: number) => !!item(id)?.effects.some((e) => /Wounds/.test(e.text));
 type Named = { name: string; desc?: string };

@@ -57,3 +57,4 @@ next-env.d.ts
 
 # extra dev/build output folders (NEXT_DIST_DIR)
 /.next-*/
+/data/players-seed.tsv

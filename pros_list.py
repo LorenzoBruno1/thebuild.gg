@@ -1,4 +1,4 @@
-"""Build web/data/pros.json (the pro accounts we follow) from trackingthepros.com, which lists ~2,300 pros worldwide.
+"""Build web/data/pros-all.json (the pro accounts we follow) from trackingthepros.com, which lists ~2,300 pros worldwide.
 
 Usage: python3 pros_list.py
 Reads the player list, then each player's page for their active solo queue accounts ("[EUW] Name#TAG"), one page
@@ -9,7 +9,7 @@ import html, json, os, re, time, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(ROOT, "data", "pros", "_ttp.json")
-OUT = os.path.join(ROOT, "web", "data", "pros.json")
+OUT = os.path.join(ROOT, "web", "data", "pros-all.json")
 SITE = "https://www.trackingthepros.com"
 PAUSE = 0.6
 REGIONS = {"EUW", "EUNE", "TR", "RU", "ME", "NA", "BR", "LAN", "LAS", "KR", "JP", "OCE", "VN", "TW", "PH", "SG", "TH"}

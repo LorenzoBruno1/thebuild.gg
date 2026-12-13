@@ -1,0 +1,8416 @@
+{
+"note": "Pro players followed on the home page. One entry per solo queue account: display name, team (optional), region (EUW, KR, NA...) and Riot ID as Name#TAG. Only add accounts that are verified.",
+"players": [
+{
+"name": "Kaori",
+"team": "Misa Esports",
+"region": "EUW",
+"riotId": "Kaori#EUW33"
+},
+{
+"name": "Kaori",
+"team": "Misa Esports",
+"region": "EUW",
+"riotId": "content acc#xcz"
+},
+{
+"name": "Kaori",
+"team": "Misa Esports",
+"region": "EUW",
+"riotId": "Makishima Shougo#333"
+},
+{
+"name": "V1per",
+"region": "NA",
+"riotId": "never type#1998"
+},
+{
+"name": "V1per",
+"region": "NA",
+"riotId": "cant type#1998"
+},
+{
+"name": "Vladi",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "doggokule#000"
+},
+{
+"name": "Mentos",
+"team": "Team Paradox",
+"region": "EUW",
+"riotId": "Waste Potential#Loser"
+},
+{
+"name": "Mentos",
+"team": "Team Paradox",
+"region": "EUW",
+"riotId": "Wasted Talent#Loser"
+},
+{
+"name": "Nan0",
+"team": "Austrian Force willhaben",
+"region": "EUW",
+"riotId": "Nano#AFW"
+},
+{
+"name": "Tomio",
+"region": "NA",
+"riotId": "T0mio#NA1"
+},
+{
+"name": "Tomio",
+"region": "NA",
+"riotId": "c2 meteos#NA1"
+},
+{
+"name": "Rabble",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "Rabble Arouser#EUW"
+},
+{
+"name": "Rabble",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "Multirole Talent#EUW"
+},
+{
+"name": "Toffe",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "Toffe#ren"
+},
+{
+"name": "Toffe",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "Caramel#1811"
+},
+{
+"name": "Toffe",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "I will trade#Toffe"
+},
+{
+"name": "Comp",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "Kite Machine#2015"
+},
+{
+"name": "Comp",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "NoRefund#6969"
+},
+{
+"name": "Hydra",
+"team": "LUA Gaming",
+"region": "EUW",
+"riotId": "Po Gap#EUW"
+},
+{
+"name": "Simpli",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Mαster Oogwαy#EUW"
+},
+{
+"name": "Simpli",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Simpli#000"
+},
+{
+"name": "Simpli",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Rintanen#EUW"
+},
+{
+"name": "Velja",
+"region": "EUW",
+"riotId": "Thorfinn#22032"
+},
+{
+"name": "Velja",
+"region": "EUW",
+"riotId": "LR Velja#2203"
+},
+{
+"name": "Velja",
+"region": "EUW",
+"riotId": "VELJA DEL REY#2203"
+},
+{
+"name": "Sniper",
+"region": "NA",
+"riotId": "Sn1per1#NA2"
+},
+{
+"name": "Sheiden",
+"region": "NA",
+"riotId": "Sheiden#PHL4"
+},
+{
+"name": "Sheiden",
+"region": "NA",
+"riotId": "Sheiden#PHL3"
+},
+{
+"name": "Kofte",
+"team": "BBL Dark Passage",
+"region": "EUW",
+"riotId": "indoor fish#EUW"
+},
+{
+"name": "Kofte",
+"team": "BBL Dark Passage",
+"region": "EUW",
+"riotId": "yüzenköfte#EUW"
+},
+{
+"name": "ISMA",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "ismααα#EUW"
+},
+{
+"name": "ISMA",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "ismaaa1#EUW"
+},
+{
+"name": "Kamiloo",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "PUSH SISYPHUS#Camus"
+},
+{
+"name": "Kamiloo",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "TORKOALERUPTION#SPECS"
+},
+{
+"name": "Agurin",
+"team": "Dung Dynasty",
+"region": "NA",
+"riotId": "NAgurin#EU1"
+},
+{
+"name": "Agurin",
+"team": "Dung Dynasty",
+"region": "EUW",
+"riotId": "EMPEROR AGURIN#ROYAL"
+},
+{
+"name": "Agurin",
+"team": "Dung Dynasty",
+"region": "EUW",
+"riotId": "Bgurin#4000"
+},
+{
+"name": "Vasco",
+"region": "EUW",
+"riotId": "ocsaV#EUW"
+},
+{
+"name": "Vasco",
+"region": "EUW",
+"riotId": "L Vasco O #EUW"
+},
+{
+"name": "FlickeR",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "FlickeR#1601"
+},
+{
+"name": "FlickeR",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "JOÃO NEVES#POR"
+},
+{
+"name": "Yuros",
+"region": "EUW",
+"riotId": "Twtv yurosmid#00019"
+},
+{
+"name": "ESCIK",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "CORAÇÃO#ESCIK"
+},
+{
+"name": "ESCIK",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "ESCIK#EU2"
+},
+{
+"name": "Reeker",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "Reeker#KZN"
+},
+{
+"name": "CarioK",
+"team": "paiN Gaming",
+"region": "BR",
+"riotId": "CarioK#lol"
+},
+{
+"name": "Skeanz",
+"team": "Papara SuperMassive",
+"region": "EUW",
+"riotId": "Skeanz#Neil"
+},
+{
+"name": "Lyncas",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "G2 top boy#lync1"
+},
+{
+"name": "Lyncas",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "ddh#EUW"
+},
+{
+"name": "Kozi",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "Kozi#UCAM"
+},
+{
+"name": "Kozi",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "gorillajones#123"
+},
+{
+"name": "Parus",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "Thumbs Down#4847"
+},
+{
+"name": "NightSlayer",
+"team": "Austrian Force willhaben",
+"region": "EUW",
+"riotId": "Kingslayer#world"
+},
+{
+"name": "Flakked",
+"team": "GIANTX",
+"region": "EUW",
+"riotId": "David Lirola#hope"
+},
+{
+"name": "Empyros",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "pt4#000"
+},
+{
+"name": "Empyros",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "platamon prodigy#0000"
+},
+{
+"name": "Isles",
+"team": "LYON",
+"region": "NA",
+"riotId": "Isles#000"
+},
+{
+"name": "Isles",
+"team": "LYON",
+"region": "NA",
+"riotId": "depresion#NA2"
+},
+{
+"name": "Targamas",
+"team": "Karmine Corp",
+"region": "EUW",
+"riotId": "Targamas#5555"
+},
+{
+"name": "Mikyx",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "RenoirDessendre#Miky"
+},
+{
+"name": "Afroboi",
+"team": "E WIE EINFACH E-SPORTS",
+"region": "EUW",
+"riotId": "Afroboi#depu"
+},
+{
+"name": "ANDARIEL",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "Ado#ANDA"
+},
+{
+"name": "ANDARIEL",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "Endorsi#ANDA"
+},
+{
+"name": "ANDARIEL",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "yoru#vvvv"
+},
+{
+"name": "Leny",
+"team": "Joblife",
+"region": "EUW",
+"riotId": "SALUTATOUSCPOLO#POLO"
+},
+{
+"name": "Papiteero",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "anteno#PT1"
+},
+{
+"name": "ProDelta",
+"team": "Leviatan",
+"region": "BR",
+"riotId": "ProDelta#BR1"
+},
+{
+"name": "iLEVI",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "ALBANIAN#iLevi"
+},
+{
+"name": "iLEVI",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "ALBANIAN#Levi"
+},
+{
+"name": "Philip",
+"region": "NA",
+"riotId": "Philip#pleb"
+},
+{
+"name": "Jezu",
+"region": "EUW",
+"riotId": "Jezu#KR01"
+},
+{
+"name": "Jezu",
+"region": "EUW",
+"riotId": "ZYB PEYZ#KR01"
+},
+{
+"name": "Trymbi",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "trymboner#2000"
+},
+{
+"name": "Trymbi",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "AdiTheGoodGuy#EUW"
+},
+{
+"name": "Shy Carry",
+"team": "LUA Gaming",
+"region": "EUW",
+"riotId": "Know My Name#1010"
+},
+{
+"name": "Shy Carry",
+"team": "LUA Gaming",
+"region": "EUW",
+"riotId": "자신을 믿으세요#2104"
+},
+{
+"name": "Spica",
+"region": "NA",
+"riotId": "Spica#001"
+},
+{
+"name": "Spica",
+"region": "NA",
+"riotId": "ASTROBOY99#NA1"
+},
+{
+"name": "Fun K3y",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "FUN k3y#EUW"
+},
+{
+"name": "Macaquino",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "BAR MOJITO#MACA"
+},
+{
+"name": "White",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Dear Bruce#011"
+},
+{
+"name": "seaz",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "고군분투일취월장#mio韩服"
+},
+{
+"name": "seaz",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "PLUTO#1589"
+},
+{
+"name": "seaz",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Ewigkeit#0000"
+},
+{
+"name": "seaz",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "Austrian Random#EUW"
+},
+{
+"name": "3XA",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "3XA#ida"
+},
+{
+"name": "3XA",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "Beef smørrebrød#yummy"
+},
+{
+"name": "3XA",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "NANYUKIGROS#VROOM"
+},
+{
+"name": "Relative",
+"team": "E WIE EINFACH E-SPORTS",
+"region": "EUW",
+"riotId": "Relative#00002"
+},
+{
+"name": "Lot",
+"team": "GIANTX",
+"region": "EUW",
+"riotId": "chenzelot#LOT"
+},
+{
+"name": "Lot",
+"team": "GIANTX",
+"region": "EUW",
+"riotId": "choilot#LOT"
+},
+{
+"name": "DARKWINGS",
+"team": "Sentinels",
+"region": "NA",
+"riotId": "DARKWINGS#NA3"
+},
+{
+"name": "DARKWINGS",
+"team": "Sentinels",
+"region": "NA",
+"riotId": "Sausage Girl#svg"
+},
+{
+"name": "MagiFelix",
+"region": "EUW",
+"riotId": "MagiFelix5#EUW"
+},
+{
+"name": "Calmsky",
+"team": "DMG Esports",
+"region": "EUW",
+"riotId": "angel kitten#calm"
+},
+{
+"name": "Ablazeolive",
+"region": "NA",
+"riotId": "Ablazeolive#NA1"
+},
+{
+"name": "Ablazeolive",
+"region": "NA",
+"riotId": "The Big G#Jazzy"
+},
+{
+"name": "Maynter",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "Maynter#EUW"
+},
+{
+"name": "Maynter",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "vovalaclasse#EUW"
+},
+{
+"name": "Serin",
+"team": "Galions",
+"region": "EUW",
+"riotId": "SeRiN1#EUW"
+},
+{
+"name": "selenex",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "Eileen Gu#SELE"
+},
+{
+"name": "Theocacs",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "Theocacs#EUW"
+},
+{
+"name": "Carnage",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "Carnagε#EUW"
+},
+{
+"name": "Scorth",
+"team": "Bushido Wildcats",
+"region": "EUW",
+"riotId": "Scorth#EUW"
+},
+{
+"name": "Guigs",
+"team": "Fluxo W7M",
+"region": "BR",
+"riotId": "guigs#00000"
+},
+{
+"name": "Daglas",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "mihile toplaner#shiba"
+},
+{
+"name": "Koldo",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "Koldo#1233"
+},
+{
+"name": "minemaciek",
+"region": "EUW",
+"riotId": "minemaciek#EUW"
+},
+{
+"name": "minemaciek",
+"region": "EUW",
+"riotId": "maciek11#joker"
+},
+{
+"name": "Myrtus",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "Myrtus#P38"
+},
+{
+"name": "Zwyroo",
+"region": "EUW",
+"riotId": "zwaker#T1WIN"
+},
+{
+"name": "Fresskowy",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "Erling Haaland#tukan"
+},
+{
+"name": "Fresskowy",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "HLE Zeka#tukan"
+},
+{
+"name": "Will",
+"region": "NA",
+"riotId": "Will#NA12"
+},
+{
+"name": "Will",
+"region": "NA",
+"riotId": "Bancho#BTA"
+},
+{
+"name": "Ragner",
+"team": "Galions",
+"region": "EUW",
+"riotId": "Rick Sanchez#RAGO"
+},
+{
+"name": "Ragner",
+"team": "Galions",
+"region": "EUW",
+"riotId": "Ragner#Rago"
+},
+{
+"name": "Ragner",
+"team": "Galions",
+"region": "EUW",
+"riotId": "RAGOSHI#RAGO"
+},
+{
+"name": "odi11",
+"region": "EUW",
+"riotId": "CZUJĘ ŻE CHCĘ#ZABlĆ"
+},
+{
+"name": "odi11",
+"region": "EUW",
+"riotId": "why tan chanceux#행복어떻게"
+},
+{
+"name": "Cloud",
+"team": "T1 Esports Academy",
+"region": "KR",
+"riotId": "GEN 구름#KR3"
+},
+{
+"name": "Scarface",
+"region": "EUW",
+"riotId": "HOMEOFFICEABUSER#69420"
+},
+{
+"name": "Scarface",
+"region": "EUW",
+"riotId": "STRAIGHT UP#6887"
+},
+{
+"name": "Scarface",
+"region": "EUW",
+"riotId": "ecafracS#EUW"
+},
+{
+"name": "Kirei",
+"region": "EUW",
+"riotId": "Coach Kirei#Coach"
+},
+{
+"name": "Kirei",
+"region": "EUW",
+"riotId": "GrandpaMentals#T2BOT"
+},
+{
+"name": "Erdote",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "Erdote#999"
+},
+{
+"name": "Erdote",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "Erdote#001"
+},
+{
+"name": "Erdote",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "BDS Kanté#EUW"
+},
+{
+"name": "Calix",
+"team": "Nongshim Esports Academy",
+"region": "KR",
+"riotId": "겨 울#눈이펑"
+},
+{
+"name": "APA",
+"region": "NA",
+"riotId": "Lobby Admin#FIGHT"
+},
+{
+"name": "APA",
+"region": "NA",
+"riotId": "MUSTACHEmanFIGHT#FIGHT"
+},
+{
+"name": "Jackies",
+"team": "GIANTX",
+"region": "EUW",
+"riotId": "HF Jackies#FUEGO"
+},
+{
+"name": "Mishi",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "Mishi#001"
+},
+{
+"name": "Mishi",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "bitsuMishi#0001"
+},
+{
+"name": "Jinbeom",
+"team": "T1 Esports Academy",
+"region": "KR",
+"riotId": "moeb#0703"
+},
+{
+"name": "Drakehero",
+"team": "Fluxo W7M",
+"region": "BR",
+"riotId": "Drakehero#BR07"
+},
+{
+"name": "whiteinn",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "whiteinnn#EUW"
+},
+{
+"name": "whiteinn",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "ABCD1234#EUA"
+},
+{
+"name": "Dread",
+"region": "KR",
+"riotId": "오리지널찰떡쿠키#KR1"
+},
+{
+"name": "Dread",
+"region": "KR",
+"riotId": "Ðread#KR0"
+},
+{
+"name": "Pabu",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "Sylvie#1377"
+},
+{
+"name": "SAKEN",
+"region": "EUW",
+"riotId": "Mazs#EUW"
+},
+{
+"name": "SAKEN",
+"region": "EUW",
+"riotId": "Storm Peaks#0001"
+},
+{
+"name": "TitaN",
+"team": "paiN Gaming",
+"region": "BR",
+"riotId": "TitaN#lsy"
+},
+{
+"name": "Tactical",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "Tactical0#NA1"
+},
+{
+"name": "Irrelevant",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "joeli#doss"
+},
+{
+"name": "Tsiperakos",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "Tsiper#akos"
+},
+{
+"name": "Tsiperakos",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "VasileioLwridas#mesea"
+},
+{
+"name": "Tsiperakos",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "EnasEnantiwnDio#Plz"
+},
+{
+"name": "Paduck",
+"team": "KT Rolster Challengers",
+"region": "KR",
+"riotId": "Vyan#0212"
+},
+{
+"name": "Spooky",
+"region": "EUW",
+"riotId": "Hiromi Higuruma#SPOOK"
+},
+{
+"name": "Spooky",
+"region": "EUW",
+"riotId": "Spooky osu#EUW"
+},
+{
+"name": "SAJATOR",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "sajator21#zubri"
+},
+{
+"name": "Envy",
+"team": "LOUD",
+"region": "BR",
+"riotId": "potato the cat#envy"
+},
+{
+"name": "Enga",
+"region": "BR",
+"riotId": "Enga#PUNGA"
+},
+{
+"name": "BuLLDoG",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "斗牛犬#dog"
+},
+{
+"name": "BuLLDoG",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "桃花潭水深千尺#0415"
+},
+{
+"name": "UNF0RGIVEN",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "unforgiven#12321"
+},
+{
+"name": "UNF0RGIVEN",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "chaewon#0707"
+},
+{
+"name": "TF Blade",
+"region": "NA",
+"riotId": "Right Click#133"
+},
+{
+"name": "Clozer",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "Clozer#0727"
+},
+{
+"name": "Clozer",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "츄러스푸드트럭#0212"
+},
+{
+"name": "deokdam",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "졸리다#잠온당"
+},
+{
+"name": "deokdam",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "deokdam#225"
+},
+{
+"name": "Lurox",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Lurox#Lurox"
+},
+{
+"name": "Lurox",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Lurox#LRX76"
+},
+{
+"name": "micaO",
+"region": "BR",
+"riotId": "micaO#1996"
+},
+{
+"name": "micaO",
+"region": "BR",
+"riotId": "shhh be quiet#1996"
+},
+{
+"name": "Daption",
+"region": "NA",
+"riotId": "Daption#TwTv"
+},
+{
+"name": "Pungyeon",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "Pungyeon#0116"
+},
+{
+"name": "Pollu",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Pollu#0107"
+},
+{
+"name": "Pollu",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Suiheisen#0107"
+},
+{
+"name": "Mask",
+"region": "KR",
+"riotId": "BebePink#KR 1"
+},
+{
+"name": "Mask",
+"region": "KR",
+"riotId": "셋쇼마루#강아지"
+},
+{
+"name": "Bluffing",
+"team": "Hanwha Life Esports Challengers",
+"region": "KR",
+"riotId": "Bluffing#1207"
+},
+{
+"name": "Lucy",
+"team": "Nongshim Esports Academy",
+"region": "KR",
+"riotId": "almond joy#KR3"
+},
+{
+"name": "Grizzly",
+"team": "Hanwha Life Esports Challengers",
+"region": "KR",
+"riotId": "Grizzly#KR3"
+},
+{
+"name": "HOYA",
+"team": "ThunderTalk Gaming",
+"region": "KR",
+"riotId": "어쩌라고맞짱뜰까#HOYA"
+},
+{
+"name": "0909",
+"region": "KR",
+"riotId": "WBG招641950117#WBG"
+},
+{
+"name": "VicLa",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "대광 #God"
+},
+{
+"name": "Croco",
+"region": "KR",
+"riotId": "Croco#0223"
+},
+{
+"name": "Croco",
+"region": "KR",
+"riotId": "김김김#KR2"
+},
+{
+"name": "Croco",
+"region": "KR",
+"riotId": "모두다함께차차차#KR1"
+},
+{
+"name": "Yuuji",
+"region": "NA",
+"riotId": "Yuuji#247"
+},
+{
+"name": "TOP",
+"region": "KR",
+"riotId": "자신감을잃지말자#KR1"
+},
+{
+"name": "Ayel",
+"region": "BR",
+"riotId": "AYELGODLIKEMODE#PIT"
+},
+{
+"name": "Keine",
+"team": "Dignitas",
+"region": "KR",
+"riotId": "냐하하#2698"
+},
+{
+"name": "Frog",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "C9 Frog#LCS"
+},
+{
+"name": "Breezy",
+"region": "NA",
+"riotId": "Breezyyy#NA1"
+},
+{
+"name": "Weiwei",
+"team": "LNG Esports",
+"region": "KR",
+"riotId": "명치에팔콘펀치꽂는이도윤#KR1"
+},
+{
+"name": "Weiwei",
+"team": "LNG Esports",
+"region": "KR",
+"riotId": "YONG2#6666"
+},
+{
+"name": "Way",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Way#꼬마몬"
+},
+{
+"name": "Way",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "꼬마몬#브이몬"
+},
+{
+"name": "Way",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "파일드라몬#KR0"
+},
+{
+"name": "Tempester",
+"team": "Hanwha Life Esports Challengers",
+"region": "KR",
+"riotId": "Tempester#KR3"
+},
+{
+"name": "Quantum",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "BFX Quantum#KR 1"
+},
+{
+"name": "Hanbyeol",
+"team": "Gen.G Global Academy",
+"region": "KR",
+"riotId": "출동출동119#123"
+},
+{
+"name": "Zven",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "Zven#S16XD"
+},
+{
+"name": "Daystar",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "Daystar#0923"
+},
+{
+"name": "LazyFeel",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "LazyFeel#KR7"
+},
+{
+"name": "DDoiV",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "2027년의남자이찬혁#이희민"
+},
+{
+"name": "Carfe",
+"region": "KR",
+"riotId": "3xdp#KR3"
+},
+{
+"name": "OddEye",
+"region": "KR",
+"riotId": "WE GO#이나경"
+},
+{
+"name": "Willer",
+"team": "DRX",
+"region": "KR",
+"riotId": "Willer#KR11"
+},
+{
+"name": "Dice",
+"team": "Burning Core Toyama",
+"region": "KR",
+"riotId": "허송세월#12312"
+},
+{
+"name": "Juhan",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "Juhana#1111"
+},
+{
+"name": "Juhan",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "Juhana#2222"
+},
+{
+"name": "Andil",
+"team": "DRX",
+"region": "KR",
+"riotId": "안녕하시렵니까#신 사"
+},
+{
+"name": "Dhokla",
+"team": "LYON",
+"region": "NA",
+"riotId": "Dhokla#NA1"
+},
+{
+"name": "Callme",
+"team": "Misa Esports",
+"region": "KR",
+"riotId": "Dont Callme#0530"
+},
+{
+"name": "Callme",
+"team": "Misa Esports",
+"region": "KR",
+"riotId": "오지훈#0530"
+},
+{
+"name": "Haetae",
+"team": "T1 Esports Academy",
+"region": "KR",
+"riotId": "해 태#KRX"
+},
+{
+"name": "Haetae",
+"team": "T1 Esports Academy",
+"region": "KR",
+"riotId": "미안한데어쩌라고#KR1"
+},
+{
+"name": "Cody Sun",
+"region": "NA",
+"riotId": "Cody Sun#Goku"
+},
+{
+"name": "Strompest",
+"region": "NA",
+"riotId": "Strompest#TTKAE"
+},
+{
+"name": "SeTab",
+"team": "ThunderTalk Gaming",
+"region": "KR",
+"riotId": "SeTab#123"
+},
+{
+"name": "TheNiu",
+"region": "KR",
+"riotId": "srysrymb#1065"
+},
+{
+"name": "Slayer",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "Slayer#0415"
+},
+{
+"name": "Guwon",
+"team": "DetonatioN FocusMe",
+"region": "KR",
+"riotId": "관 모#KR2"
+},
+{
+"name": "Envyy",
+"team": "BNK FearX Youth",
+"region": "KR",
+"riotId": "엔비y#KR11"
+},
+{
+"name": "Karis",
+"team": "Team WE",
+"region": "KR",
+"riotId": "WE Karis#0521"
+},
+{
+"name": "Karis",
+"team": "Team WE",
+"region": "KR",
+"riotId": "신난 망고#0417"
+},
+{
+"name": "Kingdom",
+"region": "KR",
+"riotId": "FA Kingdom#KR1"
+},
+{
+"name": "Brance",
+"team": "RED Canids",
+"region": "BR",
+"riotId": "Brance#Branc"
+},
+{
+"name": "LokeN",
+"region": "KR",
+"riotId": "로 컨#0214"
+},
+{
+"name": "LokeN",
+"region": "KR",
+"riotId": "아이러니#KR1"
+},
+{
+"name": "Bull",
+"team": "LOUD",
+"region": "KR",
+"riotId": "귀여운놈#cute"
+},
+{
+"name": "Bull",
+"team": "LOUD",
+"region": "KR",
+"riotId": "Quantum#KR 1"
+},
+{
+"name": "Doublelift",
+"region": "NA",
+"riotId": "Doublelift#NA01"
+},
+{
+"name": "Doublelift",
+"region": "NA",
+"riotId": "Peng Yiliang#NA1"
+},
+{
+"name": "Moham",
+"team": "Oh My God",
+"region": "KR",
+"riotId": "Moham#0808"
+},
+{
+"name": "Moham",
+"team": "Oh My God",
+"region": "KR",
+"riotId": "퍼스트 펭귄#정재훈"
+},
+{
+"name": "Moyan",
+"region": "KR",
+"riotId": "MOyan#0802"
+},
+{
+"name": "Diable",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "적수가없는사람#KR1"
+},
+{
+"name": "Diable",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "LSB Diable#KR1"
+},
+{
+"name": "Junhao",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "Shylie#KR1"
+},
+{
+"name": "Pyosik",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "Pyosik#KR3"
+},
+{
+"name": "Dardoch",
+"region": "NA",
+"riotId": "Dardoch#maple"
+},
+{
+"name": "Clear",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "songman#KR11"
+},
+{
+"name": "Casting",
+"team": "KT Rolster Challengers",
+"region": "KR",
+"riotId": "Casting#KR11"
+},
+{
+"name": "Casting",
+"team": "KT Rolster Challengers",
+"region": "KR",
+"riotId": "Mela#KR11"
+},
+{
+"name": "vital",
+"team": "Nongshim Esports Academy",
+"region": "KR",
+"riotId": "vital#0916"
+},
+{
+"name": "Vincenzo",
+"team": "DRX",
+"region": "KR",
+"riotId": "적토성산#kr4"
+},
+{
+"name": "Tyler1",
+"region": "NA",
+"riotId": "S8 IS SO FUN#NA1"
+},
+{
+"name": "Bonnie",
+"team": "BNK FearX Youth",
+"region": "KR",
+"riotId": "Bonnie#0314"
+},
+{
+"name": "Bonnie",
+"team": "BNK FearX Youth",
+"region": "KR",
+"riotId": "호두과자#happy"
+},
+{
+"name": "Shaoye",
+"team": "LGD Gaming",
+"region": "KR",
+"riotId": "Robin#星期日"
+},
+{
+"name": "RedBert",
+"team": "LOUD",
+"region": "BR",
+"riotId": "RedBert#BR1"
+},
+{
+"name": "Robo",
+"team": "paiN Gaming",
+"region": "BR",
+"riotId": "Robo#ROBS"
+},
+{
+"name": "Angel",
+"team": "EDward Gaming",
+"region": "KR",
+"riotId": "길가다가까까사달라고조르는이도윤#KR1"
+},
+{
+"name": "Angel",
+"team": "EDward Gaming",
+"region": "KR",
+"riotId": "자다깨서물달라고칭얼대는이도윤#KR1"
+},
+{
+"name": "Fuuu",
+"team": "Fluxo W7M",
+"region": "BR",
+"riotId": "fuuuu#akemi"
+},
+{
+"name": "rovex",
+"region": "NA",
+"riotId": "rovex#AX3"
+},
+{
+"name": "Kemish",
+"team": "Gen.G Global Academy",
+"region": "KR",
+"riotId": "NS Kemish#77777"
+},
+{
+"name": "About",
+"team": "Gen.G Global Academy",
+"region": "KR",
+"riotId": "About#8468"
+},
+{
+"name": "Olleh",
+"region": "KR",
+"riotId": "Let me sup#KR1"
+},
+{
+"name": "Olleh",
+"region": "NA",
+"riotId": "Wekin Poof#NA1"
+},
+{
+"name": "Burdol",
+"team": "Isurus Estral",
+"region": "KR",
+"riotId": "Burdol#1225"
+},
+{
+"name": "Burdol",
+"team": "Isurus Estral",
+"region": "KR",
+"riotId": "But all man#1225"
+},
+{
+"name": "Burdol",
+"team": "Isurus Estral",
+"region": "KR",
+"riotId": "버돌맨#lod"
+},
+{
+"name": "Leaper",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "소년가장 원딜#KR1"
+},
+{
+"name": "Leaper",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "CNR#2027"
+},
+{
+"name": "Howling",
+"team": "Ici Japon Corp. Esport",
+"region": "KR",
+"riotId": "Howling#hobin"
+},
+{
+"name": "Sylvie",
+"team": "Nongshim Esports Academy",
+"region": "KR",
+"riotId": "Sylvie#77777"
+},
+{
+"name": "Mireu",
+"team": "Isurus Estral",
+"region": "KR",
+"riotId": "겨 울#0328"
+},
+{
+"name": "Jaehyuk",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "차가운코끼리#KR0"
+},
+{
+"name": "Pobelter",
+"region": "NA",
+"riotId": "Pobelter#NA1"
+},
+{
+"name": "Pobelter",
+"region": "NA",
+"riotId": "the pob#NA1"
+},
+{
+"name": "Peter",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "high Hopes#1018"
+},
+{
+"name": "Saber",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "Sama#水原铃瑞"
+},
+{
+"name": "Saber",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "RUI#케이크"
+},
+{
+"name": "Saber",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "宋岱霖の随身玩偶#水原铃瑞"
+},
+{
+"name": "Taeyoon",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "태유니#K T"
+},
+{
+"name": "Fisher",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "Fisher#KR2"
+},
+{
+"name": "Fisher",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "High hopes#4992"
+},
+{
+"name": "Effort",
+"region": "KR",
+"riotId": "Effort#4444"
+},
+{
+"name": "Cover",
+"region": "KR",
+"riotId": "CCCdda#OET"
+},
+{
+"name": "Sharvel",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "Sharvel#1102"
+},
+{
+"name": "Kingen",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "Kingen#KR1"
+},
+{
+"name": "Listo",
+"region": "KR",
+"riotId": "La La Land#라라랜드"
+},
+{
+"name": "UmTi",
+"team": "Team Liquid",
+"region": "KR",
+"riotId": "BABO UmTi#바보아님"
+},
+{
+"name": "Ophelia",
+"team": "ULF Esports",
+"region": "KR",
+"riotId": "dONOtfeAR#1101"
+},
+{
+"name": "Racoon",
+"region": "KR",
+"riotId": "라쿤99#KR1"
+},
+{
+"name": "Kuri",
+"team": "paiN Gaming",
+"region": "KR",
+"riotId": "푸카룡#요리킹"
+},
+{
+"name": "Kuri",
+"team": "paiN Gaming",
+"region": "KR",
+"riotId": "에하크#마 사"
+},
+{
+"name": "RayFarky",
+"team": "DetonatioN FocusMe",
+"region": "JP",
+"riotId": "TopK1ng#mnt"
+},
+{
+"name": "Jankos",
+"team": "The Ruddy Sack",
+"region": "EUW",
+"riotId": "G2 Jankos#unc2"
+},
+{
+"name": "Centu",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "Huss Huss Huss#2027"
+},
+{
+"name": "Centu",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "09062026#GRE"
+},
+{
+"name": "TakeSet",
+"team": "Solary",
+"region": "EUW",
+"riotId": "TakeSet sama#srhy"
+},
+{
+"name": "Eika",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "Jonathan Bailey#zzz"
+},
+{
+"name": "Nemesis",
+"region": "EUW",
+"riotId": "Dzukill#KISS"
+},
+{
+"name": "Nemesis",
+"region": "EUW",
+"riotId": "Mr Ascendant#EUW"
+},
+{
+"name": "Fleshy",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Fleshy#EU1"
+},
+{
+"name": "Upset",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "Upset#1006"
+},
+{
+"name": "Venour",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "Venour#EUW"
+},
+{
+"name": "SLT",
+"region": "EUW",
+"riotId": "Lalo#who"
+},
+{
+"name": "Ruep",
+"team": "Eternal Fire",
+"region": "EUW",
+"riotId": "xiaolongxia#3223"
+},
+{
+"name": "Ruep",
+"team": "Eternal Fire",
+"region": "EUW",
+"riotId": "wqrfasddqw#7219"
+},
+{
+"name": "Tockimo",
+"team": "E WIE EINFACH E-SPORTS",
+"region": "EUW",
+"riotId": "Tockimo#freak"
+},
+{
+"name": "escoX",
+"team": "ZETA",
+"region": "EUW",
+"riotId": "Τadej Pogačar#Soria"
+},
+{
+"name": "escoX",
+"team": "ZETA",
+"region": "EUW",
+"riotId": "escoX#Soria"
+},
+{
+"name": "Keduii",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "KED1111111#1310"
+},
+{
+"name": "OMON",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "HF OMON#FUEGO"
+},
+{
+"name": "Sw3ry",
+"team": "Team Insidious",
+"region": "EUW",
+"riotId": "noobsuppp#noob"
+},
+{
+"name": "Adyyy",
+"team": "Team Insidious",
+"region": "EUW",
+"riotId": "ady hobo cba#kid"
+},
+{
+"name": "Harbo",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "Harbo#000"
+},
+{
+"name": "Harbo",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "improvegrindszn#EUW"
+},
+{
+"name": "Kaymin",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Kaymin#NNO"
+},
+{
+"name": "Kaymin",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Temu Tolkin#NNO"
+},
+{
+"name": "Color",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "Go Ha Go Ha#EUW"
+},
+{
+"name": "Color",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "WW Macias#EUW"
+},
+{
+"name": "Mercy9",
+"team": "Bushido Wildcats",
+"region": "EUW",
+"riotId": "G2 Mercy9#NORD"
+},
+{
+"name": "Mercy9",
+"team": "Bushido Wildcats",
+"region": "EUW",
+"riotId": "True Bluee#HRTS"
+},
+{
+"name": "Zubac",
+"team": "Zero Tenacity",
+"region": "EUW",
+"riotId": "stalk ur socials#eyes"
+},
+{
+"name": "belit",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "sasori#愛愛愛"
+},
+{
+"name": "Banino",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "BàninoCucciolosò#SOFT"
+},
+{
+"name": "Batuuu",
+"team": "Misa Esports",
+"region": "EUW",
+"riotId": "Kral Batuuu#kral"
+},
+{
+"name": "Send0o",
+"team": "Dung Dynasty",
+"region": "EUW",
+"riotId": "Madres Enjoyer#MILK"
+},
+{
+"name": "Send0o",
+"team": "Dung Dynasty",
+"region": "EUW",
+"riotId": "El Gallegoaleman#EUNR1"
+},
+{
+"name": "HungryPanda",
+"team": "Austrian Force willhaben",
+"region": "EUW",
+"riotId": "Hungry#444"
+},
+{
+"name": "Boukada",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "Boukada#EUW"
+},
+{
+"name": "Diamondprox",
+"region": "EUW",
+"riotId": "Diamondprox#ProX"
+},
+{
+"name": "Farfetch",
+"team": "Eternal Fire",
+"region": "EUW",
+"riotId": "farfetch#296"
+},
+{
+"name": "Kiki",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "Kiki#MATES"
+},
+{
+"name": "Wao",
+"region": "EUW",
+"riotId": "WAO#WAO1"
+},
+{
+"name": "kamilius",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "majitel#hony"
+},
+{
+"name": "Humanoid",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "Marek Brazda1#DOG"
+},
+{
+"name": "Baus",
+"region": "EUW",
+"riotId": "Thebausffs#COOL"
+},
+{
+"name": "Baus",
+"region": "EUW",
+"riotId": "Streaming Badboy#INT"
+},
+{
+"name": "Veigar v2",
+"team": "Cloud9",
+"region": "EUW",
+"riotId": "Veigar v2#0000"
+},
+{
+"name": "Veigar v2",
+"team": "Cloud9",
+"region": "EUW",
+"riotId": "C9L9#EUW"
+},
+{
+"name": "Veigar v2",
+"team": "Cloud9",
+"region": "EUW",
+"riotId": "KFC Vladi#KCORP"
+},
+{
+"name": "Vzz",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "Conviction#mio拳头"
+},
+{
+"name": "Vzz",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "guma i u6i#EUW"
+},
+{
+"name": "Faetski",
+"team": "DMG Esports",
+"region": "EUW",
+"riotId": "Faetski#Hera"
+},
+{
+"name": "Shredder",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "Shredder#mio韩服"
+},
+{
+"name": "Shredder",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "GABRIELINO#SHRDR"
+},
+{
+"name": "DizL",
+"region": "EUW",
+"riotId": "DizL#2297"
+},
+{
+"name": "Time",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "La Letra#La L"
+},
+{
+"name": "Fornoreason",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "sebepsiz#FnR"
+},
+{
+"name": "Fornoreason",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "FornoReason#Gap"
+},
+{
+"name": "Lothen",
+"team": "Back2TheGame",
+"region": "EUW",
+"riotId": "LOTHEN#gabi"
+},
+{
+"name": "Royeq",
+"team": "MY STAR",
+"region": "EUW",
+"riotId": "Royeq#000"
+},
+{
+"name": "Royeq",
+"team": "MY STAR",
+"region": "EUW",
+"riotId": "RoyeQ#46881"
+},
+{
+"name": "nuc",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "βaba Yaga#WICK"
+},
+{
+"name": "frajgo",
+"region": "EUW",
+"riotId": "frajgo#rank1"
+},
+{
+"name": "frajgo",
+"region": "EUW",
+"riotId": "money talks#frajg"
+},
+{
+"name": "Lulas",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Insubstituível#EUW"
+},
+{
+"name": "Lulas",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Tatudobem#PT1"
+},
+{
+"name": "Sheo",
+"team": "Team Heretics",
+"region": "EUW",
+"riotId": "Nerona Imu#demon"
+},
+{
+"name": "Dajor",
+"team": "Berlin International Gaming",
+"region": "EUW",
+"riotId": "fubgun#exile"
+},
+{
+"name": "Gordinho",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "donk#SAVE"
+},
+{
+"name": "Gordinho",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "Rush B P9O#PT1"
+},
+{
+"name": "Gordinho",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "sadjasjdhqwiwqed#PT1"
+},
+{
+"name": "Xyno",
+"team": "LOUD",
+"region": "BR",
+"riotId": "fonix#1009"
+},
+{
+"name": "Xyno",
+"team": "LOUD",
+"region": "BR",
+"riotId": "daniel ceasar#mari"
+},
+{
+"name": "Spooder",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "Spoodersussi#1352"
+},
+{
+"name": "Spooder",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "Spooder#euww"
+},
+{
+"name": "hybradge",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "TTV HYBRADGE#ADL"
+},
+{
+"name": "Razork",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "Cachorro Alpha#razzz"
+},
+{
+"name": "Razork",
+"team": "Fnatic",
+"region": "EUW",
+"riotId": "Razørk Activoo#razzz"
+},
+{
+"name": "Attila",
+"region": "EUW",
+"riotId": "Attila#ADC4"
+},
+{
+"name": "Attila",
+"region": "EUW",
+"riotId": "Attila#SUP"
+},
+{
+"name": "Carzzy",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "hovinko z kose#marek"
+},
+{
+"name": "Elramir",
+"region": "EUW",
+"riotId": "elramir#3161"
+},
+{
+"name": "Hylissang",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "Peshon#EUW"
+},
+{
+"name": "Bissejr15",
+"team": "DMG Esports",
+"region": "EUW",
+"riotId": "Bisgaard#Supp"
+},
+{
+"name": "Markoon",
+"region": "EUW",
+"riotId": "Michiel deRuyter#NLNLN"
+},
+{
+"name": "Sinmivak",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "Sinmivak#777"
+},
+{
+"name": "Sinmivak",
+"team": "UCAM Esports",
+"region": "EUW",
+"riotId": "polski herkules#EUW"
+},
+{
+"name": "Nasser",
+"region": "EUW",
+"riotId": "Nasser#RM3"
+},
+{
+"name": "Nasser",
+"region": "EUW",
+"riotId": "Southpaw#KND"
+},
+{
+"name": "Jeskla",
+"region": "EUW",
+"riotId": "Jesklaa#EUW"
+},
+{
+"name": "Kiaya",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "liziyen#Gam"
+},
+{
+"name": "Infoneral",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "Radish#Red"
+},
+{
+"name": "Fluffy",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "Fluffy#1860"
+},
+{
+"name": "Fluffy",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "Susuwatari#sol"
+},
+{
+"name": "Ronaldo",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "ttv ronaldoo#1234"
+},
+{
+"name": "Ronaldo",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "ttv ronaldoo#123"
+},
+{
+"name": "zamulek",
+"region": "EUW",
+"riotId": "EGOCENTRIC#qqqqq"
+},
+{
+"name": "zamulek",
+"region": "EUW",
+"riotId": "WAKE UP F1LTHY#BWC20"
+},
+{
+"name": "Anyone",
+"team": "LODIS",
+"region": "EUW",
+"riotId": "IntAcc999#EUW"
+},
+{
+"name": "Yukino",
+"region": "NA",
+"riotId": "kaoruko#1903"
+},
+{
+"name": "bluerzor",
+"team": "Ramboot Club",
+"region": "EUW",
+"riotId": "nirvana pathing#0906"
+},
+{
+"name": "Tumay",
+"region": "EUW",
+"riotId": "tumay1x198#EUW"
+},
+{
+"name": "Elijah",
+"region": "EUW",
+"riotId": "elijah#5786"
+},
+{
+"name": "Art",
+"region": "KR",
+"riotId": "아 뜨#abc"
+},
+{
+"name": "Legolas",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "From One To Five#tori"
+},
+{
+"name": "Marth",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "Marth#ADC"
+},
+{
+"name": "Doss",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "DONALD DOSS#Doss"
+},
+{
+"name": "Doss",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "SingularityDOSS#FKEU"
+},
+{
+"name": "Lehends",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "Lehends#KR1"
+},
+{
+"name": "Rybson",
+"region": "EUW",
+"riotId": "Koneser#mymlo"
+},
+{
+"name": "Rybson",
+"region": "EUW",
+"riotId": "TATO OSZALAŁEŚ#EUW"
+},
+{
+"name": "Rybson",
+"region": "EUW",
+"riotId": "MIodyBoss#EUW"
+},
+{
+"name": "Adam",
+"team": "Rogue",
+"region": "EUW",
+"riotId": "Nothing much#EUW"
+},
+{
+"name": "Lorenz",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "sexysurferboy#11111"
+},
+{
+"name": "Lorenz",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "lrnzkopf1#EUW"
+},
+{
+"name": "Canyon",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "Concrete jungle#USA"
+},
+{
+"name": "Canyon",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "JUGKlNG#kr"
+},
+{
+"name": "Tomo",
+"region": "NA",
+"riotId": "Tomo#0999"
+},
+{
+"name": "Castle",
+"team": "Disguised",
+"region": "KR",
+"riotId": "Castle#Jo1"
+},
+{
+"name": "PlanB",
+"region": "KR",
+"riotId": "오렌지게임#같이할사람"
+},
+{
+"name": "RustySniper",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "TwTv RustySniper#Aura"
+},
+{
+"name": "Inzuh",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "fwuywef#EVOL"
+},
+{
+"name": "Kael",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "Khael#KOR"
+},
+{
+"name": "Kael",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "AL Kael#0211"
+},
+{
+"name": "Kael",
+"team": "Anyone's Legend",
+"region": "NA",
+"riotId": "6 7#BTSHK"
+},
+{
+"name": "Bwipo",
+"team": "Forsaken",
+"region": "EUW",
+"riotId": "I will trade#NA1"
+},
+{
+"name": "Loop",
+"region": "BR",
+"riotId": "Loop#BR1"
+},
+{
+"name": "Cypher",
+"team": "T1 Esports Academy",
+"region": "KR",
+"riotId": "Cypher#2144"
+},
+{
+"name": "1xn",
+"team": "ThunderTalk Gaming",
+"region": "KR",
+"riotId": "ooouxl#0105"
+},
+{
+"name": "sheer",
+"team": "FunPlus Phoenix",
+"region": "KR",
+"riotId": "시비걸면지상렬#KR1"
+},
+{
+"name": "IgNar",
+"region": "KR",
+"riotId": "IgNar#3525"
+},
+{
+"name": "Life",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "홍부장#표지섭"
+},
+{
+"name": "Jiin",
+"region": "KR",
+"riotId": "권지인#1215"
+},
+{
+"name": "RoseThorn",
+"region": "NA",
+"riotId": "tyk#161"
+},
+{
+"name": "Natalie",
+"region": "KR",
+"riotId": "Natalie#0304"
+},
+{
+"name": "6622",
+"region": "KR",
+"riotId": "BerrGod#KR3"
+},
+{
+"name": "Clid",
+"region": "KR",
+"riotId": "Radiohead#KR1"
+},
+{
+"name": "Azhi",
+"team": "TALON",
+"region": "KR",
+"riotId": "토게데마루#777"
+},
+{
+"name": "Pleata",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "pleata#KR22"
+},
+{
+"name": "Thal",
+"region": "KR",
+"riotId": "샷건아레스오딘워든#1004"
+},
+{
+"name": "1Jiang",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "1Jiang#2003"
+},
+{
+"name": "1Jiang",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "rrrrr#wywq"
+},
+{
+"name": "Nia",
+"region": "KR",
+"riotId": "니 아#KR00"
+},
+{
+"name": "Hery",
+"team": "Oh My God",
+"region": "KR",
+"riotId": "헤리z#6666"
+},
+{
+"name": "Kaiwing",
+"team": "CTBC Flying Oyster",
+"region": "KR",
+"riotId": "Trick or treat#KR7"
+},
+{
+"name": "Kaiwing",
+"team": "CTBC Flying Oyster",
+"region": "KR",
+"riotId": "Maru#0323"
+},
+{
+"name": "Sw0rd",
+"region": "KR",
+"riotId": "이도류#KR1"
+},
+{
+"name": "Loopy",
+"team": "SK Gaming",
+"region": "KR",
+"riotId": "Loopy#1813"
+},
+{
+"name": "Guigo",
+"team": "FURIA",
+"region": "BR",
+"riotId": "EL GATO ASESINO#blox"
+},
+{
+"name": "Diamond",
+"region": "NA",
+"riotId": "Diamond#Ekip"
+},
+{
+"name": "Luon",
+"team": "Chiefs Esports Club",
+"region": "KR",
+"riotId": "Luon#11111"
+},
+{
+"name": "MISSING",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "mtrngrxsyl#6146"
+},
+{
+"name": "Haru",
+"region": "KR",
+"riotId": "Haru#0603"
+},
+{
+"name": "Hans SamD",
+"team": "Ici Japon Corp. Esport",
+"region": "KR",
+"riotId": "SamD#KR2"
+},
+{
+"name": "Naehyun",
+"region": "KR",
+"riotId": "미드가내현#0207"
+},
+{
+"name": "Destiny-KR",
+"region": "KR",
+"riotId": "Destiny#KR1"
+},
+{
+"name": "Destiny-KR",
+"region": "KR",
+"riotId": "DK Moham#DK3"
+},
+{
+"name": "Jinjiao",
+"region": "KR",
+"riotId": "luck dog#KR1"
+},
+{
+"name": "Fudge",
+"team": "Shopify Rebellion",
+"region": "NA",
+"riotId": "Fudgecakey#5811"
+},
+{
+"name": "Noticed",
+"region": "KR",
+"riotId": "수원 남현준#1111"
+},
+{
+"name": "Jzr",
+"region": "KR",
+"riotId": "잠자는 왕#KR1"
+},
+{
+"name": "Deft",
+"region": "KR",
+"riotId": "Deft#8366"
+},
+{
+"name": "clx",
+"region": "KR",
+"riotId": "Nayuta#211"
+},
+{
+"name": "Viper",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "painn#110"
+},
+{
+"name": "Viper",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "Blue#KR33"
+},
+{
+"name": "Winsome",
+"region": "KR",
+"riotId": "DongDanny#0000"
+},
+{
+"name": "HongSuo",
+"region": "KR",
+"riotId": "El1enYeager#KR1"
+},
+{
+"name": "Hooks",
+"region": "NA",
+"riotId": "Auto#Zag"
+},
+{
+"name": "Levy",
+"team": "OKSavingsBank BRION Challengers",
+"region": "KR",
+"riotId": "FAad#2007"
+},
+{
+"name": "Mihile",
+"team": "Misa Esports",
+"region": "KR",
+"riotId": "Mihile#0301"
+},
+{
+"name": "JiaQi",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "wanan theworld#xdbx1"
+},
+{
+"name": "JiaQi",
+"team": "Invictus Gaming",
+"region": "NA",
+"riotId": "Whymesod1ao#Jiaq3"
+},
+{
+"name": "JiaQi",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "번치코#블레이즈킥"
+},
+{
+"name": "JiaQi",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "徘徊着的#asdf"
+},
+{
+"name": "Photon",
+"team": "Beşiktaş Esports",
+"region": "KR",
+"riotId": "1 cent top#KR1"
+},
+{
+"name": "Photon",
+"team": "Beşiktaş Esports",
+"region": "KR",
+"riotId": "앙니옹#1130"
+},
+{
+"name": "Wink",
+"team": "EDward Gaming",
+"region": "KR",
+"riotId": "chen#1cy"
+},
+{
+"name": "Climber",
+"team": "LGD Gaming",
+"region": "KR",
+"riotId": "patience#0718"
+},
+{
+"name": "Chovy",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "calm down#can"
+},
+{
+"name": "Chovy",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "허거덩#0303"
+},
+{
+"name": "Xiaohao",
+"team": "EDward Gaming",
+"region": "KR",
+"riotId": "Born to Do#2027"
+},
+{
+"name": "Minous",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "Minous#KR3"
+},
+{
+"name": "Minous",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "950414#KR3"
+},
+{
+"name": "Tay",
+"region": "BR",
+"riotId": "Tay#Бia"
+},
+{
+"name": "Minit",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "Minit#0203"
+},
+{
+"name": "Minit",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "코로나시러#KR1"
+},
+{
+"name": "Lactea",
+"region": "KR",
+"riotId": "Lactea Rx#KR1"
+},
+{
+"name": "Pluvia",
+"region": "KR",
+"riotId": "Dalia#Dalia"
+},
+{
+"name": "bonO",
+"region": "KR",
+"riotId": "아라가키 유이#KR1"
+},
+{
+"name": "Pyeonsik",
+"team": "Hanwha Life Esports Challengers",
+"region": "KR",
+"riotId": "편민기#편민기"
+},
+{
+"name": "Tangyuan",
+"region": "KR",
+"riotId": "Bae Suzy#KR1"
+},
+{
+"name": "Wayne",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "jkjkjkjkk#1173"
+},
+{
+"name": "Decade",
+"region": "KR",
+"riotId": "Floating Cloud#178"
+},
+{
+"name": "Kami",
+"region": "BR",
+"riotId": "Kami#BR1"
+},
+{
+"name": "OnFleek",
+"region": "KR",
+"riotId": "OnFleek#KR2"
+},
+{
+"name": "FoFo",
+"team": "TALON",
+"region": "KR",
+"riotId": "midqvq9#KR11"
+},
+{
+"name": "Cepted",
+"region": "KR",
+"riotId": "you xi#KR1"
+},
+{
+"name": "Cepted",
+"region": "KR",
+"riotId": "weilin#KR1"
+},
+{
+"name": "Tianzhen",
+"team": "Team WE",
+"region": "KR",
+"riotId": "No longer love#KR1"
+},
+{
+"name": "Tian",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "yiqunsb#KR1"
+},
+{
+"name": "Tian",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "sharkbee#369"
+},
+{
+"name": "Rahel",
+"team": "Sentinels",
+"region": "KR",
+"riotId": "Rahel#111"
+},
+{
+"name": "Milan",
+"team": "DetonatioN FocusMe",
+"region": "JP",
+"riotId": "Milan#bb6"
+},
+{
+"name": "Evi",
+"team": "Fukuoka SoftBank HAWKS gaming",
+"region": "JP",
+"riotId": "エビルリフト#JP1"
+},
+{
+"name": "fate",
+"region": "KR",
+"riotId": "신의아들이용진#0422"
+},
+{
+"name": "fate",
+"region": "KR",
+"riotId": "hakujitsu#KR2"
+},
+{
+"name": "Alexx",
+"region": "EUW",
+"riotId": "Happy Alexx#EUW"
+},
+{
+"name": "Nomi",
+"team": "Rich Gang",
+"region": "EUW",
+"riotId": "Nomi#EUW4"
+},
+{
+"name": "Syzyfek",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "twtv syzyfekk#PLEU"
+},
+{
+"name": "Syzyfek",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "PL NEXT AD KING#FSK"
+},
+{
+"name": "Syzyfek",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "twtv syzyfekk#2005"
+},
+{
+"name": "Syzyfek",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "twtv syzyfekk#arc"
+},
+{
+"name": "Rychly",
+"region": "EUW",
+"riotId": "Rychly#001"
+},
+{
+"name": "Dionelux",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "John Cena#19634"
+},
+{
+"name": "Dionelux",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "Kelechi iheanach#19634"
+},
+{
+"name": "Crem",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "crem1#EUW"
+},
+{
+"name": "Steeelback",
+"region": "EUW",
+"riotId": "SteeelBackON#317"
+},
+{
+"name": "Zoelys",
+"team": "Galions",
+"region": "EUW",
+"riotId": "Walid Georgey#EUW"
+},
+{
+"name": "Febiven",
+"region": "EUW",
+"riotId": "FEBIVEN#EUWW"
+},
+{
+"name": "Faded",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "Wicked Disciple#Nq1Es"
+},
+{
+"name": "Crownie",
+"region": "EUW",
+"riotId": "Crowni3#612"
+},
+{
+"name": "Crownie",
+"region": "EUW",
+"riotId": "getogetogeto#EUW"
+},
+{
+"name": "Advienne",
+"region": "EUW",
+"riotId": "Advienne1#6767"
+},
+{
+"name": "Advienne",
+"region": "EUW",
+"riotId": "Advienne#1234"
+},
+{
+"name": "Hatsu",
+"team": "LODIS",
+"region": "EUW",
+"riotId": "Wictor#SIGMA"
+},
+{
+"name": "Kadir",
+"region": "EUW",
+"riotId": "AK47DIR#KADIR"
+},
+{
+"name": "Kadir",
+"region": "EUW",
+"riotId": "ShadowKnight7#YILIN"
+},
+{
+"name": "Rin",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "rin#euw2"
+},
+{
+"name": "Rin",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "Happy#KR333"
+},
+{
+"name": "Oscarinin",
+"region": "EUW",
+"riotId": "detdert top acc#RANK1"
+},
+{
+"name": "SlowQ",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "Y Golem Y#EUW"
+},
+{
+"name": "SlowQ",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "yebit#haha"
+},
+{
+"name": "Zankiller",
+"team": "Team Insidious",
+"region": "EUW",
+"riotId": "Zankiller#L7way"
+},
+{
+"name": "Ivok",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "Ivok#Ivok"
+},
+{
+"name": "Ivok",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "Viktor Gyökeres#GLK14"
+},
+{
+"name": "Wrongo",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "Wrongo#1234"
+},
+{
+"name": "Jeykup",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "Jeykup#xie"
+},
+{
+"name": "WNTR",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "404 WNTR#j0b"
+},
+{
+"name": "Obsess",
+"region": "EUW",
+"riotId": "Obsess#2308"
+},
+{
+"name": "Pallet",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "losee#000"
+},
+{
+"name": "Pallet",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "pallett#EU1"
+},
+{
+"name": "Pallet",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "yiqunsb#KR21"
+},
+{
+"name": "Hiro",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "Hiro#2027"
+},
+{
+"name": "ECSTASSY",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "XTASSY#777"
+},
+{
+"name": "ECSTASSY",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "twtv ECSTASSYLOL#777"
+},
+{
+"name": "Kokos",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "Kokos#COCO"
+},
+{
+"name": "Kokos",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "MŁODY KASZTAN#TORTA"
+},
+{
+"name": "Kokos",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "UNHOLY#xdxd"
+},
+{
+"name": "JNX",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "JENAX#CSTLE"
+},
+{
+"name": "JNX",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "Glorpmeister#Jenax"
+},
+{
+"name": "Lilipp",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "Lilipp#sorry"
+},
+{
+"name": "Lilipp",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "einschrittvoraus#EU1"
+},
+{
+"name": "Lilipp",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "felipé énglert#EUW"
+},
+{
+"name": "StarScreen",
+"region": "EUW",
+"riotId": "THE MENTALIST#1702"
+},
+{
+"name": "Deadly",
+"team": "Joblife",
+"region": "EUW",
+"riotId": "Deadly#9381"
+},
+{
+"name": "Deadly",
+"team": "Joblife",
+"region": "EUW",
+"riotId": "Robính00D#EUW"
+},
+{
+"name": "Vetheo",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Percy Magic#1234"
+},
+{
+"name": "Vetheo",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Fawkes#4321"
+},
+{
+"name": "MrPhant0m",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "Huanxiang#PHNTM"
+},
+{
+"name": "Diplex",
+"team": "Joblife",
+"region": "EUW",
+"riotId": "schnell next#EUW"
+},
+{
+"name": "CoreJJ",
+"team": "Team Liquid",
+"region": "KR",
+"riotId": "CoreJJ#LCS"
+},
+{
+"name": "CoreJJ",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "From Iron#1123"
+},
+{
+"name": "CoreJJ",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "EDG Meiko#NA12"
+},
+{
+"name": "Rekkles",
+"region": "EUW",
+"riotId": "Rekkles#1996"
+},
+{
+"name": "Carlsen",
+"team": "Team Heretics",
+"region": "EUW",
+"riotId": "skygge kriger#EUV"
+},
+{
+"name": "Sertuss",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "Sertuss#2312"
+},
+{
+"name": "Sertuss",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "Sertuss#EUW"
+},
+{
+"name": "Abbedagge",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "AbbedaggÆ#EUW"
+},
+{
+"name": "Nice Guy Ben",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "25kg Benchpress#TESTO"
+},
+{
+"name": "Kamito",
+"region": "EUW",
+"riotId": "against all odds#2803"
+},
+{
+"name": "Stunt",
+"region": "NA",
+"riotId": "5tunt#NA1"
+},
+{
+"name": "Stunt",
+"region": "NA",
+"riotId": "hygge 1#NA1"
+},
+{
+"name": "Stunt",
+"region": "NA",
+"riotId": "teamatesrfriends#NA1"
+},
+{
+"name": "Stunt",
+"region": "NA",
+"riotId": "stuntopolis#NA1"
+},
+{
+"name": "Nuguri",
+"region": "KR",
+"riotId": "알아서할게#신경꺼줘"
+},
+{
+"name": "Nuguri",
+"region": "KR",
+"riotId": "오늘의메뉴는뭘까용#점메추"
+},
+{
+"name": "Nuguri",
+"region": "KR",
+"riotId": "부리부리대마왕#너부리"
+},
+{
+"name": "Click",
+"team": "LUA Gaming",
+"region": "EUW",
+"riotId": "HMB Click#CPT"
+},
+{
+"name": "Zzk",
+"region": "KR",
+"riotId": "Zzk#0102"
+},
+{
+"name": "Zzk",
+"region": "KR",
+"riotId": "오늘의메뉴는뭘까욧#저메추"
+},
+{
+"name": "LP",
+"region": "KR",
+"riotId": "daoxinwengu1#KR1"
+},
+{
+"name": "TheSerius",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "FutureNostalgia#GRE"
+},
+{
+"name": "TheSerius",
+"team": "Hell Zerolag Esports",
+"region": "EUW",
+"riotId": "Androgenic#123"
+},
+{
+"name": "Meteos",
+"region": "NA",
+"riotId": "Meteos#NA1"
+},
+{
+"name": "Meteos",
+"region": "NA",
+"riotId": "Lvl 1 Invader#strat"
+},
+{
+"name": "Namgung",
+"team": "Gen.G Global Academy",
+"region": "KR",
+"riotId": "Atleti#777"
+},
+{
+"name": "frosty",
+"team": "RED Canids",
+"region": "BR",
+"riotId": "Yukarina#333"
+},
+{
+"name": "Woody",
+"team": "TALON",
+"region": "KR",
+"riotId": "Nuyoah9#KR2"
+},
+{
+"name": "Divine",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "oniviD#KTAYI"
+},
+{
+"name": "Croc",
+"region": "KR",
+"riotId": "G A K A#1114"
+},
+{
+"name": "Baolan",
+"region": "KR",
+"riotId": "jqjin#KR1"
+},
+{
+"name": "EMENES",
+"region": "KR",
+"riotId": "EMENES#MNS"
+},
+{
+"name": "EMENES",
+"region": "KR",
+"riotId": "헤겔의변증법#정반합"
+},
+{
+"name": "J0J0C",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "MOGGERINA#IRL"
+},
+{
+"name": "J0J0C",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "O DAGESTANOS#YEAR"
+},
+{
+"name": "Gaax",
+"region": "EUW",
+"riotId": "Gaax#8484"
+},
+{
+"name": "Lancer",
+"team": "DN SOOPers Challengers",
+"region": "KR",
+"riotId": "왕 담#귀 신"
+},
+{
+"name": "GimGoon",
+"region": "KR",
+"riotId": "한 샘#한 샘"
+},
+{
+"name": "Peppe",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "Vas1liasTuXwriou#PSWLA"
+},
+{
+"name": "Peppe",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "ΜΑΣΟΝΟΣ#ΣΤΟΑ"
+},
+{
+"name": "Peppe",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "DON PEPPE#FERMA"
+},
+{
+"name": "Peppe",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "escape dystopia#EUW"
+},
+{
+"name": "Ssumday",
+"region": "KR",
+"riotId": "썸썸데이#KR1"
+},
+{
+"name": "OHwiN",
+"region": "KR",
+"riotId": "OHwiN#KR1"
+},
+{
+"name": "Steller",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "UNSECRET#6789"
+},
+{
+"name": "xiaoyueji",
+"region": "KR",
+"riotId": "xing zhui yue#KR1"
+},
+{
+"name": "Mystic",
+"region": "KR",
+"riotId": "진철수아빠#KR1"
+},
+{
+"name": "Mystic",
+"region": "KR",
+"riotId": "공주입니다#282"
+},
+{
+"name": "justcan",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "justcant#EUW"
+},
+{
+"name": "justcan",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "justcan#can"
+},
+{
+"name": "Quid",
+"team": "Team Liquid",
+"region": "KR",
+"riotId": "Chop Chop Butter#CUP"
+},
+{
+"name": "Quid",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Samuel Broadley#Gday"
+},
+{
+"name": "Quid",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Jake Tiberi#BALD"
+},
+{
+"name": "MrFreezed",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "külmik1uzi0#EUW"
+},
+{
+"name": "MrFreezed",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "MrFreezed#EUW"
+},
+{
+"name": "5Kid",
+"region": "KR",
+"riotId": "다난번#KR1"
+},
+{
+"name": "glfs",
+"region": "KR",
+"riotId": "JOJO#FXQ0"
+},
+{
+"name": "Sotsy",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "TALIBANKS#IRAKS"
+},
+{
+"name": "Thanatos",
+"team": "Cloud9",
+"region": "KR",
+"riotId": "BFX Thanatos#TOP"
+},
+{
+"name": "Thanatos",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "Thanatoes#kr2"
+},
+{
+"name": "Zicssi",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "SMRADOCH ZICSSI#EUW"
+},
+{
+"name": "Zicssi",
+"team": "Gentle Mates",
+"region": "EUW",
+"riotId": "Sir Leywin#EUW"
+},
+{
+"name": "Khan",
+"region": "KR",
+"riotId": "날뜩한 칼#KR1"
+},
+{
+"name": "Khan",
+"region": "KR",
+"riotId": "그냥하자#KR11"
+},
+{
+"name": "Khan",
+"region": "KR",
+"riotId": "Mannoroth#KR1"
+},
+{
+"name": "NuQ",
+"team": "BoostGate Esports",
+"region": "EUW",
+"riotId": "NuQ#17250"
+},
+{
+"name": "Mietek",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Mietek#777"
+},
+{
+"name": "Mietek",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Święty Jan Rojan#777"
+},
+{
+"name": "Joexy",
+"team": "ULF Esports",
+"region": "EUW",
+"riotId": "LMK#007"
+},
+{
+"name": "Joexy",
+"team": "ULF Esports",
+"region": "EUW",
+"riotId": "Joexy#746"
+},
+{
+"name": "Petrichor",
+"region": "EUW",
+"riotId": "Thuriten#EUW"
+},
+{
+"name": "bigfatlp",
+"region": "NA",
+"riotId": "bigfatlp#locks"
+},
+{
+"name": "Lekcyc",
+"region": "EUW",
+"riotId": "lek#cyc"
+},
+{
+"name": "behave",
+"team": "Actions Per Minute",
+"region": "EUW",
+"riotId": "behave#ARAM"
+},
+{
+"name": "Brucer",
+"region": "BR",
+"riotId": "Brucer#oreia"
+},
+{
+"name": "Lindarang",
+"region": "KR",
+"riotId": "간다라쿤다#KR1"
+},
+{
+"name": "Winthor",
+"region": "KR",
+"riotId": "Faker#구라티"
+},
+{
+"name": "Loki",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "C9 Loki#kr3"
+},
+{
+"name": "Loki",
+"team": "Cloud9",
+"region": "KR",
+"riotId": "Loki#zxc"
+},
+{
+"name": "zero",
+"region": "KR",
+"riotId": "AdoZero#0716"
+},
+{
+"name": "Flandre",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "Bonbujourle#828"
+},
+{
+"name": "Flandre",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "aierlanlaozhu#KR1"
+},
+{
+"name": "Envy Carry",
+"region": "EUW",
+"riotId": "Envy Carry#EUW"
+},
+{
+"name": "Huhi",
+"team": "Sentinels",
+"region": "NA",
+"riotId": "huhi#0246"
+},
+{
+"name": "EasyLove",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "cry4me#2808"
+},
+{
+"name": "Rich",
+"team": "DRX",
+"region": "KR",
+"riotId": "Rich#8686"
+},
+{
+"name": "HamBak",
+"team": "Sentinels",
+"region": "KR",
+"riotId": "흠냐륑#KR0"
+},
+{
+"name": "HamBak",
+"team": "Sentinels",
+"region": "KR",
+"riotId": "vuuv#KR0"
+},
+{
+"name": "Eden Fox",
+"region": "EUW",
+"riotId": "zxzxzxzxzxxzxzxz#EUW"
+},
+{
+"name": "Eden Fox",
+"region": "EUW",
+"riotId": "Threadmill mid#Euw26"
+},
+{
+"name": "Josedeodo",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Josedeodo#NA12"
+},
+{
+"name": "Josedeodo",
+"team": "Team Liquid",
+"region": "BR",
+"riotId": "Josedeodo2#BR1"
+},
+{
+"name": "Ninja",
+"region": "KR",
+"riotId": "Ninja#8857"
+},
+{
+"name": "DasheR",
+"region": "KR",
+"riotId": "KOIKAZENINOSETE#0916"
+},
+{
+"name": "Spirit",
+"region": "KR",
+"riotId": "SPIRIT#0701"
+},
+{
+"name": "Max",
+"region": "KR",
+"riotId": "Max#B X"
+},
+{
+"name": "Stitch",
+"region": "KR",
+"riotId": "시와아와세#4892"
+},
+{
+"name": "The Mountain",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "The Mountain#IRH"
+},
+{
+"name": "GuGer",
+"team": "HANJIN BRION",
+"region": "KR",
+"riotId": "김구거#0207"
+},
+{
+"name": "Smarty",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "Láďa Krejčí#ACS"
+},
+{
+"name": "Smarty",
+"team": "Guasones",
+"region": "EUW",
+"riotId": "abc123#smt"
+},
+{
+"name": "DuDu",
+"team": "DN SOOPers",
+"region": "KR",
+"riotId": "따봉 람머스#KR1"
+},
+{
+"name": "GIDEON",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "GIDEON#KR2"
+},
+{
+"name": "Rafitta",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "Rafitta#EUW"
+},
+{
+"name": "Crazy",
+"region": "KR",
+"riotId": "CCrazy#KR1"
+},
+{
+"name": "Roach",
+"team": "T1",
+"region": "KR",
+"riotId": "T1 Roach#0131"
+},
+{
+"name": "Roach",
+"team": "T1",
+"region": "KR",
+"riotId": "RXXXH#KR2"
+},
+{
+"name": "Aegis",
+"team": "RED Canids",
+"region": "BR",
+"riotId": "Aegis#ijji"
+},
+{
+"name": "Rylle",
+"region": "EUW",
+"riotId": "Frank Hvam#Hat"
+},
+{
+"name": "Big",
+"region": "NA",
+"riotId": "I love Booba#Bbali"
+},
+{
+"name": "Ackerman",
+"team": "LØS",
+"region": "BR",
+"riotId": "ÁCK#br01"
+},
+{
+"name": "Caliste",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "MASTERMOVE#WORLD"
+},
+{
+"name": "Caliste",
+"team": "Karmine Corp",
+"region": "EUW",
+"riotId": "KC NEXT ADKING#EUW"
+},
+{
+"name": "Lourlo",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Lourlo#NA1"
+},
+{
+"name": "Lourlo",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Lo IQ#OTTO"
+},
+{
+"name": "Lourlo",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "Lourlo#NA11"
+},
+{
+"name": "Lourlo",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "fredPls#lolo"
+},
+{
+"name": "Hang",
+"team": "Weibo Gaming",
+"region": "KR",
+"riotId": "niannian#1516"
+},
+{
+"name": "Hang",
+"team": "Weibo Gaming",
+"region": "KR",
+"riotId": "라면이 맛있다#KR1"
+},
+{
+"name": "Sarkis",
+"region": "BR",
+"riotId": "Sarkis#777"
+},
+{
+"name": "Thomas",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "KappaChungiLungi#DELUX"
+},
+{
+"name": "Thomas",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "Thomas#13579"
+},
+{
+"name": "Zinie",
+"team": "KT Rolster Challengers",
+"region": "KR",
+"riotId": "소다팝#SODA"
+},
+{
+"name": "Hyorai",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "Hyôrai#FIRE"
+},
+{
+"name": "Roamer",
+"team": "HANJIN BRION",
+"region": "KR",
+"riotId": "우 맨#who"
+},
+{
+"name": "Teddy",
+"team": "HANJIN BRION",
+"region": "KR",
+"riotId": "Teddy#sss"
+},
+{
+"name": "VULCAN",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "VLCNN#NA1"
+},
+{
+"name": "VULCAN",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "VULCAN#5125"
+},
+{
+"name": "TaNa",
+"region": "KR",
+"riotId": "Just NT#1211"
+},
+{
+"name": "TaNa",
+"region": "KR",
+"riotId": "Jin Air TaNa#KR1"
+},
+{
+"name": "Duro",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "New York#1114"
+},
+{
+"name": "Duro",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "KRX DURO#0204"
+},
+{
+"name": "Ggoong",
+"region": "KR",
+"riotId": "지지오오앤지#KR1"
+},
+{
+"name": "Broeki",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "Broeki#EUW"
+},
+{
+"name": "Bolulu",
+"region": "EUW",
+"riotId": "B0LULU#EUW"
+},
+{
+"name": "Axelent",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "Sexelent#typsh"
+},
+{
+"name": "IWANAN3",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "KFCNXTBURGERKING#7596"
+},
+{
+"name": "IWANAN3",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "iwanan#7596"
+},
+{
+"name": "Frozen",
+"region": "KR",
+"riotId": "Frozen#KRX"
+},
+{
+"name": "Inspired",
+"team": "LYON",
+"region": "NA",
+"riotId": "a Special One#1of1"
+},
+{
+"name": "Inspired",
+"team": "LYON",
+"region": "EUW",
+"riotId": "Inspireeed#EUW"
+},
+{
+"name": "Saint",
+"team": "LYON",
+"region": "NA",
+"riotId": "Jesse Pinkman#LYON"
+},
+{
+"name": "Milica",
+"region": "EUW",
+"riotId": "WATERMELOUUUNNNN#EUW"
+},
+{
+"name": "Milica",
+"region": "EUW",
+"riotId": "meeleetsa#6568"
+},
+{
+"name": "Cipher",
+"region": "EUW",
+"riotId": "Cipher#TwTv"
+},
+{
+"name": "Cipher",
+"region": "EUW",
+"riotId": "Cipher#Eamak"
+},
+{
+"name": "Quad",
+"team": "FlyQuest",
+"region": "KR",
+"riotId": "Quad#123"
+},
+{
+"name": "Quad",
+"team": "FlyQuest",
+"region": "NA",
+"riotId": "FLY Quad#123"
+},
+{
+"name": "Quad",
+"team": "FlyQuest",
+"region": "KR",
+"riotId": "FLY Quad#000"
+},
+{
+"name": "Kati",
+"team": "MGN Vikings Esports",
+"region": "KR",
+"riotId": "찌꼬비#0621"
+},
+{
+"name": "Darshan",
+"region": "NA",
+"riotId": "ZionSpartan#55555"
+},
+{
+"name": "Blaber",
+"team": "Cloud9",
+"region": "NA",
+"riotId": "blaberfish2#NA1"
+},
+{
+"name": "Iwandy",
+"region": "KR",
+"riotId": "채연이를위한챌린저계정#111"
+},
+{
+"name": "Iwandy",
+"region": "KR",
+"riotId": "xxxxxm#KR1"
+},
+{
+"name": "Bible",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "새우팔이소년#0206"
+},
+{
+"name": "PerfecT",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "돌이요#흙이요"
+},
+{
+"name": "PerfecT",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "PerfecT#132"
+},
+{
+"name": "Doil",
+"region": "KR",
+"riotId": "도니언#kkkk"
+},
+{
+"name": "Broxah",
+"region": "EUW",
+"riotId": "Curling Captain#EUW"
+},
+{
+"name": "Broxah",
+"region": "EUW",
+"riotId": "Boxah#RIP"
+},
+{
+"name": "TynX",
+"region": "EUW",
+"riotId": "EU Kanavi#EUW"
+},
+{
+"name": "TynX",
+"region": "EUW",
+"riotId": "Kges#EUW"
+},
+{
+"name": "TynX",
+"region": "EUW",
+"riotId": "TynX#EUW"
+},
+{
+"name": "Ruler",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "proteinmonster#thief"
+},
+{
+"name": "Ruler",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "강 철#샤 넬"
+},
+{
+"name": "Caps",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "G2 Caps#1323"
+},
+{
+"name": "Caps",
+"team": "G2 Esports",
+"region": "NA",
+"riotId": "G2 Caps#1324"
+},
+{
+"name": "Hena",
+"team": "LYON",
+"region": "KR",
+"riotId": "밤이싫어#kr9"
+},
+{
+"name": "Rascal",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Rascal#1231"
+},
+{
+"name": "Tochas",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "Violent Vira#TOURA"
+},
+{
+"name": "Tochas",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "Angel  W Shotgun#IDC"
+},
+{
+"name": "Trayton",
+"region": "EUW",
+"riotId": "TraYtoN#EUW"
+},
+{
+"name": "Rhuckz",
+"region": "EUW",
+"riotId": "MATA#1049"
+},
+{
+"name": "Sangchu",
+"region": "KR",
+"riotId": "chickenkiller#0828"
+},
+{
+"name": "Crisp",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "我锤石你德玛#2887"
+},
+{
+"name": "Crisp",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "yuedu#KR1"
+},
+{
+"name": "Carros",
+"team": "Zena Esports",
+"region": "EUW",
+"riotId": "Carros 2#Hdk"
+},
+{
+"name": "Doxy",
+"region": "EUW",
+"riotId": "Doxy#SOL"
+},
+{
+"name": "Artemis",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "Ehz NuygniX#99999"
+},
+{
+"name": "Alvaro",
+"team": "Movistar KOI",
+"region": "EUW",
+"riotId": "alvarooo#000"
+},
+{
+"name": "Alvaro",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "Treecko#MKOI"
+},
+{
+"name": "Quokka",
+"region": "KR",
+"riotId": "모두들안녕#굿바이"
+},
+{
+"name": "Jopa",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Jopa1#EUW"
+},
+{
+"name": "Cuzz",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Cuzz#KR1"
+},
+{
+"name": "Czekolad",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "Czekolad#BAR"
+},
+{
+"name": "BroCColi",
+"region": "KR",
+"riotId": "러러러럼블#KR1"
+},
+{
+"name": "Betty",
+"team": "TALON",
+"region": "KR",
+"riotId": "May#KR43"
+},
+{
+"name": "Betty",
+"team": "TALON",
+"region": "KR",
+"riotId": "夜奏花#KR11"
+},
+{
+"name": "buffi",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "meow#buffi"
+},
+{
+"name": "buffi",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "cinnamon girl#buffi"
+},
+{
+"name": "Rest",
+"team": "CTBC Flying Oyster",
+"region": "KR",
+"riotId": "ieada#KR1"
+},
+{
+"name": "Rest",
+"team": "CTBC Flying Oyster",
+"region": "NA",
+"riotId": "qwdfa#usa1"
+},
+{
+"name": "Trigger",
+"region": "KR",
+"riotId": "Bon voyage#트리거"
+},
+{
+"name": "Crack",
+"region": "KR",
+"riotId": "Crack#0221"
+},
+{
+"name": "Zvene",
+"region": "EUW",
+"riotId": "Zvene#EUW"
+},
+{
+"name": "xiaocaobao",
+"region": "KR",
+"riotId": "xiaocaobao#니얼귤"
+},
+{
+"name": "Armut",
+"team": "Papara SuperMassive",
+"region": "EUW",
+"riotId": "Pompaci Armut#123"
+},
+{
+"name": "Armut",
+"team": "Papara SuperMassive",
+"region": "EUW",
+"riotId": "ARMUTONG#EUW"
+},
+{
+"name": "Peyz",
+"team": "T1",
+"region": "NA",
+"riotId": "gaesalbuger#aaaa"
+},
+{
+"name": "Peyz",
+"team": "T1",
+"region": "KR",
+"riotId": "Peyz#KR11"
+},
+{
+"name": "Kiin",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "asdzxcvqwe#123"
+},
+{
+"name": "Kiin",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "kiin#KR1"
+},
+{
+"name": "ON",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "burgershutiao#zxcvb"
+},
+{
+"name": "ON",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "키보드에음료쏟아서고장내는이도윤#KR1"
+},
+{
+"name": "ON",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "BLG 온#KR1"
+},
+{
+"name": "Oscar",
+"region": "KR",
+"riotId": "차가운#1793"
+},
+{
+"name": "Yeon",
+"team": "Team Liquid",
+"region": "NA",
+"riotId": "C9 Yeon#7lol"
+},
+{
+"name": "Busio",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "basiil#fan"
+},
+{
+"name": "Busio",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "KC Busio#000"
+},
+{
+"name": "Justice",
+"region": "KR",
+"riotId": "Yoon SeokJun#0104"
+},
+{
+"name": "Selfmade",
+"region": "EUW",
+"riotId": "Ktoś#BLIK"
+},
+{
+"name": "Raptor",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "Raptor#KR123"
+},
+{
+"name": "Raptor",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "불청객2#KR1"
+},
+{
+"name": "PowerOfEvil",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "ThePowerOfEvil#EUW"
+},
+{
+"name": "PowerOfEvil",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "ThePowerOfDevil#EUW"
+},
+{
+"name": "Career",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "하이용#1015"
+},
+{
+"name": "Career",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "팽도리#1015"
+},
+{
+"name": "Syu",
+"region": "KR",
+"riotId": "율이 발닦개#59206"
+},
+{
+"name": "Siwoo",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "Siuuuuuuuuuuuuuu#yarrr"
+},
+{
+"name": "Siwoo",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "TOPKING#asd"
+},
+{
+"name": "Siwoo",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "다죽이는게정#L을가져가"
+},
+{
+"name": "fNb",
+"team": "RED Canids",
+"region": "BR",
+"riotId": "Blue#AD99"
+},
+{
+"name": "Dyrus",
+"region": "NA",
+"riotId": "dyrus#na2"
+},
+{
+"name": "Dyrus",
+"region": "NA",
+"riotId": "no faith in top#NA1"
+},
+{
+"name": "Vizicsacsi",
+"team": "NORD Esports",
+"region": "EUW",
+"riotId": "EWI Vizicsacsi#TOP"
+},
+{
+"name": "Imp",
+"region": "KR",
+"riotId": "pupu2#KR1"
+},
+{
+"name": "Theodor",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "Theodor#EUW"
+},
+{
+"name": "Kakkun",
+"team": "DetonatioN FocusMe",
+"region": "JP",
+"riotId": "バス乗りかっくん#JP2"
+},
+{
+"name": "uden",
+"team": "LODIS",
+"region": "EUW",
+"riotId": "jamniczek#aura"
+},
+{
+"name": "Difference",
+"region": "EUW",
+"riotId": "Cat Cafe Enjoyer#MEOW"
+},
+{
+"name": "Sponge",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "Not Bad#KR2"
+},
+{
+"name": "ptt",
+"team": "ZETA",
+"region": "EUW",
+"riotId": "washed up#Isaax"
+},
+{
+"name": "ptt",
+"team": "ZETA",
+"region": "EUW",
+"riotId": "Isaac Flores#wuji"
+},
+{
+"name": "Tatu",
+"team": "FURIA",
+"region": "BR",
+"riotId": "FURIA Tatu#10y"
+},
+{
+"name": "Sedrion",
+"region": "EUW",
+"riotId": "Sedr1on#EUW"
+},
+{
+"name": "Bugi",
+"region": "KR",
+"riotId": "TSM JG#KR1"
+},
+{
+"name": "Bugi",
+"region": "KR",
+"riotId": "버기해적단 버기#KR1"
+},
+{
+"name": "Zherathor",
+"region": "EUW",
+"riotId": "Zherathor#feo"
+},
+{
+"name": "SkewMond",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "KC SkewMond#33275"
+},
+{
+"name": "SkewMond",
+"team": "G2 Esports",
+"region": "NA",
+"riotId": "G2 Egghead#Bald"
+},
+{
+"name": "SkewMond",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "Miyamoto Musashi#2783"
+},
+{
+"name": "Addusto",
+"region": "EUW",
+"riotId": "Style of Me#SofM1"
+},
+{
+"name": "Yutapon",
+"region": "JP",
+"riotId": "ytzz#2426"
+},
+{
+"name": "Random",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "SMRADOCH RANDOM#EUW"
+},
+{
+"name": "XUN",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "xxxzz#8988"
+},
+{
+"name": "jinjo",
+"region": "EUW",
+"riotId": "jinjoxyz#2000"
+},
+{
+"name": "Morttheus",
+"team": "Vivo Keyd Stars",
+"region": "BR",
+"riotId": "Morttheus#BR1"
+},
+{
+"name": "Gilius",
+"region": "EUW",
+"riotId": "Gilius1#EUW"
+},
+{
+"name": "Aspect",
+"region": "NA",
+"riotId": "Jayyleee#21211"
+},
+{
+"name": "Unho1y",
+"region": "EUW",
+"riotId": "unho1y#god"
+},
+{
+"name": "Unho1y",
+"region": "EUW",
+"riotId": "ti kotik#EUW"
+},
+{
+"name": "Kangin",
+"team": "Nongshim Esports Academy",
+"region": "KR",
+"riotId": "Mannani#0415"
+},
+{
+"name": "JunJia",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "fgdgaw#KR1"
+},
+{
+"name": "JunJia",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "fragile #KR1"
+},
+{
+"name": "Aria",
+"team": "DetonatioN FocusMe",
+"region": "KR",
+"riotId": "뿡치타#0716"
+},
+{
+"name": "Kellin",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "댕청잇#KR123"
+},
+{
+"name": "Kellin",
+"team": "BNK FearX",
+"region": "KR",
+"riotId": "참새크면비둘기#KR1"
+},
+{
+"name": "Gorica",
+"region": "NA",
+"riotId": "NRG Gorica#1001"
+},
+{
+"name": "Buchi",
+"team": "DMG Esports",
+"region": "EUW",
+"riotId": "BUCHI#SIX10"
+},
+{
+"name": "Gury",
+"team": "MVK Esports",
+"region": "KR",
+"riotId": "guz1vjppr0kut3#2810"
+},
+{
+"name": "Gury",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "big fish crew#666"
+},
+{
+"name": "LeoLeCargo",
+"team": "Lundqvist Lightside",
+"region": "EUW",
+"riotId": "LéoLeCargo#7YI6"
+},
+{
+"name": "ucal",
+"team": "DRX",
+"region": "KR",
+"riotId": "DNS Ucal#2027"
+},
+{
+"name": "Jett",
+"region": "KR",
+"riotId": "hoyoung#asd"
+},
+{
+"name": "Labrov",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "G2 Labrov#8085"
+},
+{
+"name": "Labrov",
+"team": "G2 Esports",
+"region": "NA",
+"riotId": "cheap book key#6767"
+},
+{
+"name": "Labrov",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "skliks#EUNE"
+},
+{
+"name": "Hustlin",
+"team": "The Ruddy Sack",
+"region": "EUW",
+"riotId": "ωωω#Freak"
+},
+{
+"name": "Joker",
+"region": "KR",
+"riotId": "hush9#plz"
+},
+{
+"name": "Lofti",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "Lofti#soar"
+},
+{
+"name": "Libra",
+"region": "EUW",
+"riotId": "Dan Kuso#DRAGØ"
+},
+{
+"name": "Libra",
+"region": "EUW",
+"riotId": "Ado#ChanΏ"
+},
+{
+"name": "PREP",
+"region": "KR",
+"riotId": "맨유는망했다#GGG"
+},
+{
+"name": "Tolkin",
+"region": "EUW",
+"riotId": "Tollkühn#azb"
+},
+{
+"name": "Tolkin",
+"region": "EUW",
+"riotId": "Tolkin#EUW"
+},
+{
+"name": "marlon",
+"region": "EUW",
+"riotId": "marlοn#EUW"
+},
+{
+"name": "Revanche",
+"region": "EUW",
+"riotId": "Revanche#rev"
+},
+{
+"name": "Geum go",
+"region": "KR",
+"riotId": "시나모롤죽빵치기#맞짱1"
+},
+{
+"name": "Bin",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "hfdgjhfgdnh#123"
+},
+{
+"name": "Bin",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "빈 스토리#KR1"
+},
+{
+"name": "Berserker",
+"team": "LYON",
+"region": "KR",
+"riotId": "LYON#09012"
+},
+{
+"name": "Berserker",
+"team": "LYON",
+"region": "NA",
+"riotId": "chud#LYON"
+},
+{
+"name": "Berserker",
+"team": "LYON",
+"region": "KR",
+"riotId": "qaxu#KR1"
+},
+{
+"name": "Trick",
+"team": "LØS",
+"region": "KR",
+"riotId": "Trick#0711"
+},
+{
+"name": "Trick",
+"team": "LØS",
+"region": "KR",
+"riotId": "CherryStone#KR2"
+},
+{
+"name": "Yuekai",
+"region": "KR",
+"riotId": "한알한알달#KR1"
+},
+{
+"name": "Yuekai",
+"region": "KR",
+"riotId": "lixiang#KR11"
+},
+{
+"name": "Piero",
+"team": "Karmine Corp Blue",
+"region": "KR",
+"riotId": "Piège#Mort"
+},
+{
+"name": "Piero",
+"team": "Karmine Corp Blue",
+"region": "EUW",
+"riotId": "Piero#1323"
+},
+{
+"name": "Nino",
+"region": "KR",
+"riotId": "나 경#1023"
+},
+{
+"name": "Rookie",
+"team": "Invictus Gaming",
+"region": "NA",
+"riotId": "qwerasdfzxcv#0311"
+},
+{
+"name": "Rookie",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "모든일은같이#KR1"
+},
+{
+"name": "Hiro02",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "boyphohanoi#KR01"
+},
+{
+"name": "Caedrel",
+"region": "EUW",
+"riotId": "RATKING#DKSON"
+},
+{
+"name": "Feisty",
+"team": "LØS",
+"region": "KR",
+"riotId": "Seven#KR1"
+},
+{
+"name": "Feisty",
+"team": "LØS",
+"region": "NA",
+"riotId": "worldss#2026"
+},
+{
+"name": "Klaus",
+"region": "BR",
+"riotId": "Klaus#BET"
+},
+{
+"name": "Part",
+"region": "KR",
+"riotId": "카이만#333"
+},
+{
+"name": "Plasma",
+"region": "EUW",
+"riotId": "Blοws a bit#EUW"
+},
+{
+"name": "Leks",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "Leksgo#2027"
+},
+{
+"name": "Leks",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "Chen Bin#Leks"
+},
+{
+"name": "Rexat",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "FreeGiftcards#Cute"
+},
+{
+"name": "LIDER",
+"team": "The Ruddy Sack",
+"region": "EUW",
+"riotId": "روح#0307"
+},
+{
+"name": "GALA",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "나아침먹고싶어#7401"
+},
+{
+"name": "Vertigo",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "fear dagger#4810"
+},
+{
+"name": "Vertigo",
+"team": "Vitality.Bee",
+"region": "EUW",
+"riotId": "Vertigo#4810"
+},
+{
+"name": "Bananitoo",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "banan23#4260"
+},
+{
+"name": "Bananitoo",
+"team": "WLGaming Esports",
+"region": "EUW",
+"riotId": "feelin uneasy 23#EUW"
+},
+{
+"name": "ShazQ",
+"team": "Back2TheGame",
+"region": "EUW",
+"riotId": "never enough#mybad"
+},
+{
+"name": "Supa",
+"team": "Movistar KOI",
+"region": "EUW",
+"riotId": "tukaan#tukan"
+},
+{
+"name": "Supa",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "Charmander#MKOI"
+},
+{
+"name": "Hood",
+"region": "KR",
+"riotId": "이성조#KR1"
+},
+{
+"name": "Glory",
+"region": "KR",
+"riotId": "nep#2576"
+},
+{
+"name": "CPM",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "Coatpustmain#Coat"
+},
+{
+"name": "CPM",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "The 1900s#CPM"
+},
+{
+"name": "CPM",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "喰進化#kuu"
+},
+{
+"name": "Ceos",
+"team": "Shopify Rebellion",
+"region": "BR",
+"riotId": "Ceos#9035"
+},
+{
+"name": "kyeahoo",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "yeahoo#yaho"
+},
+{
+"name": "kyeahoo",
+"team": "Karmine Corp",
+"region": "KR",
+"riotId": "전설의용사김창동#canna"
+},
+{
+"name": "RAMES",
+"team": "Joblife",
+"region": "EUW",
+"riotId": "AIba Madalyon#EUW"
+},
+{
+"name": "FeeNiixZ",
+"region": "EUW",
+"riotId": "FeeNiiixZ#EUW"
+},
+{
+"name": "FeeNiixZ",
+"region": "EUW",
+"riotId": "Yυri Boyka#EUW"
+},
+{
+"name": "TolanD",
+"team": "Beşiktaş Esports",
+"region": "KR",
+"riotId": "Some1likeu#KR2"
+},
+{
+"name": "Stefan",
+"team": "ULF Esports",
+"region": "EUW",
+"riotId": "Yuta Okkotsu#1510"
+},
+{
+"name": "Stefan",
+"team": "ULF Esports",
+"region": "EUW",
+"riotId": "Johan Liebert#1510"
+},
+{
+"name": "Wei",
+"team": "Invictus Gaming",
+"region": "NA",
+"riotId": "qweasdzxc#TWSJM"
+},
+{
+"name": "Wei",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "Kimman#zxfkk"
+},
+{
+"name": "Zeph",
+"team": "Movistar KOI",
+"region": "EUW",
+"riotId": "stormwarrior#KCjef"
+},
+{
+"name": "Shlatan",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "周杨博#KR123"
+},
+{
+"name": "Shlatan",
+"team": "Team BDS Academy",
+"region": "EUW",
+"riotId": "Shlatan#twtv"
+},
+{
+"name": "Poby",
+"region": "KR",
+"riotId": "피오비와이#0207"
+},
+{
+"name": "Nikolex",
+"team": "Team Paradox",
+"region": "EUW",
+"riotId": "NIKOLEX#GRE"
+},
+{
+"name": "Akaadian",
+"region": "NA",
+"riotId": "dopamine hunter#3676"
+},
+{
+"name": "Srtty",
+"team": "Dignitas",
+"region": "NA",
+"riotId": "srtty#143"
+},
+{
+"name": "Srtty",
+"team": "Dignitas",
+"region": "NA",
+"riotId": "srttysrttysrtty#kimmy"
+},
+{
+"name": "Youdang",
+"region": "KR",
+"riotId": "dangyadangyadang#kr0"
+},
+{
+"name": "Ambition",
+"region": "KR",
+"riotId": "SMN Ambition#CHZZK"
+},
+{
+"name": "Thayger",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "Thayger#SOUL"
+},
+{
+"name": "Howl",
+"region": "EUW",
+"riotId": "IDRNKURMILKSHAKE#EUW"
+},
+{
+"name": "Bdd",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "파피몬#1111"
+},
+{
+"name": "Bdd",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "메탈가루몬#0509"
+},
+{
+"name": "Maxim",
+"region": "EUW",
+"riotId": "JJoseph1337#1337"
+},
+{
+"name": "Maxim",
+"region": "EUW",
+"riotId": "Господин Сперма#1337"
+},
+{
+"name": "Jiwoo",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "지 우#0320"
+},
+{
+"name": "Yike",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "quentin#dawg"
+},
+{
+"name": "Yike",
+"team": "Karmine Corp",
+"region": "EUW",
+"riotId": "Yiken#1111"
+},
+{
+"name": "MistyStumpey",
+"region": "NA",
+"riotId": "MistyStumpey#Whale"
+},
+{
+"name": "Fenix",
+"region": "NA",
+"riotId": "pvman#NA2"
+},
+{
+"name": "Szygenda",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "Szygenda#EUW"
+},
+{
+"name": "Szygenda",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "Bent#Szygy"
+},
+{
+"name": "JimieN",
+"team": "Chiefs Esports Club",
+"region": "KR",
+"riotId": "Timoris#724"
+},
+{
+"name": "eskii",
+"team": "Rich Gang",
+"region": "EUW",
+"riotId": "F5 eskii#euw69"
+},
+{
+"name": "Dalka",
+"region": "KR",
+"riotId": "달 카#1997"
+},
+{
+"name": "Dalka",
+"region": "KR",
+"riotId": "달인 카직스#KR1"
+},
+{
+"name": "Doggo",
+"team": "CTBC Flying Oyster",
+"region": "KR",
+"riotId": "hongqkule#1212"
+},
+{
+"name": "Doggo",
+"team": "CTBC Flying Oyster",
+"region": "NA",
+"riotId": "CFOROGER#1212"
+},
+{
+"name": "Myrwn",
+"team": "Movistar KOI",
+"region": "EUW",
+"riotId": "cloud#mirin"
+},
+{
+"name": "Myrwn",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "Shirin#ilmgf"
+},
+{
+"name": "Lucid",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "tyjoierg#123"
+},
+{
+"name": "Lucid",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "DK Lucid#KR1"
+},
+{
+"name": "takeshi",
+"region": "BR",
+"riotId": "tasheshi#BR1"
+},
+{
+"name": "takeshi",
+"region": "BR",
+"riotId": "takeshi#BR1"
+},
+{
+"name": "Prismal",
+"region": "NA",
+"riotId": "Prismal#meow"
+},
+{
+"name": "HighDin",
+"region": "KR",
+"riotId": "Hichael Dackson#0625"
+},
+{
+"name": "Closer",
+"team": "GIANTX",
+"region": "EUW",
+"riotId": "Closer2#kral"
+},
+{
+"name": "Chrisberg",
+"region": "EUW",
+"riotId": "Chrisburger#123"
+},
+{
+"name": "Chrisberg",
+"region": "EUW",
+"riotId": "Chrisberg#123"
+},
+{
+"name": "ElOjoNinja",
+"team": "ZETA",
+"region": "EUW",
+"riotId": "0jete#WOW"
+},
+{
+"name": "Czypsy",
+"team": "Back2TheGame",
+"region": "EUW",
+"riotId": "Czipsi#EUW"
+},
+{
+"name": "Smash",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "123321#KR12"
+},
+{
+"name": "Smash",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "DK Smash#KR7"
+},
+{
+"name": "Baut",
+"region": "KR",
+"riotId": "Baut#KR33"
+},
+{
+"name": "Rhilech",
+"team": "BK ROG Esports",
+"region": "EUW",
+"riotId": "Rhilech#15105"
+},
+{
+"name": "Druk",
+"team": "Zena Esports",
+"region": "EUW",
+"riotId": "regiwjr#KEK"
+},
+{
+"name": "Doran",
+"team": "T1",
+"region": "KR",
+"riotId": "어리고싶다#KR1"
+},
+{
+"name": "Doran",
+"team": "T1",
+"region": "NA",
+"riotId": "buriburii#1234"
+},
+{
+"name": "Tom",
+"region": "KR",
+"riotId": "파풀러#KR1"
+},
+{
+"name": "YoDa",
+"region": "BR",
+"riotId": "wYzards#GAME"
+},
+{
+"name": "Shogun",
+"team": "MGN Vikings Esports",
+"region": "KR",
+"riotId": "Kratos#MVK"
+},
+{
+"name": "Shogun",
+"team": "MGN Vikings Esports",
+"region": "KR",
+"riotId": "playboy123#KR1"
+},
+{
+"name": "Cookie",
+"region": "KR",
+"riotId": "Cookie#Coach"
+},
+{
+"name": "Kryze",
+"team": "Solary",
+"region": "EUW",
+"riotId": "xLinayaa#EUW"
+},
+{
+"name": "Pullbae",
+"region": "KR",
+"riotId": "풀북이#123"
+},
+{
+"name": "Overpow",
+"team": "devils.one x Kiedyś Miałem Team",
+"region": "EUW",
+"riotId": "Remigiusz#EUW"
+},
+{
+"name": "Piglet",
+"region": "KR",
+"riotId": "Creative Self#KR1"
+},
+{
+"name": "SSUN",
+"region": "KR",
+"riotId": "타 개#KR2"
+},
+{
+"name": "RotteBengi",
+"region": "EUW",
+"riotId": "krydder i næsen#000"
+},
+{
+"name": "BrokenBlade",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "BrokenBlade#1819"
+},
+{
+"name": "BrokenBlade",
+"team": "G2 Esports",
+"region": "NA",
+"riotId": "BrokenBlade#12345"
+},
+{
+"name": "BrokenBlade",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "brokenblade12#EUW"
+},
+{
+"name": "Newt",
+"region": "KR",
+"riotId": "김도칠#KR1"
+},
+{
+"name": "Smurf",
+"region": "EUW",
+"riotId": "Smurf#REE0"
+},
+{
+"name": "Mauki",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "Mauki#999"
+},
+{
+"name": "Mauki",
+"team": "Venomcrest Esports",
+"region": "EUW",
+"riotId": "SIXTY5#EUW"
+},
+{
+"name": "Patrik",
+"team": "Rogue",
+"region": "EUW",
+"riotId": "bobicek#512"
+},
+{
+"name": "Boly",
+"region": "EUW",
+"riotId": "JJCOLLECTION#JAMBO"
+},
+{
+"name": "Niles",
+"region": "NA",
+"riotId": "HE CHOSE ME#1516"
+},
+{
+"name": "Niles",
+"region": "NA",
+"riotId": "Niles#11111"
+},
+{
+"name": "River",
+"region": "KR",
+"riotId": "qwerzxcasdg#KR1"
+},
+{
+"name": "Oguzkhan",
+"region": "EUW",
+"riotId": "Oguzkhan#D8181"
+},
+{
+"name": "Taki",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "t4k1zz#KR2"
+},
+{
+"name": "JGL",
+"region": "KR",
+"riotId": "씩씩한 준혁씨1#KR500"
+},
+{
+"name": "XnS",
+"team": "BBL Dark Passage",
+"region": "EUW",
+"riotId": "XnS#XnS"
+},
+{
+"name": "rjs",
+"region": "NA",
+"riotId": "rjsxia#xxoxo"
+},
+{
+"name": "DenVoksne",
+"team": "Unicorns Of Love Sexy Edition",
+"region": "EUW",
+"riotId": "The Oogster#DV1"
+},
+{
+"name": "Zest",
+"team": "LØS",
+"region": "KR",
+"riotId": "Zest#김동민"
+},
+{
+"name": "Zest",
+"team": "LØS",
+"region": "NA",
+"riotId": "iced Americano#Venti"
+},
+{
+"name": "Westrice",
+"region": "NA",
+"riotId": "westrice#ggez"
+},
+{
+"name": "Kasing",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "Kasing#888"
+},
+{
+"name": "Kasing",
+"team": "Bulldog Esports",
+"region": "EUW",
+"riotId": "IQW8HT#EUW"
+},
+{
+"name": "SoaR",
+"region": "KR",
+"riotId": "손가락 발가락#KR2"
+},
+{
+"name": "Danchung",
+"region": "KR",
+"riotId": "단 청#SOOP"
+},
+{
+"name": "Nugget",
+"region": "KR",
+"riotId": "qwercvx#KR0"
+},
+{
+"name": "Nano",
+"region": "BR",
+"riotId": "nano#BR1"
+},
+{
+"name": "Beichuan",
+"team": "Bilibili Gaming",
+"region": "KR",
+"riotId": "ice seven zero#0721"
+},
+{
+"name": "eXyu",
+"team": "Disguised",
+"region": "NA",
+"riotId": "eXyu#000"
+},
+{
+"name": "Six10",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "twitch Sixten#EUW3"
+},
+{
+"name": "Six10",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "twitch Sixten#Bosse"
+},
+{
+"name": "tinowns",
+"team": "paiN Gaming",
+"region": "BR",
+"riotId": "tinowns#BR2"
+},
+{
+"name": "Goliah",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "Ana de Armas#Akame"
+},
+{
+"name": "Goliah",
+"team": "GMBLERS Esports",
+"region": "EUW",
+"riotId": "cheese naan#paolo"
+},
+{
+"name": "Chelly",
+"team": "Nongshim RedForce",
+"region": "KR",
+"riotId": "NS Chelly#KR11"
+},
+{
+"name": "Thumb",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "bon voyage#0113"
+},
+{
+"name": "Thumb",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "IIIIIIIIIIIIIII#KR33"
+},
+{
+"name": "Thumb",
+"team": "Dplus KIA Challengers",
+"region": "KR",
+"riotId": "IIIIIlllllIllIl#KR33"
+},
+{
+"name": "Zika",
+"team": "LNG Esports",
+"region": "KR",
+"riotId": "eqweqwdsad#123"
+},
+{
+"name": "HolyPhoenix",
+"region": "EUW",
+"riotId": "BW HolyPhoenix#PHX"
+},
+{
+"name": "Taxvig",
+"team": "KAOS e-sport",
+"region": "EUW",
+"riotId": "MTXVG#MTXVG"
+},
+{
+"name": "Taxvig",
+"team": "KAOS e-sport",
+"region": "EUW",
+"riotId": "Test tube baby#Tax"
+},
+{
+"name": "CloudTemplar",
+"region": "KR",
+"riotId": "난벌레곰팡이다#1111"
+},
+{
+"name": "Nisqy",
+"region": "EUW",
+"riotId": "MVPISQY#1647"
+},
+{
+"name": "dyNquedo",
+"team": "paiN Gaming",
+"region": "BR",
+"riotId": "zeca urubu#1110"
+},
+{
+"name": "Elyoya",
+"team": "Movistar KOI",
+"region": "EUW",
+"riotId": "Elyo#Umi"
+},
+{
+"name": "Elyoya",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "Yoyadeodo#tuki"
+},
+{
+"name": "Eddie",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "edhdcntsw#KR11"
+},
+{
+"name": "Eddie",
+"team": "Team Secret Whales",
+"region": "NA",
+"riotId": "doublex2Nquila#1706"
+},
+{
+"name": "Kanavi",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "Black#294"
+},
+{
+"name": "Kanavi",
+"team": "Hanwha Life Esports",
+"region": "NA",
+"riotId": "Lillie#397"
+},
+{
+"name": "Kanavi",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "vinaka#KR1"
+},
+{
+"name": "Zeka",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "suis#kr7"
+},
+{
+"name": "Zeka",
+"team": "Hanwha Life Esports",
+"region": "NA",
+"riotId": "DAZBEEE#777"
+},
+{
+"name": "Zeka",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "Kiruru#kr7"
+},
+{
+"name": "Crasia",
+"region": "EUW",
+"riotId": "CRASIAA#EUW"
+},
+{
+"name": "Ajwad",
+"region": "EUW",
+"riotId": "Smurferrrr#29867"
+},
+{
+"name": "PYoChul",
+"region": "KR",
+"riotId": "네 코#냐옹냐옹"
+},
+{
+"name": "Dan Dan",
+"region": "EUW",
+"riotId": "SLY DanDan#4858"
+},
+{
+"name": "Sencux",
+"region": "EUW",
+"riotId": "Sencux#123"
+},
+{
+"name": "Sencux",
+"region": "EUW",
+"riotId": "QloTrGeSdV#EUW"
+},
+{
+"name": "Gemini",
+"region": "KR",
+"riotId": "junjiakule#1212"
+},
+{
+"name": "Ventair",
+"region": "EUW",
+"riotId": "Ventair#EUW"
+},
+{
+"name": "Marky",
+"team": "LUA Gaming",
+"region": "EUW",
+"riotId": "modernillo#moder"
+},
+{
+"name": "Rutzou",
+"team": "KAOS e-sport",
+"region": "EUW",
+"riotId": "Rutzou#EUW"
+},
+{
+"name": "ArQuel",
+"team": "devils.one x Kiedyś Miałem Team",
+"region": "EUW",
+"riotId": "ArQuel#arq"
+},
+{
+"name": "Tutsz",
+"team": "FURIA",
+"region": "BR",
+"riotId": "Tutsz#1612"
+},
+{
+"name": "Xiaoxu",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "吸血鬼大王#世一鬼"
+},
+{
+"name": "Xiaoxu",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "샤오 쑤A#KR1"
+},
+{
+"name": "Memo",
+"region": "EUW",
+"riotId": "memotherapy#EUW"
+},
+{
+"name": "Poome",
+"region": "NA",
+"riotId": "poome1#NA1"
+},
+{
+"name": "Keria",
+"team": "T1",
+"region": "KR",
+"riotId": "Keria#zxcv"
+},
+{
+"name": "Keria",
+"team": "T1",
+"region": "NA",
+"riotId": "doryunnim#Frank"
+},
+{
+"name": "Anechek",
+"region": "EUW",
+"riotId": "Anechek dog#EUW"
+},
+{
+"name": "Anechek",
+"region": "EUW",
+"riotId": "AnimePlayer0#EUW"
+},
+{
+"name": "s1aytrue",
+"region": "KR",
+"riotId": "xinOvO#5952"
+},
+{
+"name": "Hatrixx",
+"region": "EUW",
+"riotId": "Hatrixx#EUW"
+},
+{
+"name": "Hatrixx",
+"region": "EUW",
+"riotId": "J0rge el grande#EUW"
+},
+{
+"name": "Honey",
+"team": "Sengoku Gaming",
+"region": "KR",
+"riotId": "포기하지마#0908"
+},
+{
+"name": "Zeus",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "Athene#lll"
+},
+{
+"name": "Zeus",
+"team": "Hanwha Life Esports",
+"region": "NA",
+"riotId": "Austin#lll"
+},
+{
+"name": "BAO",
+"team": "Papara SuperMassive",
+"region": "KR",
+"riotId": "BAO#KR1"
+},
+{
+"name": "Phlaty",
+"region": "EUW",
+"riotId": "495495#EUW"
+},
+{
+"name": "Phlaty",
+"region": "EUW",
+"riotId": "424PHL#EUW"
+},
+{
+"name": "Jool",
+"team": "BoostGate Esports",
+"region": "EUW",
+"riotId": "Yozora#211"
+},
+{
+"name": "Oner",
+"team": "T1",
+"region": "KR",
+"riotId": "오 너#111"
+},
+{
+"name": "Oner",
+"team": "T1",
+"region": "NA",
+"riotId": "worlds#111"
+},
+{
+"name": "Creme",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "livinli#KR1"
+},
+{
+"name": "Creme",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "tideeee#21314"
+},
+{
+"name": "Shanks",
+"team": "Anyone's Legend",
+"region": "NA",
+"riotId": "leagueoflegend11#123"
+},
+{
+"name": "Winnie",
+"region": "NA",
+"riotId": "change26#focus"
+},
+{
+"name": "JoJo",
+"team": "FURIA",
+"region": "BR",
+"riotId": "Jojos#8306"
+},
+{
+"name": "Oncan",
+"region": "EUW",
+"riotId": "King Comeback#EUW"
+},
+{
+"name": "Crowno",
+"region": "EUW",
+"riotId": "Nova Frickin#Crono"
+},
+{
+"name": "Burry",
+"region": "KR",
+"riotId": "흥분한박상원#03서면"
+},
+{
+"name": "CblpHuK",
+"region": "EUW",
+"riotId": "XPEHOB#sir"
+},
+{
+"name": "Grell",
+"region": "NA",
+"riotId": "Grell#3010"
+},
+{
+"name": "Delight",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "죽각딜#KR02"
+},
+{
+"name": "Delight",
+"team": "Hanwha Life Esports",
+"region": "NA",
+"riotId": "2026sup1#111"
+},
+{
+"name": "BAekHO",
+"region": "KR",
+"riotId": "백 호#9005"
+},
+{
+"name": "FIESTA",
+"team": "Papara SuperMassive",
+"region": "KR",
+"riotId": "Sunny#요루시카"
+},
+{
+"name": "HongA",
+"region": "KR",
+"riotId": "하루아#0505"
+},
+{
+"name": "Manaty",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "IJC MANATY#LPLKR"
+},
+{
+"name": "Manaty",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "MAANATYYYYYYYYYY#00000"
+},
+{
+"name": "Ming9",
+"region": "KR",
+"riotId": "밍 구#KR9"
+},
+{
+"name": "Camana",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "jueduihexin#CN2"
+},
+{
+"name": "Camana",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "JHXN#1283"
+},
+{
+"name": "Camana",
+"team": "Axolotl",
+"region": "EUW",
+"riotId": "jueduihexin#CN1"
+},
+{
+"name": "Feikun",
+"region": "KR",
+"riotId": "세계평화를축원하다#5905"
+},
+{
+"name": "113",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "113#Kurii"
+},
+{
+"name": "113",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "can win#monk"
+},
+{
+"name": "113",
+"team": "Shifter",
+"region": "EUW",
+"riotId": "CXIII#2108"
+},
+{
+"name": "Ravenous",
+"region": "EUW",
+"riotId": "Ravenous31#EUW"
+},
+{
+"name": "Kazu",
+"region": "JP",
+"riotId": "かずーた#JP1"
+},
+{
+"name": "Rayito",
+"team": "Veni Vidi Vici",
+"region": "EUW",
+"riotId": "Rayito#EUW"
+},
+{
+"name": "twohoyrz",
+"team": "Ramboot Club",
+"region": "EUW",
+"riotId": "kostanae#korea"
+},
+{
+"name": "twohoyrz",
+"team": "Ramboot Club",
+"region": "EUW",
+"riotId": "Cedrata Tassoni#EUW"
+},
+{
+"name": "twohoyrz",
+"team": "Ramboot Club",
+"region": "EUW",
+"riotId": "Rising#vayne"
+},
+{
+"name": "Djoko",
+"region": "EUW",
+"riotId": "Djookoo#GOD"
+},
+{
+"name": "Djoko",
+"region": "EUW",
+"riotId": "SOLOQ IS GOOD#EUW"
+},
+{
+"name": "Rooster",
+"team": "Hanwha Life Esports Challengers",
+"region": "KR",
+"riotId": "Blue Giant#1881"
+},
+{
+"name": "Fahai",
+"region": "KR",
+"riotId": "당신은 사랑해요#KR1"
+},
+{
+"name": "xqw",
+"team": "LGD Gaming",
+"region": "KR",
+"riotId": "Kujo Miki#KR1"
+},
+{
+"name": "toucouille",
+"region": "EUW",
+"riotId": "Toucouille#br2"
+},
+{
+"name": "Marble",
+"team": "Fukuoka SoftBank HAWKS gaming",
+"region": "JP",
+"riotId": "Damn supporters#JP2"
+},
+{
+"name": "Bie",
+"team": "Team Secret Whales",
+"region": "NA",
+"riotId": "son of universe#111"
+},
+{
+"name": "Bie",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "caideoma#KR2"
+},
+{
+"name": "Rosielove",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "viinacccccc#노 리"
+},
+{
+"name": "Heng",
+"team": "Oh My God",
+"region": "KR",
+"riotId": "XiXi#716"
+},
+{
+"name": "Hasbak",
+"region": "EUW",
+"riotId": "Kongen#1234"
+},
+{
+"name": "Madrid1st",
+"region": "EUW",
+"riotId": "Madrid1st#EUW"
+},
+{
+"name": "SiddyWiddy",
+"region": "NA",
+"riotId": "Vladilena#NA86"
+},
+{
+"name": "Black",
+"region": "EUW",
+"riotId": "How highz#EUW"
+},
+{
+"name": "Untara",
+"region": "KR",
+"riotId": "96년생 티모장인#9202"
+},
+{
+"name": "Faker",
+"team": "T1",
+"region": "KR",
+"riotId": "Hide on bush#KR1"
+},
+{
+"name": "Faker",
+"team": "T1",
+"region": "NA",
+"riotId": "Hide in bush#NYKR"
+},
+{
+"name": "CuVee",
+"region": "KR",
+"riotId": "DCZ CuVee#CHZZK"
+},
+{
+"name": "PawN",
+"region": "KR",
+"riotId": "PawN#0126"
+},
+{
+"name": "Helper",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "Helper#0324"
+},
+{
+"name": "Helper",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "헤르퍼#0324"
+},
+{
+"name": "Hachani",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "321123#DKDK"
+},
+{
+"name": "Hachani",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "Hachani#KR1"
+},
+{
+"name": "Ghost",
+"team": "KT Rolster",
+"region": "KR",
+"riotId": "Ghost#올라갑니다"
+},
+{
+"name": "aphromoo",
+"region": "NA",
+"riotId": "aphromoo#NA1"
+},
+{
+"name": "Hai",
+"region": "NA",
+"riotId": "Riot Hai#hai"
+},
+{
+"name": "Flame",
+"region": "KR",
+"riotId": "아오 플쌤#KR1"
+},
+{
+"name": "Ryu",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "No1Zed#Ryu"
+},
+{
+"name": "Youngbin",
+"region": "NA",
+"riotId": "Youngbin#0916"
+},
+{
+"name": "sOAZ",
+"region": "EUW",
+"riotId": "sOAZ#999"
+},
+{
+"name": "sOAZ",
+"region": "EUW",
+"riotId": "Top King Top Dog#EUW"
+},
+{
+"name": "Perkz",
+"team": "The Ruddy Sack",
+"region": "NA",
+"riotId": "chick fil A#brger"
+},
+{
+"name": "Perkz",
+"team": "The Ruddy Sack",
+"region": "EUW",
+"riotId": "G2 Perkz#91636"
+},
+{
+"name": "Hans Sama",
+"team": "G2 Esports",
+"region": "NA",
+"riotId": "Hans von melzer#1234"
+},
+{
+"name": "Hans Sama",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "G2 Hans Sama#12838"
+},
+{
+"name": "Hans Sama",
+"team": "G2 Esports",
+"region": "EUW",
+"riotId": "02170216#EUW"
+},
+{
+"name": "Cabochard",
+"region": "EUW",
+"riotId": "Season 3 Chall#EUW"
+},
+{
+"name": "Cabochard",
+"region": "EUW",
+"riotId": "ProvencalGaulois#EUW"
+},
+{
+"name": "Minerva",
+"region": "BR",
+"riotId": "Minerva#IDL"
+},
+{
+"name": "Mylon",
+"region": "BR",
+"riotId": "dogla la dogla#BR1"
+},
+{
+"name": "DudsTheBoy",
+"team": "KaBuM! e-Sports",
+"region": "BR",
+"riotId": "DudsTheBoy#7777"
+},
+{
+"name": "DudsTheBoy",
+"team": "KaBuM! e-Sports",
+"region": "BR",
+"riotId": "DudsTheBoy#171"
+},
+{
+"name": "Professor",
+"region": "BR",
+"riotId": "Professor#heart"
+},
+{
+"name": "Meiko",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "qweasdqweasdb#1372"
+},
+{
+"name": "Meiko",
+"team": "Invictus Gaming",
+"region": "NA",
+"riotId": "IGlGIGlG#IGlG"
+},
+{
+"name": "Ben",
+"region": "KR",
+"riotId": "똥 팡#1314"
+},
+{
+"name": "Karsa",
+"team": "TALON",
+"region": "KR",
+"riotId": "김미밥#6666"
+},
+{
+"name": "Deftly",
+"region": "NA",
+"riotId": "Blue#90404"
+},
+{
+"name": "TheShy",
+"team": "Invictus Gaming",
+"region": "NA",
+"riotId": "woaini1111111111#123"
+},
+{
+"name": "TheShy",
+"team": "Invictus Gaming",
+"region": "KR",
+"riotId": "The shy#asdf"
+},
+{
+"name": "Tore",
+"region": "EUW",
+"riotId": "TORE TIRED#FRP"
+},
+{
+"name": "Jelly",
+"region": "KR",
+"riotId": "해골비숍#KR1"
+},
+{
+"name": "Doinb",
+"team": "Ninjas in Pyjamas.CN",
+"region": "KR",
+"riotId": "Heart#KR1"
+},
+{
+"name": "Wako",
+"team": "Ultra Prime",
+"region": "KR",
+"riotId": "ADINAKIGN#7339"
+},
+{
+"name": "ShowMaker",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "MIDKING#asd"
+},
+{
+"name": "ShowMaker",
+"team": "Dplus KIA",
+"region": "NA",
+"riotId": "Sonny Hayes#722"
+},
+{
+"name": "ShowMaker",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "DK ShowMaker#KR1"
+},
+{
+"name": "ShowMaker",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "DWG KIA#KR1"
+},
+{
+"name": "Nomanz",
+"region": "EUW",
+"riotId": "Ｎｏｍａｎｚ#000"
+},
+{
+"name": "JackeyLove",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "qweasdqweasdqw#KR1"
+},
+{
+"name": "JackeyLove",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "zxczxzxczxczx#1111"
+},
+{
+"name": "Dove",
+"region": "KR",
+"riotId": "주니어 네키#CN1"
+},
+{
+"name": "Tarzan",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "타 잔#KR1"
+},
+{
+"name": "Tarzan",
+"team": "Anyone's Legend",
+"region": "NA",
+"riotId": "Fortuna#0823"
+},
+{
+"name": "Ceros",
+"region": "JP",
+"riotId": "Ceros#111"
+},
+{
+"name": "knight",
+"team": "Bilibili Gaming",
+"region": "NA",
+"riotId": "hdjsaunqnsk#2026"
+},
+{
+"name": "Holder",
+"region": "KR",
+"riotId": "pzz 1#0626"
+},
+{
+"name": "Kabbie",
+"region": "KR",
+"riotId": "QQQVOOSPY#KR3"
+},
+{
+"name": "Shini",
+"region": "BR",
+"riotId": "SHINI 1407#br1"
+},
+{
+"name": "Tolerant",
+"region": "EUW",
+"riotId": "Sukuna#361"
+},
+{
+"name": "HaeSeong",
+"region": "KR",
+"riotId": "해떵호#1129"
+},
+{
+"name": "Alive",
+"team": "DRX Challengers",
+"region": "KR",
+"riotId": "Alive#ALE"
+},
+{
+"name": "Shad0w",
+"team": "CTBC Flying Oyster",
+"region": "NA",
+"riotId": "BBQ LOVER#0225"
+},
+{
+"name": "Kaiser",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "zta#EUW"
+},
+{
+"name": "Gumayusi",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "HLE Gumayusi#0298"
+},
+{
+"name": "Gumayusi",
+"team": "Hanwha Life Esports",
+"region": "NA",
+"riotId": "Know my name#9999"
+},
+{
+"name": "Bearcute",
+"region": "EUW",
+"riotId": "Bearcute#hero"
+},
+{
+"name": "BardBerry",
+"region": "EUW",
+"riotId": "BardBerry#hero"
+},
+{
+"name": "MaRin",
+"region": "KR",
+"riotId": "MaRin#KR1"
+},
+{
+"name": "KatEvolved",
+"team": "Dung Dynasty",
+"region": "NA",
+"riotId": "HIGH APM HOT GF#NA1"
+},
+{
+"name": "QiuQiu",
+"region": "KR",
+"riotId": "品大哥#天天开心"
+},
+{
+"name": "QiuQiu",
+"region": "KR",
+"riotId": "haiyaoduojiu#1112"
+},
+{
+"name": "Canna",
+"team": "Karmine Corp",
+"region": "KR",
+"riotId": "칸 나#0211"
+},
+{
+"name": "Canna",
+"team": "Karmine Corp",
+"region": "NA",
+"riotId": "worldspro0073#world"
+},
+{
+"name": "FireRain",
+"region": "KR",
+"riotId": "By 불비#KR1"
+},
+{
+"name": "369",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "godrjs#gktpd"
+},
+{
+"name": "369",
+"team": "Top Esports",
+"region": "KR",
+"riotId": "qsxmiocmio#KR1"
+},
+{
+"name": "Breathe",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "aierlanxiaozhu#01321"
+},
+{
+"name": "Breathe",
+"team": "Anyone's Legend",
+"region": "NA",
+"riotId": "qwewadas#23123"
+},
+{
+"name": "Breathe",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "cold skin#KR1"
+},
+{
+"name": "Grevthar",
+"team": "RED Canids",
+"region": "BR",
+"riotId": "Grevthar#BRA1"
+},
+{
+"name": "Zhuo",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "aubgaojnfoaif#123"
+},
+{
+"name": "yimeng",
+"team": "Team WE Academy",
+"region": "KR",
+"riotId": "모범택시#6265"
+},
+{
+"name": "yimeng",
+"team": "Team WE Academy",
+"region": "KR",
+"riotId": "888#2026"
+},
+{
+"name": "DooTi",
+"region": "KR",
+"riotId": "사과나무#2027"
+},
+{
+"name": "Aetinoth",
+"team": "GIANTX Pride",
+"region": "EUW",
+"riotId": "NOTH#Sus"
+},
+{
+"name": "Stend",
+"team": "Team Heretics",
+"region": "EUW",
+"riotId": "Stendinho 10#lrd"
+},
+{
+"name": "Tracyn",
+"team": "Los Heretics",
+"region": "EUW",
+"riotId": "blueskies777#EUW"
+},
+{
+"name": "Turtle",
+"team": "KAOS e-sport",
+"region": "EUW",
+"riotId": "come to brazil71#TURTL"
+},
+{
+"name": "Turtle",
+"team": "KAOS e-sport",
+"region": "EUW",
+"riotId": "LIMBUS COMPANY#TURTL"
+},
+{
+"name": "Aress",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "em be#cute1"
+},
+{
+"name": "Hizto",
+"team": "Team Secret Whales",
+"region": "KR",
+"riotId": "hjzt0ahjhj#KR2"
+},
+{
+"name": "Hizto",
+"team": "Team Secret Whales",
+"region": "NA",
+"riotId": "New York#15097"
+},
+{
+"name": "Dire",
+"team": "Team Secret Whales",
+"region": "NA",
+"riotId": "reina#244"
+},
+{
+"name": "Shelfmade",
+"team": "Berlin International Gaming",
+"region": "EUW",
+"riotId": "KDF DuDu#KING1"
+},
+{
+"name": "RoyalKanin",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "TheRoyalKanin#EUW"
+},
+{
+"name": "Wildenbruch",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "Hannover#EUW"
+},
+{
+"name": "Grave",
+"team": "ULF Esports",
+"region": "EUW",
+"riotId": "GRAVE#x1905"
+},
+{
+"name": "Kio",
+"team": "Team Phantasma",
+"region": "EUW",
+"riotId": "Jastor Gallywix#ASD"
+},
+{
+"name": "Nasut",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "princesss#meowo"
+},
+{
+"name": "Nasut",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "randomjungle123#EUW"
+},
+{
+"name": "Mafro",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "Mr Greedy#Mafro"
+},
+{
+"name": "Furuy",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "Furuy#LOL"
+},
+{
+"name": "Furuy",
+"team": "Macko Esports",
+"region": "EUW",
+"riotId": "Nicole Obrien#EUW"
+},
+{
+"name": "SanSan",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "hueee#333"
+},
+{
+"name": "Chika",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "Phuong My Chi#2026"
+},
+{
+"name": "Curse",
+"team": "LØS",
+"region": "NA",
+"riotId": "BrazilLastHope#777"
+},
+{
+"name": "Duduhh",
+"team": "LØS",
+"region": "NA",
+"riotId": "FatYusi#BR18"
+},
+{
+"name": "Ackerman",
+"team": "LØS",
+"region": "BR",
+"riotId": "ÁCK#br01"
+},
+{
+"name": "Semin",
+"region": "KR",
+"riotId": "개게알러지#KR2"
+},
+{
+"name": "Impact",
+"team": "Sentinels",
+"region": "KR",
+"riotId": "어녕이#KR1"
+},
+{
+"name": "Impact",
+"team": "Sentinels",
+"region": "NA",
+"riotId": "IMPACT#damu"
+},
+{
+"name": "Sala",
+"team": "Zena Esports",
+"region": "EUW",
+"riotId": "Sala v1#EUW"
+},
+{
+"name": "CHECKFIDER",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "CHECKFIDER#365"
+},
+{
+"name": "CHECKFIDER",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "CHECKFIDER1#Vayne"
+},
+{
+"name": "Cuce",
+"region": "EUW",
+"riotId": "Chameleon#5335"
+},
+{
+"name": "Morgan",
+"team": "Team Liquid",
+"region": "KR",
+"riotId": "Morgan#5358"
+},
+{
+"name": "Kenvi",
+"region": "NA",
+"riotId": "Kenvi#000"
+},
+{
+"name": "Elio",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "wh4tever#KR2"
+},
+{
+"name": "Clouvy",
+"region": "KR",
+"riotId": "슈퍼문#0303"
+},
+{
+"name": "Massu",
+"team": "FlyQuest",
+"region": "NA",
+"riotId": "KaiGyt#0187"
+},
+{
+"name": "Osman123",
+"team": "Eternal Fire",
+"region": "EUW",
+"riotId": "æææ#12345"
+},
+{
+"name": "NoName",
+"team": "Verdant",
+"region": "EUW",
+"riotId": "NONAME#gromp"
+},
+{
+"name": "Neon",
+"team": "Beşiktaş Esports",
+"region": "EUW",
+"riotId": "Hans Sauna#00047"
+},
+{
+"name": "Neon",
+"team": "Beşiktaş Esports",
+"region": "EUW",
+"riotId": "PhutureNοize#EUW"
+},
+{
+"name": "Goldenglue",
+"region": "NA",
+"riotId": "goldenglue#NA1"
+},
+{
+"name": "Canee",
+"region": "EUW",
+"riotId": "Cryptohannes#QUAD"
+},
+{
+"name": "Canee",
+"region": "EUW",
+"riotId": "AfraidOfUrFace#1234"
+},
+{
+"name": "Wadid",
+"region": "KR",
+"riotId": "KR Wadid#CHZZK"
+},
+{
+"name": "Tuesday",
+"region": "NA",
+"riotId": "Tuesday#0077"
+},
+{
+"name": "Armao",
+"region": "NA",
+"riotId": "wowplayer111#NA1"
+},
+{
+"name": "Arrow",
+"team": "FlyQuest",
+"region": "KR",
+"riotId": "arrowIoI#KR1"
+},
+{
+"name": "Arrow",
+"team": "FlyQuest",
+"region": "KR",
+"riotId": "Arrowlol#KR1"
+},
+{
+"name": "Xagog",
+"team": "ROSSMANN Centaurs",
+"region": "EUW",
+"riotId": "Xagog#EUW"
+},
+{
+"name": "Bong",
+"team": "BBL Dark Passage",
+"region": "KR",
+"riotId": "차돌이슈#KR1"
+},
+{
+"name": "Kice",
+"team": "OKSavingsBank BRION Challengers",
+"region": "KR",
+"riotId": "discipline#니얼굴"
+},
+{
+"name": "Cinkrof",
+"region": "EUW",
+"riotId": "Cinkrof#sad"
+},
+{
+"name": "Verdes",
+"team": "Zena Esports",
+"region": "EUW",
+"riotId": "Don Verdes#EUW"
+},
+{
+"name": "Zuao",
+"region": "BR",
+"riotId": "Zuao#zvt"
+},
+{
+"name": "Griffin",
+"region": "NA",
+"riotId": "xianbaowei#NA1"
+},
+{
+"name": "Strava",
+"team": "EKO Esports",
+"region": "EUW",
+"riotId": "he cant she cant#i can"
+},
+{
+"name": "Ale",
+"team": "JD Gaming",
+"region": "KR",
+"riotId": "カメックス#Ale"
+},
+{
+"name": "Algos",
+"region": "EUW",
+"riotId": "Algos#111"
+},
+{
+"name": "DDahyuk",
+"region": "KR",
+"riotId": "하와와#0904"
+},
+{
+"name": "Zeyzal",
+"team": "Shopify Rebellion",
+"region": "NA",
+"riotId": "Cosmoat#COSMO"
+},
+{
+"name": "Zeyzal",
+"team": "Shopify Rebellion",
+"region": "NA",
+"riotId": "Cosgoat#TOBY"
+},
+{
+"name": "Finn",
+"region": "EUW",
+"riotId": "Blomster Finn#LEC"
+},
+{
+"name": "Finn",
+"region": "EUW",
+"riotId": "FINNNNN#EUW"
+},
+{
+"name": "Frappii",
+"region": "EUW",
+"riotId": "Koupfonga#5346"
+},
+{
+"name": "Frappii",
+"region": "EUW",
+"riotId": "453908723450897#EUW"
+},
+{
+"name": "Xeonerr",
+"team": "devils.one x Kiedyś Miałem Team",
+"region": "EUW",
+"riotId": "qweasdfzxc#EU1"
+},
+{
+"name": "Kobbe",
+"region": "EUW",
+"riotId": "Kobbe#EUW"
+},
+{
+"name": "SnowFlower",
+"region": "KR",
+"riotId": "SnowFlower#0224"
+},
+{
+"name": "Damonte",
+"team": "FlyQuest",
+"region": "NA",
+"riotId": "Damonte#69420"
+},
+{
+"name": "Summit",
+"region": "KR",
+"riotId": "dnxo#KR2"
+},
+{
+"name": "Bvoy",
+"team": "Shopify Rebellion",
+"region": "KR",
+"riotId": "틀니낄나이#420"
+},
+{
+"name": "Bvoy",
+"team": "Shopify Rebellion",
+"region": "KR",
+"riotId": "Bvoy#1218"
+},
+{
+"name": "Bvoy",
+"team": "Shopify Rebellion",
+"region": "KR",
+"riotId": "노는계정1234#KR1"
+},
+{
+"name": "Tank",
+"region": "KR",
+"riotId": "Tank XD#KR2"
+},
+{
+"name": "Vaynedeta",
+"team": "Austrian Force willhaben",
+"region": "EUW",
+"riotId": "VΥD#EUW"
+},
+{
+"name": "Jojopyun",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "solar eclipse#9998"
+},
+{
+"name": "Jojopyun",
+"team": "Movistar KOI",
+"region": "NA",
+"riotId": "jojooooooooo#9999"
+},
+{
+"name": "Emo",
+"team": "GAM Esports",
+"region": "KR",
+"riotId": "qua dang cap#GB1"
+},
+{
+"name": "fabFabulous",
+"region": "EUW",
+"riotId": "FABFABFAB#EUW"
+},
+{
+"name": "Key",
+"region": "KR",
+"riotId": "Key#9987"
+},
+{
+"name": "Xiaohu",
+"team": "Weibo Gaming",
+"region": "KR",
+"riotId": "mashushu#KR1"
+},
+{
+"name": "Xiaohu",
+"team": "Weibo Gaming",
+"region": "KR",
+"riotId": "dhlfhdnj#bbb"
+},
+{
+"name": "Moo",
+"region": "KR",
+"riotId": "Moo#1002"
+},
+{
+"name": "Lenom",
+"region": "EUW",
+"riotId": "Lenom#1907"
+},
+{
+"name": "Fly",
+"region": "KR",
+"riotId": "검은머리사나이#KR1"
+},
+{
+"name": "Dioud",
+"region": "BR",
+"riotId": "Dioud#FR1"
+},
+{
+"name": "Rozara",
+"region": "EUW",
+"riotId": "Rozara#550"
+},
+{
+"name": "Zanzarah",
+"team": "Eintracht Spandau",
+"region": "EUW",
+"riotId": "ZQX7M9V4#X7Qv"
+},
+{
+"name": "Jeyrus",
+"region": "EUW",
+"riotId": "Jeyrus#Jey"
+},
+{
+"name": "Jeyrus",
+"region": "EUW",
+"riotId": "bigbamboabuser31#EUW"
+},
+{
+"name": "Tenacity",
+"region": "NA",
+"riotId": "Tenacity#003"
+},
+{
+"name": "View",
+"team": "Team WE Academy",
+"region": "KR",
+"riotId": "피자사줬더니올리브만빼먹는이도윤#KR1"
+},
+{
+"name": "Kamikaze",
+"region": "EUW",
+"riotId": "Kamikaze#WIS"
+},
+{
+"name": "Kamikaze",
+"region": "EUW",
+"riotId": "JuliaoFlC#EUW"
+},
+{
+"name": "ZaZee",
+"team": "Eintracht Frankfurt",
+"region": "EUW",
+"riotId": "ZaZee#EUW"
+},
+{
+"name": "YoungJae",
+"team": "LOUD",
+"region": "KR",
+"riotId": "안 오면 죽을게#1116"
+},
+{
+"name": "stillnumb",
+"region": "EUW",
+"riotId": "stillnumb#EUW"
+},
+{
+"name": "Merit",
+"region": "KR",
+"riotId": "Jpm3#KR1"
+},
+{
+"name": "Euro",
+"region": "KR",
+"riotId": "딘동댕이#1228"
+},
+{
+"name": "Euro",
+"region": "KR",
+"riotId": "1binin#KR2"
+},
+{
+"name": "Cheoni",
+"region": "KR",
+"riotId": "Cheoni#처 니"
+},
+{
+"name": "Engo",
+"region": "NA",
+"riotId": "Engo#NA1"
+},
+{
+"name": "ToongE",
+"team": "BoostGate Esports",
+"region": "KR",
+"riotId": "ToongE#0801"
+},
+{
+"name": "Prove",
+"region": "KR",
+"riotId": "Harakiri#drive"
+},
+{
+"name": "Diamante",
+"region": "EUW",
+"riotId": "Diamante#1672"
+},
+{
+"name": "KSAEZ",
+"region": "EUW",
+"riotId": "KsaeZyzz#Mirin"
+},
+{
+"name": "Typhoon",
+"team": "BoostGate Esports",
+"region": "EUW",
+"riotId": "Typhoon#tuni"
+},
+{
+"name": "Kynetic",
+"region": "EUW",
+"riotId": "kynetic#5555"
+},
+{
+"name": "Greyone",
+"region": "EUW",
+"riotId": "Greyonex#EUW"
+},
+{
+"name": "Melonik",
+"team": "Forsaken",
+"region": "EUW",
+"riotId": "gattouz0#1win"
+},
+{
+"name": "Eckas",
+"team": "Movistar KOI Fénix",
+"region": "EUW",
+"riotId": "Kaimietis3#EUW"
+},
+{
+"name": "Starlit",
+"team": "OKSavingsBank BRION Challengers",
+"region": "KR",
+"riotId": "TSDGB#123"
+},
+{
+"name": "iBo",
+"team": "Ramboot Club",
+"region": "EUW",
+"riotId": "waterenjoyer123#EUW"
+},
+{
+"name": "Roast",
+"region": "KR",
+"riotId": "Vamos#0608"
+},
+{
+"name": "leaf",
+"region": "KR",
+"riotId": "잎새잎새#KR1"
+},
+{
+"name": "Naak Nako",
+"team": "Team Vitality",
+"region": "EUW",
+"riotId": "VIT NaakNako#TOP"
+},
+{
+"name": "BMFX",
+"region": "NA",
+"riotId": "Bmfx#NA1"
+},
+{
+"name": "Leave",
+"team": "Ninjas in Pyjamas.CN",
+"region": "KR",
+"riotId": "sonjin#1675"
+},
+{
+"name": "Blank",
+"region": "KR",
+"riotId": "하아아암마암#KR1"
+},
+{
+"name": "Blank",
+"region": "KR",
+"riotId": "Blank#KR1"
+},
+{
+"name": "HyBriD",
+"region": "KR",
+"riotId": "쑤셔쑤셔#444"
+},
+{
+"name": "GorillA",
+"region": "KR",
+"riotId": "GorillA#lulu"
+},
+{
+"name": "Smeb",
+"region": "KR",
+"riotId": "Smeb#8646"
+},
+{
+"name": "Mata",
+"team": "T1",
+"region": "KR",
+"riotId": "Mata#0227"
+},
+{
+"name": "Kuro",
+"region": "KR",
+"riotId": "쿠 로#KR1"
+},
+{
+"name": "Totoro",
+"region": "KR",
+"riotId": "채하다움#SUP"
+},
+{
+"name": "Sneaky",
+"region": "NA",
+"riotId": "Sneaky#NA69"
+},
+{
+"name": "MikeYeung",
+"region": "NA",
+"riotId": "Chonky#Mike"
+},
+{
+"name": "MikeYeung",
+"region": "NA",
+"riotId": "Riot MikeYeung#pow"
+},
+{
+"name": "Bjergsen",
+"region": "NA",
+"riotId": "shinje#yama"
+},
+{
+"name": "Maxlore",
+"region": "EUW",
+"riotId": "Maxlore#EUW"
+},
+{
+"name": "Wunder",
+"team": "SK Gaming",
+"region": "EUW",
+"riotId": "gamedaybucket#1mod9"
+},
+{
+"name": "Tockers",
+"region": "BR",
+"riotId": "tockers#lau"
+},
+{
+"name": "Edger",
+"region": "BR",
+"riotId": "Vermilion#0001"
+},
+{
+"name": "Edger",
+"region": "BR",
+"riotId": "Smorphan#Apis"
+},
+{
+"name": "Revolta",
+"region": "BR",
+"riotId": "BOOGEYMAN#nlkl"
+},
+{
+"name": "Ranger",
+"team": "LØS",
+"region": "BR",
+"riotId": "pé de pano#goat"
+},
+{
+"name": "Riris",
+"region": "KR",
+"riotId": "한겨울#真 冬"
+},
+{
+"name": "Road",
+"region": "KR",
+"riotId": "인생은혼자#alone"
+},
+{
+"name": "Aiming",
+"team": "DRX",
+"region": "KR",
+"riotId": "아카루이#xxxx"
+},
+{
+"name": "Secret",
+"region": "KR",
+"riotId": "기 선#0527"
+},
+{
+"name": "promisq",
+"region": "EUW",
+"riotId": "jumpscare opgg#hihi"
+},
+{
+"name": "Hope",
+"team": "Anyone's Legend",
+"region": "KR",
+"riotId": "KennyBB#ruloo"
+},
+{
+"name": "Hope",
+"team": "Anyone's Legend",
+"region": "NA",
+"riotId": "jusaka#cn1"
+},
+{
+"name": "Mia",
+"region": "KR",
+"riotId": "미 아#123"
+},
+{
+"name": "Mia",
+"region": "KR",
+"riotId": "카오스뜰래#KR1"
+},
+{
+"name": "BeryL",
+"team": "Dplus KIA",
+"region": "KR",
+"riotId": "TT BeryL#CHZZK"
+},
+{
+"name": "Asper",
+"region": "KR",
+"riotId": "Asper#kr2"
+},
+{
+"name": "Woolite",
+"team": "Zero Tenacity",
+"region": "EUW",
+"riotId": "WOOOLITE#EUW"
+},
+{
+"name": "Nova",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "Nova#KR31"
+},
+{
+"name": "Nova",
+"team": "Gen.G",
+"region": "KR",
+"riotId": "나는 고기다#KR1"
+},
+{
+"name": "Nova",
+"team": "Gen.G",
+"region": "NA",
+"riotId": "HAHAHAHO#HA2"
+},
+{
+"name": "Prince",
+"region": "KR",
+"riotId": "원딜 왕자 이채환#0405"
+},
+{
+"name": "Prince",
+"region": "KR",
+"riotId": "괴수꽃노래#0000"
+},
+{
+"name": "Johnsun",
+"region": "NA",
+"riotId": "Johnsun#9999"
+},
+{
+"name": "Naru",
+"region": "EUW",
+"riotId": "Naru#0707"
+},
+{
+"name": "Winter (NA)",
+"region": "NA",
+"riotId": "GONEBYSPRING#1997"
+},
+{
+"name": "Decay",
+"team": "Solary",
+"region": "EUW",
+"riotId": "Decay0#EUW"
+},
+{
+"name": "Reven",
+"team": "Shopify Rebellion",
+"region": "NA",
+"riotId": "CosCoat#OHIO"
+},
+{
+"name": "Khomzar",
+"region": "EUW",
+"riotId": "DJ TERNAZ#UAUA"
+},
+{
+"name": "Prime",
+"team": "Ici Japon Corp. Esport",
+"region": "EUW",
+"riotId": "KC Prime#6162"
+},
+{
+"name": "Shiphtur",
+"region": "NA",
+"riotId": "Shiphtur#CHAP"
+},
+{
+"name": "Fanatiik",
+"region": "NA",
+"riotId": "Alex Newhook#015"
+},
+{
+"name": "Lucker",
+"team": "devils.one x Kiedyś Miałem Team",
+"region": "EUW",
+"riotId": "Lucker smd#000"
+},
+{
+"name": "Agresivoo",
+"region": "EUW",
+"riotId": "agrsv#EUW"
+},
+{
+"name": "Chasy",
+"region": "KR",
+"riotId": "Chasy#KR1"
+},
+{
+"name": "Beichen",
+"region": "KR",
+"riotId": "负和游戏#xcdwt"
+},
+{
+"name": "Banderas",
+"team": "Rich Gang",
+"region": "EUW",
+"riotId": "Banderas#2222"
+},
+{
+"name": "Banderas",
+"team": "Rich Gang",
+"region": "EUW",
+"riotId": "Fakecel#2222"
+},
+{
+"name": "HAWHAW",
+"team": "Rich Gang",
+"region": "EUW",
+"riotId": "HawHaw#Never"
+},
+{
+"name": "Kratos",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "Ayanokoji#2005"
+},
+{
+"name": "Kratos",
+"team": "MVK Esports",
+"region": "KR",
+"riotId": "Hyoma Chigiri#2312"
+},
+{
+"name": "D4nKa",
+"team": "Austrian Force willhaben",
+"region": "EUW",
+"riotId": "molodoy jg#FURIA"
+},
+{
+"name": "Noz2k",
+"team": "E WIE EINFACH E-SPORTS",
+"region": "EUW",
+"riotId": "ayka#fan"
+},
+{
+"name": "Techoteco",
+"team": "Eintracht Frankfurt",
+"region": "EUW",
+"riotId": "Techoteco#EUW"
+},
+{
+"name": "Techoteco",
+"team": "Eintracht Frankfurt",
+"region": "EUW",
+"riotId": "ich carry eh#1v9"
+},
+{
+"name": "Varry",
+"team": "Eintracht Frankfurt",
+"region": "EUW",
+"riotId": "König Julien#1010"
+},
+{
+"name": "Varry",
+"team": "Eintracht Frankfurt",
+"region": "EUW",
+"riotId": "Meister Yoda#1010"
+},
+{
+"name": "Cboi",
+"team": "TeamOrangeGaming",
+"region": "EUW",
+"riotId": "Cboi#EUW"
+},
+{
+"name": "Matias",
+"team": "GameWard",
+"region": "EUW",
+"riotId": "matiaslacasse#971"
+},
+{
+"name": "Hattor1s",
+"team": "Team Insidious",
+"region": "EUW",
+"riotId": "I TRIED#77777"
+},
+{
+"name": "Kodie",
+"team": "Zena Esports",
+"region": "EUW",
+"riotId": "DannyDumptruck#3915"
+},
+{
+"name": "Mis",
+"team": "Orbit Anonymo Esports",
+"region": "EUW",
+"riotId": "Miś#EUW"
+},
+{
+"name": "Harky",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "VanHuu#2005"
+},
+{
+"name": "Elk",
+"team": "Weibo Gaming",
+"region": "KR",
+"riotId": "sad and bad#KR1"
+},
+{
+"name": "LeX",
+"region": "EUW",
+"riotId": "LeX#EUWRM"
+},
+{
+"name": "Shark",
+"region": "KR",
+"riotId": "아현이 귀여워#S 2"
+},
+{
+"name": "Nyx",
+"region": "KR",
+"riotId": "smit4#kr4"
+},
+{
+"name": "Cpt Jack",
+"region": "KR",
+"riotId": "캡틴잭#kr0"
+},
+{
+"name": "SUP-2",
+"region": "KR",
+"riotId": "Pyke#0410"
+},
+{
+"name": "Monki",
+"team": "Team WE",
+"region": "KR",
+"riotId": "person#kr3"
+},
+{
+"name": "Bang",
+"region": "KR",
+"riotId": "BNG Bang#CHZZK"
+},
+{
+"name": "Ella",
+"region": "KR",
+"riotId": "T1 Ella#1995"
+},
+{
+"name": "Mowgli",
+"team": "Hanwha Life Esports",
+"region": "KR",
+"riotId": "Spring sonata#KR1"
+},
+{
+"name": "Gori",
+"region": "KR",
+"riotId": "GGGori#KR1"
+},
+{
+"name": "Gori",
+"region": "KR",
+"riotId": "Gori#ggg"
+},
+{
+"name": "Visdom",
+"team": "Kaufland Hangry Knights",
+"region": "EUW",
+"riotId": "Visdom#001"
+},
+{
+"name": "Efias",
+"team": "Dung Dynasty",
+"region": "EUW",
+"riotId": "alhelí#755"
+},
+{
+"name": "Backlund",
+"team": "GameWard",
+"region": "EUW",
+"riotId": "SWE131#EUW"
+},
+{
+"name": "Backlund",
+"team": "GameWard",
+"region": "EUW",
+"riotId": "Red Winter#0000"
+},
+{
+"name": "Leo D Aras",
+"team": "Team Refuse",
+"region": "EUW",
+"riotId": "Leo D Aras#999KY"
+},
+{
+"name": "Linsanity",
+"region": "NA",
+"riotId": "linsanity#2018"
+},
+{
+"name": "Arnax",
+"region": "EUW",
+"riotId": "arnaxas#EUW"
+},
+{
+"name": "Soboro",
+"team": "BNK FearX Youth",
+"region": "KR",
+"riotId": "Vanana#0110"
+},
+{
+"name": "Allo",
+"region": "KR",
+"riotId": "알 로#사우루스"
+},
+{
+"name": "sasi",
+"team": "LGD Gaming",
+"region": "KR",
+"riotId": "Venus#zypp"
+},
+{
+"name": "Loading",
+"team": "Actions Per Minute",
+"region": "EUW",
+"riotId": "askın olayim#EUW"
+},
+{
+"name": "Toaster",
+"region": "EUW",
+"riotId": "Toaster#GAK"
+},
+{
+"name": "Bitse",
+"team": "DMG Esports",
+"region": "EUW",
+"riotId": "Bitse1#EUW"
+},
+{
+"name": "Wizer",
+"team": "paiN Gaming",
+"region": "KR",
+"riotId": "feijoada#1129"
+},
+{
+"name": "DnDn",
+"team": "Eternal Fire",
+"region": "KR",
+"riotId": "762#0518"
+},
+{
+"name": "Absolut",
+"region": "BR",
+"riotId": "Absolut#GOAT1"
+},
+{
+"name": "RandomBruce",
+"region": "EUW",
+"riotId": "KarthusTherapy#PRESR"
+},
+{
+"name": "RandomBruce",
+"region": "EUW",
+"riotId": "TherapyNasus#STACK"
+},
+{
+"name": "Hyper",
+"region": "NA",
+"riotId": "no crine in da c#asino"
+},
+{
+"name": "Kerberos",
+"region": "EUW",
+"riotId": "kerberos int acc#NANDO"
+},
+{
+"name": "Hoit",
+"region": "KR",
+"riotId": "호잇이#Hoit"
+},
+{
+"name": "Allorim",
+"region": "NA",
+"riotId": "Mirolla#NA1"
+},
+{
+"name": "FATE",
+"team": "Fukuoka SoftBank HAWKS gaming",
+"region": "KR",
+"riotId": "신의아들이용진#0422"
+},
+{
+"name": "FATE",
+"team": "Fukuoka SoftBank HAWKS gaming",
+"region": "KR",
+"riotId": "hakujitsu#KR2"
+},
+{
+"name": "ItsCortez",
+"region": "EUW",
+"riotId": "itsCORTEZ#1337"
+},
+{
+"name": "GBM",
+"region": "KR",
+"riotId": "DCZ GBM#CHZZK"
+},
+{
+"name": "Mixsi",
+"region": "EUW",
+"riotId": "Lautaro Martinez#888"
+},
+{
+"name": "Onlyl",
+"region": "KR",
+"riotId": "콘칩칩칩#KR1"
+},
+{
+"name": "Tarky",
+"region": "EUW",
+"riotId": "Tarky#2000"
+},
+{
+"name": "Senan",
+"region": "KR",
+"riotId": "둥이 장군#111"
+},
+{
+"name": "Dreams",
+"region": "KR",
+"riotId": "dreams#KR10"
+},
+{
+"name": "Shawi Katami",
+"region": "EUW",
+"riotId": "Shawi Katami#EUW"
+},
+{
+"name": "Link",
+"region": "NA",
+"riotId": "Link#mew"
+},
+{
+"name": "Ivory",
+"team": "Eternal Fire",
+"region": "KR",
+"riotId": "곰세마리#1012"
+},
+{
+"name": "Ark",
+"region": "KR",
+"riotId": "우울해요 아크가#KR1"
+},
+{
+"name": "huanfeng",
+"region": "KR",
+"riotId": "돼지야 많이 먹어#KR1"
+},
+{
+"name": "huanfeng",
+"region": "KR",
+"riotId": "yow#KR1"
+},
+{
+"name": "Leo",
+"region": "KR",
+"riotId": "읽씹맨#KR1"
+},
+{
+"name": "Leo",
+"region": "KR",
+"riotId": "원딜둥이#112"
+},
+{
+"name": "Ragan",
+"region": "KR",
+"riotId": "제정신포기한탑#KR2"
+},
+{
+"name": "LAST",
+"region": "KR",
+"riotId": "집부터사자#뻘짓no"
+},
+{
+"name": "brTT",
+"team": "LØS",
+"region": "BR",
+"riotId": "brttxdd#BR2"
+},
+{
+"name": "Huni",
+"region": "KR",
+"riotId": "SMN Huni#CHZZK"
+},
+{
+"name": "ScaryJerry",
+"team": "Disguised",
+"region": "NA",
+"riotId": "ScaryJerry#NA1"
+},
+{
+"name": "Wos",
+"region": "BR",
+"riotId": "Wosz#Wos"
+},
+{
+"name": "Kebap",
+"region": "EUW",
+"riotId": "KEBABROCK#EUW"
+},
+{
+"name": "Aoi Haru",
+"region": "EUW",
+"riotId": "Mutated Homuncul#EUW"
+},
+{
+"name": "Aoi Haru",
+"region": "EUW",
+"riotId": "Petrol Sniffer#228"
+},
+{
+"name": "Vata",
+"region": "EUW",
+"riotId": "negative wr supp#EUW"
+},
+{
+"name": "Vata",
+"region": "EUW",
+"riotId": "Vata Lithium#RU1"
+},
+{
+"name": "Nandisko",
+"region": "EUW",
+"riotId": "Catalufo Andaluz#EUW"
+},
+{
+"name": "Nandisko",
+"region": "EUW",
+"riotId": "Nandisko#EUW"
+},
+{
+"name": "Japone",
+"region": "EUW",
+"riotId": "InsaneMentality#EUW"
+},
+{
+"name": "neny",
+"team": "Ninjas in Pyjamas.CN",
+"region": "KR",
+"riotId": "finale#1031"
+},
+{
+"name": "R4VEN",
+"region": "EUW",
+"riotId": "RaVeN#EUW"
+},
+{
+"name": "Akabane",
+"region": "EUW",
+"riotId": "Hung Kei#EUW"
+},
+{
+"name": "Photic",
+"team": "LNG Esports",
+"region": "KR",
+"riotId": "엄팔광#4728"
+},
+{
+"name": "Apdo",
+"region": "KR",
+"riotId": "울산엉아#KR1"
+},
+{
+"name": "Mimic (MENA)",
+"team": "Geekay Esports",
+"region": "EUW",
+"riotId": "hhony#zxc"
+},
+{
+"name": "M1anhua",
+"team": "Bilibili Gaming Junior",
+"region": "KR",
+"riotId": "07 T1 MID#KR1"
+},
+{
+"name": "Nappon",
+"region": "BR",
+"riotId": "H43l#kkkk"
+},
+{
+"name": "WildTurtle",
+"region": "NA",
+"riotId": "lil turtle#NA10"
+},
+{
+"name": "Kameto",
+"team": "Karmine Corp",
+"region": "EUW",
+"riotId": "ECAFLIP REKOP#EUW"
+},
+{
+"name": "Deul",
+"region": "KR",
+"riotId": "DEULDEUL#KR1"
+},
+{
+"name": "Bando",
+"region": "EUW",
+"riotId": "Bando#pain"
+},
+{
+"name": "Lodik",
+"region": "EUW",
+"riotId": "Refuse to talk #EUW"
+},
+{
+"name": "Brolia",
+"region": "EUW",
+"riotId": "Broliaa#EUW"
+},
+{
+"name": "WhiteKnight",
+"team": "Barça eSports",
+"region": "EUW",
+"riotId": "ittaMoretnA#EUW"
+},
+{
+"name": "Shy",
+"region": "KR",
+"riotId": "나르는거품이다#KR1"
+},
+{
+"name": "Biofrost",
+"region": "NA",
+"riotId": "abigbroomstick#NA1"
+},
+{
+"name": "Verfix",
+"region": "BR",
+"riotId": "ver fixz#BR01"
+},
+{
+"name": "LUSKKA",
+"region": "BR",
+"riotId": "Kylian Mbappé#cvtd2"
+},
+{
+"name": "LUSKKA",
+"region": "BR",
+"riotId": "Zeon#000"
+},
+{
+"name": "Clearlove",
+"team": "EDward Gaming",
+"region": "KR",
+"riotId": "First#0126"
+},
+{
+"name": "Ruby",
+"region": "KR",
+"riotId": "프로생활은힘겹다#은퇴각"
+},
+{
+"name": "Whyin",
+"region": "NA",
+"riotId": "Nala#3003"
+},
+{
+"name": "Punch",
+"region": "KR",
+"riotId": "Punch#kr98"
+},
+{
+"name": "Steal",
+"region": "KR",
+"riotId": "L1sure#KR1"
+},
+{
+"name": "Kumo",
+"region": "NA",
+"riotId": "Kumo9#NA1"
+},
+{
+"name": "Ryan",
+"region": "KR",
+"riotId": "Ryan#KR3"
+},
+{
+"name": "Veritas",
+"region": "KR",
+"riotId": "Verit4s#KR1"
+},
+{
+"name": "Eradan",
+"region": "BR",
+"riotId": "Eradan#Dan"
+},
+{
+"name": "Space",
+"region": "KR",
+"riotId": "귀찮은사람#KR4"
+},
+{
+"name": "P1noy",
+"region": "EUW",
+"riotId": "YON1P#EUW"
+},
+{
+"name": "P1noy",
+"region": "EUW",
+"riotId": "krislund69#6969"
+},
+{
+"name": "SiuLoong",
+"team": "MVK Esports",
+"region": "NA",
+"riotId": "Texas Chicken#2244"
+},
+{
+"name": "Rigby",
+"team": "LYON",
+"region": "NA",
+"riotId": "Rigby#0125"
+},
+{
+"name": "Pun",
+"team": "Team Secret Whales",
+"region": "NA",
+"riotId": "aesansang#hihi"
+},
+{
+"name": "Dantal",
+"region": "KR",
+"riotId": "Dantalian#8888"
+},
+{
+"name": "MightyDragon",
+"region": "EUW",
+"riotId": "Whiskey553#EUW"
+},
+{
+"name": "Tiger",
+"region": "EUW",
+"riotId": "Orïion#EUW"
+},
+{
+"name": "Rein",
+"region": "EUW",
+"riotId": "Ghost Bonaparte#EUW"
+},
+{
+"name": "Griffon",
+"region": "EUW",
+"riotId": "Futak Mid Acc#958"
+},
+{
+"name": "Korpse",
+"region": "EUW",
+"riotId": "Korpse#hehe"
+},
+{
+"name": "Kino",
+"team": "CTBC Flying Oyster",
+"region": "NA",
+"riotId": "7 Eleven Clerk#0418"
+},
+{
+"name": "Argonavt",
+"region": "EUW",
+"riotId": "mdb#UA1"
+},
+{
+"name": "Noah",
+"team": "GIANTX",
+"region": "KR",
+"riotId": "지우아타네호#KR2"
+},
+{
+"name": "Pout",
+"team": "CTBC Flying Oyster",
+"region": "NA",
+"riotId": "bug cat capoo#123"
+},
+{
+"name": "Kackos",
+"team": "MY STAR",
+"region": "EUW",
+"riotId": "Poatan#G0AT"
+},
+{
+"name": "Keel",
+"region": "NA",
+"riotId": "Keel6#NA2"
+},
+{
+"name": "Bambi",
+"region": "KR",
+"riotId": "초등대표#KR23"
+},
+{
+"name": "Poppy",
+"team": "Top Esports",
+"region": "NA",
+"riotId": "Poppy0906#123"
+},
+{
+"name": "Profit",
+"region": "KR",
+"riotId": "그러는 그대는#KR1"
+},
+{
+"name": "Crystal",
+"region": "EUW",
+"riotId": "IlllIIlIIIIIIlII#EUW"
+},
+{
+"name": "Skash",
+"region": "EUW",
+"riotId": "WWYL#EUW"
+},
+{
+"name": "NOsFerus",
+"region": "BR",
+"riotId": "nsf#wow"
+},
+{
+"name": "Orome",
+"region": "EUW",
+"riotId": "nice and happy#EUW"
+},
+{
+"name": "Neramin",
+"team": "Team Paradox",
+"region": "EUW",
+"riotId": "neramin cee#2112"
+},
+{
+"name": "Neramin",
+"team": "Team Paradox",
+"region": "EUW",
+"riotId": "samo for a dream#samo"
+},
+{
+"name": "Nino",
+"team": "Team Insidious",
+"region": "KR",
+"riotId": "나 경#1023"
+},
+{
+"name": "Raise",
+"region": "KR",
+"riotId": "Raise#8067"
+},
+{
+"name": "Badlulu",
+"team": "GIANTX Pride",
+"region": "EUW",
+"riotId": "aierlanxiaozhu#11111"
+},
+{
+"name": "Fury",
+"region": "KR",
+"riotId": "Fury#3794"
+},
+{
+"name": "Fury",
+"region": "KR",
+"riotId": "Fury#01111"
+},
+{
+"name": "Enosh",
+"region": "KR",
+"riotId": "qweasdweasdqw#kx1"
+},
+{
+"name": "SoHwan",
+"region": "KR",
+"riotId": "태도도#000"
+},
+{
+"name": "Decky",
+"region": "KR",
+"riotId": "GAP#9440"
+},
+{
+"name": "Th3Antonio",
+"region": "EUW",
+"riotId": "TH3PLAN#TH3"
+},
+{
+"name": "Aytekn",
+"team": "Gamespace Mediterranean College Esports",
+"region": "EUW",
+"riotId": "AQTAIII#MERYY"
+},
+{
+"name": "yoHan",
+"region": "KR",
+"riotId": "15gggggggggg#KR2"
+},
+{
+"name": "Meshade",
+"region": "EUW",
+"riotId": "AD KING#1v9"
+},
+{
+"name": "Ayu",
+"team": "FURIA",
+"region": "BR",
+"riotId": "Skyline R34#BRIAN"
+},
+{
+"name": "Sirt",
+"region": "BR",
+"riotId": "cavalo lampião#360"
+},
+{
+"name": "Stixxay",
+"region": "NA",
+"riotId": "IPlayYouListen#NA1"
+},
+{
+"name": "Parasite",
+"region": "KR",
+"riotId": "골리앗#1175"
+},
+{
+"name": "Reignover",
+"team": "LYON",
+"region": "NA",
+"riotId": "Reignover#R O"
+},
+{
+"name": "Luci",
+"region": "KR",
+"riotId": "살기좋은강릉#KR1"
+},
+{
+"name": "Tool",
+"region": "KR",
+"riotId": "서폿이뭐더라#KR1"
+},
+{
+"name": "Bean",
+"team": "Berlin International Gaming",
+"region": "EUW",
+"riotId": "Noodle Tree#2025"
+},
+{
+"name": "Kramer",
+"region": "KR",
+"riotId": "구미유시#111"
+},
+{
+"name": "Inori",
+"region": "NA",
+"riotId": "moongazer#9029"
+},
+{
+"name": "Jockster",
+"region": "BR",
+"riotId": "Jockster#sup"
+},
+{
+"name": "shanji",
+"team": "Ninjas in Pyjamas.CN",
+"region": "KR",
+"riotId": "전장의관우#KR2"
+},
+{
+"name": "Pooh",
+"region": "EUW",
+"riotId": "Bouwvakker#izan"
+},
+{
+"name": "Serenity",
+"region": "KR",
+"riotId": "세레니티#세레니티"
+},
+{
+"name": "Rhemio",
+"region": "EUW",
+"riotId": "falling free#0101"
+},
+{
+"name": "Pooh",
+"region": "EUW",
+"riotId": "Bouwvakker#izan"
+},
+{
+"name": "Whitehorse",
+"region": "KR",
+"riotId": "백색말#KR02"
+},
+{
+"name": "Skewer",
+"region": "EUW",
+"riotId": "Skewer#123"
+},
+{
+"name": "Knighter",
+"region": "EUW",
+"riotId": "JOYBOY#NIKA1"
+},
+{
+"name": "Mxe",
+"team": "BBL Dark Passage",
+"region": "EUW",
+"riotId": "Mxe#TR4"
+},
+{
+"name": "beansu",
+"region": "EUW",
+"riotId": "beansu#EUW"
+},
+{
+"name": "beansu",
+"region": "EUW",
+"riotId": "Shooters Tartu#EUW"
+},
+{
+"name": "Avarosa",
+"region": "EUW",
+"riotId": "DontjudgemyElo#655"
+},
+{
+"name": "Pooh",
+"region": "EUW",
+"riotId": "Bouwvakker#izan"
+},
+{
+"name": "Bean",
+"region": "EUW",
+"riotId": "Noodle Tree#2025"
+},
+{
+"name": "SolidSnake",
+"region": "NA",
+"riotId": "Lucretia#123"
+},
+{
+"name": "Hard",
+"region": "NA",
+"riotId": "HARD#NA2"
+},
+{
+"name": "Dan",
+"region": "EUW",
+"riotId": "Objective Bounty#EUW"
+},
+{
+"name": "Beware",
+"region": "KR",
+"riotId": "귀염뽀짝쿼카공주#0514"
+},
+{
+"name": "Poss",
+"region": "KR",
+"riotId": "세마리 강아지#KR1"
+},
+{
+"name": "Joker",
+"region": "KR",
+"riotId": "hush9#plz"
+},
+{
+"name": "Shiganari",
+"region": "EUW",
+"riotId": "LVAD1#1337"
+},
+{
+"name": "Keysie",
+"region": "EUW",
+"riotId": "ТУЗ ДИК ПИКОВ#КЕЙСИ"
+},
+{
+"name": "Evrot",
+"region": "BR",
+"riotId": "Cyog#20172"
+},
+{
+"name": "Nyx",
+"team": "Rich Gang",
+"region": "KR",
+"riotId": "smit4#kr4"
+},
+{
+"name": "Rocklho",
+"team": "E WIE EINFACH E-SPORTS",
+"region": "EUW",
+"riotId": "TwTv Rocklho#EUW"
+},
+{
+"name": "Zewih",
+"team": "Underworld Esports",
+"region": "EUW",
+"riotId": "White#EU1"
+}
+],
+"source": "trackingthepros.com, active accounts only"
+}

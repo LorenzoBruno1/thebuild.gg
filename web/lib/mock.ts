@@ -108,6 +108,10 @@ export function mockRiot(url: string): unknown {
     if (!p?.tier) return [];
     return [{ queueType: "RANKED_SOLO_5x5", tier: p.tier, rank: p.div, leaguePoints: p.lp, wins: p.w, losses: p.l }];
   }
+  if ((m = path.match(/\/champion-mastery\/v4\/champion-masteries\/by-puuid\/([^/]+)\/by-champion\//))) {
+    const i = Number(m[1].replace("mock-puuid-", ""));
+    return { championPoints: [310000, 42000, 96000, 1800, 61000, 240000, 9000, 55000, 130000, 27000][Number.isFinite(i) ? i % 10 : 0] };
+  }
   if (path.match(/\/match\/v5\/matches\/by-puuid\/.+\/ids/)) {
     const count = Number(u.searchParams.get("count") ?? 20);
     return Array.from({ length: count }, (_, n) => `EUW1_MOCK${n}`);

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { TIER_MARK, TierMark, TierShape } from "./TierMark";
+import { TIER_MARK, TierMark } from "./TierMark";
 import { CountUp } from "./CountUp";
 
 /** One solo game on the chart. Every text is formatted on the server for the reader's language. */
@@ -20,8 +20,15 @@ export type LpChartLabels = {
 type Tick = { v: number; label: string; tier: string };
 
 // One colour per tier, the same as the rank emblems: the curve takes the colour of the rank it crosses.
-const TIER_COLORS = ["#8a8784", "#c98a5c", "#e4e7ec", "#f2c94c", "#9ad7f2", "#3ed083", "#86b1ff", "#cf8bff"];
+const TIER_COLORS = ["#8a8784", "#c98a5c", "#e4e7ec", "#f2c94c", "#2fb3de", "#3ed083", "#86b1ff", "#cf8bff"];
 const TIER_HEX: Record<string, string> = { iron: TIER_COLORS[0], bronze: TIER_COLORS[1], silver: TIER_COLORS[2], gold: TIER_COLORS[3], platinum: TIER_COLORS[4], emerald: TIER_COLORS[5], diamond: TIER_COLORS[6], master: TIER_COLORS[7], grandmaster: "#ff6b6b", challenger: "#ffd54a" };
+const MINI = ["iron", "bronze", "silver", "gold", "platinum", "emerald", "diamond", "master"];
+// Riot's mini crests (public/rank-mini) come in different boxes: each one drawn at its own box size times the same scale, centred on (cx, cy).
+const MINI_BOX: Record<string, [number, number]> = { iron: [17, 12], bronze: [18, 12], silver: [18, 12], gold: [17, 13], platinum: [20, 20], emerald: [20, 20], diamond: [20, 20], master: [17, 15], grandmaster: [17, 15], challenger: [17, 15] };
+function Crest({ tier, cx, cy, k = 1.15 }: { tier: string; cx: number; cy: number; k?: number }) {
+  const t = tier.toLowerCase(), [w, h] = MINI_BOX[t] ?? MINI_BOX.iron;
+  return <image href={`/rank-mini/${MINI_BOX[t] ? t : "iron"}.svg`} x={cx - (w * k) / 2} y={cy - (h * k) / 2} width={w * k} height={h * k} />;
+}
 const tierColor = (v: number) => TIER_COLORS[Math.max(0, Math.min(7, Math.floor(v / 400)))];
 
 const GOOD = "#8fd07f";
@@ -49,7 +56,7 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
   const float = big || wide;
   const [at, setAt] = useState<number | null>(null);
   const gid = useId();
-  const padL = big ? 34 : dpm ? 30 : 26, padR = big ? 20 : dpm ? 1 : 10, padT = big ? 18 : 10, padB = big ? 30 : dpm ? 8 : 20;
+  const padL = big ? 34 : dpm ? 32 : 26, padR = big ? 20 : dpm ? 1 : 10, padT = big ? 18 : dpm ? 8 : 10, padB = big ? 30 : dpm ? 8 : 20;
   const raw = [start, ...points.map((p) => p.v)];
   const vs = raw;
   const lo = Math.min(...vs), hi = Math.max(...vs);
@@ -57,8 +64,24 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
   // The panel version: a thick rounded line through the games (no sharp teeth), at least 360 LP on screen so a single game is a ripple.
   const span = Math.max(dpm ? 360 : 400, hi - lo);
   // Panel version is zoomed out to whole tiers: from a little under the tier below the lowest point to a little into the tier above the highest.
-  const y0 = dpm ? Math.max(0, Math.floor((lo + 40) / 400) * 400 - 70) : Math.max(0, lo - span * 0.3);
-  const y1 = dpm ? Math.ceil((hi + 1) / 400) * 400 + 70 : hi + span * 0.3;
+  // Panel version: from the rank line under the lowest point to the rank line over the highest, both lines drawn at the edges.
+  // A low point a few LP under a line stays just below it rather than opening a whole empty rank.
+  // Full screen: the whole ladder from Iron, up to at least the top of Emerald (and one rank over the peak), so the climb reads against every rank.
+  // Panel: always at least four rank lines (three ranks), whatever the player's range, added on the side with the
+  // least room (above first while under Master), so a player who stayed in one rank still sees the ranks around it.
+  let p0 = Math.max(0, Math.floor((lo + 30) / 400) * 400), p1 = Math.max(p0 + 400, Math.ceil((hi - 30) / 400) * 400);
+  while (p1 - p0 < 1200) {
+    if (p1 < 2800 && (p1 - hi <= lo - p0 || p0 === 0)) p1 += 400;
+    else if (p0 > 0) p0 -= 400;
+    else p1 += 400;
+  }
+  // Panel: the window keeps that height but is centred on the curve (not snapped to whole ranks), so a player who
+  // stayed between Silver and Gold does not see a whole empty Bronze band under the line.
+  const mid = (lo + hi) / 2, top = Math.max(2800, p1);
+  const c0 = Math.max(0, Math.min(top - (p1 - p0), mid - (p1 - p0) / 2));
+  if (dpm) [p0, p1] = [c0, c0 + (p1 - p0)];
+  const y0 = dpm ? p0 : big ? 0 : Math.max(0, lo - span * 0.3);
+  const y1 = dpm ? p1 : big ? Math.min(2800, Math.max(2400, Math.ceil((hi + 1) / 400) * 400 + 400)) : hi + span * 0.3;
   const X = (i: number) => padL + ((width - padL - padR) * i) / Math.max(1, vs.length - 1);
   const Y = (v: number) => padT + (height - padT - padB) * (1 - (v - y0) / (y1 - y0));
   // Compact card: a thin straight line from game to game, like a stock chart. Large view: a gentle curve through the dots.
@@ -85,7 +108,7 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
   for (const b of bandsDown) {
     const c = tierColor(Math.min(b, 2800));
     // Panel: the colours melt into each other around the rank line instead of switching on it.
-    const e = dpm ? 0.035 : 0;
+    const e = 0;
     stops.push({ o: Math.min(1, off(b >= 2800 ? y1 : b + 400) + e), c }, { o: Math.max(0, off(b) - e), c });
   }
   const p = at != null ? points[at] : null;
@@ -112,10 +135,11 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
           </linearGradient>
           <mask id={`${gid}m`}><rect x="0" y="0" width={width} height={height} fill={`url(#${gid}f)`} /></mask>
         </defs>
-        {dpm && shown.filter((t) => t.v % 400 === 0 && t.v <= 2800).map((t) => (
-          <g key={`d${t.v}`}>
-            <line x1={padL} x2={width - padR} y1={Y(t.v)} y2={Y(t.v)} stroke="rgb(255 255 255 / 0.22)" strokeWidth="1" strokeDasharray="5 5" />
-            <g transform={`translate(0 ${Y(t.v) - 7.5})`}><TierShape tier={t.tier} /></g>
+        {/* Panel: one dashed line per rank boundary, Riot's mini crest of that rank at its left end. */}
+        {dpm && Array.from({ length: Math.floor(y1 / 400) - Math.ceil(y0 / 400) + 1 }, (_, k) => (Math.ceil(y0 / 400) + k) * 400).map((v) => (
+          <g key={`d${v}`}>
+            <line x1={padL} x2={width - padR} y1={Y(v)} y2={Y(v)} stroke="rgb(255 255 255 / 0.26)" strokeWidth="1" strokeDasharray="5 4" />
+            <Crest tier={MINI[Math.min(7, Math.floor(v / 400))]} cx={12} cy={Y(v)} />
           </g>
         ))}
         {!dpm && shown.map((t) => (
@@ -124,12 +148,12 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
             <line x1={padL} x2={width - padR} y1={Y(t.v)} y2={Y(t.v)} stroke={t.v % 400 || t.v > 2800 ? "rgb(255 255 255 / 0.06)" : tierColor(t.v)} strokeOpacity={t.v % 400 || t.v > 2800 ? 1 : 0.55} strokeWidth="1" strokeDasharray={t.v % 400 || t.v > 2800 ? "2 5" : "6 4"} />
           </g>
         ))}
-        {/* Our own small tier marks in the middle of each band (no emblem photos). */}
-        {!dpm && bands.map((b) => <g key={b.tier} transform={big ? `translate(1 ${b.y - 10}) scale(1.3)` : `translate(2 ${b.y - 8})`}><TierShape tier={b.tier} /></g>)}
-        <path d={area} fill={dpm ? "rgb(255 255 255 / 0.2)" : `url(#${gid}t)`} mask={`url(#${gid}m)`} />
+        {/* Riot's mini crest of each rank in the middle of its band. */}
+        {!dpm && bands.map((b) => <Crest key={b.tier} tier={b.tier} cx={big ? 14 : 12} cy={b.y} k={big ? 1.45 : 1.15} />)}
+        <path d={area} fill={`url(#${gid}t)`} mask={`url(#${gid}m)`} opacity={dpm ? 0.75 : 1} />
         {/* Panel version: one continuous path, so the line is even (segment by segment, the round ends beaded it). */}
         {/* Panel: a fine line drawn straight from point to point, so the small ups and downs stay crisp. */}
-        {dpm && <path d={`M${vs.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}`} fill="none" stroke={`url(#${gid}t)`} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
+        {dpm && <path d={`M${vs.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}`} fill="none" stroke={`url(#${gid}t)`} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 5px rgb(255 255 255 / 0.18))" }} />}
         {!dpm && points.map((q, i) => <path key={i} d={seg(i)} fill="none" stroke={`url(#${gid}t)`} strokeWidth={big ? (points.length > 200 ? 1.5 : 2.5) : dpm ? 2.8 : 2} strokeLinecap="round" strokeLinejoin="round" opacity={q.est ? 0.8 : 1} />)}
         {/* Compact card: a dot per day and the first and last day under the curve. */}
         {!big && !dpm && points.length <= 40 && points.map((q, i) => <circle key={i} cx={X(i + 1)} cy={Y(q.v)} r="2.2" fill={tierColor(q.v)} opacity="0.8" />)}

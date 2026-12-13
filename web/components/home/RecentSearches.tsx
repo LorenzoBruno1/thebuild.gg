@@ -25,7 +25,7 @@ export function RecentSearches() {
             <Link
               key={`${p.name}#${p.tag}`}
               href={`/game/${p.region ?? "euw"}/${riotIdSlug(p.name, p.tag)}`}
-              className="max-w-[11rem] truncate bg-white/[0.06] px-2.5 py-1 text-ink ring-1 ring-white/10 transition-colors hover:ring-accent"
+              className="max-w-[11rem] truncate bg-white/[0.06] px-2.5 py-1 text-ink ring-1 ring-white/10 transition-[box-shadow,transform] duration-150 ease-(--ease-out) hover:ring-accent active:scale-[0.97]"
             >
               {p.name}<span className="text-mute">#{p.tag}</span>
             </Link>

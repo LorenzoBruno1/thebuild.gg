@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { championById, championByKey } from "@/lib/dd";
-import { TIERS, TIER_ROLES, roleBySlug, tierlist, type Tier, type TierRow } from "@/lib/tierlist";
+import { TIERS, TIER_RANKS, TIER_ROLES, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRow } from "@/lib/tierlist";
+import { RankSelect } from "@/components/RankSelect";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -14,7 +15,8 @@ const T = dict(
     metaDescription: "Every League of Legends champion ranked from S+ to D in each role, from high-elo games: win rate, pick rate, sample size and worst matchups.",
     title: "Tier list",
     sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} high-elo games · ranked inside each role, ${min}+ games per champion`,
-    filterTier: "Filter by tier", role: "Role", allRoles: "All roles",
+    filterTier: "Filter by tier", role: "Role", allRoles: "All roles", rank: "Rank",
+    subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} ${rank} games · ranked inside each role, ${min}+ games per champion`,
     champion: "Champion", tier: "Tier", winRate: "Win rate", pickRate: "Pick rate", games: "Games", weakAgainst: "Weak against",
     counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy}: ${me} wins ${wr} over ${g} games`,
     empty: "No champion in this tier for this role.",
@@ -26,7 +28,8 @@ const T = dict(
       metaDescription: "Tous les champions de League of Legends classés de S+ à D dans chaque rôle, à partir de parties high-elo : taux de victoire, taux de pick, nombre de parties et pires matchups.",
       title: "Tier list",
       sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} parties high-elo · classement par rôle, ${min} parties minimum par champion`,
-      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles",
+      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles", rank: "Rang",
+      subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} parties en ${rank} · classement par rôle, ${min} parties minimum par champion`,
       champion: "Champion", tier: "Tier", winRate: "Victoires", pickRate: "Pick rate", games: "Parties", weakAgainst: "Faible contre",
       counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy} : ${me} gagne ${wr} sur ${g} parties`,
       empty: "Aucun champion dans ce tier pour ce rôle.",
@@ -41,7 +44,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type Sort = "tier" | "wr" | "pr" | "games";
-type Props = { searchParams: Promise<{ role?: string; sort?: string; tier?: string }> };
+const RANK_NAMES: Record<"fr" | "en", Record<string, string>> = {
+  fr: { IRON: "Fer", BRONZE: "Bronze", SILVER: "Argent", GOLD: "Or", PLATINUM: "Platine", EMERALD: "Émeraude", DIAMOND: "Diamant", MASTER: "Master+" },
+  en: { IRON: "Iron", BRONZE: "Bronze", SILVER: "Silver", GOLD: "Gold", PLATINUM: "Platinum", EMERALD: "Emerald", DIAMOND: "Diamond", MASTER: "Master+" },
+};
+type Props = { searchParams: Promise<{ role?: string; sort?: string; tier?: string; rank?: string }> };
 
 export default async function TierListPage({ searchParams }: Props) {
   const sp = await searchParams;
@@ -52,9 +59,14 @@ export default async function TierListPage({ searchParams }: Props) {
   const role = roleBySlug(sp.role);
   const sort: Sort = (["wr", "pr", "games"] as const).find((s) => s === sp.sort) ?? "tier";
   const tier = TIERS.find((t) => t === sp.tier);
+  // The rank the table is read from; none (or Master+) is the main high-elo table.
+  const rank = rankBySlug(sp.rank) ?? "MASTER";
+  const tierlist = tierlistFor(rank);
 
-  const href = (p: { role?: string | null; sort?: Sort; tier?: Tier | null }) => {
+  const href = (p: { role?: string | null; sort?: Sort; tier?: Tier | null; rank?: string }) => {
     const q = new URLSearchParams();
+    const rk = p.rank ?? rank;
+    if (rk !== "MASTER") q.set("rank", rk.toLowerCase());
     const r = p.role === undefined ? role?.slug : p.role;
     const s = p.sort ?? sort;
     const t = p.tier === undefined ? tier : p.tier;
@@ -91,7 +103,7 @@ export default async function TierListPage({ searchParams }: Props) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}{role ? ` · ${roleName[role.id]}` : ""}</h1>
-            <p className="mt-1.5 text-sm text-mute">{tx.sub(tierlist.patch, n(tierlist.games), tierlist.minGames)}</p>
+            <p className="mt-1.5 text-sm text-mute">{rank === "MASTER" ? tx.sub(tierlist.patch, n(tierlist.games), tierlist.minGames) : tx.subRank(tierlist.patch, n(tierlist.games), RANK_NAMES[lang][rank], tierlist.minGames)}</p>
           </div>
           <div className="flex flex-wrap gap-1" role="group" aria-label={tx.filterTier}>
             {TIERS.map((t) => (
@@ -103,7 +115,8 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
-        <nav aria-label={tx.role} className="mt-5 flex gap-1 overflow-x-auto border-b border-line">
+        <div className="mt-5 flex items-end border-b border-line">
+        <nav aria-label={tx.role} className="no-bar flex min-w-0 flex-1 gap-1 overflow-x-auto overflow-y-hidden">
           {[{ slug: null, label: tx.allRoles, id: null }, ...TIER_ROLES.map((r) => ({ ...r, label: roleName[r.id] }))].map((r) => {
             const on = (role?.slug ?? null) === r.slug;
             return (
@@ -116,6 +129,10 @@ export default async function TierListPage({ searchParams }: Props) {
             );
           })}
         </nav>
+          <span className="flex shrink-0 items-center pb-1.5 pl-3">
+            <RankSelect value={rank} label={tx.rank} options={TIER_RANKS.map((r) => ({ id: r, label: RANK_NAMES[lang][r], href: href({ rank: r }) }))} />
+          </span>
+        </div>
 
         <div className="mt-4 overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[720px] border-collapse text-sm">

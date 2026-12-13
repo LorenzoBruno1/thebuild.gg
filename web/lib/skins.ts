@@ -16,7 +16,7 @@ export const bannerSrc = (id: string, num = 0) => `${CDN}/centered/${CENTERED[id
 export const loadingSrc = (id: string, num = 0) => `${CDN}/loading/${id}_${num}.jpg`;
 /** How the banner is framed and faded, shared by the profile and its preview on /account so both show the same crop. */
 export const BANNER_FADE = "linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.55) 22%, #000 46%)";
-export const BANNER_IMG = { width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 24%", opacity: 0.5, filter: "blur(0.6px)", transform: "scale(1.02)" } as const;
+export const BANNER_IMG = { width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 24%", opacity: 0.6, filter: "none", transform: "scale(1.02)" } as const;
 /** The splash of a skin: our local copy for the base skin, Data Dragon for the others. */
 export const splashSrc = (id: string, num = 0) => (num === 0 ? `/dd/splash/${id}.webp` : `${CDN}/splash/${id}_${num}.jpg`);
 

@@ -20,6 +20,13 @@ export function SkinProvider({ id, skins, base, children, value, onPick }: {
   const key = `tb-skin-${id}`;
   useEffect(() => {
     if (onPick) return;
+    // A link can ask for a skin (?skin=50, from the patch page): it wins over the remembered one, and is remembered in turn.
+    const asked = Number(new URLSearchParams(location.search).get("skin") ?? 0);
+    if (asked && skins.some((s) => s.num === asked)) {
+      setNum(asked);
+      try { localStorage.setItem(key, String(asked)); } catch { /* private mode */ }
+      return;
+    }
     const saved = Number(localStorage.getItem(key) ?? 0);
     if (saved && skins.some((s) => s.num === saved)) setNum(saved);
   }, [key, skins, onPick]);
@@ -29,19 +36,45 @@ export function SkinProvider({ id, skins, base, children, value, onPick }: {
 }
 
 
-/** The whole splash, feathered over a blurred copy of itself (see .splash-* in globals.css). */
+/**
+ * The whole splash, feathered over two blurred copies of itself laid exactly under it (a light blur, then a strong one,
+ * so the blur grows smoothly), sinking into the card's dark background: only a faint blurred glow of the skin's colours
+ * stays behind, so every skin looks set into the card, dark or light (see .splash-* in globals.css).
+ */
 export function SkinArt({ name }: { name: string }) {
   const c = useContext(Ctx)!;
   const src = splashSrc(c.id, c.num);
+  // A skin whose art is dark on its fading (left) side sinks straight into black: no blurred glow of its colours
+  // behind or beside it. Measured on the image once loaded; other skins keep the glow.
+  const [dark, setDark] = useState(false);
+  const measure = (img: HTMLImageElement) => {
+    try {
+      const w = 48, h = 28, cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const g = cv.getContext("2d", { willReadFrequently: true });
+      if (!g) return;
+      g.drawImage(img, 0, 0, w, h);
+      const px = g.getImageData(0, 0, Math.round(w * 0.3), h).data;
+      let lum = 0;
+      for (let i = 0; i < px.length; i += 4) lum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      setDark(lum / (px.length / 4) / 255 < 0.16);
+    } catch { setDark(false); }
+  };
   return (
     <>
-      <div aria-hidden className="splash-back-wrap">
+      <div aria-hidden className={`splash-back-wrap${dark ? " is-dark" : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={src} src={src} alt="" className="splash-back" />
         <div className="splash-shade" />
       </div>
+      {/* The same art, blurred and laid exactly under the sharp one: the sharp art melts into it, and it melts into the
+          blurred backdrop, so there is no edge whatever the skin's colours. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={src} src={src} alt={c.num === 0 ? name : c.all.find((s) => s.num === c.num)?.name ?? name} width={1215} height={717} className="splash-full splash-in" />
+      <img key={`${src}-far`} src={src} alt="" aria-hidden className={`splash-mid is-far splash-in${dark ? " is-dark" : ""}`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={`${src}-mid`} src={src} alt="" aria-hidden className="splash-mid splash-in" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={src} src={src} crossOrigin="anonymous" onLoad={(e) => measure(e.currentTarget)} alt={c.num === 0 ? name : c.all.find((s) => s.num === c.num)?.name ?? name} width={1215} height={717} className="splash-full splash-in" />
     </>
   );
 }
