@@ -65,13 +65,9 @@ export default async function MatchupPage(props: Props) {
       <main className="mx-auto max-w-[1240px] space-y-6 px-3 pb-12 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
           { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
-        {/* Above the build, only what a search engine quotes: the pair as the title and the one-sentence answer, kept small so the matchup card still opens the page. */}
-        <header className="space-y-1">
-          <h1 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} vs {b.name}</h1>
-          <p className="text-[13px] leading-snug text-mute">{answer(x)}</p>
-        </header>
-        <h2 className="sr-only">{a.name} build against {b.name}</h2>
-        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} />
+                {/* What a search engine quotes, the pair as the title and the one-sentence answer, sits on one slim line under the face-off card (same look as the lane plan line), inside the first screen so nothing is pushed below the fold. */}
+        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined}
+          lead={<header className="lp mu-lead"><h1 className="lp-head">{a.name} vs {b.name}</h1><p>{answer(x)}</p></header>} />
         {/* The rank filter and the links to the neighbouring pages close the page. */}
         <footer className="space-y-4 border-t border-white/10 pt-6">
           <EloFilter elo={elo} href={(q) => `/matchup/${slug}${q ? `?${q}` : ""}`} />
