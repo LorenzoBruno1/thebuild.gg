@@ -5,15 +5,17 @@ import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { ChampionNav, dayLabel } from "@/components/ChampionNav";
 import { championById, loadBuild, rune, shard, spell } from "@/lib/dd";
-import { fmt } from "@/lib/i18n";
+import { fmt, type Lang } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { MIN_DUEL, ROLE_LABEL, loadMatchups, pairSlug } from "@/lib/matchups";
 import { loadProIndex } from "@/lib/pro";
+import { TREES } from "@/lib/runeAtlas";
 import { RUNE_TREES, SHARD_ROWS } from "@/lib/runeTrees";
 import { MIN_RUNE_WR, loadRunes, matchupSwitches, type RoleRunes } from "@/lib/runes";
 import type { Role, RoleBuild } from "@/lib/recommend";
 import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
 
-type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ role?: string }> };
+type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ role?: string; page?: string }> };
 type Page = RoleBuild["runes"][number];
 const { n, pct } = fmt("en");
 const name = (id: number) => rune(id)?.name ?? String(id);
@@ -27,7 +29,9 @@ async function load(props: Props) {
   const role = asked && roles.includes(asked) ? asked : roles[0];
   if (!role) return null;
   const [stats, m, pros] = await Promise.all([loadRunes(c.id), loadMatchups(c.id, "all"), loadProIndex()]);
-  return { c, build, roles, role, r: build.roles[role]!, s: stats?.roles[role] ?? null, duels: m?.roles[role] ?? {}, pros: pros.pros };
+  const r = build.roles[role]!;
+  const page = Math.min(Math.max(Number((await props.searchParams).page) || 1, 1), Math.min(r.runes.length, 4)) - 1;
+  return { c, build, roles, role, page, lang: await getLang(), r, s: stats?.roles[role] ?? null, duels: m?.roles[role] ?? {}, pros: pros.pros };
 }
 
 const wrClass = (w: number, g: number) => (g < MIN_RUNE_WR ? "text-mute" : w >= 0.52 ? "text-ally" : w < 0.48 ? "text-enemy" : "text-ink");
@@ -63,7 +67,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function RunesPage(props: Props) {
   const x = await load(props);
   if (!x) notFound();
-  const { c, build, roles, role, r } = x;
+  const { c, build, roles, role, r, page, lang } = x;
   const { s: stats, duels, pros } = x;
   const patch = riotPatch(build.patch), best = r.runes[0];
   const faq = stats ? questions(c.name, ROLE_LABEL[role], patch, stats) : [];
@@ -95,9 +99,8 @@ export default async function RunesPage(props: Props) {
           The best {c.name} {ROLE_LABEL[role]} runes on patch {patch} are {spoken(best)}, with {best.shards.map((s) => shard(s)).join(", ")}: {pct(best.winRate)} win rate over {n(best.games)} high-elo games, picked in {pct(best.share, 0)} of them.
         </p>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          {r.runes.slice(0, 4).map((p, i) => <RunePage key={i} p={p} rank={i + 1} />)}
-        </div>
+        <RuneSheet pages={r.runes.slice(0, 4)} at={page} lang={lang} stats={stats}
+          href={(i) => `/runes/${c.id}${[role !== roles[0] && `role=${role.toLowerCase()}`, i > 0 && `page=${i + 1}`].filter(Boolean).map((q, k) => (k ? "&" : "?") + q).join("")}`} />
 
         {stats && (
           <>
@@ -207,27 +210,92 @@ export default async function RunesPage(props: Props) {
   );
 }
 
-function RunePage({ p, rank }: { p: Page; rank: number }) {
-  const Row = ({ ids, big }: { ids: number[]; big?: boolean }) => (
-    <span className="flex flex-wrap items-center gap-2">
-      {ids.map((id) => <span key={id} className="flex items-center gap-1.5 text-sm"><Icon link kind="rune" id={id} alt={name(id)} size={big ? 40 : 28} className="!rounded-full !bg-transparent" />{name(id)}</span>)}
-    </span>
+const hd = (id: number) => `/dd/rune-hd/${id}.webp`;
+const treeColor = (id: number) => TREES.find((t) => t.id === id)?.color ?? "#9aa7f7";
+
+/**
+ * The champion's rune pages, drawn like a rune's close-up: one tab per page, then the open page as two lit
+ * halves (keystone and main tree, secondary tree and shards), every rune with what it does and a link to its own page.
+ */
+function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number; lang: Lang; stats: RoleRunes | null; href: (i: number) => string }) {
+  const fr = lang === "fr", f = fmt(lang), p = pages[at];
+  const nm = (id: number) => rune(id, lang)?.name ?? String(id);
+  const Perks = ({ ids }: { ids: number[] }) => (
+    <ol className="cr-perks">
+      {ids.map((id) => {
+        const [g, w] = stats?.perks[id] ?? [0, 0];
+        return (
+          <li key={id}>
+            <Link href={`/rune/${id}`} title={fr ? `Tout sur ${nm(id)}` : `All about ${nm(id)}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hd(id)} alt="" width={52} height={52} loading="lazy" />
+              <span className="cr-perk-txt"><b>{nm(id)}</b><span>{rune(id, lang)?.desc}</span></span>
+              {stats && g > 0 && <span className="cr-perk-num"><b>{f.pct(g / stats.games, 0)}</b><em>{f.pct(w / g)} {fr ? "vict." : "wins"}</em></span>}
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
   );
   return (
-    <section className="space-y-4 bg-night p-4 ring-1 ring-line">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-cond text-lg font-bold uppercase tracking-[0.04em]">{rank === 1 ? "Most played" : `Option ${rank}`}: {name(p.keystone)} + {name(p.secondary)}</h2>
-        <span className="shrink-0 text-sm"><span className={`font-semibold ${p.winRate >= 0.52 ? "text-ally" : p.winRate < 0.48 ? "text-enemy" : ""}`}>{pct(p.winRate)}</span> <span className="text-mute">· {n(p.games)} games · {pct(p.share, 0)}</span></span>
-      </div>
-      <div className="space-y-2"><p className="text-xs font-semibold uppercase text-mute">{name(p.primary)}</p><Row ids={[p.keystone]} big /><Row ids={p.perks} /></div>
-      <div className="space-y-2"><p className="text-xs font-semibold uppercase text-mute">{name(p.secondary)}</p><Row ids={p.perks2} /></div>
-      <div className="flex flex-wrap gap-3">
-        {p.shards.map((s, i) => (
-          <span key={i} className="flex items-center gap-1.5 text-sm text-mute">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/dd/shard/${s}.png`} alt="" width={20} height={20} className="size-5" />{shard(s)}
-          </span>
-        ))}
+    <section className="cr rn" style={{ ["--rn" as string]: treeColor(p.primary) }}>
+      {pages.length > 1 && (
+        <nav className="cr-tabs no-bar" aria-label={fr ? "Pages de runes" : "Rune pages"}>
+          {pages.map((x, i) => (
+            <Link key={i} href={href(i)} scroll={false} aria-current={i === at ? "page" : undefined} className="cr-tab" style={{ ["--rn" as string]: treeColor(x.primary) }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hd(x.keystone)} alt="" width={34} height={34} />
+              <span><b>{i === 0 ? (fr ? "La plus jouée" : "Most played") : `Option ${i + 1}`}</b><small>{nm(x.keystone)} + {nm(x.secondary)}</small></span>
+              <em className={x.winRate >= 0.52 ? "is-good" : x.winRate < 0.48 ? "is-bad" : ""}>{f.pct(x.winRate)}</em>
+            </Link>
+          ))}
+        </nav>
+      )}
+      <dl className="rn-stats cr-stats">
+        <div><dt>{fr ? "Victoires" : "Win rate"}</dt><dd className={p.winRate >= 0.52 ? "is-good" : p.winRate < 0.48 ? "is-bad" : ""}>{f.pct(p.winRate)}</dd><small>{fr ? "avec cette page" : "with this page"}</small></div>
+        <div><dt>{fr ? "Prise dans" : "Taken in"}</dt><dd>{f.pct(p.share, 0)}</dd><small>{fr ? "des parties à ce rôle" : "of games in this role"}</small></div>
+        <div><dt>{fr ? "Parties" : "Games"}</dt><dd>{f.n(p.games)}</dd><small>{fr ? "high-elo" : "high elo"}</small></div>
+      </dl>
+      <div className="cr-duo">
+        <article className="cr-side is-key">
+          <Link href={`/rune/${p.keystone}`} className="cr-head">
+            <span className="rn-medal" aria-hidden><i /><i /><i />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hd(p.keystone)} alt="" width={168} height={168} />
+            </span>
+            <span className="rn-text">
+              <span className="rn-kicker">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={hd(p.primary)} alt="" width={18} height={18} />{nm(p.primary)} · {fr ? "Rune clé" : "Keystone"}
+              </span>
+              <h2>{nm(p.keystone)}</h2>
+              <span className="rn-short">{rune(p.keystone, lang)?.desc}</span>
+            </span>
+          </Link>
+          <Perks ids={p.perks} />
+        </article>
+        <article className="cr-side" style={{ ["--rn" as string]: treeColor(p.secondary) }}>
+          <Link href={`/rune/${p.secondary}`} className="cr-head">
+            <span className="rn-medal" aria-hidden><i /><i /><i />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hd(p.secondary)} alt="" width={96} height={96} />
+            </span>
+            <span className="rn-text">
+              <span className="rn-kicker">{fr ? "Arbre secondaire" : "Secondary tree"}</span>
+              <h2>{nm(p.secondary)}</h2>
+              <span className="rn-short">{TREES.find((t) => t.id === p.secondary)?.pitch[lang]}</span>
+            </span>
+          </Link>
+          <Perks ids={p.perks2} />
+          <ul className="cr-shards" aria-label={fr ? "Fragments" : "Stat shards"}>
+            {p.shards.map((sh, i) => (
+              <li key={i}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/dd/shard/${sh}.png`} alt="" width={22} height={22} />{shard(sh, lang)}
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
   );
@@ -235,9 +303,9 @@ function RunePage({ p, rank }: { p: Page; rank: number }) {
 
 function Section({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-3">
+    <section className="cr-sec">
       <div><h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{title}</h2><p className="text-sm text-mute">{sub}</p></div>
-      <div className="bg-night p-4 ring-1 ring-line">{children}</div>
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
