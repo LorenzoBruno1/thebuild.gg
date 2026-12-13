@@ -134,6 +134,46 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
+        {/* Skill Capped's picks per role, as one table without boxes: a column per role, a line per kind of pick. */}
+        {sc && (() => {
+          const cols: TierRole[] = role ? [role.id] : TIER_ROLES.map((r) => r.id);
+          const kinds = [["op", tx.op, tx.opTip], ["low", tx.low, tx.lowTip], ["bans", tx.bans, tx.bansTip]] as const;
+          return (
+            <div className={`tl-picks ${role ? "is-one" : ""}`} style={{ ["--cols" as string]: cols.length }}>
+              {!role && (
+                <div className="tl-picks-row is-head">
+                  <span />
+                  {cols.map((id) => (
+                    <Link key={id} href={href({ role: TIER_ROLES.find((r) => r.id === id)!.slug })} className="tl-picks-role">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/dd/position/${id}.svg`} alt="" width={14} height={14} className="size-3.5 opacity-70" />
+                      {roleName[id]}
+                    </Link>
+                  ))}
+                </div>
+              )}
+              {kinds.map(([k, label, tip]) => (
+                <div key={k} className={`tl-picks-row is-${k}`}>
+                  <span className="tl-picks-kind"><b>{label}</b><small>{tip}</small></span>
+                  {cols.map((id) => (
+                    <span key={id} className="tl-picks-faces">
+                      {partnerPicks(id)[k].map((cid) => {
+                        const c = championById(cid);
+                        return c && (
+                          <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
+                            <Icon kind="champion" id={c.id} alt={c.name} size={role ? 44 : 36} className="rounded-lg ring-1 ring-white/10" />
+                            {role && <span>{c.name}</span>}
+                          </Link>
+                        );
+                      })}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+
         <div className="mt-5 flex items-end border-b border-line">
         <nav aria-label={tx.role} className="no-bar flex min-w-0 flex-1 gap-1 overflow-x-auto overflow-y-hidden">
           {[{ slug: null, label: tx.allRoles, id: null }, ...TIER_ROLES.map((r) => ({ ...r, label: roleName[r.id] }))].map((r) => {
@@ -152,41 +192,6 @@ export default async function TierListPage({ searchParams }: Props) {
             <RankSelect value={rank} label={tx.rank} options={TIER_RANKS.map((r) => ({ id: r, label: RANK_NAMES[lang][r], href: href({ rank: r }) }))} />
           </span>
         </div>
-
-        {sc && !tier && (
-          <div className={`tl-picks ${role ? "is-one" : ""}`}>
-            {(role ? [role.id] : TIER_ROLES.map((r) => r.id)).map((id: TierRole) => {
-              const p = partnerPicks(id);
-              return (
-                <section key={id} className="tl-pick">
-                  {!role && (
-                    <h2 className="tl-pick-role">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/dd/position/${id}.svg`} alt="" width={14} height={14} className="size-3.5 opacity-70" />
-                      {roleName[id]}
-                    </h2>
-                  )}
-                  {([["op", tx.op, tx.opTip, p.op], ["low", tx.low, tx.lowTip, p.low], ["bans", tx.bans, tx.bansTip, p.bans]] as const).map(([k, label, tip, list]) => (
-                    <div key={k} className={`tl-pick-row is-${k}`} title={tip}>
-                      <span className="tl-pick-label">{label}</span>
-                      <span className="tl-pick-faces">
-                        {list.map((cid) => {
-                          const c = championById(cid);
-                          return c && (
-                            <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
-                              <Icon kind="champion" id={c.id} alt={c.name} size={role ? 40 : 30} className="ring-1 ring-white/10 hover:ring-label" />
-                              {role && <span className="tl-pick-name">{c.name}</span>}
-                            </Link>
-                          );
-                        })}
-                      </span>
-                    </div>
-                  ))}
-                </section>
-              );
-            })}
-          </div>
-        )}
 
         <div className="mt-4 overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[720px] border-collapse text-sm">
