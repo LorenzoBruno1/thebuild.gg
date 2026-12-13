@@ -492,7 +492,7 @@ const COACH = dict<{ labels: CoachLabels; ord: (n: number) => string; lane: Reco
 } });
 
 /** Everything the adaptive build needs, worked out here so the browser only has to choose: the build for each lane state, and the answer to each enemy. */
-async function Coach({ build, data, me, enemies, start }: { build: Build; data: RealRole; me: string; enemies: ChampInfo[]; start?: number }) {
+async function Coach({ build, data, me, enemies, start, pickFoes }: { build: Build; data: RealRole; me: string; enemies: ChampInfo[]; start?: number; pickFoes?: { added: string[]; champions: { id: string; name: string }[] } }) {
   const { lang, t, pct } = await L();
   const c = COACH[lang];
   const base = build.slots.map((s) => s.item);
@@ -524,7 +524,11 @@ async function Coach({ build, data, me, enemies, start }: { build: Build; data: 
         : [{ cause: c.fed(e.name), why: `${kind}. ${c.none(me)}` }],
     };
   });
+  const fr = lang === "fr";
   return <BuildCoach start={start} pace={data.pace ?? []} items={items} boots={feet} builds={builds} foes={foes} t={c.labels}
+    pick={pickFoes && !start ? { ...pickFoes, labels: fr
+      ? { add: "Ajouter un adversaire", hint: "Ajoute les champions d'en face", search: "Cherche un champion adverse", none: "Aucun champion ne correspond à « {q} ».", close: "Fermer", remove: "Retirer {c}" }
+      : { add: "Add an enemy", hint: "Add the champions you are facing", search: "Search an enemy champion", none: "No champion matches “{q}”.", close: "Close", remove: "Remove {c}" } } : undefined}
     starter={build.starter && { items: stack(build.starter.items), label: lang === "fr" ? "Départ" : "Start" }} />;
 }
 
@@ -836,8 +840,10 @@ async function JungleBlock({ championId, championName, keystone, foe }: { champi
 }
 
 export async function BuildView({
-  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start,
+  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start, pickFoes,
 }: {
+  /** Champion page: the reader can add enemies to "who is taking over?" (`added`: the ones they added, removable). */
+  pickFoes?: { added: string[]; champions: { id: string; name: string }[] };
   /** Champion page with an opponent set: where "change" leads (the page without it). */
   changeFoeHref?: string;
   /** Rendered right under the banner (the matchup picker on the champion page). */
@@ -1054,7 +1060,7 @@ export async function BuildView({
 
       <Timeline build={build} steps={steps} backs={firstBackPlan(data.firstBack, foe && { name: foe.champ.name, firstBack: foe.firstBack })}
         phases={power && { early: power.early, late: power.late, foe: power.foe.name }}
-        coach={<Coach build={build} data={data} me={championName} enemies={enemies} start={start} />} />
+        coach={<Coach build={build} data={data} me={championName} enemies={enemies} start={start} pickFoes={pickFoes} />} />
     </div>
   );
 }

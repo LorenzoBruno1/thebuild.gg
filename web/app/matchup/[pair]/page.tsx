@@ -10,7 +10,7 @@ import { EloFilter } from "@/components/EloFilter";
 import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
 import { BuildBody } from "../../build/[champion]/BuildBody";
 
-type Props = { params: Promise<{ pair: string }>; searchParams: Promise<{ elo?: string }> };
+type Props = { params: Promise<{ pair: string }>; searchParams: Promise<{ elo?: string; team?: string }> };
 const { n, pct } = fmt("en");
 
 async function load(props: Props) {
@@ -67,7 +67,7 @@ export default async function MatchupPage(props: Props) {
           { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
                 {/* What a search engine quotes, the pair as the title and the one-sentence answer, on one slim line above the face-off card (same look as the lane plan line); the card keeps its full size. */}
         <header className="lp mu-lead"><h1 className="lp-head">{a.name} vs {b.name}</h1><p>{answer(x)}</p></header>
-        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} />
+        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} team={(await props.searchParams).team} />
         {/* The rank filter and the links to the neighbouring pages close the page. */}
         <footer className="space-y-4 border-t border-white/10 pt-6">
           <EloFilter elo={elo} href={(q) => `/matchup/${slug}${q ? `?${q}` : ""}`} />

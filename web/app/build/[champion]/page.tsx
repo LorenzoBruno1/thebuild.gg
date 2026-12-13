@@ -6,7 +6,7 @@ import { getLang } from "@/lib/lang";
 import { JsonLd, SITE, breadcrumb, buildAnswer, buildFacts, buildSnippet } from "@/lib/seo";
 import { BuildBody, T } from "./BuildBody";
 
-type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ vs?: string; role?: string }> };
+type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ vs?: string; role?: string; team?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { champion } = await params;
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BuildPage({ params, searchParams }: Props) {
   const { champion } = await params;
-  const { vs, role } = await searchParams;
+  const { vs, role, team } = await searchParams;
   const me = championById(champion);
   const lang = await getLang();
   const t = T[lang];
@@ -47,7 +47,7 @@ export default async function BuildPage({ params, searchParams }: Props) {
           {/* The quotable answer in the HTML, with its date: what search snippets and AI answers lift. */}
           {facts && <p className="max-w-3xl text-sm leading-relaxed text-mute">{buildAnswer(me.name, facts)}{build?.updated && ` Updated ${dayLabel(build.updated)}.`}</p>}
         </>}
-        <BuildBody champion={champion} vs={vs} roleParam={role} />
+        <BuildBody champion={champion} vs={vs} roleParam={role} team={team} />
       </main>
     </>
   );

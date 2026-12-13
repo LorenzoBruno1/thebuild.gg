@@ -42,7 +42,8 @@ const NEW_CHAMPIONS = new Set(["Locke"]);
 
 /** The champion page's content under its title: shared by /build/X and the duel page /matchup/X-vs-Y. */
 /** record: the duel page's numbers for the chosen rank, shown on the face-off card in place of the build's Master+ record. */
-export async function BuildBody({ champion, vs, roleParam, record }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number } }) {
+/** team: other enemies added by the reader (ids, comma-separated) for "who is taking over?": they only feed the build that follows the game. */
+export async function BuildBody({ champion, vs, roleParam, record, team }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number }; team?: string }) {
   const me = championById(champion);
   if (!me) notFound();
   const lang = await getLang();
@@ -54,6 +55,8 @@ export async function BuildBody({ champion, vs, roleParam, record }: { champion:
   const askedRole = ROLES.find((r) => r === roleParam) ?? null;
   const role = build ? pickRole(build, askedRole) : null;
   const foes = enemies as NonNullable<(typeof enemies)[number]>[];
+  // Five enemies at most, the lane opponent included.
+  const extra = [...new Set((team ?? "").split(",").map((s) => championById(s.trim())).filter((c) => c !== null && c.id !== me.id && !enemyIds.includes(c.id)))].slice(0, 5 - foes.length) as typeof foes;
   const rec = build ? recommend(build, role, foes, lang) : null;
   const real = rec ? (rec.picks.data as RealRole) : null;
   const foeKey = enemies[0]?.key;
@@ -91,7 +94,8 @@ export async function BuildBody({ champion, vs, roleParam, record }: { champion:
         )}
         {rec && build ? (
           <BuildView championId={me.id} championName={me.name} patch={build.patch} role={rec.picks.role} data={data!} fullArt standing={standing}
-            changeFoeHref={enemies.length ? href([]) : undefined} enemies={foes}
+            changeFoeHref={enemies.length ? href([]) : undefined} enemies={[...foes, ...extra]}
+            pickFoes={{ added: extra.map((c) => c.id), champions: allChampions().filter((c) => c.id !== me.id).map((c) => ({ id: c.id, name: c.name })) }}
             afterHero={enemies.length ? undefined :
               <MatchupPicker me={{ id: me.id, name: me.name }}
                 suggestions={Object.entries(data!.vs).sort((a, b) => b[1].games - a[1].games).flatMap(([key, m]) => { const c = championByKey(Number(key)); return c && c.id !== me.id ? [{ id: c.id, name: c.name, games: String(m.games) }] : []; }).slice(0, 5)} champions={allChampions().map((c) => ({ id: c.id, name: c.name }))} hrefTemplate={href([...enemyIds, "{id}"])}
