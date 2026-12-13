@@ -928,6 +928,7 @@ main { counter-reset: hud; }
 .lp-head { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 /* The duel page's title and answer sentence, written like the lane plan line, above the face-off card. */
 .mu-lead { align-items: baseline; margin-bottom: 12px; }
+.mu-lead h1 { font-size: 14px; letter-spacing: 0.06em; color: var(--color-ink); }
 .mu-lead p { min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--color-mute); }
 .lp-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .lp-item { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 8px; border-radius: 99px; font-size: 12.5px; cursor: help; outline: none; background: color-mix(in oklab, var(--c) 9%, rgb(255 255 255 / 0.03)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 26%, transparent); transition: background 150ms var(--ease-out); }
