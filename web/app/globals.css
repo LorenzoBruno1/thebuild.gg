@@ -2826,12 +2826,12 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 /* The light comes from the icon and leans toward the text: an ellipse centred just right of the medal, wide over the title
    and the summary, with only a soft spill on the medal's left (no edge there). Above, it stops on the trees' bottom rule. */
 .rn-hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 -240px; pointer-events: none;
-  background: radial-gradient(ellipse 400px 290px at calc(240px + 6px + var(--mw) * 0.95) calc(20px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%); }
-.rn-medal { position: relative; float: left; display: grid; place-items: center; width: 190px; height: 190px; margin: -6px 30px 10px 6px; }
+  background: radial-gradient(ellipse 400px 290px at calc(240px + 6px + var(--mw) * 0.95) calc(32px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%); }
+.rn-medal { position: relative; float: left; display: grid; place-items: center; width: 190px; height: 190px; margin: 6px 30px 10px 6px; }
 .rn-focus:not(.is-key) .rn-medal { width: 164px; height: 164px; }
 .rn-hero::after { content: ""; display: block; clear: both; }
 /* Title and summary stay in one column beside the medal; the full text starts under both, on the full width. */
-.rn-head { display: flow-root; min-height: calc(var(--mw) - 16px); padding-top: 14px; }
+.rn-head { display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--mw) + 6px); }
 .rn-long { clear: both; }
 .rn-hero::after { content: ""; display: block; clear: both; }
 .rn-medal img { position: relative; border-radius: 50%; filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--rn) 55%, transparent)); }
@@ -2861,8 +2861,8 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .rn-bar i { display: block; height: 100%; border-radius: 2px; background: var(--rn); }
 /* The row's choices share the height left down to the rule above "used by", so both columns end on it. */
-.rn-mates { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; margin-top: 24px; padding-bottom: 16px; }
-.rn-mates ul { flex: 1; display: grid; grid-auto-rows: minmax(52px, 1fr); max-height: 340px; margin-top: 10px; }
+.rn-mates { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; margin-top: 24px; padding-bottom: 12px; }
+.rn-mates ul { flex: 1; display: grid; grid-auto-rows: minmax(52px, 1fr); max-height: 360px; margin-top: 2px; }
 .rn-mates li { display: grid; }
 .rn-mates li a { align-self: center; }
 .rn-mates li a { display: grid; grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px 58px; align-items: center; gap: 12px; padding: 7px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
@@ -2872,7 +2872,8 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-mate-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
 .rn-mates b, .rn-mates em { text-align: right; font-size: 13.5px; font-style: normal; font-variant-numeric: tabular-nums; }
 .rn-mates b { font-weight: 700; }
-.rn-legend { display: grid; grid-template-columns: 1fr 58px 58px; gap: 12px; justify-items: end; margin-top: 2px; font-size: 10.5px; color: var(--color-mute); }
+/* The two number columns are named above the list, so the last row ends on the rule. */
+.rn-legend { display: grid; grid-template-columns: 1fr 58px 58px; gap: 12px; justify-items: end; margin-top: 8px; font-size: 10.5px; color: var(--color-mute); }
 .rn-legend span:first-child { grid-column: 2; white-space: nowrap; }
 /* Used by: its own section on the full width, under a rule both columns end on. Seven champions per line, most frequent first. */
 .rn-users { grid-column: 1 / -1; grid-row: 3; padding-top: 22px; border-top: 1px solid var(--color-line); }

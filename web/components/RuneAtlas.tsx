@@ -85,6 +85,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
 
         <section className="rn-mates">
           <h3>{r.row === 0 ? (fr ? `Les runes clés de ${r.treeName}` : `${r.treeName}'s keystones`) : fr ? "Le choix de cette rangée" : "This row's choice"}<small>{fr ? "une seule par page de runes" : "only one per rune page"}</small></h3>
+          <p className="rn-legend"><span>{fr ? "part des parties" : "share of games"}</span><span>{fr ? "victoires" : "win rate"}</span></p>
           <ul>
             {mates.map((m) => (
               <li key={m.id} className={m.id === id ? "is-on" : ""}>
@@ -99,7 +100,6 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
               </li>
             ))}
           </ul>
-          <p className="rn-legend"><span>{fr ? "part des parties" : "share of games"}</span><span>{fr ? "victoires" : "win rate"}</span></p>
         </section>
 
         <section className="rn-users">
