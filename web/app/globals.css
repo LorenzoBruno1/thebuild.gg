@@ -2821,7 +2821,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-focus { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 48px; align-items: start; }
 /* The medal sits in the top left corner of its section; the text starts on its right, on one straight edge, and takes the
    full width once below it. A glow of the tree's colour spreads from the medal behind the title, so the two read as one block. */
-.rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 330px; position: relative; isolation: isolate; padding: 26px 0 20px; }
+.rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 360px; position: relative; isolation: isolate; padding: 26px 0 28px; }
 .rn-focus:not(.is-key) .rn-hero { --mw: 164px; }
 /* The light comes from the icon and leans toward the text: an ellipse centred just right of the medal, wide over the title
    and the summary, with only a soft spill on the medal's left (no edge there). Above, it stops on the trees' bottom rule. */
@@ -2847,10 +2847,11 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-text h2 { background: linear-gradient(90deg, color-mix(in srgb, var(--rn) 45%, var(--color-ink)) 0, var(--color-ink) 55%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rn-text h2 { margin-top: 6px; font-family: var(--font-cond); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
 .rn-short { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-ink); }
-.rn-long { margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--color-mute); }
-.rn-long p + p { margin-top: 6px; }
+.rn-long { margin-top: 22px; font-size: 14.5px; line-height: 1.75; color: var(--color-mute); }
+.rn-long p + p { margin-top: 12px; }
+.rn-num { font-weight: 700; color: var(--rn); white-space: nowrap; }
 .rn-stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; border-bottom: 1px solid var(--color-line); }
-.rn-stats > div { padding: 2px 0 16px 18px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.rn-stats > div { padding: 2px 0 22px 20px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
 .rn-stats > div:first-child { padding-left: 0; border-left: 0; }
 .rn-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
 .rn-stats dd { margin-top: 2px; font-family: var(--font-cond); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -2859,8 +2860,11 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-focus h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
 .rn-bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .rn-bar i { display: block; height: 100%; border-radius: 2px; background: var(--rn); }
-.rn-mates { grid-column: 2; grid-row: 2; margin-top: 20px; padding-bottom: 22px; }
-.rn-mates ul { margin-top: 8px; }
+/* The row's choices share the height left down to the rule above "used by", so both columns end on it. */
+.rn-mates { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; margin-top: 24px; padding-bottom: 16px; }
+.rn-mates ul { flex: 1; display: grid; grid-auto-rows: minmax(52px, 1fr); max-height: 340px; margin-top: 10px; }
+.rn-mates li { display: grid; }
+.rn-mates li a { align-self: center; }
 .rn-mates li a { display: grid; grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px 58px; align-items: center; gap: 12px; padding: 7px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
 .rn-mates li a:hover { background: rgba(255, 255, 255, 0.04); }
 .rn-mates li.is-on a { background: color-mix(in srgb, var(--rn) 12%, transparent); }

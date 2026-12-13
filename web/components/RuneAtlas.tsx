@@ -6,6 +6,9 @@ import { TREES, rowsOf, runeData, runeInfo, useOf } from "@/lib/runeAtlas";
 import { riotPatch } from "@/lib/seo";
 
 const hd = (id: number) => `/dd/rune-hd/${id}.webp`;
+/** A rune text with its figures set in bold, in the tree's colour: "3 - 12", "+2.5%", "75%", "4 sec". */
+const NUM = /(\+?\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?%?(?:\s?sec\b)?)/g;
+const figures = (text: string) => text.split(NUM).map((part, i) => (i % 2 ? <b key={i} className="rn-num">{part}</b> : part));
 
 /**
  * The rune pages' body: the five trees laid out side by side (every rune is a link), then a close-up of one rune:
@@ -70,7 +73,7 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
             <h2>{r.name}</h2>
             {r.short && r.short !== r.long && <p className="rn-short">{r.short}</p>}
             </div>
-            <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</div>
+            <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{figures(line)}</p>)}</div>
           </div>
         </div>
 
