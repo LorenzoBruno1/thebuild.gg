@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
-import { dayLabel } from "@/components/ChampionNav";
 import { championById } from "@/lib/dd";
 import { fmt } from "@/lib/i18n";
 import { DEFAULT_ELO, ELOS, MIN_DUEL, MIN_DUEL_INDEX, ROLE_LABEL, duelOf, loadMatchups, pairSlug, parseElo, parsePair, rankGames } from "@/lib/matchups";
@@ -57,35 +56,25 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function MatchupPage(props: Props) {
   const x = await load(props);
   if (!x) notFound();
-  const { a, b, m, role, d, back, elo, backAll } = x;
-  const wr = d ? d.w / d.g : 0.5, v = verdict(wr), slug = pairSlug(a.id, b.id), rank = ELOS[elo].label;
+  const { a, b, m, role, d, elo, backAll } = x;
+  const slug = pairSlug(a.id, b.id);
   const eloQ = elo === DEFAULT_ELO ? "" : `?elo=${elo}`;
-  const tone = v === "favoured" ? "text-ally" : v === "hard" ? "text-enemy" : "text-ink";
   return (
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-6 px-3 pb-12 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
           { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
-        <header className="space-y-4">
-          <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{a.name} vs {b.name}</h1>
+        {/* Above the build, only what a search engine quotes: the pair as the title and the one-sentence answer, kept small so the matchup card still opens the page. */}
+        <header className="space-y-1">
+          <h1 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} vs {b.name}</h1>
+          <p className="text-[13px] leading-snug text-mute">{answer(x)}</p>
+        </header>
+        <h2 className="sr-only">{a.name} build against {b.name}</h2>
+        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} />
+        {/* The rank filter and the links to the neighbouring pages close the page. */}
+        <footer className="space-y-4 border-t border-white/10 pt-6">
           <EloFilter elo={elo} href={(q) => `/matchup/${slug}${q ? `?${q}` : ""}`} />
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-line ring-1 ring-line lg:grid-cols-5">
-            {[
-              [`${a.name} win rate`, d ? <span key="wr" className={tone}>{pct(wr)}</span> : "—", rank],
-              ["Games", d ? n(d.g) : "0", `${ROLE_LABEL[role]} lane`],
-              ["Patch", riotPatch(m.patch), `Updated ${dayLabel(m.updated)}`],
-              [`${a.name} KDA`, d ? `${d.k} / ${d.d} / ${d.a}` : "—", "average"],
-              [`${b.name} KDA`, back ? `${back.k} / ${back.d} / ${back.a}` : "—", "average"],
-            ].map(([k, val, sub]) => (
-              <div key={String(k)} className="bg-night px-4 py-3 last:col-span-2 lg:last:col-span-1">
-                <dt className="text-xs text-mute">{k}</dt>
-                <dd className="mt-1 font-cond text-xl font-bold">{val}</dd>
-                <dd className="text-xs text-mute">{sub}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-[15px] leading-relaxed text-ink/90">{answer(x)}</p>
           <nav aria-label="Related pages" className="flex flex-wrap gap-2 text-sm">
             {[
               backAll && backAll.g >= MIN_DUEL && [`/matchup/${pairSlug(b.id, a.id)}${eloQ}`, b.id, `${b.name} vs ${a.name}`],
@@ -99,9 +88,7 @@ export default async function MatchupPage(props: Props) {
               </Link>
             ))}
           </nav>
-        </header>
-        <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} build against {b.name}</h2>
-        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} />
+        </footer>
       </main>
     </>
   );
