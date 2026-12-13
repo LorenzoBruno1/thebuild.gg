@@ -932,18 +932,8 @@ export async function BuildView({
   const r1 = data.runes[1], f = fmt(lang);
   const runeAlt = rune0 && r1 && r1.games >= 150 && r1.share >= rune0.share * 0.5 && Math.abs(r1.winRate - rune0.winRate) <= 0.02 ? r1 : undefined;
   const hasJungle = role === "JUNGLE" && (gankProfile(championId)?.games ?? 0) >= 30;
-  return (
-    <div className="bv space-y-5">
-      {/* The first screen: banner, lane plan and "before the game" fill the window exactly, so the next section starts below the fold instead of being cut. */}
-      <div className="bv-first">
-      <Hero me={{ id: championId, name: championName }} mate={style.mate} foe={foe?.champ} foe2={foe2?.champ}
-        role={role} patch={patch} data={data} style={style} roles={roles} roleShare={roleShare} roleHref={roleHref} fullArt={fullArt} standing={standing} changeFoeHref={changeFoeHref} />
-      {afterHero}
-
-      {plan.length > 0 && (
-        // One slim line: the build is the page's subject, the lane plan only a reminder. Each tip is its short order; the why (and the jungler's numbers) opens on hover or focus.
-        <section className="rise lp" style={{ "--i": 1 } as React.CSSProperties} aria-label={t.lanePlan}>
-          <h3 className="lp-head">{t.lanePlan}</h3>
+  // The lane plan's tips: each is its short order; the why (and the jungler's numbers) opens on hover or focus.
+  const planList = plan.length > 0 && (
           <ol className="lp-list">
             {plan.map((p, i) => (
               <li key={`${p.label}-${i}`} tabIndex={0} className="lp-item" style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
@@ -962,6 +952,21 @@ export async function BuildView({
               </li>
             ))}
           </ol>
+  );
+  const planInKit = !!planList && !hasJungle;
+  return (
+    <div className="bv space-y-5">
+      {/* The first screen: banner, lane plan and "before the game" fill the window exactly, so the next section starts below the fold instead of being cut. */}
+      <div className="bv-first">
+      <Hero me={{ id: championId, name: championName }} mate={style.mate} foe={foe?.champ} foe2={foe2?.champ}
+        role={role} patch={patch} data={data} style={style} roles={roles} roleShare={roleShare} roleHref={roleHref} fullArt={fullArt} standing={standing} changeFoeHref={changeFoeHref} />
+      {afterHero}
+
+      {/* Junglers keep the lane plan as one slim line under the banner (their "before the game" already holds the map); everyone else finds it inside "before the game", under the skill order and the spells, so the first screen is one block shorter. */}
+      {planList && hasJungle && (
+        <section className="rise lp" style={{ "--i": 1 } as React.CSSProperties} aria-label={t.lanePlan}>
+          <h3 className="lp-head">{t.lanePlan}</h3>
+          {planList}
         </section>
       )}
 
@@ -1007,10 +1012,10 @@ export async function BuildView({
               </p>
             </div>
           )}
-          <div className="kit-stack">
+          <div className={`kit-stack ${planInKit ? "has-plan" : ""}`}>
           {skills && (
             <div className="kit-col">
-              <p className="kit-title">{t.maxOrder}<span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span></p>
+              <p className="kit-title">{t.maxOrder}{!planInKit && <span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span>}</p>
               {/* Only which spell to max first, second and third: three round icons joined by a line. */}
               <div className="kit-body">
                 <ol className="sko" aria-label={`${t.maxOrder}: ${maxOrder(skills.order).join(" › ")}`}>
@@ -1022,6 +1027,8 @@ export async function BuildView({
                     </li>
                   ))}
                 </ol>
+                {/* Half a column wide here: the numbers sit under the icons instead of beside the title. */}
+                {planInKit && <p className="sko-stat"><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</p>}
               </div>
               <p className="kit-foot">
                 {data.skillOrder.slice(1, 2).map((o, j) => (
@@ -1043,6 +1050,12 @@ export async function BuildView({
                   <span key={j}><span className="cap text-[9px] font-bold">{t.or}</span> <span className="font-semibold text-ink">{alt.spells.map((s) => spell(s, lang)?.name).join(" + ")}</span> · {pct(alt.share, 0)}</span>
                 ))}
               </p>
+            </div>
+          )}
+          {planInKit && (
+            <div className="kit-col kit-plan">
+              <h4 className="kit-title">{t.lanePlan}</h4>
+              <div className="kit-body">{planList}</div>
             </div>
           )}
           </div>
