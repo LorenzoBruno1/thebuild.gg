@@ -1,7 +1,10 @@
 import "server-only";
 import { cookies } from "next/headers";
+import type { User } from "./accounts";
+import { b64url, unb64url } from "./jwt";
 
-// The signed-in player. Sign-in is Riot Sign-On (RSO) only: it is also the proof the player owns the Riot account.
+// The signed-in user (lib/accounts.ts): signed in with Riot, Google or Apple. Only Riot Sign-On proves the user owns a
+// Riot account, so the Riot fields are there only once RSO has run on this account.
 // The session is a cookie we sign ourselves (HMAC-SHA256 through Web Crypto, so it runs the same on Workers and Node):
 // base64url(JSON) + "." + base64url(signature). Nothing secret is inside, only who the player is and until when.
 
@@ -10,13 +13,18 @@ export const SESSION_COOKIE = "tb-session";
 export const STATE_COOKIE = "tb-oauth";
 export const SESSION_DAYS = 30;
 
-export type Session = { puuid: string; gameName: string; tagLine: string; region: string; exp: number; dev?: true };
+/** uid: the thebuild account. The Riot fields: the Riot account proven through RSO, when there is one. */
+export type Session = { uid: string; puuid?: string; gameName?: string; tagLine?: string; region?: string; exp: number; dev?: true };
 
 const isProd = process.env.NODE_ENV === "production";
 
 /** RSO is on when Riot has given us credentials and a session secret is set. */
 export const rsoEnabled = () =>
   !!(process.env.RSO_CLIENT_ID && process.env.RSO_CLIENT_SECRET && process.env.RSO_REDIRECT_URI && process.env.SESSION_SECRET);
+
+export const googleEnabled = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.SESSION_SECRET);
+export const appleEnabled = () =>
+  !!(process.env.APPLE_CLIENT_ID && process.env.APPLE_TEAM_ID && process.env.APPLE_KEY_ID && process.env.APPLE_PRIVATE_KEY && process.env.SESSION_SECRET);
 
 /** The fake login (type any Riot ID) exists only on a local dev server that has no RSO credentials. Never in production. */
 export const devLoginAllowed = () => !isProd && !process.env.RSO_CLIENT_ID;
@@ -29,8 +37,6 @@ function secret(): string | null {
 }
 
 const enc = new TextEncoder();
-const b64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const unb64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 async function hmac(data: string, key: string): Promise<Uint8Array> {
   const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -71,15 +77,16 @@ export const cookieOptions = (maxAgeSec: number, https: boolean) => ({
   httpOnly: true, secure: isProd || https, sameSite: "lax" as const, path: "/", maxAge: maxAgeSec,
 });
 
-export async function sessionCookie(s: Omit<Session, "exp">, https: boolean) {
-  const value = await seal({ ...s, exp: Date.now() + SESSION_DAYS * 86_400_000 } satisfies Session);
+export async function sessionCookie(user: User, https: boolean, dev?: true) {
+  const s: Session = { uid: user.id, ...user.riot, ...(dev && { dev }), exp: Date.now() + SESSION_DAYS * 86_400_000 };
+  const value = await seal(s);
   return value && { name: SESSION_COOKIE, value, options: cookieOptions(SESSION_DAYS * 86_400, https) };
 }
 
 /** The signed-in player for this request, or null. A dev session is ignored if the server is not a dev server any more. */
 export async function getSession(): Promise<Session | null> {
   const s = await unseal<Session>((await cookies()).get(SESSION_COOKIE)?.value);
-  if (!s || typeof s.puuid !== "string") return null;
+  if (!s || typeof s.uid !== "string") return null; // also drops the sessions from before accounts (no uid)
   if (s.dev && !devLoginAllowed()) return null;
   return s;
 }

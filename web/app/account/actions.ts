@@ -12,7 +12,7 @@ export type SaveState = { ok?: boolean; error?: "auth" | "invalid" | "storage"; 
  */
 export async function savePrefsAction(_prev: SaveState, form: FormData): Promise<SaveState> {
   const s = await getSession();
-  if (!s) return { error: "auth" };
+  if (!s?.puuid) return { error: "auth" }; // the profile belongs to a Riot account: Riot Sign-On must have run
   const champ = String(form.get("champion") ?? "");
   const skin = Number(form.get("skin") ?? 0);
   let bannerChampion: string | undefined, bannerSkin: number | undefined;

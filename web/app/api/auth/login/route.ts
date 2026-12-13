@@ -2,46 +2,57 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAccount, RiotError } from "@/lib/riot";
 import { parseRiotId, regionInfo } from "@/lib/regions";
 import { authorizeUrl } from "@/lib/rso";
-import { STATE_COOKIE, cookieOptions, devLoginAllowed, rsoEnabled, safeNext, sameOrigin, seal, sessionCookie } from "@/lib/session";
-
-const back = (req: NextRequest, error: string) => NextResponse.redirect(new URL(`/account?error=${error}`, req.url), 303);
+import { appleAuthorizeUrl, googleAuthorizeUrl } from "@/lib/oauth";
+import { pkce, randomToken } from "@/lib/jwt";
+import { authError, finishSignIn, type OAuthState } from "@/lib/signin";
+import { STATE_COOKIE, appleEnabled, cookieOptions, devLoginAllowed, googleEnabled, rsoEnabled, safeNext, sameOrigin, seal } from "@/lib/session";
 
 /**
- * Sign in. With RSO credentials: off to Riot's sign-in page, with a random `state` kept in a signed httpOnly cookie
- * (checked by /api/auth/callback). Without them, on a dev server only: back to /account, which shows the dev form.
+ * Sign in, or link one more method to the account signed in: /api/auth/login?provider=riot|google|apple&next=/path.
+ * Off to the provider with a random `state` and `nonce` (and a PKCE verifier for Google) kept in a signed httpOnly cookie,
+ * checked by /api/auth/callback[/provider]. Riot without RSO credentials, on a dev server only: the dev form on /account.
  */
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
+  const provider = sp.get("provider") ?? "riot";
   const region = regionInfo(sp.get("region") ?? "") ? sp.get("region")! : "euw";
-  if (rsoEnabled()) {
-    const state = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-    const sealed = await seal({ state, region, next: safeNext(sp.get("next")), exp: Date.now() + 10 * 60_000 });
-    if (!sealed) return back(req, "config");
-    const res = NextResponse.redirect(authorizeUrl(state));
-    res.cookies.set(STATE_COOKIE, sealed, cookieOptions(600, req.nextUrl.protocol === "https:"));
-    return res;
+  const base = { state: randomToken(), nonce: randomToken(), region, next: safeNext(sp.get("next")), exp: Date.now() + 10 * 60_000 };
+  const origin = req.nextUrl.origin;
+  let url: string, st: OAuthState;
+  if (provider === "google" && googleEnabled()) {
+    const { verifier, challenge } = await pkce();
+    st = { provider, ...base, verifier };
+    url = googleAuthorizeUrl(origin, st.state, st.nonce, challenge);
+  } else if (provider === "apple" && appleEnabled()) {
+    st = { provider, ...base };
+    url = appleAuthorizeUrl(origin, st.state, st.nonce);
+  } else if (provider === "riot" && rsoEnabled()) {
+    st = { provider, ...base };
+    url = authorizeUrl(st.state);
+  } else {
+    return NextResponse.redirect(new URL(provider === "riot" && devLoginAllowed() ? "/account?dev=1" : "/account?error=unavailable", req.url));
   }
-  return NextResponse.redirect(new URL(devLoginAllowed() ? "/account?dev=1" : "/account?error=unavailable", req.url));
+  const sealed = await seal(st);
+  if (!sealed) return authError(req, "config");
+  const res = NextResponse.redirect(url);
+  res.cookies.set(STATE_COOKIE, sealed, cookieOptions(600, req.nextUrl.protocol === "https:"));
+  return res;
 }
 
-/** Dev-only fake login: sign in as any Riot ID typed in the /account form. Does not exist in production or once RSO is set up. */
+/** Dev-only fake Riot login: sign in as any Riot ID typed in the /account form. Does not exist in production or once RSO is set up. */
 export async function POST(req: NextRequest) {
   if (!devLoginAllowed()) return new NextResponse(null, { status: 404 });
   if (!sameOrigin(req)) return new NextResponse(null, { status: 403 });
   const form = await req.formData();
   const id = parseRiotId(String(form.get("riotId") ?? ""));
   const reg = regionInfo(String(form.get("region") ?? ""));
-  if (!id || !reg) return back(req, "riotid");
+  if (!id || !reg) return authError(req, "riotid");
   let account;
   try {
     account = await getAccount(reg.cluster, id.name, id.tag);
   } catch (e) {
-    return back(req, e instanceof RiotError && e.kind === "rate" ? "busy" : "riot");
+    return authError(req, e instanceof RiotError && e.kind === "rate" ? "busy" : "riot");
   }
-  if (!account) return back(req, "notfound");
-  const c = await sessionCookie({ puuid: account.puuid, gameName: account.gameName, tagLine: account.tagLine, region: reg.slug, dev: true }, req.nextUrl.protocol === "https:");
-  if (!c) return back(req, "config");
-  const res = NextResponse.redirect(new URL("/account", req.url), 303);
-  res.cookies.set(c.name, c.value, c.options);
-  return res;
+  if (!account) return authError(req, "notfound");
+  return finishSignIn(req, "riot", account.puuid, "/account", { puuid: account.puuid, gameName: account.gameName, tagLine: account.tagLine, region: reg.slug }, true);
 }
