@@ -51,6 +51,7 @@ export function Header({ riotId, region }: { riotId?: string; region?: string })
         <nav className="hidden items-center gap-1 font-cond text-sm font-bold uppercase tracking-[0.08em] lg:flex">
           <NavPill href="/tier-list">{t.tierList}</NavPill>
           <NavPill href="/build">{t.champions}</NavPill>
+          <NavPill href="/counters">Counters</NavPill>
           <NavPill href="/item">{t.items}</NavPill>
         </nav>
         <AccountLink />

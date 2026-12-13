@@ -33,6 +33,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
   return (
     <html lang={lang} className={`${inter.variable} ${jakarta.variable} antialiased`}>
+      {/* In the layout, not in metadata: a page's own alternates (canonical) would replace it. */}
+      <head><link rel="alternate" type="application/rss+xml" title="thebuild.gg" href="/feed.xml" /></head>
       <body className="min-h-dvh flex flex-col">
         <LangProvider lang={lang}>
         <div className="flex-1">{children}</div>

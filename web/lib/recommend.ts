@@ -35,7 +35,7 @@ export type RoleBuild = {
   spells: Option<{ spells: number[] }>[];
   vs: Record<string, { games: number; winRate: number; note: string }>;
 };
-export type ChampionBuild = { patch: string; champion: string; roles: Partial<Record<Role, RoleBuild>> };
+export type ChampionBuild = { patch: string; updated?: string; champion: string; roles: Partial<Record<Role, RoleBuild>> };
 
 // ---- Enemy profile, derived from Data Dragon tags/info ----
 export type ProfileKey = "enemyAD" | "enemyAP" | "enemyTanks" | "enemyAssassins" | "enemyHealers" | "enemyHeavyCC";

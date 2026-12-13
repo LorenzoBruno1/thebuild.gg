@@ -14,7 +14,7 @@ const T = {
 export function Footer({ lang }: { lang: Lang }) {
   const c = COMMON[lang], t = T[lang];
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/item", c.nav.items], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"]] },
+    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/counters", "Counters"], ["/pro", "Pro builds"], ["/item", c.nav.items], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"]] },
     { title: t.you, links: [["/account", t.account]] },
     { title: t.legal, links: [["/privacy", t.privacy], ["/terms", t.terms]] },
   ];
@@ -41,6 +41,8 @@ export function Footer({ lang }: { lang: Lang }) {
               </span>
             ))}
           </p>
+          {/* Google's "preferred source" setting: readers who pick the site see it more in Top Stories. */}
+          {lang === "en" && <p className="text-sm"><a href="https://www.google.com/preferences/source?q=thebuild.gg" target="_blank" rel="noopener">Add thebuild.gg as a preferred source on Google</a></p>}
           <LangSwitch className="ft-lang [&_ul]:bottom-full [&_ul]:top-auto [&_ul]:mb-1.5" />
         </div>
       </div>
