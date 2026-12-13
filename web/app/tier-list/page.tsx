@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { championById, championByKey } from "@/lib/dd";
-import { TIERS, TIER_RANKS, TIER_ROLES, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRow } from "@/lib/tierlist";
+import { TIERS, TIER_RANKS, TIER_ROLES, moved, prevPatch, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRow } from "@/lib/tierlist";
 import { RankSelect } from "@/components/RankSelect";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -156,12 +156,18 @@ export default async function TierListPage({ searchParams }: Props) {
                 const c = championById(r.id);
                 if (!c) return null;
                 const roleLabel = roleName[r.role];
+                // Against the patch before (Master+ only, the list we keep): a small green or red arrow on the portrait; nothing when the tier is the same.
+                const mv = rank && rank !== "MASTER" ? null : moved(r);
+                const mvText = mv && (lang === "fr" ? `${mv.up ? "Monté" : "Descendu"} depuis le patch ${riotPatch(prevPatch)} : ${mv.was} → ${r.tier}` : `${mv.up ? "Up" : "Down"} since patch ${riotPatch(prevPatch)}: ${mv.was} → ${r.tier}`);
                 return (
                   <tr key={`${r.id}-${r.role}`} className="group border-b border-line/60 last:border-0 hover:bg-white/[0.04]">
                     <td className="px-3 py-2 text-center text-mute">{i + 1}</td>
                     <td className="px-3 py-2">
                       <Link href={`/build/${c.id}?role=${r.role}`} className="flex items-center gap-3">
-                        <Icon kind="champion" id={c.id} alt="" size={36} className="ring-1 ring-white/10 group-hover:ring-label" />
+                        <span className="tl-face">
+                          <Icon kind="champion" id={c.id} alt="" size={36} className="ring-1 ring-white/10 group-hover:ring-label" />
+                          {mv && <span className={`tl-move ${mv.up ? "is-up" : "is-down"}`} title={mvText!} aria-label={mvText!} role="img"><svg aria-hidden viewBox="0 0 10 10" width="8" height="8"><path d={mv.up ? "M5 1.500 9 8H1z" : "M5 8.500 1 2h8z"} fill="currentColor" /></svg></span>}
+                        </span>
                         <span className="min-w-0">
                           <span className="block truncate font-semibold text-ink group-hover:text-label">{c.name}</span>
                           <span className="flex items-center gap-1 text-xs text-mute">

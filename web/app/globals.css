@@ -2747,3 +2747,9 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .lp-rows .lp-card-head { align-items: center; }
 .lp-rows .lp-blurb { flex: 1 1 100%; -webkit-line-clamp: 1; font-size: 11px; }
 @media (max-width: 640px) { .lp-duo { grid-template-columns: 1fr; } .lm { max-width: 320px; } }
+
+/* Tier list: who moved since the patch before. A small round badge on the portrait's corner, green arrow up or red arrow down. */
+.tl-face { position: relative; display: inline-flex; flex: none; }
+.tl-move { position: absolute; top: -5px; right: -6px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; color: #0d110f; box-shadow: 0 0 0 2px var(--color-deep); }
+.tl-move.is-up { background: var(--color-ally); background: #5fd97a; }
+.tl-move.is-down { background: var(--color-enemy); }
