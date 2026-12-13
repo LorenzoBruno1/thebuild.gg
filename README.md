@@ -4,7 +4,7 @@ Le build parfait pour chaque situation sur League of Legends : profils de joueur
 
 - `web/` : le site (Next.js, déployé sur Cloudflare). Détails techniques dans [web/README.md](web/README.md).
 - `collect.py`, `analyze.py`, `comp_model.py` : la collecte et l'analyse des parties qui alimentent les builds.
-- `matchups.py` : les duels par voie (toutes nos parties classées) pour `/counters` et `/matchup`. `pros_pages.py` : les pages `/pro`. `collect_aram.py` puis `aram.py` : les parties ARAM, puis `/aram` et `/aram/<champion>` (les pages restent cachées tant que `web/data/aram/` est vide).
+- `matchups.py` : les duels par voie (toutes nos parties classées) pour `/counters` et `/matchup`. `pros_pages.py` : les pages `/pro`. `collect_aram.py` puis `aram.py` : les parties ARAM, puis `/aram` et `/aram/<champion>` (les pages restent cachées tant que `web/data/aram/` est vide). `runes_stats.py` : les runes une par une (keystones, choix de chaque rune, runes selon l'adversaire, runes des pros) pour `/runes/<champion>`.
 - `DESIGN.md`, `PRODUCT.md` : les règles de design et le cadrage produit.
 
 ## Travailler à deux
