@@ -3042,3 +3042,25 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
   .rn-users li, .rn-users li:nth-child(n) { padding: 0 10px; border-left: 0; }
 }
 @media (max-width: 640px) { .rn-medal { width: 120px !important; height: 120px !important; margin-right: 16px; } .rn-medal img { width: 84px; height: 84px; } .rn-users ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rn-mates li a { grid-template-columns: 36px minmax(0, 1fr) 52px 52px; } .rn-mates .rn-bar { display: none; } }
+
+/* Home, lane counters: one glass panel on the full width, a column per role behind thin rules, three duels in each. */
+.hc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 16px; border-radius: 16px; overflow: hidden; }
+.hc-col { padding: 14px 10px 12px; border-left: 1px solid rgb(255 255 255 / 0.06); }
+.hc-col:first-child { border-left: 0; }
+.hc-role { display: flex; align-items: center; gap: 8px; padding: 0 8px 10px; font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
+.hc-role img { opacity: 0.8; }
+.hc-duel { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 12px; transition: background-color 0.15s, transform 0.16s ease-out; }
+.hc-duel:hover { background: rgb(255 255 255 / 0.06); }
+.hc-duel:active { transform: scale(0.98); }
+.hc-faces { position: relative; display: block; width: 58px; height: 50px; }
+.hc-faces .hc-win { border-radius: 12px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--color-accent) 60%, transparent); }
+.hc-faces .hc-lose { position: absolute; right: 0; bottom: 0; border-radius: 8px; filter: grayscale(0.55) brightness(0.8); box-shadow: 0 0 0 2px #151b18, 0 0 0 3px color-mix(in srgb, var(--color-enemy) 55%, transparent); }
+.hc-txt { display: grid; min-width: 0; line-height: 1.25; }
+.hc-txt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 700; }
+.hc-txt small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--color-mute); }
+.hc-wr { display: grid; justify-items: end; gap: 4px; }
+.hc-wr b { font-family: var(--font-cond); font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-accent-hi); }
+.hc-wr > i { display: block; width: 40px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.hc-wr > i > i { display: block; height: 100%; border-radius: 2px; background: var(--color-accent); }
+@media (max-width: 1100px) { .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hc-col { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:nth-child(-n + 2) { border-top: 0; } .hc-col:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.06); } }
+@media (max-width: 640px) { .hc { grid-template-columns: minmax(0, 1fr); } .hc-col, .hc-col:nth-child(n) { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:first-child { border-top: 0; } }
