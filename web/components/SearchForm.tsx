@@ -40,13 +40,13 @@ const APEX = new Set(["MASTER", "GRANDMASTER", "CHALLENGER"]);
 
 function loadRecent(): Player[] {
   try {
-    return (JSON.parse(localStorage.getItem(RECENT) ?? "[]") as Player[]).slice(0, 5);
+    return (JSON.parse(localStorage.getItem(RECENT) ?? "[]") as Player[]).slice(0, 4);
   } catch {
     return [];
   }
 }
 function saveRecent(p: Player) {
-  const list = [p, ...loadRecent().filter((r) => !same(r, p))].slice(0, 5);
+  const list = [p, ...loadRecent().filter((r) => !same(r, p))].slice(0, 4);
   storeRecent(list);
 }
 /** Recents keep the profile icon and rank last seen, so they show at once on the next visit. */
