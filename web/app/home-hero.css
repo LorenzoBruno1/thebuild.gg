@@ -11,6 +11,8 @@
 .q-stage .mq-hint { color: rgb(242 245 241 / 0.7); text-shadow: 0 1px 14px rgb(14 18 16 / 0.9); }
 .r-stage { grid-template-rows: 1fr auto; padding-bottom: 26px; }
 .r-stage .q-center { margin-top: -2svh; }
+/* The search's suggestions and history open downward, over the build dock (z-index 1). */
+.r-stage .q-center { position: relative; z-index: 2; }
 .r-field { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .r-field::before { content: ""; position: absolute; left: 50%; top: 44%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(93 179 95 / 0.26), rgb(47 138 79 / 0.08) 55%, transparent); }
 .r-spot { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: var(--o); animation: r-drift var(--d) ease-in-out calc(var(--i) * -0.9s) infinite alternate; will-change: transform; }

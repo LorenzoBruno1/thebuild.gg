@@ -355,6 +355,10 @@ a { text-underline-offset: 3px; }
 .card:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 60px -28px rgb(0 0 0 / 0.9), 0 0 80px -30px rgb(255 255 255 / 0.12); }
 .tipx > :first-child { transition: transform 180ms cubic-bezier(0.2, 1.4, 0.4, 1), filter 180ms; }
 .tipx:hover > :first-child { transform: scale(1.14); filter: brightness(1.15); }
+/* An open tip must cover its neighbours. Animated ancestors (a skill step, a card) are stacking contexts that would trap it under whatever comes next, so they rise with it. */
+.tipx:hover, .tipx:focus-visible { z-index: 50; }
+.sko-step:has(.tipx:hover, .tipx:focus-visible) { z-index: 50; }
+.card:has(.tipx:hover, .tipx:focus-visible) { z-index: 40; }
 a.btn-grad, button.btn-grad { position: relative; overflow: hidden; }
 a.btn-grad::after, button.btn-grad::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%); transform: translateX(-120%); transition: transform 600ms; }
 a.btn-grad:hover::after, button.btn-grad:hover::after { transform: translateX(120%); }
