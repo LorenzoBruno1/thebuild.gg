@@ -146,7 +146,8 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
         )}
       </ol>
 
-      <div className={`bc-foot ${notes.length === 0 ? "is-solo" : ""}`}>
+      {/* Always the wide shop block (parts side by side); the explanations sit under it, never beside it. */}
+      <div className="bc-foot is-solo">
         {/* What to do at the shop right now: the item being built, its parts in buying order. */}
         <div className="bc-buy">
           <p className="bc-cap">{t.nowBuy}</p>
