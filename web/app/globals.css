@@ -3077,7 +3077,10 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .sp-row b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; }
 .sp-row a[aria-current] b { color: var(--rn); }
 .sp-row small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-mute); }
-.spl .sp-medal img { border-radius: 26px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--rn) 65%, transparent), 0 10px 34px -6px color-mix(in srgb, var(--rn) 70%, transparent); }
+/* A square icon gets a square setting: no rings, one soft halo behind and a single thin frame that follows its corners. */
+.spl .sp-medal i:nth-child(2), .spl .sp-medal i:nth-child(3) { display: none; }
+.spl .sp-medal i:nth-child(1) { inset: -14px; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 30%, transparent), transparent 68%); }
+.spl .sp-medal img { width: 128px; height: 128px; border-radius: 30px; outline: 1px solid color-mix(in srgb, var(--rn) 38%, transparent); outline-offset: 9px; box-shadow: 0 14px 40px -10px color-mix(in srgb, var(--rn) 75%, transparent); filter: none; }
 .spl .sp-desc { font-size: 16px; line-height: 1.7; color: var(--color-ink); }
 .spl .sp-unit { font-size: 16px; font-weight: 600; color: var(--color-mute); }
 .spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px; }
