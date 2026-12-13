@@ -1,0 +1,950 @@
+{
+ "source": "Skill Capped",
+ "url": "https://www.youtube.com/watch?v=4E0XmdP3X2A",
+ "patch": "26.24",
+ "roles": {
+  "TOP": {
+   "op": [
+    {
+     "id": "Ornn"
+    },
+    {
+     "id": "Malphite"
+    },
+    {
+     "id": "Kayle"
+    }
+   ],
+   "low": [
+    "Garen",
+    "Mordekaiser",
+    "Malphite"
+   ],
+   "bans": [
+    "Malphite",
+    "Teemo",
+    "Darius"
+   ],
+   "S": [
+    {
+     "id": "Darius"
+    },
+    {
+     "id": "Nasus"
+    },
+    {
+     "id": "Garen"
+    },
+    {
+     "id": "Pantheon"
+    },
+    {
+     "id": "Shen"
+    },
+    {
+     "id": "Tryndamere"
+    },
+    {
+     "id": "Warwick"
+    },
+    {
+     "id": "Urgot"
+    },
+    {
+     "id": "Sett"
+    },
+    {
+     "id": "Zaahen"
+    },
+    {
+     "id": "Gangplank"
+    },
+    {
+     "id": "Kled"
+    },
+    {
+     "id": "Olaf"
+    },
+    {
+     "id": "Teemo"
+    },
+    {
+     "id": "Heimerdinger"
+    },
+    {
+     "id": "Illaoi"
+    },
+    {
+     "id": "Fiora"
+    },
+    {
+     "id": "Singed"
+    },
+    {
+     "id": "Camille"
+    },
+    {
+     "id": "Mordekaiser"
+    }
+   ],
+   "A": [
+    {
+     "id": "Kennen",
+     "move": "+"
+    },
+    {
+     "id": "Sion"
+    },
+    {
+     "id": "Zac"
+    },
+    {
+     "id": "Anivia"
+    },
+    {
+     "id": "Aatrox"
+    },
+    {
+     "id": "Akali"
+    },
+    {
+     "id": "Sylas"
+    },
+    {
+     "id": "Irelia"
+    },
+    {
+     "id": "Renekton"
+    },
+    {
+     "id": "Yorick"
+    },
+    {
+     "id": "MonkeyKing"
+    },
+    {
+     "id": "Poppy"
+    },
+    {
+     "id": "Quinn"
+    },
+    {
+     "id": "Gwen"
+    },
+    {
+     "id": "Swain"
+    },
+    {
+     "id": "Chogath"
+    },
+    {
+     "id": "Aurora"
+    },
+    {
+     "id": "DrMundo"
+    },
+    {
+     "id": "TahmKench"
+    }
+   ],
+   "B": [
+    {
+     "id": "Yone"
+    },
+    {
+     "id": "Yasuo"
+    },
+    {
+     "id": "Gragas"
+    },
+    {
+     "id": "Ambessa"
+    },
+    {
+     "id": "Vladimir"
+    },
+    {
+     "id": "Ryze"
+    },
+    {
+     "id": "Maokai"
+    },
+    {
+     "id": "Trundle"
+    },
+    {
+     "id": "Riven"
+    },
+    {
+     "id": "Gnar"
+    },
+    {
+     "id": "Jax"
+    },
+    {
+     "id": "Volibear"
+    }
+   ],
+   "C": [
+    {
+     "id": "Varus"
+    },
+    {
+     "id": "Rumble"
+    },
+    {
+     "id": "KSante"
+    },
+    {
+     "id": "Jayce"
+    },
+    {
+     "id": "Vayne"
+    },
+    {
+     "id": "Corki"
+    }
+   ]
+  },
+  "JUNGLE": {
+   "op": [
+    {
+     "id": "Lillia"
+    },
+    {
+     "id": "Chogath"
+    },
+    {
+     "id": "Sion",
+     "move": "+"
+    }
+   ],
+   "low": [
+    "Rammus",
+    "Chogath",
+    "Sion"
+   ],
+   "bans": [
+    "Lillia",
+    "Chogath",
+    "MonkeyKing"
+   ],
+   "S": [
+    {
+     "id": "Zyra"
+    },
+    {
+     "id": "Belveth"
+    },
+    {
+     "id": "Darius"
+    },
+    {
+     "id": "Sejuani"
+    },
+    {
+     "id": "Elise"
+    },
+    {
+     "id": "Evelynn"
+    },
+    {
+     "id": "Fiddlesticks"
+    },
+    {
+     "id": "Udyr"
+    },
+    {
+     "id": "Ekko"
+    },
+    {
+     "id": "Ivern"
+    },
+    {
+     "id": "Amumu"
+    },
+    {
+     "id": "MonkeyKing"
+    },
+    {
+     "id": "Aatrox"
+    },
+    {
+     "id": "Warwick"
+    },
+    {
+     "id": "Zaahen"
+    },
+    {
+     "id": "Zac"
+    },
+    {
+     "id": "Kayn"
+    },
+    {
+     "id": "Taliyah"
+    },
+    {
+     "id": "Shyvana"
+    },
+    {
+     "id": "Rammus"
+    }
+   ],
+   "A": [
+    {
+     "id": "Nocturne",
+     "move": "+"
+    },
+    {
+     "id": "Briar",
+     "move": "-"
+    },
+    {
+     "id": "Skarner"
+    },
+    {
+     "id": "RekSai"
+    },
+    {
+     "id": "Viego"
+    },
+    {
+     "id": "Nidalee"
+    },
+    {
+     "id": "Graves"
+    },
+    {
+     "id": "Talon"
+    },
+    {
+     "id": "Kindred"
+    },
+    {
+     "id": "Hecarim"
+    },
+    {
+     "id": "Sylas"
+    },
+    {
+     "id": "JarvanIV"
+    },
+    {
+     "id": "Fizz"
+    },
+    {
+     "id": "Nunu"
+    },
+    {
+     "id": "Diana"
+    },
+    {
+     "id": "Volibear"
+    },
+    {
+     "id": "XinZhao"
+    },
+    {
+     "id": "Trundle"
+    },
+    {
+     "id": "Shen"
+    },
+    {
+     "id": "Naafiri"
+    },
+    {
+     "id": "MasterYi"
+    },
+    {
+     "id": "Vi"
+    },
+    {
+     "id": "DrMundo"
+    }
+   ],
+   "B": [
+    {
+     "id": "Shaco",
+     "move": "-"
+    },
+    {
+     "id": "Maokai"
+    },
+    {
+     "id": "Malphite"
+    },
+    {
+     "id": "Karthus"
+    },
+    {
+     "id": "Jax"
+    },
+    {
+     "id": "Gwen"
+    },
+    {
+     "id": "Teemo"
+    },
+    {
+     "id": "Poppy"
+    },
+    {
+     "id": "Rengar"
+    },
+    {
+     "id": "Brand"
+    },
+    {
+     "id": "Khazix"
+    },
+    {
+     "id": "Zed"
+    },
+    {
+     "id": "Gragas"
+    },
+    {
+     "id": "LeeSin"
+    }
+   ],
+   "C": [
+    {
+     "id": "Ambessa"
+    },
+    {
+     "id": "Jayce"
+    },
+    {
+     "id": "Qiyana"
+    },
+    {
+     "id": "Pantheon"
+    }
+   ]
+  },
+  "MIDDLE": {
+   "op": [
+    {
+     "id": "Ekko"
+    },
+    {
+     "id": "Annie"
+    }
+   ],
+   "low": [
+    "Annie",
+    "Malzahar",
+    "Ekko"
+   ],
+   "bans": [
+    "Leblanc",
+    "Yone",
+    "Yasuo"
+   ],
+   "S": [
+    {
+     "id": "Akshan",
+     "move": "+"
+    },
+    {
+     "id": "Fizz"
+    },
+    {
+     "id": "Aurora"
+    },
+    {
+     "id": "Katarina"
+    },
+    {
+     "id": "Ahri"
+    },
+    {
+     "id": "Velkoz"
+    },
+    {
+     "id": "Malzahar"
+    },
+    {
+     "id": "TwistedFate"
+    },
+    {
+     "id": "Diana"
+    },
+    {
+     "id": "Xerath"
+    },
+    {
+     "id": "Neeko"
+    },
+    {
+     "id": "Vex"
+    },
+    {
+     "id": "Kayle"
+    },
+    {
+     "id": "Vladimir"
+    },
+    {
+     "id": "Gwen"
+    },
+    {
+     "id": "Pantheon"
+    },
+    {
+     "id": "Hwei"
+    },
+    {
+     "id": "Lissandra"
+    }
+   ],
+   "A": [
+    {
+     "id": "Galio"
+    },
+    {
+     "id": "Leblanc"
+    },
+    {
+     "id": "Taliyah"
+    },
+    {
+     "id": "Veigar"
+    },
+    {
+     "id": "Heimerdinger"
+    },
+    {
+     "id": "Malphite"
+    },
+    {
+     "id": "Naafiri"
+    },
+    {
+     "id": "Brand"
+    },
+    {
+     "id": "Lux"
+    },
+    {
+     "id": "Yone"
+    },
+    {
+     "id": "Swain"
+    },
+    {
+     "id": "Chogath"
+    },
+    {
+     "id": "Kassadin"
+    },
+    {
+     "id": "Sion"
+    },
+    {
+     "id": "Talon"
+    },
+    {
+     "id": "AurelionSol"
+    },
+    {
+     "id": "Yasuo"
+    }
+   ],
+   "B": [
+    {
+     "id": "Mel"
+    },
+    {
+     "id": "Syndra"
+    },
+    {
+     "id": "Zoe"
+    },
+    {
+     "id": "Azir"
+    },
+    {
+     "id": "Jayce"
+    },
+    {
+     "id": "Varus"
+    },
+    {
+     "id": "Riven"
+    },
+    {
+     "id": "Irelia"
+    },
+    {
+     "id": "Sylas"
+    },
+    {
+     "id": "Akali"
+    },
+    {
+     "id": "Anivia"
+    },
+    {
+     "id": "Ziggs"
+    },
+    {
+     "id": "Qiyana"
+    },
+    {
+     "id": "Zed"
+    },
+    {
+     "id": "Viktor"
+    },
+    {
+     "id": "Locke"
+    }
+   ],
+   "C": [
+    {
+     "id": "Cassiopeia"
+    },
+    {
+     "id": "Ezreal"
+    },
+    {
+     "id": "Tristana"
+    },
+    {
+     "id": "Lucian"
+    },
+    {
+     "id": "Ryze"
+    },
+    {
+     "id": "Smolder"
+    },
+    {
+     "id": "Orianna"
+    }
+   ]
+  },
+  "BOTTOM": {
+   "op": [
+    {
+     "id": "Smolder"
+    }
+   ],
+   "low": [
+    "Jinx",
+    "MissFortune",
+    "Smolder"
+   ],
+   "bans": [
+    "MissFortune",
+    "Yasuo",
+    "Jinx"
+   ],
+   "S": [
+    {
+     "id": "Xayah",
+     "move": "-"
+    },
+    {
+     "id": "Zeri"
+    },
+    {
+     "id": "KogMaw"
+    },
+    {
+     "id": "Nilah"
+    },
+    {
+     "id": "Twitch"
+    },
+    {
+     "id": "MissFortune"
+    },
+    {
+     "id": "Jinx"
+    },
+    {
+     "id": "Corki"
+    },
+    {
+     "id": "Swain"
+    },
+    {
+     "id": "Hwei"
+    },
+    {
+     "id": "Vladimir"
+    },
+    {
+     "id": "Veigar"
+    },
+    {
+     "id": "Karthus"
+    },
+    {
+     "id": "Yasuo"
+    },
+    {
+     "id": "Ziggs"
+    },
+    {
+     "id": "Lux"
+    },
+    {
+     "id": "Brand"
+    },
+    {
+     "id": "AurelionSol"
+    },
+    {
+     "id": "Viktor"
+    },
+    {
+     "id": "Seraphine"
+    },
+    {
+     "id": "Xerath"
+    },
+    {
+     "id": "Velkoz"
+    }
+   ],
+   "A": [
+    {
+     "id": "Vayne",
+     "move": "+"
+    },
+    {
+     "id": "Aphelios"
+    },
+    {
+     "id": "Tristana"
+    },
+    {
+     "id": "Jhin"
+    },
+    {
+     "id": "Samira"
+    },
+    {
+     "id": "Senna"
+    },
+    {
+     "id": "Sivir"
+    },
+    {
+     "id": "Mel"
+    }
+   ],
+   "B": [
+    {
+     "id": "Kaisa",
+     "move": "-"
+    },
+    {
+     "id": "Varus"
+    },
+    {
+     "id": "Ashe"
+    },
+    {
+     "id": "Caitlyn"
+    },
+    {
+     "id": "Yunara"
+    },
+    {
+     "id": "Lucian"
+    },
+    {
+     "id": "Draven"
+    },
+    {
+     "id": "Kalista"
+    },
+    {
+     "id": "Syndra"
+    }
+   ],
+   "C": [
+    {
+     "id": "Ezreal"
+    }
+   ]
+  },
+  "UTILITY": {
+   "op": [
+    {
+     "id": "Braum"
+    },
+    {
+     "id": "Galio"
+    }
+   ],
+   "low": [
+    "Zyra",
+    "Seraphine",
+    "Leona"
+   ],
+   "bans": [
+    "Thresh",
+    "Leona",
+    "Braum"
+   ],
+   "S": [
+    {
+     "id": "Leona",
+     "move": "-"
+    },
+    {
+     "id": "Alistar"
+    },
+    {
+     "id": "Senna"
+    },
+    {
+     "id": "Blitzcrank"
+    },
+    {
+     "id": "Zilean"
+    },
+    {
+     "id": "Amumu"
+    },
+    {
+     "id": "Sona"
+    },
+    {
+     "id": "Taric"
+    },
+    {
+     "id": "Maokai"
+    },
+    {
+     "id": "Janna"
+    },
+    {
+     "id": "Velkoz"
+    },
+    {
+     "id": "Nami"
+    },
+    {
+     "id": "Rakan"
+    },
+    {
+     "id": "Poppy"
+    },
+    {
+     "id": "Soraka"
+    },
+    {
+     "id": "Rell"
+    },
+    {
+     "id": "Thresh"
+    }
+   ],
+   "A": [
+    {
+     "id": "Neeko",
+     "move": "+"
+    },
+    {
+     "id": "Renata"
+    },
+    {
+     "id": "TahmKench"
+    },
+    {
+     "id": "Morgana"
+    },
+    {
+     "id": "Milio"
+    },
+    {
+     "id": "Elise"
+    },
+    {
+     "id": "Lux"
+    },
+    {
+     "id": "Annie"
+    },
+    {
+     "id": "Zyra"
+    },
+    {
+     "id": "Lulu"
+    },
+    {
+     "id": "Nautilus"
+    },
+    {
+     "id": "Seraphine"
+    },
+    {
+     "id": "Bard"
+    }
+   ],
+   "B": [
+    {
+     "id": "Xerath"
+    },
+    {
+     "id": "Leblanc"
+    },
+    {
+     "id": "Swain"
+    },
+    {
+     "id": "Karma"
+    },
+    {
+     "id": "Sylas"
+    },
+    {
+     "id": "Shaco"
+    },
+    {
+     "id": "Zoe"
+    },
+    {
+     "id": "Hwei"
+    },
+    {
+     "id": "Anivia"
+    },
+    {
+     "id": "Pyke"
+    },
+    {
+     "id": "Brand"
+    },
+    {
+     "id": "Teemo"
+    }
+   ],
+   "C": [
+    {
+     "id": "Yuumi"
+    },
+    {
+     "id": "Ashe"
+    },
+    {
+     "id": "Mel"
+    },
+    {
+     "id": "Pantheon"
+    },
+    {
+     "id": "Camille"
+    }
+   ]
+  }
+ }
+}

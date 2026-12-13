@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { championById, championByKey } from "@/lib/dd";
-import { TIERS, TIER_RANKS, TIER_ROLES, moved, prevPatch, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRow } from "@/lib/tierlist";
+import { TIERS, TIER_RANKS, TIER_ROLES, partner, partnerPicks, partnerRows, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRole, type TierRow } from "@/lib/tierlist";
 import { RankSelect } from "@/components/RankSelect";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -21,6 +21,12 @@ const T = dict(
     champion: "Champion", tier: "Tier", winRate: "Win rate", pickRate: "Pick rate", games: "Games", weakAgainst: "Weak against",
     counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy}: ${me} wins ${wr} over ${g} games`,
     empty: "No champion in this tier for this role.",
+    subPartner: (patch: string, source: string, games: string) => `Patch ${patch} · tiers by ${source} · figures from our ${games} high-elo games`,
+    op: "Overpowered", low: "Low elo", bans: "Bans",
+    opTip: "The strongest picks of the patch in this role", lowTip: "Easy picks that win in low elo", bansTip: "The three to ban first",
+    up: "Up since the patch before", down: "Down since the patch before", noData: "Too few games on our side",
+    howPartner: (source: string) => `Tiers, their order, the arrows and the “Overpowered”, “Low elo” and “Bans” picks come from ${source}'s tier list for this patch, used with their agreement. OP is shown as S+. Win rate, pick rate, games and “Weak against” are measured on our own high-elo games; a dash means we have too few games for that champion in that role.`,
+    watch: "Watch their video",
     how: "How tiers work: each champion gets a score from its win rate, pulled toward 50% when the sample is small, plus a small bonus for being picked often. Champions are then ranked inside their role: top 4% S+, next 10% S, then A, B, C and D. A role only counts when it is at least 10% of the champion's games. “Weak against” shows the three enemy champions against whom this champion has its lowest win rate (30+ games each).",
   },
   {
@@ -34,6 +40,12 @@ const T = dict(
       champion: "Champion", tier: "Tier", winRate: "Victoires", pickRate: "Pick rate", games: "Parties", weakAgainst: "Faible contre",
       counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy} : ${me} gagne ${wr} sur ${g} parties`,
       empty: "Aucun champion dans ce tier pour ce rôle.",
+      subPartner: (patch: string, source: string, games: string) => `Patch ${patch} · tiers par ${source} · chiffres tirés de nos ${games} parties high-elo`,
+      op: "Overpowered", low: "Low elo", bans: "Bans",
+      opTip: "Les picks les plus forts du patch à ce rôle", lowTip: "Des picks simples qui gagnent en low elo", bansTip: "Les trois à bannir en premier",
+      up: "Monté depuis le patch d'avant", down: "Descendu depuis le patch d'avant", noData: "Trop peu de parties chez nous",
+      howPartner: (source: string) => `Les tiers, leur ordre, les flèches et les picks « Overpowered », « Low elo » et « Bans » viennent de la tier list de ${source} pour ce patch, reprise avec leur accord. Leur rang OP est affiché en S+. Le taux de victoire, le pick rate, les parties et « Faible contre » sont mesurés sur nos propres parties high-elo ; un tiret veut dire que nous avons trop peu de parties pour ce champion à ce rôle.`,
+      watch: "Voir leur vidéo",
       how: "Comment on classe : chaque champion reçoit un score tiré de son taux de victoire, ramené vers 50 % quand il a peu de parties, plus un petit bonus s'il est souvent pické. Les champions sont ensuite classés dans leur rôle : les 4 % du haut en S+, les 10 % suivants en S, puis A, B, C et D. Un rôle ne compte que s'il représente au moins 10 % des parties du champion. « Faible contre » montre les trois champions adverses contre lesquels ce champion a son plus bas taux de victoire (30 parties minimum chacun).",
     },
   },
@@ -80,7 +92,10 @@ export default async function TierListPage({ searchParams }: Props) {
     return `/tier-list${qs ? `?${qs}` : ""}`;
   };
 
-  let rows: TierRow[] = tierlist.rows.filter((r) => (!role || r.role === role.id) && (!tier || r.tier === tier));
+  // Master+ (the default view) is Skill Capped's list with our figures beside it; the other ranks are our own lists.
+  const sc = rank === "MASTER";
+  const tiers = sc ? TIERS.filter((t) => t !== "D") : TIERS;
+  let rows: TierRow[] = (sc ? partnerRows : tierlist.rows).filter((r) => (!role || r.role === role.id) && (!tier || r.tier === tier));
   const by: Record<Sort, (a: TierRow, b: TierRow) => number> = {
     tier: (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score,
     wr: (a, b) => b.wr - a.wr,
@@ -107,10 +122,10 @@ export default async function TierListPage({ searchParams }: Props) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}{role ? ` · ${roleName[role.id]}` : ""}</h1>
-            <p className="mt-1.5 text-sm text-mute">{rank === "MASTER" ? tx.sub(tierlist.patch, n(tierlist.games), tierlist.minGames) : tx.subRank(tierlist.patch, n(tierlist.games), RANK_NAMES[lang][rank], tierlist.minGames)}</p>
+            <p className="mt-1.5 text-sm text-mute">{sc ? tx.subPartner(partner.patch, partner.source, n(tierlist.games)) : tx.subRank(tierlist.patch, n(tierlist.games), RANK_NAMES[lang][rank], tierlist.minGames)}</p>
           </div>
           <div className="flex flex-wrap gap-1" role="group" aria-label={tx.filterTier}>
-            {TIERS.map((t) => (
+            {tiers.map((t) => (
               <Link key={t} href={href({ tier: tier === t ? null : t })} aria-pressed={tier === t}
                 className={`grid place-items-center rounded-full transition hover:scale-110 ${tier === t ? "ring-2 ring-ink/70 ring-offset-2 ring-offset-deep" : ""} ${tier && tier !== t ? "opacity-35 hover:opacity-80" : ""}`}>
                 <TierBadge tier={t} size={30} />
@@ -138,6 +153,41 @@ export default async function TierListPage({ searchParams }: Props) {
           </span>
         </div>
 
+        {sc && !tier && (
+          <div className={`tl-picks ${role ? "is-one" : ""}`}>
+            {(role ? [role.id] : TIER_ROLES.map((r) => r.id)).map((id: TierRole) => {
+              const p = partnerPicks(id);
+              return (
+                <section key={id} className="tl-pick">
+                  {!role && (
+                    <h2 className="tl-pick-role">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/dd/position/${id}.svg`} alt="" width={14} height={14} className="size-3.5 opacity-70" />
+                      {roleName[id]}
+                    </h2>
+                  )}
+                  {([["op", tx.op, tx.opTip, p.op], ["low", tx.low, tx.lowTip, p.low], ["bans", tx.bans, tx.bansTip, p.bans]] as const).map(([k, label, tip, list]) => (
+                    <div key={k} className={`tl-pick-row is-${k}`} title={tip}>
+                      <span className="tl-pick-label">{label}</span>
+                      <span className="tl-pick-faces">
+                        {list.map((cid) => {
+                          const c = championById(cid);
+                          return c && (
+                            <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
+                              <Icon kind="champion" id={c.id} alt={c.name} size={role ? 40 : 30} className="ring-1 ring-white/10 hover:ring-label" />
+                              {role && <span className="tl-pick-name">{c.name}</span>}
+                            </Link>
+                          );
+                        })}
+                      </span>
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+          </div>
+        )}
+
         <div className="mt-4 overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead className="text-left text-xs text-mute">
@@ -156,9 +206,8 @@ export default async function TierListPage({ searchParams }: Props) {
                 const c = championById(r.id);
                 if (!c) return null;
                 const roleLabel = roleName[r.role];
-                // Against the patch before (Master+ only, the list we keep): a small green or red arrow on the portrait; nothing when the tier is the same.
-                const mv = rank && rank !== "MASTER" ? null : moved(r);
-                const mvText = mv && (lang === "fr" ? `${mv.up ? "Monté" : "Descendu"} depuis le patch ${riotPatch(prevPatch)} : ${mv.was} → ${r.tier}` : `${mv.up ? "Up" : "Down"} since patch ${riotPatch(prevPatch)}: ${mv.was} → ${r.tier}`);
+                // Skill Capped's arrows: a small green or red badge on the portrait; nothing when the champion did not move.
+                const mvText = r.move ? (r.move === "+" ? tx.up : tx.down) : null;
                 return (
                   <tr key={`${r.id}-${r.role}`} className="group border-b border-line/60 last:border-0 hover:bg-white/[0.04]">
                     <td className="px-3 py-2 text-center text-mute">{i + 1}</td>
@@ -166,7 +215,7 @@ export default async function TierListPage({ searchParams }: Props) {
                       <Link href={`/build/${c.id}?role=${r.role}`} className="flex items-center gap-3">
                         <span className="tl-face">
                           <Icon kind="champion" id={c.id} alt="" size={36} className="ring-1 ring-white/10 group-hover:ring-label" />
-                          {mv && <span className={`tl-move ${mv.up ? "is-up" : "is-down"}`} title={mvText!} aria-label={mvText!} role="img"><svg aria-hidden viewBox="0 0 10 10" width="8" height="8"><path d={mv.up ? "M5 1.500 9 8H1z" : "M5 8.500 1 2h8z"} fill="currentColor" /></svg></span>}
+                          {mvText && <span className={`tl-move ${r.move === "+" ? "is-up" : "is-down"}`} title={mvText} aria-label={mvText} role="img"><svg aria-hidden viewBox="0 0 10 10" width="8" height="8"><path d={r.move === "+" ? "M5 1.500 9 8H1z" : "M5 8.500 1 2h8z"} fill="currentColor" /></svg></span>}
                         </span>
                         <span className="min-w-0">
                           <span className="block truncate font-semibold text-ink group-hover:text-label">{c.name}</span>
@@ -181,6 +230,7 @@ export default async function TierListPage({ searchParams }: Props) {
                     <td className="px-3 py-2">
                       <TierBadge tier={r.tier} size={33} />
                     </td>
+                    {r.bare ? <td colSpan={3} className="px-3 py-2 text-mute" title={tx.noData}>—</td> : <>
                     <td className="px-3 py-2">
                       <span className={`font-semibold ${r.wr >= 0.52 ? "text-accent" : r.wr < 0.48 ? "text-enemy" : "text-ink"}`}>{pct(r.wr)}</span>
                       <span aria-hidden className="mt-1 block h-1 w-24 bg-white/[0.06]">
@@ -194,6 +244,7 @@ export default async function TierListPage({ searchParams }: Props) {
                       </span>
                     </td>
                     <td className="px-3 py-2 text-mute">{n(r.g)}</td>
+                    </>}
                     <td className="px-3 py-2">
                       <span className="flex gap-1">
                         {r.counters.map((k) => {
@@ -214,7 +265,9 @@ export default async function TierListPage({ searchParams }: Props) {
           {rows.length === 0 && <p className="p-6 text-center text-mute">{tx.empty}</p>}
         </div>
 
-        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-mute">{tx.how}</p>
+        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-mute">
+          {sc ? <>{tx.howPartner(partner.source)} <a href={partner.url} target="_blank" rel="noopener" className="text-label hover:underline">{tx.watch}</a></> : tx.how}
+        </p>
       </main>
     </>
   );
