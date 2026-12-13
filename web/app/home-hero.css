@@ -110,3 +110,12 @@
 @media (hover: hover) and (pointer: fine) { .r-spot:hover .r-orb { scale: 1.08; } }
 .r-spot:active .r-orb { scale: 0.96; }
 .home-motes a { pointer-events: auto; }
+
+/* One item changes and it is adrift above: its bubble flies into the build (AdaptDock's fly), so the seat only shows it once it has landed, and the bubble is back in the field a moment later. */
+.r-fly { position: fixed; z-index: 60; margin: 0; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.r-fly img { width: 100%; height: 100%; }
+.r-land { animation: r-land 240ms var(--ease-out) 540ms both; }
+@keyframes r-land { from { opacity: 0; transform: scale(0.82); } }
+.r-spot .r-orb { transition: scale 180ms var(--ease-out), opacity 500ms ease; }
+.r-spot.is-away .r-orb { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .r-land { animation: none; } }

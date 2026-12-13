@@ -24,6 +24,7 @@ import { NavPill } from "@/components/NavPill";
 import { LangSwitch } from "@/components/LangSwitch";
 import { AdaptDock } from "@/components/home/AdaptDock";
 import { drafts } from "@/components/home/heroDrafts";
+import { singles } from "@/components/home/shots";
 import "./home-hero.css";
 
 // The first screen's field: item, x %, y %, size px, blur px, opacity. Still blurs and a slow drift on the compositor only, so it stays light.
@@ -273,7 +274,11 @@ export default async function Home() {
 
   // An item shown in the dock's builds never floats in the field as well.
   const built = new Set(draft.champions.flatMap((c) => c.scenes.flatMap((sc) => sc.items.map((it) => it.id))));
-  const field = FIELD.filter(([id]) => !built.has(id)), motes = MOTES.filter(([id]) => !built.has(id));
+  // The items that arrive alone in the build below take the small seats around the name (from the ninth on): the dock makes that very bubble fly down.
+  const floating = singles(draft).slice(0, FIELD.length - 8);
+  const field = FIELD.map((slot, i): (typeof FIELD)[number] => (i >= 8 && floating[i - 8] ? [floating[i - 8], slot[1], slot[2], slot[3], slot[4], slot[5]] : slot))
+    .filter(([id], i, all) => (i >= 8 && floating.includes(id)) || (!built.has(id) && !floating.includes(id) && all.findIndex((x) => x[0] === id) === i));
+  const motes = MOTES.filter(([id]) => !built.has(id));
 
   // All roles in one ranking (score order), names and numbers ready for the client table.
   const ranked = [...rows].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
@@ -307,7 +312,7 @@ export default async function Home() {
       <section className="q-stage r-stage home-stage">
         <div className="r-field">
           {field.map(([id, x, y, s, b, o], i) => (
-            <Link key={id} href={`/item/${id}`} tabIndex={-1} title={itemText(id, lang)?.name} aria-label={itemText(id, lang)?.name} className="r-spot" style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--o": o, "--i": i, "--d": `${7 + (i % 5) * 1.3}s`, "--dx": `${(i % 2 ? 1 : -1) * (8 + s / 12)}px`, "--dy": `${(i % 3 ? -1 : 1) * (10 + s / 14)}px` } as React.CSSProperties}>
+            <Link key={id} href={`/item/${id}`} tabIndex={-1} title={itemText(id, lang)?.name} aria-label={itemText(id, lang)?.name} className="r-spot" data-item={id} style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--o": o, "--i": i, "--d": `${7 + (i % 5) * 1.3}s`, "--dx": `${(i % 2 ? 1 : -1) * (8 + s / 12)}px`, "--dy": `${(i % 3 ? -1 : 1) * (10 + s / 14)}px` } as React.CSSProperties}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className="r-orb orb" style={b ? { filter: `blur(${b}px)` } : undefined}><img src={`/items-hd/${id}.webp`} alt="" width={256} height={256} /></span>
             </Link>
@@ -319,7 +324,7 @@ export default async function Home() {
           {/* .hero-search: the top bar watches it to know when to show its own compact search. */}
           <div className="hero-search rise relative isolate w-full text-left" style={{ "--i": 2, maxWidth: "31rem", marginTop: "clamp(24px, 4.6svh, 44px)" } as React.CSSProperties}><SearchForm variant="hero" /></div>
         </div>
-        <AdaptDock draft={draft} fr={lang === "fr"} />
+        <AdaptDock draft={draft} fr={lang === "fr"} floating={floating} />
         <a href="#infos" className="home-more">{lang === "fr" ? "Tier list, patch et contres" : "Tier list, patch and counters"}
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3v10M4 9l4 4 4-4" /></svg>
         </a>
