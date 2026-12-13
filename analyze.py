@@ -3,7 +3,7 @@
 Usage: python3 analyze.py
 Writes web/data/builds/{championKey}.json and web/data/builds/_profiles.json (enemy-profile tags measured from games).
 """
-import collections, glob, gzip, json, os, statistics, urllib.request, zlib
+import collections, datetime, glob, gzip, json, os, statistics, urllib.request, zlib
 
 import comp_model
 
@@ -406,7 +406,7 @@ def main():
             )
         if roles:
             with open(os.path.join(OUT, f"{champ['id']}.json"), "w") as f:
-                json.dump({"patch": patch, "patches": dict(patches), "champion": champ["id"], "roles": roles}, f, indent=1)
+                json.dump({"patch": patch, "patches": dict(patches), "updated": datetime.date.today().isoformat(), "champion": champ["id"], "roles": roles}, f, indent=1)
     by_jungler = collections.defaultdict(list)
     for r in junglers:
         by_jungler[r["champ"]].append(r)

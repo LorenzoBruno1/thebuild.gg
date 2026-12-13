@@ -14,7 +14,7 @@ DATA = os.path.join(ROOT, "data")
 BUCKET = "thebuild-data"
 PULLED = os.path.join(DATA, ".pulled.json")  # bundles this computer already has: {key: signature}
 CHUNK = 200 * 1024 * 1024  # wrangler uploads one object in one request: stay well under its limit
-SHARED = ["raw/*/*.json.gz", "ranked/*/*.json.gz", "pros/*.json.gz"]
+SHARED = ["raw/*/*.json.gz", "ranked/*/*.json.gz", "pros/*.json.gz", "aram/*.json.gz"]
 SINGLE = ["pros/_puuid.json", "pros/_ttp.json"]  # small files sent as they are
 
 
