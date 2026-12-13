@@ -8,6 +8,7 @@ import { TIERS, TIER_RANKS, TIER_ROLES, rankBySlug, roleBySlug, tierlistFor, typ
 import { RankSelect } from "@/components/RankSelect";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb, riotPatch } from "@/lib/seo";
 
 const T = dict(
   {
@@ -39,8 +40,10 @@ const T = dict(
 );
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = T[await getLang()];
-  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: "/tier-list" } };
+  const lang = await getLang(), t = T[lang], p = riotPatch(tierlistFor().patch);
+  // English title carries both patch numbers: players search "26.24", OP.GG and LoLalytics print "16.24".
+  const title = lang === "en" ? { absolute: `LoL Tier List ${p} (${tierlistFor().patch.split(".").slice(0, 2).join(".")}): Best Champions by Role` } : t.metaTitle;
+  return { title, description: t.metaDescription, alternates: { canonical: "/tier-list" } };
 }
 
 type Sort = "tier" | "wr" | "pr" | "games";
@@ -100,6 +103,7 @@ export default async function TierListPage({ searchParams }: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-6 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["Tier list", "/tier-list"]])} />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}{role ? ` · ${roleName[role.id]}` : ""}</h1>

@@ -12,6 +12,7 @@ import { deduceRoles } from "@/lib/roles";
 import { ROLES, pickRole, recommend, type Role } from "@/lib/recommend";
 import { dict } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, SITE, breadcrumb, buildAnswer, buildFacts } from "@/lib/seo";
 
 const T = dict({
   title: (c: string) => `${c} build against any team comp`,
@@ -21,7 +22,7 @@ const T = dict({
   you: "You",
   opponents: (n: number) => (n ? `Opponents · ${n}/5 · click to remove` : "Opponents · 0/5"),
   addAnEnemy: "Add an enemy",
-  h1: (c: string) => `${c} vs your enemy comp`,
+  h1: (c: string) => `${c} build: runes, items and counters`,
   lead: "Add the champions you're facing: the build updates for that comp.",
   against: "Matchup", searchFoe: "Search an opposing champion", noChamp: (q: string) => `No champion matches “${q}”.`, pickFoe: "Pick your opponent", mostAnalysed: "Most analysed matchups", gamesN: (n: string) => `${n} games`, closeList: "Close",
 }, {
@@ -48,13 +49,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = championById(champion);
   if (!c) return {};
   const build = await loadBuild(c.id);
-  const t = T[await getLang()];
+  const lang = await getLang();
+  const t = T[lang];
+  // English titles and descriptions carry the patch, the role and the data itself: what searchers and AI answers quote.
+  const f = lang === "en" ? buildFacts(build) : null;
   return {
-    title: t.title(c.name),
-    description: t.description(c.name),
+    title: f ? { absolute: `${c.name} Build ${f.patch}: Runes, Items & Counters (${f.role})` } : t.title(c.name),
+    description: f ? buildAnswer(c.name, f) : t.description(c.name),
     alternates: { canonical: `/build/${c.id}` },
     // Thin page until the data session ships this champion.
-    robots: build ? undefined : { index: false, follow: true },
+    ...(!build && { robots: { index: false, follow: true } }),
   };
 }
 
@@ -104,6 +108,9 @@ export default async function BuildPage({ params, searchParams }: Props) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-5 px-3 pb-12 pt-5 sm:px-6">
         <h1 className="sr-only">{t.h1(me.name)}</h1>
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Champions", "/build"], [me.name, `/build/${me.id}`]]),
+          { "@type": "WebPage", "@id": `${SITE}/build/${me.id}`, url: `${SITE}/build/${me.id}`, name: `${me.name} build`, isPartOf: { "@id": `${SITE}/#website` },
+            about: { "@type": "VideoGame", name: "League of Legends" } }]} />
         {/* A champion just released: a small "new" tag above the page, never on the splash art. */}
         {NEW_CHAMPIONS.has(me.id) && (
           <p className="new-champ"><span>{lang === "fr" ? "Nouveau champion" : "New champion"}</span></p>

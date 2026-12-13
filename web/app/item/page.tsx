@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { item as ddItem } from "@/lib/dd";
 import { dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 import { allItemIds, isFinished, itemGuide, itemInfo, itemText } from "@/lib/items";
 
 const T = dict(
@@ -98,6 +99,7 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-6 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["Items", "/item"]])} />
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{t.title}</h1>
         <p className="mt-1.5 max-w-2xl text-sm text-mute">{t.sub}</p>
         <ItemBrowser items={items} groups={groups} start={start} t={{ all: t.all, search: t.search, guide: t.guide, none: t.none, one: t.one, many: t.many, filter: t.filter }} />

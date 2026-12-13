@@ -6,6 +6,7 @@ import { CONTACT, GAMES } from "@/lib/brand";
 import { ddVersion } from "@/lib/dd";
 import { fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 import { REGIONS } from "@/lib/regions";
 
 const TITLE = { en: "Frequently asked questions", fr: "Questions fréquentes" };
@@ -74,6 +75,7 @@ export default async function Faq() {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["FAQ", "/faq"]])} />
         <h1 className="font-display text-4xl font-bold tracking-tight">{TITLE[lang]}</h1>
         <p className="mt-2 text-[15px] text-mute">{INTRO[lang]}</p>
         {GROUPS[lang].map((title, g) => (

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, SITE } from "@/lib/seo";
 import { TierBadge } from "@/components/TierBadge";
 import { Logo, Mark } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -254,6 +256,12 @@ async function example(lang: Lang) {
   };
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  // The home title names the searches a tracker wins (OP.GG's pattern); French keeps the slogan.
+  return { alternates: { canonical: "/" }, ...(lang === "en" && { title: { absolute: "thebuild.gg: LoL Tracker, Live Game Builds & Tier List" } }) };
+}
+
 export default async function Home() {
   const lang = await getLang();
   const t = T[lang];
@@ -276,6 +284,10 @@ export default async function Home() {
 
   return (
     <main className="home-main">
+      <JsonLd data={[
+        { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "thebuild.gg", publisher: { "@id": `${SITE}/#org` } },
+        { "@type": "Organization", "@id": `${SITE}/#org`, name: "thebuild.gg", url: `${SITE}/`, logo: `${SITE}/apple-icon.png` },
+      ]} />
       <HomeHeader>
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <nav className="flex items-center gap-1 font-cond text-sm font-bold uppercase tracking-[0.08em]">

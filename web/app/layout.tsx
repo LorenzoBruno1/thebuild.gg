@@ -10,7 +10,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 const DESCRIPTION = {
-  en: "The perfect build for every situation. Enter your Riot ID: thebuild.gg reads your live League of Legends game and builds for this exact matchup and both teams, item by item, from high-elo games.",
+  en: "Enter your Riot ID: thebuild.gg reads your live League of Legends game and builds for your matchup and both teams, item by item, from high-elo games.",
   fr: "Le build parfait pour chaque situation. Entre ton Riot ID : thebuild.gg lit ta partie de League of Legends en cours et construit ton build pour ce matchup et ces deux équipes, objet par objet, à partir de parties high-elo.",
 };
 
@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRIPTION[lang],
     openGraph: { siteName: "thebuild.gg", type: "website", images: ["/og.png"] },
     twitter: { card: "summary_large_image" },
+    // Large previews for Discover; full snippets so AI answers can quote any passage.
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   };
 }
 export const viewport: Viewport = { themeColor: "#0e1210" };

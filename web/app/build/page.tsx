@@ -4,6 +4,7 @@ import { ChampionPicker } from "@/components/ChampionPicker";
 import { allChampions } from "@/lib/dd";
 import { dict } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 
 const T = dict({
   title: "Champion builds against any team comp",
@@ -32,6 +33,7 @@ export default async function BuildIndex() {
     <>
       <Header />
       <main className="mx-auto max-w-5xl space-y-5 px-3 pb-12 pt-6 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["Champions", "/build"]])} />
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.h1}</h1>
         <p className="max-w-2xl text-[15px] text-mute">{t.lead}</p>
         <div className="bg-night p-4 ring-1 ring-line">

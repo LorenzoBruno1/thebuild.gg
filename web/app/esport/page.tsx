@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Bracket, Champion, Rosters, Schedule, Upcoming, type Esports } from "@/components/home/Esport";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 import esports from "@/data/esports.json";
 
 // Everything we know about pro play, on one page: the last world title and its bracket, what comes next, the
@@ -12,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
   return {
     title: fr ? "E-sport LoL : champion du monde, calendrier et transferts" : "LoL esports: world champion, schedule and roster moves",
+    alternates: { canonical: "/esport" },
     description: fr ? "Le dernier champion du monde de League of Legends, le tableau final, les prochaines compétitions et les transferts confirmés." : "League of Legends' latest world champion, the knockout bracket, the next competitions and confirmed roster moves.",
   };
 }
@@ -29,6 +31,7 @@ export default async function EsportPage() {
     <>
       <Header />
       <main className="relative isolate mx-auto max-w-[1240px] space-y-12 px-3 pb-16 pt-6 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["Esports", "/esport"]])} />
         <div aria-hidden className="es-orbs"><i /><i /><i /></div>
         <header className="card rise p-5 sm:p-8">
           <p className="cap text-[10px] font-bold text-label">E-sport</p>

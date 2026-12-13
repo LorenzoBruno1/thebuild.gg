@@ -7,6 +7,7 @@ import { Icon } from "@/components/Icon";
 import { championById, item as ddItem } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 import { championsWith, itemGuide, itemInfo, itemText, type ItemInfo } from "@/lib/items";
 import { QuestKeys, SupportQuest, isQuestItem } from "./SupportQuest";
 import { JunglePets, isJunglePet } from "./JunglePets";
@@ -117,7 +118,7 @@ async function load(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, lang, text } = await load(params);
   const desc = lang === "fr" ? `${text.name} : ce que fait l'objet, contre qui l'acheter et qui le construit en high-elo.` : `${text.name}: what the item does, who to buy it against and who builds it in high elo.`;
-  return { title: text.name, description: desc, alternates: { canonical: `/item/${id}` } };
+  return { title: lang === "en" ? `${text.name}: Stats, Win Rate & Who Builds It` : text.name, description: desc, alternates: { canonical: `/item/${id}` } };
 }
 
 /** Section header, same as the home page: a dot, a label, a muted context, a hairline. */
@@ -305,6 +306,7 @@ export default async function ItemPage({ params }: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-12 px-3 pb-20 pt-6 sm:px-6">
+        <JsonLd data={breadcrumb([["Home", "/"], ["Items", "/item"], [text.name, `/item/${id}`]])} />
         <div>
           <Link href="/item" className="font-cond text-sm font-bold uppercase tracking-[0.08em] text-mute transition-colors hover:text-ink">← {t.back}</Link>
 

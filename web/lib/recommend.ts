@@ -31,7 +31,7 @@ export type RoleBuild = {
     primary: number; keystone: number; perks: number[];
     secondary: number; perks2: number[]; shards: number[];
   }>[];
-  skillOrder: Option<{ order: string }>[];
+  skillOrder: Option<{ order: string; priority?: string }>[];
   spells: Option<{ spells: number[] }>[];
   vs: Record<string, { games: number; winRate: number; note: string }>;
 };

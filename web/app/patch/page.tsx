@@ -7,6 +7,7 @@ import { abilities, championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
 import { dict, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { JsonLd, breadcrumb } from "@/lib/seo";
 import patchNotes from "@/data/patch-notes.json";
 
 // Everything the current patch changes, in one page, written from Riot's official notes: a snowy hero, Riot's own
@@ -58,7 +59,7 @@ const T = dict({
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = T[await getLang()];
-  return { title: t.metaTitle(NOTES.patch), description: t.metaDescription(NOTES.patch) };
+  return { title: t.metaTitle(NOTES.patch), description: t.metaDescription(NOTES.patch), alternates: { canonical: "/patch" } };
 }
 
 const IDS = ["highlights", "winter", "skins", "champions", "items", "modes", "fixes"];
@@ -108,6 +109,8 @@ export default async function PatchPage() {
       </nav>
 
       <main className="pn-main mx-auto max-w-[1240px] space-y-20 px-3 pb-20 pt-10 sm:px-6">
+
+        <JsonLd data={breadcrumb([["Home", "/"], ["Patch notes", "/patch"]])} />
         <section>
           <H2 n="01" id="highlights" sub={t.highlightsSub}>{t.highlights}</H2>
           <a href={NOTES.highlights[lang]} target="_blank" rel="noreferrer" className="pn-frame">
