@@ -6,6 +6,7 @@ Deux personnes travaillent ici, chacune avec son Claude : Emma (design et interf
 - **Au début d'une session**, vérifie que les garde-fous sont actifs : `git config core.hooksPath` doit répondre `.githooks`. Sinon, lance `git config core.hooksPath .githooks`.
 - **Un commit par changement cohérent**, message en anglais à l'impératif, comme l'historique. Pas un commit géant en fin de journée.
 - **Pousse la branche à la fin de chaque session**, même s'il reste moins de 10 commits en attente. L'envoi automatique n'est qu'un filet de sécurité.
+- **Pour Emma : pousse après chaque commit**, sans attendre la fin de la session, pour que les fusions restent petites. Sur son ordinateur, vérifie que `git config thebuild.pushEvery` répond `1`, sinon règle-le.
 - **Avant d'ouvrir une demande de fusion**, lance depuis `web/` : `npx tsc --noEmit -p .`, `npm test`, `npx next build`. Dis clairement si l'un échoue.
 - **Reste dans le domaine de ta personne.** Si le changement demandé touche le domaine de l'autre (voir le tableau du README), signale-le avant de modifier. `web/migrations/` et le déploiement sont réservés à Lorenzo.
 - **En cas de conflit de fusion** dans le domaine de l'autre, ne tranche pas : arrête-toi et montre les deux versions.

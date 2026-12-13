@@ -24,6 +24,7 @@ Chacun peut toucher au domaine de l'autre quand c'est nécessaire, mais le prév
 2. **Chaque sujet a sa branche.** Une branche est une copie de travail à part. Son nom commence par le domaine : `front/courbe-lp`, `back/connexion-riot`.
 3. **Une branche est courte.** Un sujet, quelques jours au plus, puis elle rejoint `main`. Les longues branches créent des conflits.
 4. **On rejoint `main` par une demande de fusion** (« pull request ») sur GitHub. Lorenzo la valide.
+5. **Emma envoie presque à chaque modification.** Son Claude envoie sa branche sur GitHub après chaque sauvegarde, sans attendre la fin de la session. Lorenzo voit ainsi son travail au fil de l'eau, et les fusions restent petites et simples.
 
 ### Une journée type, sans connaître Git
 
@@ -32,7 +33,7 @@ Tu n'as aucune commande à taper. Tu dis à Claude ce que tu veux, avec ces phra
 | Tu dis | Ce que Claude fait |
 |---|---|
 | « On commence » | Récupère la dernière version de `main` et ouvre une branche pour le sujet du jour. |
-| « Sauvegarde » | Enregistre l'état actuel (un « commit ») avec une description de ce qui a changé. |
+| « Sauvegarde » | Enregistre l'état actuel (un « commit ») avec une description de ce qui a changé, puis l'envoie aussitôt sur GitHub (règle 5). |
 | « Envoie » | Envoie ta branche sur GitHub. Ton travail est alors à l'abri, même si le Mac tombe en panne. |
 | « C'est fini, propose-le » | Envoie la branche et ouvre la demande de fusion pour Lorenzo. |
 
@@ -52,7 +53,7 @@ Trois sécurités tournent sans qu'on y pense. Elles ne laissent aucun programme
 git config core.hooksPath .githooks
 ```
 
-Pour changer le rythme d'envoi : `git config thebuild.pushEvery 5` (0 pour le couper).
+Pour changer le rythme d'envoi : `git config thebuild.pushEvery 5` (0 pour le couper). Sur l'ordinateur d'Emma, il est réglé à `1` : chaque sauvegarde part tout de suite.
 
 ### Quand vos deux travaux se touchent
 
