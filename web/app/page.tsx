@@ -26,9 +26,10 @@ import "./home-hero.css";
 
 // The first screen's field: item, x %, y %, size px, blur px, opacity. Still blurs and a slow drift on the compositor only, so it stays light.
 const FIELD: [id: number, x: number, y: number, s: number, b: number, o: number][] = [
-  // The source icons are only 64px: the sharp ones stay small enough to look crisp, and nothing mid-distance is blurred any more.
-  [3031, 20, 30, 76, 0, 1], [3089, 80, 27, 80, 0, 1], [3153, 12, 58, 68, 0, 1], [3157, 88, 55, 72, 0, 1],
-  [6672, 4, 20, 250, 16, 0.8], [3071, 97, 74, 280, 18, 0.8], [3742, 97, 17, 170, 9, 0.85], [3078, 3, 84, 180, 10, 0.8],
+  // The four sharp ones are large again now that every icon has a 256px source; nothing mid-distance is blurred.
+  [3031, 20, 30, 108, 0, 1], [3089, 80, 27, 118, 0, 1], [3153, 12, 58, 90, 0, 1], [3157, 88, 55, 100, 0, 1],
+  // The blurred ones behind: clearly unequal and off the corners, so they do not read as four matching squares.
+  [6672, 3, 24, 310, 19, 0.8], [3071, 98, 66, 340, 21, 0.8], [3742, 93, 10, 120, 6, 0.85], [3078, 7, 88, 140, 7, 0.8],
   [3135, 34, 15, 48, 0, 0.7], [3036, 67, 19, 36, 0, 0.55], [3072, 26, 47, 32, 0, 0.45], [3083, 76, 44, 36, 0, 0.5],
   [3085, 57, 12, 42, 0, 0.65], [3091, 44, 10, 26, 0, 0.45], [3110, 28, 70, 40, 0, 0.55], [3074, 61, 72, 38, 0, 0.5],
 ];
