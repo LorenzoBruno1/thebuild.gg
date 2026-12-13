@@ -2851,6 +2851,12 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-short { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-ink); }
 .rn-long { margin-top: 32px; font-size: 14.5px; line-height: 1.75; color: var(--color-mute); }
 .rn-long p + p { margin-top: 12px; }
+/* A heading and its short "label : value" lines, set on one line: the heading in small capitals, then each fact behind a thin rule. */
+.rn-facts { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 0; margin-top: 20px; line-height: 1.3; }
+.rn-facts dt { flex: 0 0 100%; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.rn-facts dd { display: flex; flex-direction: column; gap: 3px; padding: 1px 28px; border-left: 1px solid var(--color-line); font-size: 13.5px; white-space: nowrap; }
+.rn-facts dt + dd { padding-left: 0; border-left: 0; }
+.rn-facts dd b { font-family: var(--font-cond); font-size: 22px; font-weight: 800; }
 .rn-num { font-weight: 700; color: var(--rn); white-space: nowrap; }
 .rn-stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 46px; border-bottom: 1px solid var(--color-line); }
 .rn-stats > div { padding: 2px 0 22px 20px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }

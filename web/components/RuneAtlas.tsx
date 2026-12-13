@@ -12,6 +12,24 @@ const NUM = /(\+?\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?%?(?:\s?sec\b
 const figures = (text: string) => text.split(NUM).map((part, i) => (i % 2 ? <b key={i} className="rn-num">{part}</b> : part));
 
 /**
+ * A rune text as paragraphs, except a short heading ("Durée :") followed by short "label : value" lines,
+ * which become one row of facts instead of a stack of one-word lines.
+ */
+type Facts = { title: string; facts: [string, string][] };
+function blocks(text: string): (string | Facts)[] {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const fact = (l: string) => (l.length <= 44 ? l.match(/^(.+?)\s?:\s?(.+?)\.?$/) : null);
+  const out: (string | Facts)[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const head = lines[i].length <= 24 ? lines[i].match(/^(.+?)\s?:$/) : null;
+    const facts: [string, string][] = [];
+    if (head) for (let j = i + 1, m; j < lines.length && (m = fact(lines[j])); j++) facts.push([m[1], m[2]]);
+    if (head && facts.length >= 2) { out.push({ title: head[1], facts }); i += facts.length; } else out.push(lines[i]);
+  }
+  return out;
+}
+
+/**
  * The rune pages' body: the five trees laid out side by side (every rune is a link), then a close-up of one rune:
  * what it does in Riot's full words, how often it is taken, the other choices of its row and the champions who take it most.
  */
@@ -74,7 +92,16 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
             <h2>{r.name}</h2>
             {r.short && <p className="rn-short">{r.short}</p>}
             </div>
-            {r.long !== r.short && <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{figures(line)}</p>)}</div>}
+            {r.long !== r.short && (
+              <div className="rn-long">
+                {blocks(r.long).map((b, i) => typeof b === "string" ? <p key={i}>{figures(b)}</p> : (
+                  <dl key={i} className="rn-facts">
+                    <dt>{b.title}</dt>
+                    {b.facts.map(([label, value]) => <dd key={label}><span>{label}</span><b className="rn-num">{value}</b></dd>)}
+                  </dl>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
