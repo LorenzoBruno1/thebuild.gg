@@ -34,18 +34,26 @@ async function load(props: Props) {
   return { c, build, roles, role, page, lang: await getLang(), r, s: stats?.roles[role] ?? null, duels: m?.roles[role] ?? {}, pros: pros.pros };
 }
 
-const wrClass = (w: number, g: number) => (g < MIN_RUNE_WR ? "text-mute" : w >= 0.52 ? "text-ally" : w < 0.48 ? "text-enemy" : "text-ink");
 
 /** The questions people type, answered from the numbers on the page. */
-function questions(champ: string, role: string, patch: string, s: RoleRunes) {
+function questions(champ: string, role: string, patch: string, s: RoleRunes, lang: Lang) {
+  const fr = lang === "fr", { n, pct } = fmt(lang);
+  const name = (id: number) => rune(id, lang)?.name ?? String(id);
   const [k1, k2] = s.keystones, tree = s.trees[0], pros = s.pros?.keystones[0];
   const off = s.keystones.find((k) => k[0] !== k1[0]) ? k2 : null;
-  return [
+  const proGames = s.pros?.keystones.reduce((a, k) => a + k[1], 0) ?? 0;
+  return fr ? [
+    { q: `Quelle est la meilleure rune clé pour ${champ} ${role} ?`, a: `${name(k1[0])} : prise dans ${pct(k1[1] / s.games, 0)} des ${n(s.games)} parties high-elo de ${champ} ${role} du patch ${patch}, avec ${pct(k1[2] / k1[1])} de victoires.` },
+    ...(off ? [{ q: `${name(k1[0])} ou ${name(off[0])} sur ${champ} ?`, a: `${name(k1[0])} gagne ${pct(k1[2] / k1[1])} sur ${n(k1[1])} parties ; ${name(off[0])} gagne ${pct(off[2] / off[1])} sur ${n(off[1])} parties${off[1] < MIN_RUNE_WR ? ", trop peu pour trancher" : ""}.` }] : []),
+    { q: `Quel arbre secondaire prend ${champ} ?`, a: `${name(tree[0])} dans ${pct(tree[1] / s.games, 0)} des parties (${pct(tree[2] / tree[1])} de victoires)${s.trees[1] ? `, puis ${name(s.trees[1][0])} dans ${pct(s.trees[1][1] / s.games, 0)}` : ""}.` },
+    { q: `Quels fragments pour ${champ} ?`, a: s.shards.map((row) => shard(row[0][0], lang)).join(", ") + "." },
+    ...(pros && s.pros ? [{ q: `Quelles runes jouent les pros sur ${champ} ?`, a: `Les pros ont pris ${name(pros[0])} dans ${pros[1]} de leurs ${proGames} parties classées de ${champ} ${role} sur le patch ${patch}.` }] : []),
+  ] : [
     { q: `What is the best keystone for ${champ} ${role}?`, a: `${name(k1[0])}: picked in ${pct(k1[1] / s.games, 0)} of ${n(s.games)} high-elo ${champ} ${role} games on patch ${patch}, with a ${pct(k1[2] / k1[1])} win rate.` },
     ...(off ? [{ q: `${name(k1[0])} or ${name(off[0])} on ${champ}?`, a: `${name(k1[0])} wins ${pct(k1[2] / k1[1])} over ${n(k1[1])} games; ${name(off[0])} wins ${pct(off[2] / off[1])} over ${n(off[1])} games${off[1] < MIN_RUNE_WR ? ", too few to call" : ""}.` }] : []),
     { q: `Which secondary tree does ${champ} take?`, a: `${name(tree[0])} in ${pct(tree[1] / s.games, 0)} of games (${pct(tree[2] / tree[1])} win rate)${s.trees[1] ? `, then ${name(s.trees[1][0])} in ${pct(s.trees[1][1] / s.games, 0)}` : ""}.` },
     { q: `Which stat shards for ${champ}?`, a: s.shards.map((row) => shard(row[0][0])).join(", ") + "." },
-    ...(pros && s.pros ? [{ q: `What runes do pros play on ${champ}?`, a: `Pros took ${name(pros[0])} in ${pros[1]} of their ${s.pros.keystones.reduce((a, k) => a + k[1], 0)} ${champ} ${role} solo queue games on patch ${patch}.` }] : []),
+    ...(pros && s.pros ? [{ q: `What runes do pros play on ${champ}?`, a: `Pros took ${name(pros[0])} in ${pros[1]} of their ${proGames} ${champ} ${role} solo queue games on patch ${patch}.` }] : []),
   ];
 }
 
@@ -70,7 +78,27 @@ export default async function RunesPage(props: Props) {
   const { c, build, roles, role, r, page, lang } = x;
   const { s: stats, duels, pros } = x;
   const patch = riotPatch(build.patch), best = r.runes[0];
-  const faq = stats ? questions(c.name, ROLE_LABEL[role], patch, stats) : [];
+  const fr = lang === "fr", f = fmt(lang);
+  const nm = (id: number) => rune(id, lang)?.name ?? String(id);
+  const faq = stats ? questions(c.name, ROLE_LABEL[role], patch, stats, lang) : [];
+  const proGames = stats?.pros?.keystones.reduce((a, k) => a + k[1], 0) ?? 0;
+  const wr = (w: number, g: number) => <em className={g < MIN_RUNE_WR ? "is-thin" : w / g >= 0.52 ? "is-good" : w / g < 0.48 ? "is-bad" : ""}>{f.pct(w / g)}</em>;
+  /** Rows of one kind (keystones, trees): icon, name, a bar for the share, the share and the win rate. */
+  const list = (rows: [number, number, number][], total: number) => (
+    <ul className="cr-list">
+      {rows.map(([id, g, w]) => (
+        <li key={id}>
+          <Link href={`/rune/${id}`} title={fr ? `Tout sur ${nm(id)}` : `All about ${nm(id)}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={hd(id)} alt="" width={36} height={36} loading="lazy" />
+            <span className="cr-list-name">{nm(id)}<small>{f.n(g)} {fr ? "parties" : "games"}</small></span>
+            <span className="rn-bar" aria-hidden><i style={{ width: `${Math.max(3, (g / total) * 100)}%` }} /></span>
+            <b>{f.pct(g / total, 0)}</b>{wr(w, g)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
   const switches = stats ? matchupSwitches(stats).slice(0, 10) : [];
   const proSlug = (nm: string, team: string | null) => pros.find((p) => p.name === nm && p.team === team)?.slug;
   return (
@@ -80,8 +108,9 @@ export default async function RunesPage(props: Props) {
         <JsonLd data={[breadcrumb([["Home", "/"], ["Champions", "/build"], [c.name, `/build/${c.id}`], ["Runes", `/runes/${c.id}`]]),
           { "@type": "WebPage", "@id": `${SITE}/runes/${c.id}`, url: `${SITE}/runes/${c.id}`, name: `${c.name} runes`, ...(build.updated && { dateModified: build.updated }), isPartOf: { "@id": `${SITE}/#website` } },
           ...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : [])]} />
-        <ChampionNav id={c.id} name={c.name} tab="runes" title={`${c.name} runes`}
-          facts={`${ROLE_LABEL[role]} · Patch ${patch} · ${n(r.games)} high-elo games${build.updated ? ` · Updated ${dayLabel(build.updated)}` : ""}`} />
+        <ChampionNav id={c.id} name={c.name} tab="runes" title={fr ? `Runes de ${c.name}` : `${c.name} runes`}
+          facts={fr ? `${ROLE_LABEL[role]} · Patch ${patch} · ${f.n(r.games)} parties high-elo${build.updated ? ` · Mis à jour le ${new Date(`${build.updated}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}` : ""}`
+            : `${ROLE_LABEL[role]} · Patch ${patch} · ${n(r.games)} high-elo games${build.updated ? ` · Updated ${dayLabel(build.updated)}` : ""}`} />
 
         {roles.length > 1 && (
           <nav aria-label="Role" className="flex flex-wrap gap-1">
@@ -99,90 +128,101 @@ export default async function RunesPage(props: Props) {
         <RuneSheet pages={r.runes.slice(0, 4)} at={page} lang={lang} stats={stats}
           href={(i) => `/runes/${c.id}${[role !== roles[0] && `role=${role.toLowerCase()}`, i > 0 && `page=${i + 1}`].filter(Boolean).map((q, k) => (k ? "&" : "?") + q).join("")}`} />
 
-        <p className="max-w-3xl text-sm leading-relaxed text-mute">
-          The best {c.name} {ROLE_LABEL[role]} runes on patch {patch} are {spoken(best)}, with {best.shards.map((s) => shard(s)).join(", ")}: {pct(best.winRate)} win rate over {n(best.games)} high-elo games, picked in {pct(best.share, 0)} of them.
-        </p>
+        <div className="rn cr-more" style={{ ["--rn" as string]: treeColor(best.primary) }}>
+          {stats && (
+            <section className="cr-cols">
+              <div>
+                <h3>{fr ? "Les runes clés comparées" : "Keystones compared"}<small>{fr ? `sur ${f.n(stats.games)} parties high-elo en ${ROLE_LABEL[role]}` : `over ${f.n(stats.games)} high-elo ${ROLE_LABEL[role]} games`}</small></h3>
+                <p className="cr-legend"><span>{fr ? "part des parties" : "share of games"}</span><span>{fr ? "victoires" : "wins"}</span></p>
+                {list(stats.keystones.filter((k) => k[1] / stats.games >= 0.005), stats.games)}
+              </div>
+              <div>
+                <h3>{fr ? "Arbre secondaire" : "Secondary tree"}<small>{fr ? "avec quel arbre il complète sa page" : "which tree completes the page"}</small></h3>
+                <p className="cr-legend"><span>{fr ? "part des parties" : "share of games"}</span><span>{fr ? "victoires" : "wins"}</span></p>
+                {list(stats.trees.filter((t) => t[1] / stats.games >= 0.005), stats.games)}
+              </div>
+            </section>
+          )}
 
-        {stats && (
-          <>
-            <Section title={`${c.name} keystones compared`} sub={`Every keystone played in ${n(stats.games)} high-elo ${ROLE_LABEL[role]} games`}>
-              <ul className="divide-y divide-line">
-                {stats.keystones.filter((k) => k[1] / stats.games >= 0.005).map(([id, g, w]) => (
-                  <li key={id} className="grid grid-cols-[40px_1fr_auto] items-center gap-4 py-3 sm:grid-cols-[40px_1fr_220px_auto]">
-                    <Icon link kind="rune" id={id} alt={name(id)} size={40} className="!rounded-full !bg-transparent" />
-                    <div className="min-w-0"><p className="font-semibold">{name(id)}</p><p className="line-clamp-2 text-xs text-mute">{rune(id)?.desc}</p></div>
-                    <Bar share={g / stats.games} className="hidden sm:block" />
-                    <p className="text-right text-sm"><span className={`font-semibold ${wrClass(w / g, g)}`}>{pct(w / g)}</span><span className="block text-xs text-mute">{pct(g / stats.games, 0)} · {n(g)} games</span></p>
+          {r.spells.length > 0 && (
+            <section>
+              <h3>{fr ? "Sorts d'invocateur" : "Summoner spells"}<small>{fr ? "les duos les plus pris" : "the most taken pairs"}</small></h3>
+              <ul className="cr-spells">
+                {r.spells.slice(0, 3).map((sp, i) => (
+                  <li key={i}>
+                    <span className="cr-spell-icons">{sp.spells.map((id) => <Icon key={id} kind="spell" id={spell(id)?.id ?? id} alt="" size={40} className="!rounded-xl" />)}</span>
+                    <span className="cr-list-name">{sp.spells.map((id) => spell(id, lang)?.name).join(" + ")}<small>{f.n(sp.games)} {fr ? "parties" : "games"}</small></span>
+                    <span className="cr-spell-num">{wr(sp.winRate * sp.games, sp.games)}<small>{fr ? "victoires" : "wins"}</small></span>
                   </li>
                 ))}
               </ul>
-            </Section>
+            </section>
+          )}
 
-            {switches.length > 0 && (
-              <Section title={`${c.name} runes by matchup`} sub={`Lane opponents where ${c.name} players change keystone`}>
-                <ul className="grid gap-2 md:grid-cols-2">
-                  {switches.map(({ foe, ks, g }) => {
-                    const f = championById(foe), d = duels[foe];
-                    const label = <><Icon kind="champion" id={foe} alt="" size={32} /><span className="min-w-0"><span className="block font-semibold">vs {f?.name}</span><span className="text-xs text-mute">{n(g)} games</span></span></>;
-                    return (
-                      <li key={foe} className="flex items-center justify-between gap-3 bg-night px-3 py-2 ring-1 ring-line">
-                        {d && d.g >= MIN_DUEL ? <Link href={`/matchup/${pairSlug(c.id, foe)}`} className="flex items-center gap-3 hover:text-label">{label}</Link> : <span className="flex items-center gap-3">{label}</span>}
-                        <span className="flex flex-wrap justify-end gap-3">
-                          {ks.map(([id, kg, kw]) => (
-                            <span key={id} className="flex items-center gap-1.5 text-sm"><Icon link kind="rune" id={id} alt={name(id)} size={26} className="!rounded-full !bg-transparent" />
-                              <span><span className="block text-xs">{pct(kg / g, 0)}</span><span className={`block text-xs ${wrClass(kw / kg, kg)}`}>{pct(kw / kg)} win</span></span></span>
-                          ))}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </Section>
-            )}
+          {stats && switches.length > 0 && (
+            <section>
+              <h3>{fr ? "Selon l'adversaire" : "By matchup"}<small>{fr ? `les adversaires de voie contre qui les joueurs de ${c.name} changent de rune clé` : `lane opponents where ${c.name} players change keystone`}</small></h3>
+              <ul className="cr-foes">
+                {switches.map(({ foe, ks, g }) => {
+                  const fo = championById(foe), d = duels[foe];
+                  const label = <><Icon kind="champion" id={foe} alt="" size={44} className="!rounded-xl" /><span className="cr-list-name">{fr ? "contre" : "vs"} {fo?.name}<small>{f.n(g)} {fr ? "parties" : "games"}</small></span></>;
+                  return (
+                    <li key={foe}>
+                      {d && d.g >= MIN_DUEL ? <Link href={`/matchup/${pairSlug(c.id, foe)}`} className="cr-foe">{label}</Link> : <span className="cr-foe">{label}</span>}
+                      <span className="cr-foe-runes">
+                        {ks.map(([id, kg, kw]) => (
+                          <Link key={id} href={`/rune/${id}`} title={nm(id)}>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={hd(id)} alt={nm(id)} width={32} height={32} loading="lazy" />
+                            <span><b>{f.pct(kg / g, 0)}</b>{wr(kw, kg)}</span>
+                          </Link>
+                        ))}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
-            {stats.pros && stats.pros.players.length > 0 && (
-              <Section title={`What pros run on ${c.name}`} sub={`${n(stats.pros.keystones.reduce((a, k) => a + k[1], 0))} solo queue games by pro players`}>
-                <div className="flex flex-wrap gap-2">{stats.pros.keystones.map(([id, g, w]) => <Pick key={id} id={id} g={g} w={w} total={stats.pros!.keystones.reduce((a, k) => a + k[1], 0)} />)}</div>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {stats.pros.players.map(([nm, team, ks, g]) => {
-                    const slug = proSlug(nm, team);
-                    const body = <><Icon kind="rune" id={ks} alt={name(ks)} size={22} className="!rounded-full !bg-transparent" /><span className="font-semibold">{nm}</span>{team && <span className="text-mute">{team}</span>}<span className="text-xs text-mute">{g} games</span></>;
-                    return <li key={nm + team}>{slug
-                      ? <Link href={`/pro/${slug}`} className="flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3 text-sm ring-1 ring-white/10 transition hover:bg-white/10">{body}</Link>
-                      : <span className="flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3 text-sm ring-1 ring-white/10">{body}</span>}</li>;
-                  })}
-                </ul>
-              </Section>
-            )}
-          </>
-        )}
-
-        {r.spells.length > 0 && (
-          <section className="space-y-3">
-            <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{c.name} summoner spells</h2>
-            <ul className="flex flex-wrap gap-3">
-              {r.spells.slice(0, 3).map((s, i) => (
-                <li key={i} className="flex items-center gap-3 bg-night px-4 py-3 ring-1 ring-line">
-                  {s.spells.map((id) => <Icon key={id} kind="spell" id={spell(id)?.id ?? id} alt={spell(id)?.name ?? ""} size={32} />)}
-                  <span className="text-sm"><span className="font-semibold">{s.spells.map((id) => spell(id)?.name).join(" + ")}</span>
-                    <span className="block text-xs text-mute">{pct(s.winRate)} · {n(s.games)} games</span></span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {faq.length > 0 && (
-          <section className="max-w-3xl space-y-4">
-            <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{c.name} runes: questions</h2>
-            {faq.map((f) => (
-              <div key={f.q}>
-                <h3 className="font-semibold text-ink">{f.q}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-mute">{f.a}</p>
+          {stats?.pros && stats.pros.players.length > 0 && (
+            <section className="cr-cols">
+              <div>
+                <h3>{fr ? `Ce que jouent les pros` : "What pros run"}<small>{fr ? `${f.n(proGames)} parties classées de joueurs pros` : `${f.n(proGames)} solo queue games by pro players`}</small></h3>
+                <p className="cr-legend"><span>{fr ? "part des parties" : "share of games"}</span><span>{fr ? "victoires" : "wins"}</span></p>
+                {list(stats.pros.keystones, proGames)}
               </div>
-            ))}
-          </section>
-        )}
-        <p className="text-sm"><Link href={`/build/${c.id}`} className="text-label hover:underline">{c.name} items and skill order →</Link></p>
+              <div>
+                <h3>{fr ? "Les joueurs" : "The players"}<small>{fr ? "et la rune clé qu'ils prennent" : "and the keystone they take"}</small></h3>
+                <ul className="cr-pros">
+                  {stats.pros.players.map(([pn, team, ks, g]) => {
+                    const slug = proSlug(pn, team);
+                    const body = <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={hd(ks)} alt={nm(ks)} title={nm(ks)} width={30} height={30} loading="lazy" />
+                      <span className="cr-list-name">{pn}{team && <small>{team}</small>}</span>
+                      <em>{g} {fr ? (g > 1 ? "parties" : "partie") : g > 1 ? "games" : "game"}</em>
+                    </>;
+                    return <li key={pn + team}>{slug ? <Link href={`/pro/${slug}`}>{body}</Link> : <span>{body}</span>}</li>;
+                  })}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {faq.length > 0 && (
+            <section>
+              <h3>{fr ? "Questions fréquentes" : "Common questions"}<small>{fr ? "répondues avec les chiffres de cette page" : "answered from the numbers on this page"}</small></h3>
+              <dl className="cr-faq">
+                {faq.map((q, i) => (
+                  <div key={q.q}><i aria-hidden>{String(i + 1).padStart(2, "0")}</i><dt>{q.q}</dt><dd>{q.a}</dd></div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          <p className="cr-next"><Link href={`/build/${c.id}`}>{fr ? `Objets et ordre des compétences de ${c.name}` : `${c.name} items and skill order`} →</Link></p>
+        </div>
       </main>
     </>
   );
@@ -290,35 +330,5 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
         </article>
       </div>
     </section>
-  );
-}
-
-function Section({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
-  return (
-    <section className="cr-sec">
-      <div><h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{title}</h2><p className="text-sm text-mute">{sub}</p></div>
-      <div className="mt-5">{children}</div>
-    </section>
-  );
-}
-
-function Bar({ share, className = "" }: { share: number; className?: string }) {
-  return <div className={`h-1.5 overflow-hidden rounded-full bg-white/10 ${className}`}><div className="h-full rounded-full bg-label" style={{ width: `${Math.max(2, share * 100)}%` }} /></div>;
-}
-
-/** One option with its pick rate and win rate; the unpicked ones fade. */
-function Pick({ id, g, w, total, shardRow, cell }: { id: number; g: number; w: number; total: number; shardRow?: boolean; cell?: boolean }) {
-  const share = total ? g / total : 0;
-  return (
-    <div className={`flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 ring-1 ${cell ? "max-sm:flex-col max-sm:gap-1 max-sm:text-center" : ""} ${share >= 0.5 ? "bg-white/5 ring-label/40" : "ring-line"} ${share < 0.02 ? "opacity-40" : ""}`}>
-      {shardRow
-        // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={`/dd/shard/${id}.png`} alt="" width={22} height={22} className="size-5.5 shrink-0" />
-        : <Icon link kind="rune" id={id} alt={name(id)} size={28} className="shrink-0 !rounded-full !bg-transparent" />}
-      <span className="min-w-0 text-sm leading-tight">
-        <span className={`block ${cell ? "max-sm:line-clamp-2 max-sm:text-xs sm:truncate" : "truncate"}`}>{shardRow ? shard(id) : name(id)}</span>
-        <span className="text-xs text-mute">{pct(share, 0)}{g > 0 && <> · <span className={wrClass(w / g, g)}>{pct(w / g)}</span></>}</span>
-      </span>
-    </div>
   );
 }

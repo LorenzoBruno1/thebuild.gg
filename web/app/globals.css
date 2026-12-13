@@ -2949,7 +2949,53 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .cr-perk-num { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cr-perk-num b { font-family: var(--font-cond); font-size: 20px; font-weight: 800; color: var(--rn); }
 .cr-perk-num em { font-size: 12px; font-style: normal; color: var(--color-mute); }
-.cr-sec { padding-top: 40px; border-top: 1px solid var(--color-line); }
+/* Under the tree: the rest of the champion's rune figures, each block under a rule with a small-capitals title, no boxes. */
+.cr-more > section { padding: 42px 0 46px; border-top: 1px solid var(--color-line); }
+.cr-more h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.cr-more h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.cr-more .is-thin { color: var(--color-mute); }
+.cr-cols { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px 48px; align-items: start; }
+.cr-legend { display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--color-mute); }
+.cr-legend span { width: 96px; text-align: right; } .cr-legend span + span { width: 58px; }
+.cr-list { margin-top: 4px; }
+.cr-list a { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 150px) 46px 58px; align-items: center; gap: 12px; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
+.cr-list a:hover { background: rgb(255 255 255 / 0.04); }
+.cr-list img { border-radius: 50%; }
+.cr-list b, .cr-list em { text-align: right; font-size: 13.5px; font-style: normal; font-variant-numeric: tabular-nums; }
+.cr-list-name { display: grid; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.cr-list-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; color: var(--color-mute); }
+.cr-spells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+.cr-spells li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 2px 28px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.cr-spells li:first-child { padding-left: 0; border-left: 0; }
+.cr-spell-icons { display: flex; gap: 6px; }
+.cr-spell-num { display: grid; justify-items: end; }
+.cr-spell-num em { font-family: var(--font-cond); font-size: 22px; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cr-spell-num small { font-size: 11.5px; color: var(--color-mute); }
+.cr-foes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 12px; }
+.cr-foes li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-foe { display: flex; align-items: center; gap: 12px; min-width: 0; }
+a.cr-foe:hover .cr-list-name { color: var(--rn); }
+.cr-foe-runes { display: flex; gap: 22px; }
+.cr-foe-runes a { display: flex; align-items: center; gap: 8px; transition: transform 0.16s ease-out; }
+.cr-foe-runes a:hover { transform: translateY(-2px); }
+.cr-foe-runes img { border-radius: 50%; }
+.cr-foe-runes span { display: grid; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.cr-foe-runes b { font-size: 14px; font-weight: 700; }
+.cr-foe-runes em { font-size: 12px; font-style: normal; }
+.cr-pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 12px; }
+.cr-pros li > * { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-pros a:hover .cr-list-name { color: var(--rn); }
+.cr-pros img { border-radius: 50%; }
+.cr-pros em { font-size: 12.5px; font-style: normal; color: var(--color-mute); white-space: nowrap; }
+.cr-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; margin-top: 26px; }
+.cr-faq > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 10px; align-content: start; }
+.cr-faq i { grid-row: span 2; font-family: var(--font-cond); font-size: 20px; font-style: normal; font-weight: 800; line-height: 1.2; color: var(--rn); opacity: 0.8; }
+.cr-faq dt { font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+.cr-faq dd { font-size: 14.5px; line-height: 1.65; color: var(--color-mute); }
+.cr-next { padding-top: 26px; border-top: 1px solid var(--color-line); font-size: 14.5px; font-weight: 600; }
+.cr-next a { color: var(--rn); } .cr-next a:hover { text-decoration: underline; }
+@media (max-width: 980px) { .cr-cols, .cr-foes, .cr-faq { grid-template-columns: minmax(0, 1fr); } .cr-spells { grid-template-columns: minmax(0, 1fr); gap: 14px; } .cr-spells li { padding: 0; border-left: 0; } }
+@media (max-width: 640px) { .cr-list a { grid-template-columns: 36px minmax(0, 1fr) 46px 58px; } .cr-list .rn-bar { display: none; } .cr-pros { grid-template-columns: minmax(0, 1fr); } .cr-foe-runes { gap: 12px; } }
 @media (max-width: 980px) { .cr-duo { grid-template-columns: minmax(0, 1fr); } .cr-side + .cr-side { border-top: 1px solid var(--color-line); } .cr-side + .cr-side::after { display: none; } }
 @media (max-width: 640px) { .cr-head .rn-medal { margin-left: 0; } .cr-rows li { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } .cr-opts img { width: 38px; height: 38px; } .cr-side.is-key .cr-rows li:first-child .cr-opts img { width: 34px; height: 34px; } .cr-perk-txt span { display: none; } .cr-perk-num { display: none; } }
 /* Foot of the page: look a champion up to open its rune page. Title and field share one line, the faces sit under it. */
