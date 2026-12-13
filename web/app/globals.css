@@ -2821,13 +2821,13 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-focus { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 48px; align-items: start; }
 /* The medal sits in the top left corner of its section; the text starts on its right, on one straight edge, and takes the
    full width once below it. A glow of the tree's colour spreads from the medal behind the title, so the two read as one block. */
-.rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 360px; position: relative; isolation: isolate; padding: 26px 0 28px; }
+.rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 360px; position: relative; isolation: isolate; padding: 46px 0 32px; }
 .rn-focus:not(.is-key) .rn-hero { --mw: 164px; }
 /* The light comes from the icon and leans toward the text: an ellipse centred just right of the medal, wide over the title
    and the summary. It never leaves the block: on the left it fades in from the block's edge (a mask, so no edge shows and
    nothing spills past the rule above), on the right and below it fades out by itself. */
 .rn-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 400px 290px at calc(32px + var(--mw) * 0.95) calc(32px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%);
+  background: radial-gradient(ellipse 400px 290px at calc(32px + var(--mw) * 0.95) calc(52px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 130px); mask-image: linear-gradient(90deg, transparent 0, #000 130px); }
 .rn-medal { position: relative; float: left; display: grid; place-items: center; width: 190px; height: 190px; margin: 6px 32px 16px 32px; } /* its dashed ring (6 px outside) keeps the same 26 px from the rule above, the block's left edge, the title and the text below */
 .rn-focus:not(.is-key) .rn-medal { width: 164px; height: 164px; }
@@ -2852,7 +2852,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-long { margin-top: 32px; font-size: 14.5px; line-height: 1.75; color: var(--color-mute); }
 .rn-long p + p { margin-top: 12px; }
 .rn-num { font-weight: 700; color: var(--rn); white-space: nowrap; }
-.rn-stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; border-bottom: 1px solid var(--color-line); }
+.rn-stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 46px; border-bottom: 1px solid var(--color-line); }
 .rn-stats > div { padding: 2px 0 22px 20px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
 .rn-stats > div:first-child { padding-left: 0; border-left: 0; }
 .rn-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
@@ -2878,7 +2878,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-legend { display: grid; grid-template-columns: 1fr 58px 58px; gap: 12px; justify-items: end; margin-top: 8px; font-size: 10.5px; color: var(--color-mute); }
 .rn-legend span:first-child { grid-column: 2; white-space: nowrap; }
 /* Used by: its own section on the full width, under a rule both columns end on. Seven champions per line, most frequent first. */
-.rn-users { grid-column: 1 / -1; grid-row: 3; padding-top: 22px; border-top: 1px solid var(--color-line); }
+.rn-users { grid-column: 1 / -1; grid-row: 3; padding-top: 30px; border-top: 1px solid var(--color-line); }
 .rn-users ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 0; margin-top: 18px; }
 .rn-users li { padding: 0 14px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
 .rn-users li:nth-child(7n + 1) { padding-left: 0; border-left: 0; }
