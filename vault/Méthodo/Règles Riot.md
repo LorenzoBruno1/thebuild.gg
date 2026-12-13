@@ -3,7 +3,7 @@ type: methodo
 source: developer.riotgames.com/policies/general (maj 29/05/2025), /docs/lol, /docs/portal
 lu: 2026-11-27
 ---
-# Règles Riot pour pixelbuild.gg
+# Règles Riot pour thebuild.gg
 
 ## OK
 - Agrégation de stats et de builds depuis match-v5 (« Aggregate player stats »).
@@ -24,11 +24,11 @@ lu: 2026-11-27
 - Clé de dev ou personnelle pour un produit public.
 
 ## Obligatoire
-- Mention : « pixelbuild.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. »
+- Mention : « thebuild.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. »
 - Clé API côté serveur uniquement.
 - Recherche par Riot ID (account-v1), pas par nom d'invocateur.
 - Produit enregistré dans le Developer Portal, avec un **prototype qui fonctionne** pour obtenir la clé de production (500 req/10 s).
 - Favoriser la diversité des builds : montrer plusieurs options.
 
 ## Nom
-- « pixelbuild » : aucun conflit relevé (pas de « League » ni de « LoL »). Pas de logos Riot sauf quand c'est inévitable.
+- « thebuild » : aucun conflit relevé (pas de « League » ni de « LoL »). Pas de logos Riot sauf quand c'est inévitable.

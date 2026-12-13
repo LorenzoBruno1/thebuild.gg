@@ -5,7 +5,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const DD = "https://ddragon.leagueoflegends.com";
-const UA = { "User-Agent": "pixelbuild-build/1.0" };
+const UA = { "User-Agent": "thebuild-build/1.0" };
 const root = path.resolve(import.meta.dirname, "..");
 const outJson = path.join(root, "data/ddragon.json");
 const outImg = path.join(root, "public/dd");
@@ -20,12 +20,20 @@ const get = async (url, type = "json") => {
   throw new Error(`failed ${url}`);
 };
 
+// Data Dragon only has 64 px item icons, which blur on the large item tiles. assets/item-hd/ holds sharper 160 px versions
+// of some of them (same artwork, named by item id): they replace the 64 px files.
+const sharper = async () => {
+  const dir = path.join(root, "assets/item-hd");
+  for (const f of await fs.readdir(dir).catch(() => [])) await fs.copyFile(path.join(dir, f), path.join(outImg, "item", f)).catch(() => {});
+};
+
 const [version] = await get(`${DD}/api/versions.json`);
 const current = await fs.readFile(outJson, "utf8").then(JSON.parse).catch(() => null);
 const marker = path.join(outImg, ".version");
 const SCHEMA = 3; // bump when the shape of ddragon.json changes
 if (current?.schema === SCHEMA && current?.version === version && (await fs.readFile(marker, "utf8").catch(() => "")) === version) {
   console.log(`ddragon ${version} already present`);
+  await sharper();
   process.exit(0);
 }
 
@@ -109,7 +117,13 @@ const worker = async () => {
     try {
       const png = await get(url, "buf");
       const [w, h] = Array.isArray(size) ? size : [size, size];
-      await sharp(png).resize(w, h, { fit: "cover" }).webp({ quality: Array.isArray(size) ? 82 : 86 }).toFile(path.join(outImg, file));
+      // Riot's champion squares carry a dark frame around the portrait: cut 6% off each side so only the face is left.
+      let img = sharp(png);
+      if (file.startsWith("champion/")) {
+        const m = await img.metadata(), cut = Math.round(m.width * 0.06);
+        img = img.extract({ left: cut, top: cut, width: m.width - 2 * cut, height: m.height - 2 * cut });
+      }
+      await img.resize(w, h, { fit: "cover" }).webp({ quality: Array.isArray(size) ? 82 : 86 }).toFile(path.join(outImg, file));
       n++;
     } catch (e) {
       console.warn(String(e.message ?? e));
@@ -157,5 +171,6 @@ for (const t of ["iron", "bronze", "silver", "gold", "platinum", "emerald", "dia
     console.warn(String(e.message ?? e));
   }
 }
+await sharper();
 await fs.writeFile(marker, version);
 console.log(`ddragon ${version}: ${Object.keys(champions).length} champions, ${Object.keys(items).length} items, ${n} icons`);

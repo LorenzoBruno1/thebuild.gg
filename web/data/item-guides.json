@@ -1,0 +1,840 @@
+{
+  "3157": {
+    "sources": [
+      {
+        "title": "Zhonya's Hourglass - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Zhonya%27s_Hourglass"
+      }
+    ],
+    "en": {
+      "role": "AP defensive item: armor plus a stasis that buys time against burst and dives.",
+      "summary": "Activating Time Stop makes you invulnerable and untargetable for 2.5 seconds, but you cannot move, attack or cast. It lets a mage survive an all-in, wait for cooldowns and for teammates to arrive. The armor also makes it the default answer to AD assassins in mid lane.",
+      "strongVs": [
+        "Zed: stasis just before Death Mark pops to dodge the burst.",
+        "Fizz, Talon, Kha'Zix, Rengar: AD divers lose their all-in window.",
+        "Dive comps that collapse on the backline together.",
+        "Point-and-click or delayed ultimates you can time out."
+      ],
+      "broken": "At its best when you dive or ult in the middle of the enemy team (Fiddlesticks, Kennen, Galio) and then stasis while your team follows up.",
+      "avoid": "Skip it when the enemy damage is mostly magic or long-range poke and nobody can reach you.",
+      "tips": [
+        "Use it before you are at critical HP: stasis does not heal you, enemies can wait outside.",
+        "Your cooldowns keep ticking during stasis, so plan your next combo for when it ends.",
+        "Stasis is instant (no cast time) and does not break stealth, so you can react at the last moment."
+      ]
+    },
+    "fr": {
+      "role": "Item défensif AP : de l'armure et une stase pour survivre au burst et aux dives.",
+      "summary": "En activant Time Stop, tu deviens invulnérable et inciblable pendant 2,5 secondes, mais tu ne peux ni bouger, ni attaquer, ni lancer de sort. Ça te permet de survivre à un all-in, d'attendre tes cooldowns et l'arrivée de ton équipe. L'armure en fait aussi la réponse classique aux assassins AD en mid.",
+      "strongVs": [
+        "Zed : stase juste avant que la Death Mark explose, tu esquives tout le burst.",
+        "Fizz, Talon, Kha'Zix, Rengar : les divers AD perdent leur fenêtre de kill.",
+        "Les comps dive qui plongent toutes ensemble sur la backline.",
+        "Les ultis ciblées ou à retardement que tu peux esquiver en stase."
+      ],
+      "broken": "Au top quand tu plonges ou ultis au milieu de l'équipe adverse (Fiddlesticks, Kennen, Galio), puis tu passes en stase pendant que ton équipe follow.",
+      "avoid": "Pas utile si les dégâts adverses sont surtout magiques ou du poke à longue portée et que personne ne peut t'atteindre.",
+      "tips": [
+        "Active-le avant d'être à deux PV : la stase ne te soigne pas et les ennemis peuvent t'attendre à côté.",
+        "Tes cooldowns continuent de tourner pendant la stase, prépare ton combo pour la sortie.",
+        "La stase est instantanée et ne casse pas le camouflage, tu peux réagir au dernier moment."
+      ]
+    }
+  },
+  "3031": {
+    "sources": [
+      {
+        "title": "Infinity Edge - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Infinity_Edge"
+      },
+      {
+        "title": "Patch 26.1 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/"
+      }
+    ],
+    "en": {
+      "role": "Crit capstone: big AD and extra critical strike damage for crit carries.",
+      "summary": "Infinity Edge gives a lot of attack damage, crit chance and bonus critical strike damage, raising your crits from 200% to 230% of your AD. Its value grows with every other crit item, so it is the damage spike of a crit marksman or crit skirmisher build. Since patch 26.1 base crits are stronger and IE gives more AD but less crit damage than before.",
+      "strongVs": [
+        "Squishy backlines: Lux, Xerath, enchanters die in a few crits.",
+        "Teams without much armor, where raw crit damage goes through.",
+        "Low-health targets you can burst with crit-scaling abilities (Caitlyn, Jhin)."
+      ],
+      "broken": "At its best as your second or third crit item, when you already sit at high crit chance and every attack can crit.",
+      "avoid": "Avoid it on on-hit or ability-based builds, and as a first buy before you have other crit items.",
+      "tips": [
+        "Pair it with armor pen (Lord Dominik's or Mortal Reminder) against tanky teams.",
+        "Your power spike is huge: look for a fight or objective right after buying it.",
+        "Abilities that crit now scale with bonus crit damage, so IE also boosts those."
+      ]
+    },
+    "fr": {
+      "role": "Item clé du build crit : gros AD et dégâts critiques en plus pour les carrys crit.",
+      "summary": "Infinity Edge donne beaucoup d'AD, des chances de crit et des dégâts critiques bonus, ce qui fait passer tes crits de 200% à 230% de ton AD. Plus tu as d'items crit, plus il est rentable, c'est le gros pic de dégâts d'un ADC ou d'un bruiser crit. Depuis le patch 26.1, les crits de base tapent plus fort et IE donne plus d'AD mais moins de dégâts critiques qu'avant.",
+      "strongVs": [
+        "Les backlines fragiles : Lux, Xerath, les enchanteurs fondent en quelques crits.",
+        "Les équipes avec peu d'armure, où tes crits passent à plein.",
+        "Les cibles basses en PV que tu finis avec des sorts qui critent (Caitlyn, Jhin)."
+      ],
+      "broken": "Au top en deuxième ou troisième item crit, quand tu as déjà beaucoup de chances de crit et que presque chaque auto crit.",
+      "avoid": "À éviter sur les builds on-hit ou orientés sorts, et en first item sans autre item crit.",
+      "tips": [
+        "Associe-le à de la pénétration d'armure (Lord Dominik's ou Mortal Reminder) contre les équipes tanky.",
+        "Ton power spike est énorme : cherche un fight ou un objectif juste après l'achat.",
+        "Les sorts qui critent scalent maintenant sur les dégâts critiques bonus, IE les booste aussi."
+      ]
+    }
+  },
+  "3075": {
+    "sources": [
+      {
+        "title": "Thornmail - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Thornmail"
+      }
+    ],
+    "en": {
+      "role": "Tank armor item that punishes auto-attackers and applies anti-heal to them.",
+      "summary": "Every time an enemy attacks you, Thornmail reflects magic damage and applies 40% Wounds for 3 seconds if they are a champion. It is the tank or bruiser way to get anti-heal against champions who heal through their basic attacks. The armor also helps against AD threats in general.",
+      "strongVs": [
+        "Master Yi, Tryndamere, Warwick: lifesteal and healing on auto attacks get cut.",
+        "Fast attackers like Jax, Bel'Veth or Kog'Maw take reflect damage constantly.",
+        "Lifesteal ADCs (Draven, Samira) that must hit you to sustain."
+      ],
+      "broken": "At its best when an auto-attacking healer has to hit you to win the fight, like a fed Yi or Warwick diving into your frontline.",
+      "avoid": "A bad buy against ability-based healers (Aatrox, Vladimir, Soraka) who never need to attack you.",
+      "tips": [
+        "Rush Bramble Vest in lane when your matchup heals off autos.",
+        "The reflect triggers even when a shield absorbs the hit, so stand in front.",
+        "It only cuts healing on whoever attacks you; add another anti-heal source if needed."
+      ]
+    },
+    "fr": {
+      "role": "Item tank d'armure qui punit les auto-attaqueurs et leur met de l'anti-heal.",
+      "summary": "À chaque fois qu'un ennemi t'auto-attaque, Thornmail lui renvoie des dégâts magiques et applique 40% de Wounds pendant 3 secondes si c'est un champion. C'est la façon pour un tank ou un bruiser d'avoir de l'anti-heal contre ceux qui se soignent avec leurs autos. L'armure aide aussi contre les menaces AD en général.",
+      "strongVs": [
+        "Master Yi, Tryndamere, Warwick : leur heal et leur lifesteal sur les autos sont coupés.",
+        "Les attaquants rapides comme Jax, Bel'Veth ou Kog'Maw prennent du renvoi en continu.",
+        "Les ADC à lifesteal (Draven, Samira) qui doivent te taper pour se soigner."
+      ],
+      "broken": "Au top quand un healer à autos doit te taper pour gagner le fight, genre un Yi ou un Warwick fed qui dive ta frontline.",
+      "avoid": "Mauvais achat contre les healers à sorts (Aatrox, Vladimir, Soraka) qui n'ont jamais besoin de t'auto-attaquer.",
+      "tips": [
+        "Rush le Bramble Vest en lane si ton adversaire se soigne avec ses autos.",
+        "Le renvoi se déclenche même si un bouclier absorbe le coup, reste devant.",
+        "L'anti-heal ne touche que ceux qui te tapent : prévois une autre source si besoin."
+      ]
+    }
+  },
+  "3065": {
+    "sources": [
+      {
+        "title": "Spirit Visage - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Spirit_Visage"
+      }
+    ],
+    "en": {
+      "role": "Health and magic resist item that boosts all heals and shields you receive.",
+      "summary": "Spirit Visage gives health, magic resist, ability haste and base health regen, and increases heals and shields on you by 25%. On champions with built-in healing it is both a defensive item and a damage-trading item. It also amplifies heals and shields from your allies, and boosts lifesteal and omnivamp stats.",
+      "strongVs": [
+        "AP bruisers and mages in long fights: Sylas, Mordekaiser, Rumble, Gwen.",
+        "Sustained magic damage lanes where your self-heal can outtrade them.",
+        "Teams with poke you can regen through between fights."
+      ],
+      "broken": "At its best on self-healing tanks and fighters (Dr. Mundo, Warwick, Olaf, Volibear) or when an enchanter like Soraka or Lulu is feeding you heals and shields.",
+      "avoid": "Avoid it on champions without healing or shields when you just need raw MR against one-shot burst.",
+      "tips": [
+        "Pick it up as your first MR item when your kit already heals.",
+        "Enemy anti-heal reduces its value, consider Force of Nature if they rush Wounds.",
+        "Stand near your enchanter in fights to get the most out of the passive."
+      ]
+    },
+    "fr": {
+      "role": "Item de PV et de résistance magique qui booste tous les heals et boucliers que tu reçois.",
+      "summary": "Spirit Visage te donne des PV, de la RM, de l'ability haste et de la regen de base, et augmente de 25% les heals et boucliers que tu reçois. Sur un champion qui se soigne déjà, c'est à la fois un item défensif et un item pour gagner les trades. Il booste aussi les heals et boucliers de tes alliés, et tes stats de lifesteal et d'omnivamp.",
+      "strongVs": [
+        "Les bruisers et mages AP en fight long : Sylas, Mordekaiser, Rumble, Gwen.",
+        "Les lanes à dégâts magiques continus où ton heal te fait gagner les trades.",
+        "Les équipes de poke que tu peux regen entre deux fights."
+      ],
+      "broken": "Au top sur les tanks et fighters qui se soignent (Dr. Mundo, Warwick, Olaf, Volibear) ou quand un enchanteur comme Soraka ou Lulu te file heals et boucliers.",
+      "avoid": "À éviter sur un champion sans heal ni bouclier quand tu as juste besoin de RM brute contre un one-shot.",
+      "tips": [
+        "Prends-le en premier item RM si ton kit se soigne déjà.",
+        "L'anti-heal adverse réduit sa valeur, pense à Force of Nature s'ils rush les Wounds.",
+        "Reste près de ton enchanteur en fight pour profiter à fond du passif."
+      ]
+    }
+  },
+  "6653": {
+    "sources": [
+      {
+        "title": "Liandry's Torment - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Liandry%27s_Torment"
+      },
+      {
+        "title": "Patch 25.10 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-10-notes/"
+      }
+    ],
+    "en": {
+      "role": "AP damage-over-time item that melts high-health targets in long fights.",
+      "summary": "Damaging abilities burn enemies for 2% of their max health per second for 3 seconds, and every second in combat with champions adds 2% bonus damage, up to 6%. The burn scales with the target's max health, so it does more against tanks the longer the fight lasts. It also gives health, which suits mages and AP bruisers who stay in combat.",
+      "strongVs": [
+        "Tanks with huge HP: Sion, Cho'Gath, Dr. Mundo, Ornn.",
+        "Health-stacking frontlines that try to soak your damage.",
+        "Grouped teams hit by area spells, each target gets its own burn."
+      ],
+      "broken": "At its best on area DoT champions (Brand, Zyra, Rumble, Lillia, Cassiopeia) in long teamfights against two or more tanks.",
+      "avoid": "Avoid it on burst mages who end fights in one combo against squishy teams.",
+      "tips": [
+        "Keep re-applying the burn with cheap spells rather than waiting for a big combo.",
+        "The bonus damage stacks over time, so it shines in extended fights, not short trades.",
+        "Against monsters the burn is capped, do not count on it for jungle clear."
+      ]
+    },
+    "fr": {
+      "role": "Item AP de dégâts sur la durée qui fait fondre les cibles à gros PV dans les fights longs.",
+      "summary": "Tes sorts qui font des dégâts brûlent les ennemis pour 2% de leurs PV max par seconde pendant 3 secondes, et chaque seconde en combat contre des champions ajoute 2% de dégâts, jusqu'à 6%. La brûlure scale sur les PV max de la cible, donc plus le fight dure, plus les tanks souffrent. Les PV en plus collent bien aux mages et bruisers AP qui restent dans le fight.",
+      "strongVs": [
+        "Les tanks à gros PV : Sion, Cho'Gath, Dr. Mundo, Ornn.",
+        "Les frontlines qui stackent les PV pour encaisser tes dégâts.",
+        "Les équipes groupées touchées par tes sorts de zone, chacun prend sa brûlure."
+      ],
+      "broken": "Au top sur les champions à DoT de zone (Brand, Zyra, Rumble, Lillia, Cassiopeia) dans des teamfights longs contre deux tanks ou plus.",
+      "avoid": "À éviter sur les mages burst qui finissent le fight en un combo contre une équipe fragile.",
+      "tips": [
+        "Réapplique la brûlure avec des sorts peu chers au lieu d'attendre ton gros combo.",
+        "Le bonus de dégâts monte avec le temps : il brille en fight long, pas en petit trade.",
+        "Contre les monstres la brûlure est plafonnée, ne compte pas dessus pour ton clear."
+      ]
+    }
+  },
+  "3153": {
+    "sources": [
+      {
+        "title": "Blade of the Ruined King - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Blade_of_the_Ruined_King"
+      },
+      {
+        "title": "Patch 25.14 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-14-notes/"
+      }
+    ],
+    "en": {
+      "role": "On-hit lifesteal item that deals damage based on the target's current health.",
+      "summary": "Your attacks deal a percentage of the enemy's current health as bonus physical damage, stronger on melee than ranged users, and three attacks on a champion slow them. Add attack speed and lifesteal and it is a strong duelling item for auto-attackers. Because it uses current health, it hits hardest at the start of a fight against high-HP targets.",
+      "strongVs": [
+        "Health stackers: Cho'Gath, Sion, Dr. Mundo, Sett.",
+        "Bruisers and tanks you need to duel over a long fight.",
+        "Mobile targets you need to stick to, thanks to the slow."
+      ],
+      "broken": "At its best on attack-speed and on-hit champions (Vayne, Kog'Maw, Irelia, Master Yi, Viego) against a frontline full of health items.",
+      "avoid": "A bad buy on crit or burst builds against squishy teams, where its damage drops fast as they lose HP.",
+      "tips": [
+        "Open fights on the healthiest target to get the most out of the % damage.",
+        "Count your autos: the third hit on a champion slows, great for chasing or kiting.",
+        "Lifesteal lets you trade back in lane, but watch out for enemy anti-heal."
+      ]
+    },
+    "fr": {
+      "role": "Item on-hit avec lifesteal qui fait des dégâts selon les PV actuels de la cible.",
+      "summary": "Tes autos infligent un pourcentage des PV actuels de l'ennemi en dégâts physiques bonus, plus fort en mêlée qu'à distance, et trois autos sur un champion le ralentissent. Avec l'attack speed et le lifesteal, c'est un gros item de duel pour les auto-attaqueurs. Comme il se base sur les PV actuels, il tape le plus fort en début de fight contre les cibles à gros PV.",
+      "strongVs": [
+        "Les stackers de PV : Cho'Gath, Sion, Dr. Mundo, Sett.",
+        "Les bruisers et tanks que tu dois duel sur un fight long.",
+        "Les cibles mobiles que tu dois coller, grâce au slow."
+      ],
+      "broken": "Au top sur les champions attack speed et on-hit (Vayne, Kog'Maw, Irelia, Master Yi, Viego) contre une frontline pleine d'items de PV.",
+      "avoid": "Mauvais achat sur un build crit ou burst contre une équipe fragile : ses dégâts chutent vite quand ils perdent des PV.",
+      "tips": [
+        "Ouvre le fight sur la cible la plus pleine en PV pour profiter à fond des dégâts en %.",
+        "Compte tes autos : le troisième coup sur un champion ralentit, parfait pour chase ou kite.",
+        "Le lifesteal te fait gagner les trades en lane, mais attention à l'anti-heal adverse."
+      ]
+    }
+  },
+  "3026": {
+    "sources": [
+      {
+        "title": "Guardian Angel - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Guardian_Angel"
+      }
+    ],
+    "en": {
+      "role": "AD and armor item that revives you once after a lethal hit.",
+      "summary": "When you take lethal damage, you go into stasis for 4 seconds and come back with half your base health and full mana. It gives a carry a second life in the fight that decides the game. During the revive your summoner spells go on a short cooldown, but Quicksilver Sash can still be used.",
+      "strongVs": [
+        "Assassins that one-shot you: Zed, Kha'Zix, Rengar, Talon.",
+        "Dive comps that collapse on the carry and then have no cooldowns left.",
+        "Picks on the carry before a Baron or Elder fight."
+      ],
+      "broken": "At its best late game as a carry's last item, when one death means losing Baron, Elder or the game.",
+      "avoid": "Avoid it early or when you need damage and nobody on the enemy team can reach you.",
+      "tips": [
+        "Enemies often wait next to your stasis, let your team punish them during those 4 seconds.",
+        "Your revive health is low, so step back right away instead of re-engaging.",
+        "It does not trigger against the Nexus obelisk, so do not count on it when diving deep into the enemy base."
+      ]
+    },
+    "fr": {
+      "role": "Item AD et armure qui te ressuscite une fois après un coup mortel.",
+      "summary": "Quand tu prends des dégâts mortels, tu passes en stase pendant 4 secondes puis tu reviens avec la moitié de tes PV de base et tout ton mana. Ça donne une deuxième vie au carry dans le fight qui décide la game. Pendant la résurrection tes sorts d'invocateur passent en court cooldown, mais tu peux toujours utiliser Quicksilver Sash.",
+      "strongVs": [
+        "Les assassins qui te one-shot : Zed, Kha'Zix, Rengar, Talon.",
+        "Les comps dive qui plongent sur le carry puis n'ont plus de cooldowns.",
+        "Les picks sur le carry avant un fight Baron ou Elder."
+      ],
+      "broken": "Au top en late game comme dernier item du carry, quand une seule mort veut dire perdre le Baron, l'Elder ou la game.",
+      "avoid": "À éviter en début de partie ou quand tu as besoin de dégâts et que personne en face ne peut t'atteindre.",
+      "tips": [
+        "Les ennemis attendent souvent à côté de ta stase : ton équipe peut les punir pendant ces 4 secondes.",
+        "Tu reviens avec peu de PV, recule tout de suite au lieu de re-engage.",
+        "Il ne se déclenche pas contre le laser du Nexus, ne compte pas dessus pour dive au fond de la base adverse."
+      ]
+    }
+  },
+  "3135": {
+    "sources": [
+      {
+        "title": "Void Staff - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Void_Staff"
+      }
+    ],
+    "en": {
+      "role": "AP penetration item that cuts through enemy magic resist.",
+      "summary": "Void Staff gives ability power and 40% magic penetration. The more magic resist the target has, the more damage it adds, so it is the standard mage answer when enemies start building MR. Against squishies with little MR it adds much less.",
+      "strongVs": [
+        "Tanks stacking MR: Galio, Dr. Mundo, Sion with Force of Nature.",
+        "Enemies buying Spirit Visage, Force of Nature, Maw or Banshee's Veil.",
+        "Champions with high base or bonus MR from their kit."
+      ],
+      "broken": "At its best as a third or fourth AP item once the enemy frontline and bruisers have bought one or two MR items.",
+      "avoid": "Avoid it early against squishy teams that have not bought MR yet; raw AP or flat pen does more.",
+      "tips": [
+        "Check enemy items on the scoreboard before deciding between Void Staff and Rabadon's.",
+        "Champions with low AP ratios usually get more from Void Staff than from Rabadon's.",
+        "It also helps against Mercury's Treads users in mid and late game."
+      ]
+    },
+    "fr": {
+      "role": "Item de pénétration magique qui traverse la RM adverse.",
+      "summary": "Void Staff donne de l'AP et 40% de pénétration magique. Plus la cible a de RM, plus il ajoute de dégâts, c'est donc la réponse standard des mages quand l'équipe adverse commence à acheter de la RM. Contre des squishies avec peu de RM, il apporte beaucoup moins.",
+      "strongVs": [
+        "Les tanks qui stackent la RM : Galio, Dr. Mundo, Sion avec Force of Nature.",
+        "Les ennemis qui achètent Spirit Visage, Force of Nature, Maw ou Banshee's Veil.",
+        "Les champions qui ont beaucoup de RM grâce à leur kit."
+      ],
+      "broken": "Au top en troisième ou quatrième item AP, une fois que la frontline et les bruisers adverses ont acheté un ou deux items RM.",
+      "avoid": "À éviter tôt contre une équipe fragile qui n'a pas encore de RM : l'AP brute ou la pénétration fixe fait plus.",
+      "tips": [
+        "Regarde les items adverses au tableau des scores avant de choisir entre Void Staff et Rabadon's.",
+        "Les champions avec de petits ratios AP gagnent souvent plus avec Void Staff qu'avec Rabadon's.",
+        "Il aide aussi contre les joueurs en Mercury's Treads en mid et late game."
+      ]
+    }
+  },
+  "3036": {
+    "sources": [
+      {
+        "title": "Lord Dominik's Regards - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Lord_Dominik%27s_Regards"
+      },
+      {
+        "title": "Patch 26.1 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/"
+      }
+    ],
+    "en": {
+      "role": "Crit armor-pen item for killing tanky, high-health frontlines.",
+      "summary": "Lord Dominik's gives AD, crit chance and armor penetration, plus up to 15% bonus damage against champions based on their bonus health, maxed at 1500 bonus HP. Since patch 26.1 Riot shifted it to be weaker against squishies and better against tanky targets. It is the go-to pen item for crit carries facing a real frontline.",
+      "strongVs": [
+        "Armor and health tanks: Ornn, Sion, Malphite, Sejuani.",
+        "Bruisers stacking health items: Sett, Darius, Cho'Gath.",
+        "Teams where the frontline soaks all your damage."
+      ],
+      "broken": "At its best as a crit carry's third or fourth item when the enemy has two or more tanks with big bonus health.",
+      "avoid": "Avoid it against squishy, low-health teams, and take Mortal Reminder instead if healing is the real problem.",
+      "tips": [
+        "You can only hold one of Lord Dominik's and Mortal Reminder, so choose based on healing.",
+        "Hover enemy stats: the more bonus health they have, the more Giant Slayer is worth.",
+        "Pair it with Infinity Edge, it makes each crit count against tanks."
+      ]
+    },
+    "fr": {
+      "role": "Item crit de pénétration d'armure pour tuer les frontlines tanky à gros PV.",
+      "summary": "Lord Dominik's donne de l'AD, des chances de crit et de la pénétration d'armure, plus jusqu'à 15% de dégâts en plus contre les champions selon leurs PV bonus, au max à 1500 PV bonus. Depuis le patch 26.1, Riot l'a rendu moins fort contre les squishies et meilleur contre les cibles tanky. C'est l'item de pénétration de référence pour un carry crit face à une vraie frontline.",
+      "strongVs": [
+        "Les tanks armure et PV : Ornn, Sion, Malphite, Sejuani.",
+        "Les bruisers qui stackent les items de PV : Sett, Darius, Cho'Gath.",
+        "Les équipes où la frontline encaisse tous tes dégâts."
+      ],
+      "broken": "Au top en troisième ou quatrième item d'un carry crit quand l'équipe adverse a deux tanks ou plus avec beaucoup de PV bonus.",
+      "avoid": "À éviter contre une équipe fragile avec peu de PV, et prends Mortal Reminder si le vrai problème c'est le heal.",
+      "tips": [
+        "Tu ne peux avoir qu'un seul entre Lord Dominik's et Mortal Reminder, choisis selon le heal adverse.",
+        "Regarde les stats ennemies : plus ils ont de PV bonus, plus Giant Slayer est rentable.",
+        "Combine-le avec Infinity Edge pour que chaque crit compte contre les tanks."
+      ]
+    }
+  },
+  "3089": {
+    "sources": [
+      {
+        "title": "Rabadon's Deathcap - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Rabadon%27s_Deathcap"
+      },
+      {
+        "title": "Patch 25.10 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-10-notes/"
+      }
+    ],
+    "en": {
+      "role": "Pure AP multiplier: the biggest damage spike for mages.",
+      "summary": "Rabadon's gives a large amount of AP and increases your total ability power by 30%, so it gets better the more AP you already have. It gives nothing else: no health, no haste, no defense. It turns a mage with two or three AP items into a one-shot threat.",
+      "strongVs": [
+        "Squishy backlines: ADCs and enchanters without MR.",
+        "Teams that do not build MR, letting raw AP through.",
+        "Targets you can burst before they react, like an ADC in a teamfight."
+      ],
+      "broken": "At its best as a third AP item on champions with high AP ratios (Veigar, Syndra, Annie, Brand) when the enemy backline has no MR.",
+      "avoid": "Avoid it as a first item or on utility and support mages who do not scale with big ratios.",
+      "tips": [
+        "Buy it after two AP items so the 30% multiplier has something to multiply.",
+        "If enemies stack MR, Void Staff may add more damage; compare before buying.",
+        "It has no defensive stats, so get Zhonya's or Banshee's first if you keep dying."
+      ]
+    },
+    "fr": {
+      "role": "Multiplicateur d'AP pur : le plus gros pic de dégâts pour un mage.",
+      "summary": "Rabadon's donne beaucoup d'AP et augmente ton AP totale de 30%, donc plus tu as d'AP, plus il est fort. Il ne donne rien d'autre : pas de PV, pas d'haste, pas de défense. Il transforme un mage avec deux ou trois items AP en menace qui one-shot.",
+      "strongVs": [
+        "Les backlines fragiles : ADC et enchanteurs sans RM.",
+        "Les équipes qui n'achètent pas de RM, tes dégâts passent à plein.",
+        "Les cibles que tu peux burst avant qu'elles réagissent, genre l'ADC en teamfight."
+      ],
+      "broken": "Au top en troisième item AP sur les champions à gros ratios (Veigar, Syndra, Annie, Brand) quand la backline adverse n'a pas de RM.",
+      "avoid": "À éviter en first item ou sur les mages utilitaires et supports qui ne scalent pas sur de gros ratios.",
+      "tips": [
+        "Achète-le après deux items AP pour que le bonus de 30% ait quelque chose à multiplier.",
+        "Si les ennemis stackent la RM, Void Staff peut faire plus de dégâts : compare avant d'acheter.",
+        "Il n'a aucune stat défensive, prends Zhonya's ou Banshee's avant si tu meurs en boucle."
+      ]
+    }
+  },
+  "3071": {
+    "sources": [
+      {
+        "title": "Black Cleaver - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Black_Cleaver"
+      },
+      {
+        "title": "League of Legends Patch 26.16 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes/"
+      }
+    ],
+    "en": {
+      "role": "AD bruiser item that shreds armor for your whole team and adds health and haste.",
+      "summary": "Dealing physical damage to a champion lowers their armor by 6% per stack for 6 seconds, up to 5 stacks, and gives you a short burst of move speed. The shred helps every physical damage dealer on your team, not just you. Patch 26.16 raised its AD and made the move speed stronger for melee users than ranged.",
+      "strongVs": [
+        "Armor tanks: Malphite, Rammus, Ornn, Leona.",
+        "Frontlines you must chew through in extended fights.",
+        "Kiting champions you need to chase, thanks to Fervor's move speed."
+      ],
+      "broken": "At its best on AD fighters who hit many times per fight (Darius, Jarvan IV, Aatrox, Vi) in a team with several physical damage threats.",
+      "avoid": "Avoid it on burst assassins or crit marksmen who do not stay long enough to stack it.",
+      "tips": [
+        "Multi-hit abilities stack it fast, but several hits in the same instant only count once.",
+        "Ping the shredded target: your ADC and jungler profit from the armor reduction too.",
+        "Use the move speed from your first hits to stick to a fleeing target."
+      ]
+    },
+    "fr": {
+      "role": "Item de bruiser AD qui réduit l'armure pour toute ton équipe, avec PV et haste.",
+      "summary": "Quand tu fais des dégâts physiques à un champion, tu réduis son armure de 6% par stack pendant 6 secondes, jusqu'à 5 stacks, et tu gagnes un petit boost de vitesse. La réduction d'armure profite à tous les dégâts physiques de ton équipe, pas seulement aux tiens. Le patch 26.16 a augmenté son AD et rendu la vitesse plus forte en mêlée qu'à distance.",
+      "strongVs": [
+        "Les tanks armure : Malphite, Rammus, Ornn, Leona.",
+        "Les frontlines que tu dois grignoter dans les fights longs.",
+        "Les champions qui kite et que tu dois chase, grâce à la vitesse de Fervor."
+      ],
+      "broken": "Au top sur les fighters AD qui tapent souvent pendant un fight (Darius, Jarvan IV, Aatrox, Vi) dans une équipe avec plusieurs menaces physiques.",
+      "avoid": "À éviter sur les assassins burst ou les ADC crit qui ne restent pas assez longtemps pour le stack.",
+      "tips": [
+        "Les sorts multi-coups le stackent vite, mais plusieurs coups au même instant ne comptent qu'une fois.",
+        "Ping la cible réduite : ton ADC et ton jungler profitent aussi de la réduction d'armure.",
+        "Utilise la vitesse de tes premiers coups pour coller une cible qui fuit."
+      ]
+    }
+  },
+  "3033": {
+    "sources": [
+      {
+        "title": "Mortal Reminder - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Mortal_Reminder"
+      },
+      {
+        "title": "Patch 26.1 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/"
+      }
+    ],
+    "en": {
+      "role": "Crit armor-pen item with built-in anti-heal for AD carries.",
+      "summary": "Mortal Reminder gives AD, crit chance and armor penetration, and every bit of physical damage applies 40% Wounds for 3 seconds. It is how a marksman brings anti-heal without losing damage. The Wounds even apply when your damage hits a shield.",
+      "strongVs": [
+        "Healing champions: Aatrox, Vladimir, Dr. Mundo, Warwick, Sylas.",
+        "Enchanter heals: Soraka, Yuumi, Nami keeping their carry alive.",
+        "Lifesteal duelists like Fiora or Samira."
+      ],
+      "broken": "At its best when the enemy has two or more big healers and you are the one doing constant physical damage in fights.",
+      "avoid": "Avoid it when the enemy barely heals; Lord Dominik's gives more damage against tanky teams.",
+      "tips": [
+        "Buy Executioner's Calling early if you need anti-heal before finishing the item.",
+        "You cannot hold it together with Lord Dominik's, so pick based on how much they heal.",
+        "Focus the target being healed: your autos keep the Wounds on them."
+      ]
+    },
+    "fr": {
+      "role": "Item crit de pénétration d'armure avec de l'anti-heal intégré pour les carrys AD.",
+      "summary": "Mortal Reminder donne de l'AD, des chances de crit et de la pénétration d'armure, et tous tes dégâts physiques appliquent 40% de Wounds pendant 3 secondes. C'est la façon pour un ADC d'avoir de l'anti-heal sans perdre de dégâts. Les Wounds s'appliquent même si tes dégâts tapent un bouclier.",
+      "strongVs": [
+        "Les champions qui se soignent : Aatrox, Vladimir, Dr. Mundo, Warwick, Sylas.",
+        "Les heals d'enchanteurs : Soraka, Yuumi, Nami qui gardent leur carry en vie.",
+        "Les duellistes à lifesteal comme Fiora ou Samira."
+      ],
+      "broken": "Au top quand l'équipe adverse a deux gros healers ou plus et que c'est toi qui fais des dégâts physiques en continu en fight.",
+      "avoid": "À éviter si l'équipe adverse se soigne peu : Lord Dominik's fait plus de dégâts contre les équipes tanky.",
+      "tips": [
+        "Achète Executioner's Calling tôt si tu as besoin d'anti-heal avant de finir l'item.",
+        "Tu ne peux pas l'avoir avec Lord Dominik's, choisis selon le heal adverse.",
+        "Focus la cible qui reçoit les heals : tes autos maintiennent les Wounds dessus."
+      ]
+    }
+  },
+  "3143": {
+    "sources": [
+      {
+        "title": "Randuin's Omen - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Randuin%27s_Omen"
+      }
+    ],
+    "en": {
+      "role": "Tank armor and health item that reduces crit damage and has an area slow.",
+      "summary": "Randuin's gives health and armor, makes you take 30% less damage from critical strikes, and its active slows nearby enemies by 70% for 2 seconds. It is the tank's answer to a fed crit carry. The active is also a strong peel or engage tool.",
+      "strongVs": [
+        "Crit marksmen: Jinx, Caitlyn, Jhin, Tristana.",
+        "Crit skirmishers: Yasuo, Yone, Tryndamere.",
+        "Divers and melee carries you need to peel off your backline."
+      ],
+      "broken": "At its best when the enemy's main threat is a fed crit ADC or Yasuo/Yone and you are the frontline they must hit.",
+      "avoid": "Avoid it against on-hit, ability-based AD or magic damage, where the crit reduction does nothing.",
+      "tips": [
+        "Use the active when several melee enemies are on top of you or your carry.",
+        "The slow also helps you stick to a target as you engage.",
+        "The active breaks spell shields but still applies the slow."
+      ]
+    },
+    "fr": {
+      "role": "Item tank armure et PV qui réduit les dégâts critiques, avec un slow de zone.",
+      "summary": "Randuin's donne des PV et de l'armure, te fait prendre 30% de dégâts en moins sur les coups critiques, et son actif ralentit les ennemis proches de 70% pendant 2 secondes. C'est la réponse du tank à un carry crit fed. L'actif est aussi un super outil de peel ou d'engage.",
+      "strongVs": [
+        "Les ADC crit : Jinx, Caitlyn, Jhin, Tristana.",
+        "Les bruisers crit : Yasuo, Yone, Tryndamere.",
+        "Les divers et carrys mêlée qu'il faut décoller de ta backline."
+      ],
+      "broken": "Au top quand la menace principale en face est un ADC crit fed ou un Yasuo/Yone et que c'est toi la frontline qu'ils doivent taper.",
+      "avoid": "À éviter contre l'on-hit, les dégâts AD à base de sorts ou les dégâts magiques, où la réduction de crit ne sert à rien.",
+      "tips": [
+        "Utilise l'actif quand plusieurs mêlées sont sur toi ou sur ton carry.",
+        "Le slow t'aide aussi à coller ta cible quand tu engages.",
+        "L'actif casse les spell shields mais le slow s'applique quand même."
+      ]
+    }
+  },
+  "4401": {
+    "sources": [
+      {
+        "title": "Force of Nature - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Force_of_Nature"
+      }
+    ],
+    "en": {
+      "role": "Tank magic resist item that gets much stronger under sustained magic damage.",
+      "summary": "Force of Nature gives health, magic resist and move speed. After taking magic damage from champions 8 times, you gain a big chunk of extra MR and more move speed. It is the best answer to mages and AP champions who deal damage over a long fight.",
+      "strongVs": [
+        "DPS mages: Cassiopeia, Ryze, Azir, Brand.",
+        "AP champions that tick constantly: Teemo, Lillia, Rumble.",
+        "Teams with several magic damage sources hitting you in fights."
+      ],
+      "broken": "At its best on a frontliner taking repeated magic hits, once it is fully stacked you become very hard to kill with magic damage.",
+      "avoid": "Avoid it against one-shot burst mages (Syndra, LeBlanc, Veigar) who kill you before it stacks.",
+      "tips": [
+        "Get stacked in the first seconds of the fight, then go in.",
+        "The move speed helps you engage, chase or kite.",
+        "Not every item effect gives stacks; champion abilities always do."
+      ]
+    },
+    "fr": {
+      "role": "Item tank de RM qui devient beaucoup plus fort face aux dégâts magiques continus.",
+      "summary": "Force of Nature donne des PV, de la RM et de la vitesse. Après avoir pris 8 fois des dégâts magiques de champions, tu gagnes un gros bonus de RM et encore plus de vitesse. C'est la meilleure réponse aux mages et champions AP qui font des dégâts sur la durée.",
+      "strongVs": [
+        "Les mages DPS : Cassiopeia, Ryze, Azir, Brand.",
+        "Les champions AP qui tickent en continu : Teemo, Lillia, Rumble.",
+        "Les équipes avec plusieurs sources de dégâts magiques sur toi en fight."
+      ],
+      "broken": "Au top sur une frontline qui prend des dégâts magiques en boucle : une fois chargé, tu deviens très dur à tuer en magique.",
+      "avoid": "À éviter contre les mages qui one-shot (Syndra, LeBlanc, Veigar) et te tuent avant qu'il soit chargé.",
+      "tips": [
+        "Prends tes stacks dans les premières secondes du fight, puis rentre.",
+        "La vitesse t'aide à engage, chase ou kite.",
+        "Tous les effets d'items ne donnent pas de stacks, les sorts de champions si."
+      ]
+    }
+  },
+  "3156": {
+    "sources": [
+      {
+        "title": "Maw of Malmortius - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Maw_of_Malmortius"
+      },
+      {
+        "title": "League of Legends Patch 26.16 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes/"
+      }
+    ],
+    "en": {
+      "role": "AD item with magic resist and an anti-magic burst shield at low health.",
+      "summary": "Maw gives AD, ability haste and MR. When magic damage would drop you below 30% health, you get a magic damage shield for 3 seconds and 10% omnivamp until the fight ends. It lets AD fighters and assassins survive magic burst without giving up damage.",
+      "strongVs": [
+        "AP assassins: LeBlanc, Fizz, Katarina, Diana.",
+        "Burst mages that try to one-shot you: Syndra, Veigar.",
+        "AP bruisers in lane like Sylas or Gwen."
+      ],
+      "broken": "At its best when you are an AD fighter or assassin facing an AP burst lane, and the shield plus omnivamp let you turn a fight you should lose.",
+      "avoid": "Avoid it when the enemy's main threats are physical damage.",
+      "tips": [
+        "Buy Hexdrinker in lane against AP matchups, then complete Maw later.",
+        "Its shield is weaker than a full MR item, so tanks should take Force of Nature or Spirit Visage.",
+        "Stay in the fight after it triggers: the omnivamp keeps healing you."
+      ]
+    },
+    "fr": {
+      "role": "Item AD avec de la RM et un bouclier anti-magie quand tu es bas en PV.",
+      "summary": "Maw donne de l'AD, de l'ability haste et de la RM. Quand des dégâts magiques te feraient passer sous 30% de PV, tu gagnes un bouclier contre les dégâts magiques pendant 3 secondes et 10% d'omnivamp jusqu'à la fin du combat. Ça permet aux fighters et assassins AD de survivre au burst magique sans sacrifier leurs dégâts.",
+      "strongVs": [
+        "Les assassins AP : LeBlanc, Fizz, Katarina, Diana.",
+        "Les mages burst qui veulent te one-shot : Syndra, Veigar.",
+        "Les bruisers AP en lane comme Sylas ou Gwen."
+      ],
+      "broken": "Au top quand tu es un fighter ou assassin AD face à une lane AP burst, et que le bouclier plus l'omnivamp te font retourner un fight perdu d'avance.",
+      "avoid": "À éviter si les menaces principales en face font des dégâts physiques.",
+      "tips": [
+        "Achète Hexdrinker en lane contre un matchup AP, puis finis Maw plus tard.",
+        "Son bouclier vaut moins qu'un vrai item RM, les tanks prendront plutôt Force of Nature ou Spirit Visage.",
+        "Reste dans le fight après le déclenchement : l'omnivamp continue de te soigner."
+      ]
+    }
+  },
+  "3814": {
+    "sources": [
+      {
+        "title": "Edge of Night - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Edge_of_Night"
+      }
+    ],
+    "en": {
+      "role": "Lethality item with a spell shield that blocks one enemy ability.",
+      "summary": "Edge of Night gives AD, lethality and health, plus a spell shield that blocks the next enemy ability. For assassins it means the one CC spell that would stop your dive gets eaten. The shield refreshes after a while without taking damage from champions.",
+      "strongVs": [
+        "Point-and-click CC: Malzahar R, Lissandra R, Ashe R on a lone target.",
+        "Catch supports: Blitzcrank, Thresh, Morgana, Leona.",
+        "Mages relying on one key root or stun to stop your dive."
+      ],
+      "broken": "At its best on lethality assassins (Zed, Talon, Kha'Zix, Rengar, Qiyana) diving a backline whose only answer is a single CC spell.",
+      "avoid": "Avoid it against poke comps that pop the shield with cheap spells before you can use it.",
+      "tips": [
+        "Do not take poke before your all-in: any ability, even weak, breaks the shield.",
+        "Check the buff is up before you engage; walk around if it is down.",
+        "You can only own one spell-shield item (Annul), so it does not stack with Banshee's."
+      ]
+    },
+    "fr": {
+      "role": "Item de létalité avec un spell shield qui bloque une capacité ennemie.",
+      "summary": "Edge of Night donne de l'AD, de la létalité et des PV, plus un spell shield qui bloque la prochaine capacité ennemie. Pour un assassin, ça veut dire que le CC qui aurait stoppé ton dive est absorbé. Le bouclier revient après un moment sans prendre de dégâts de champions.",
+      "strongVs": [
+        "Les CC ciblés : R de Malzahar, R de Lissandra, R d'Ashe sur une cible isolée.",
+        "Les supports à catch : Blitzcrank, Thresh, Morgana, Leona.",
+        "Les mages qui comptent sur un seul root ou stun pour stopper ton dive."
+      ],
+      "broken": "Au top sur les assassins létalité (Zed, Talon, Kha'Zix, Rengar, Qiyana) qui plongent une backline dont la seule réponse est un CC.",
+      "avoid": "À éviter contre les comps de poke qui cassent le bouclier avec des sorts pas chers avant que tu puisses t'en servir.",
+      "tips": [
+        "Ne prends pas de poke avant ton all-in : n'importe quelle capacité, même faible, casse le bouclier.",
+        "Vérifie que le buff est là avant d'engage, contourne si ce n'est pas le cas.",
+        "Tu ne peux avoir qu'un seul item spell shield (Annul), il ne se cumule pas avec Banshee's."
+      ]
+    }
+  },
+  "3102": {
+    "sources": [
+      {
+        "title": "Banshee's Veil - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Banshee%27s_Veil"
+      }
+    ],
+    "en": {
+      "role": "AP item with magic resist and a spell shield that blocks one enemy ability.",
+      "summary": "Banshee's gives AP, MR and a spell shield that blocks the next enemy ability. For a mage it is the anti-burst and anti-catch item: the hook, root or ultimate that should kill you gets blocked. Its value comes far more from the shield than from the stats.",
+      "strongVs": [
+        "AP assassins and burst: LeBlanc, Syndra R, Veigar R, Fizz.",
+        "Catch tools: Blitzcrank or Thresh hook, Morgana or Lux root.",
+        "Point-and-click lockdown: Malzahar R, Lissandra R."
+      ],
+      "broken": "At its best on a mage in a lane or game where one key enemy ability, like a hook or a targeted ultimate, decides whether you die.",
+      "avoid": "Avoid it against mainly AD threats, or against spam poke (Xerath, Ziggs) that pops the shield all the time.",
+      "tips": [
+        "The shield comes back after a period without champion damage; do not fight while it is down.",
+        "Position so the dangerous ability is the first to reach you, not a minor poke.",
+        "It goes on cooldown when you die, so it is not up right after you respawn."
+      ]
+    },
+    "fr": {
+      "role": "Item AP avec de la RM et un spell shield qui bloque une capacité ennemie.",
+      "summary": "Banshee's donne de l'AP, de la RM et un spell shield qui bloque la prochaine capacité ennemie. Pour un mage, c'est l'item anti-burst et anti-catch : le hook, le root ou l'ulti qui devait te tuer est bloqué. Sa valeur vient bien plus du bouclier que des stats.",
+      "strongVs": [
+        "Les assassins AP et le burst : LeBlanc, R de Syndra, R de Veigar, Fizz.",
+        "Les outils de catch : hook de Blitzcrank ou Thresh, root de Morgana ou Lux.",
+        "Les CC ciblés : R de Malzahar, R de Lissandra."
+      ],
+      "broken": "Au top sur un mage dans une lane ou une game où une seule capacité ennemie, comme un hook ou une ulti ciblée, décide si tu meurs.",
+      "avoid": "À éviter contre des menaces surtout AD, ou contre du poke en spam (Xerath, Ziggs) qui casse le bouclier en permanence.",
+      "tips": [
+        "Le bouclier revient après un moment sans dégâts de champions : ne fight pas quand il est down.",
+        "Place-toi pour que la capacité dangereuse soit la première à t'atteindre, pas un petit poke.",
+        "Il passe en cooldown quand tu meurs, donc il n'est pas dispo juste après ton respawn."
+      ]
+    }
+  },
+  "3165": {
+    "sources": [
+      {
+        "title": "Morellonomicon - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Morellonomicon"
+      },
+      {
+        "title": "Patch 25.10 Notes",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-10-notes/"
+      }
+    ],
+    "en": {
+      "role": "AP item with health, haste and anti-heal on all your magic damage.",
+      "summary": "Dealing magic damage to champions applies 40% Wounds for 3 seconds. It is how a mage or AP champion cuts enemy healing, and the health and ability haste keep it useful even as a pure stat item. The Wounds apply even when your damage hits a shield.",
+      "strongVs": [
+        "Self-healers: Vladimir, Aatrox, Dr. Mundo, Swain, Sylas.",
+        "Enchanter heals: Soraka, Yuumi, Sona.",
+        "Drain tanks like Fiddlesticks or Warwick in skirmishes."
+      ],
+      "broken": "At its best on area-damage mages (Brand, Zyra, Cassiopeia) who apply anti-heal to the whole enemy team in every fight.",
+      "avoid": "Avoid it when the enemy team has little or no healing.",
+      "tips": [
+        "Buy Oblivion Orb early if a healing lane opponent is winning trades.",
+        "Hit the healed target with any magic damage to keep Wounds up.",
+        "Coordinate with teammates so only one person rushes anti-heal."
+      ]
+    },
+    "fr": {
+      "role": "Item AP avec PV, haste et anti-heal sur tous tes dégâts magiques.",
+      "summary": "Tes dégâts magiques sur les champions appliquent 40% de Wounds pendant 3 secondes. C'est la façon pour un mage ou un champion AP de couper les heals adverses, et les PV et l'ability haste le rendent utile même en simple item de stats. Les Wounds s'appliquent même si tes dégâts tapent un bouclier.",
+      "strongVs": [
+        "Les champions qui se soignent : Vladimir, Aatrox, Dr. Mundo, Swain, Sylas.",
+        "Les heals d'enchanteurs : Soraka, Yuumi, Sona.",
+        "Les tanks à drain comme Fiddlesticks ou Warwick en escarmouche."
+      ],
+      "broken": "Au top sur les mages à dégâts de zone (Brand, Zyra, Cassiopeia) qui mettent de l'anti-heal sur toute l'équipe adverse à chaque fight.",
+      "avoid": "À éviter si l'équipe adverse se soigne peu ou pas du tout.",
+      "tips": [
+        "Achète l'Oblivion Orb tôt si ton adversaire de lane gagne ses trades grâce à son heal.",
+        "Touche la cible soignée avec n'importe quels dégâts magiques pour garder les Wounds.",
+        "Coordonne-toi avec ton équipe pour qu'un seul joueur rush l'anti-heal."
+      ]
+    }
+  },
+  "6695": {
+    "sources": [
+      {
+        "title": "Serpent's Fang - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Serpent%27s_Fang"
+      }
+    ],
+    "en": {
+      "role": "Lethality item that weakens enemy shields.",
+      "summary": "Serpent's Fang gives AD and lethality. Damaging an enemy champion reduces the shields they gain for 3 seconds, and if they were not already affected, also cuts the shields they currently have. It is the anti-shield pick for AD assassins and lethality users; melee users get a stronger reduction than ranged.",
+      "strongVs": [
+        "Shield supports: Lulu, Janna, Karma, Seraphine.",
+        "Self-shielding champions: Sett, Yasuo, Riven, Shen.",
+        "Teams stacking shield items around their carry."
+      ],
+      "broken": "At its best when an enchanter keeps shielding the target you need to assassinate, and your burst would otherwise just hit the shield.",
+      "avoid": "Avoid it when the enemy has few shields; other lethality items give more value.",
+      "tips": [
+        "Hit with a quick ability first, then burst once the debuff is applied.",
+        "It does not reduce magic damage shields, such as Maw's Lifeline.",
+        "Damage blocked by a spell shield does not apply the effect."
+      ]
+    },
+    "fr": {
+      "role": "Item de létalité qui affaiblit les boucliers ennemis.",
+      "summary": "Serpent's Fang donne de l'AD et de la létalité. Quand tu touches un champion ennemi, les boucliers qu'il reçoit sont réduits pendant 3 secondes, et s'il n'était pas déjà affecté, ses boucliers actuels sont aussi réduits. C'est l'item anti-bouclier des assassins AD et des champions létalité, avec une réduction plus forte en mêlée qu'à distance.",
+      "strongVs": [
+        "Les supports à boucliers : Lulu, Janna, Karma, Seraphine.",
+        "Les champions qui se shield eux-mêmes : Sett, Yasuo, Riven, Shen.",
+        "Les équipes qui stackent les items de bouclier autour de leur carry."
+      ],
+      "broken": "Au top quand un enchanteur shield en boucle la cible que tu dois assassiner, et que ton burst taperait juste le bouclier sinon.",
+      "avoid": "À éviter si l'équipe adverse a peu de boucliers : d'autres items létalité apportent plus.",
+      "tips": [
+        "Touche d'abord avec un sort rapide, puis burst une fois le debuff appliqué.",
+        "Il ne réduit pas les boucliers contre les dégâts magiques, comme le Lifeline de Maw.",
+        "Les dégâts bloqués par un spell shield n'appliquent pas l'effet."
+      ]
+    }
+  },
+  "3140": {
+    "sources": [
+      {
+        "title": "Quicksilver Sash - League of Legends Wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/Quicksilver_Sash"
+      }
+    ],
+    "en": {
+      "role": "Cheap MR item whose active removes crowd control (except airborne).",
+      "summary": "Quicksilver Sash gives magic resist and an active that removes all crowd control debuffs on you, except knock-ups and knock-backs. It is the counter to one key lockdown ability that would get you killed. Some effects, like Mordekaiser's ultimate, are not removable.",
+      "strongVs": [
+        "Suppressions: Malzahar R, Skarner R, Warwick R.",
+        "Long stuns and roots: Morgana Q, Lissandra R, Ashe R, Leona.",
+        "Taunts, charms and fears that lock a carry: Rammus, Ahri, Fiddlesticks."
+      ],
+      "broken": "At its best on a carry facing one game-deciding lockdown, like a Malzahar ult or a Morgana root, that leads straight to death.",
+      "avoid": "Avoid it against knock-up heavy comps (Yasuo, Malphite, Alistar), since airborne cannot be cleansed.",
+      "tips": [
+        "Wait a moment after the CC lands: cleansing too early wastes it on a short slow.",
+        "Use it during Guardian Angel's revive if you need to.",
+        "Keep it for the ability that actually kills you, not the first CC you see."
+      ]
+    },
+    "fr": {
+      "role": "Item RM pas cher dont l'actif retire les contrôles (sauf les airborne).",
+      "summary": "Quicksilver Sash donne de la RM et un actif qui retire tous les contrôles sur toi, sauf les knock-ups et knock-backs. C'est le contre à une capacité de lockdown qui te ferait mourir. Certains effets, comme l'ulti de Mordekaiser, ne peuvent pas être retirés.",
+      "strongVs": [
+        "Les suppressions : R de Malzahar, R de Skarner, R de Warwick.",
+        "Les longs stuns et roots : Q de Morgana, R de Lissandra, R d'Ashe, Leona.",
+        "Les taunts, charmes et fears qui bloquent le carry : Rammus, Ahri, Fiddlesticks."
+      ],
+      "broken": "Au top sur un carry face à un seul lockdown qui décide la game, comme l'ulti de Malzahar ou le root de Morgana, qui mène direct à la mort.",
+      "avoid": "À éviter contre les comps pleines de knock-ups (Yasuo, Malphite, Alistar), les airborne ne se cleanse pas.",
+      "tips": [
+        "Attends un instant après le CC : cleanse trop tôt et tu le gâches sur un petit slow.",
+        "Tu peux l'utiliser pendant la résurrection de Guardian Angel si besoin.",
+        "Garde-le pour la capacité qui te tue vraiment, pas pour le premier CC que tu vois."
+      ]
+    }
+  }
+}

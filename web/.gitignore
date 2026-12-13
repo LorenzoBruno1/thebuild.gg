@@ -48,3 +48,13 @@ next-env.d.ts
 # generated at build by scripts/ddragon.mjs
 /public/dd
 /data/ddragon.json
+
+# Local runtime data (LP snapshots, player preferences)
+.data/
+
+# The template of variables is public on purpose
+!.env.example
+
+# extra dev/build output folders (NEXT_DIST_DIR)
+/.next-*/
+/data/players-seed.tsv

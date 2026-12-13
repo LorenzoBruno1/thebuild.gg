@@ -1,6 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { dict } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
+
+const T = dict(
+  { search: "Search a champion", none: (q: string) => `No champion matches “${q}”.` },
+  { fr: { search: "Cherche un champion", none: (q) => `Aucun champion ne correspond à « ${q} ».` } },
+);
 
 type Champ = { id: string; name: string };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -10,8 +17,9 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
  * template ("{id}" is replaced), so picking works without extra client logic.
  */
 export function ChampionPicker({
-  champions, hrefTemplate, label, disabled = [], highlight = [],
-}: { champions: Champ[]; hrefTemplate: string; label: string; disabled?: string[]; highlight?: string[] }) {
+  champions, hrefTemplate = "", label, disabled = [], highlight = [], onPick,
+}: { champions: Champ[]; hrefTemplate?: string; label: string; disabled?: string[]; highlight?: string[]; /** Pick in place (buttons) instead of following links. */ onPick?: (id: string) => void }) {
+  const t = T[useLang()];
   const [q, setQ] = useState("");
   const shown = useMemo(() => {
     const k = norm(q);
@@ -26,13 +34,13 @@ export function ChampionPicker({
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search a champion"
+          placeholder={t.search}
           autoComplete="off"
           className="h-11 w-full rounded-full bg-white/5 px-4 text-ink ring-1 ring-white/10 placeholder:text-mute/80 focus:outline-none focus:ring-label"
         />
       </label>
       {shown.length === 0 ? (
-        <p className="py-6 text-center text-sm text-mute">No champion matches “{q}”.</p>
+        <p className="py-6 text-center text-sm text-mute">{t.none(q)}</p>
       ) : (
         <ul className="grid max-h-[22rem] grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-1.5 overflow-y-auto pr-1">
           {shown.map((c) => {
@@ -44,8 +52,12 @@ export function ChampionPicker({
                   <span aria-disabled className="block opacity-30">
                     <Tile c={c} />
                   </span>
+                ) : onPick ? (
+                  <button type="button" onClick={() => onPick(c.id)} aria-pressed={on} className={`block w-full rounded-2xl transition hover:-translate-y-0.5 hover:bg-white/10 ${on ? "ring-2 ring-accent" : ""}`}>
+                    <Tile c={c} />
+                  </button>
                 ) : (
-                  <Link href={hrefTemplate.replace("{id}", c.id)} scroll={false} className={`block rounded-2xl transition hover:-translate-y-0.5 hover:bg-white/10 ${on ? "ring-2 ring-gold" : ""}`}>
+                  <Link href={hrefTemplate.replace("{id}", c.id)} scroll={false} className={`block rounded-2xl transition hover:-translate-y-0.5 hover:bg-white/10 ${on ? "ring-2 ring-accent" : ""}`}>
                     <Tile c={c} />
                   </Link>
                 )}

@@ -1,6 +1,7 @@
 """Collect high-elo ranked games until every champion has TARGET games with a full timeline.
 
-Usage: python3 collect.py [target] [days]      e.g. python3 collect.py 100 30
+Usage: python3 collect.py [target] [days] [patch]      e.g. python3 collect.py 100 30, or python3 collect.py 1000 5 16.24
+With a patch, only games of that patch count toward TARGET and get a timeline (a new patch starts again from zero).
 Walks Challenger -> Grandmaster -> Master players of every server, best LP first, one thread per Riot
 routing cluster (each has its own rate limit). Every match summary is saved; the timeline is fetched only
 if one of its 10 champions still has fewer than TARGET games. Resumable: counts are rebuilt from data/raw.
@@ -17,12 +18,26 @@ KEY = os.environ.get("RIOT_API_KEY") or dict(
 lock = threading.Lock()
 counts = {}  # championId -> games with timeline
 seen = set()  # match ids already on disk or in flight
+PATCH = ""  # e.g. "16.24": only games of this patch count; empty = every patch
+
+
+def on_patch(match):
+    return not PATCH or match["info"]["gameVersion"].startswith(PATCH + ".")
+
+
+# Seconds between two calls to the same host. Riot counts a dev key per host: 100 calls / 2 min.
+# 1.5 leaves ~20 calls for the site on the same key; 1.22 uses the whole budget (nobody browsing).
+SPACING = 1.5
+_slots, _pace = {}, threading.Lock()
 
 
 def get(host, path):
-    # shortcut: fixed 1.5s spacing per cluster = 80 req / 2 min, leaving ~20 for the UI session on the shared dev key; token bucket with a production key
     while True:
-        time.sleep(1.5)
+        with _pace:  # book the next free slot of this host; the time a request takes counts toward the wait
+            now = time.monotonic()
+            slot = max(now, _slots.get(host, 0) + SPACING)
+            _slots[host] = slot
+        time.sleep(slot - now)
         req = urllib.request.Request(f"https://{host}.api.riotgames.com{path}",
                                      headers={"X-Riot-Token": KEY, "User-Agent": "build-collector/0.1"})
         try:
@@ -32,7 +47,7 @@ def get(host, path):
             if e.code == 429 or e.code >= 500:
                 time.sleep(int(e.headers.get("Retry-After", 10)))
                 continue
-            if e.code == 404:
+            if e.code in (400, 404):  # 400: a malformed Riot ID in a list; skip it, not the whole run
                 return None
             print(f"STOP {e.code} on {host}{path}: {e.read().decode()[:200]} (key expired? update .env and rerun)", flush=True)
             os._exit(1)
@@ -54,7 +69,7 @@ def load_existing():
     for path in glob.glob(os.path.join(RAW, "*", "*.json.gz")):
         seen.add(os.path.basename(path)[:-8])
         d = json.load(gzip.open(path))
-        if d["timeline"]:
+        if d["timeline"] and on_patch(d["match"]):
             for p in d["match"]["info"]["participants"]:
                 counts[p["championId"]] = counts.get(p["championId"], 0) + 1
 
@@ -93,7 +108,7 @@ def run(cluster, champs, target, start):
             parts = match["info"]["participants"]
             remake = parts[0].get("gameEndedInEarlySurrender") or match["info"]["gameDuration"] < 600
             with lock:
-                keep = not remake and any(counts.get(p["championId"], 0) < target for p in parts)
+                keep = not remake and on_patch(match) and any(counts.get(p["championId"], 0) < target for p in parts)
             timeline = get(cluster, f"/lol/match/v5/matches/{mid}/timeline") if keep else None
             save(mid, match, timeline)
             with lock:
@@ -110,13 +125,15 @@ def run(cluster, champs, target, start):
               f"{len(left)} champions under {target}, {len(follow)} rare-champion players queued", flush=True)
 
 
-def main(target=100, days=30):
+def main(target=100, days=30, patch=""):
+    global PATCH
+    PATCH = patch
     req = urllib.request.Request("https://ddragon.leagueoflegends.com/api/versions.json", headers={"User-Agent": "build-collector/0.1"})
     v = json.load(urllib.request.urlopen(req))[0]
     req = urllib.request.Request(f"https://ddragon.leagueoflegends.com/cdn/{v}/data/en_US/champion.json", headers={"User-Agent": "build-collector/0.1"})
     names = {int(c["key"]): c["name"] for c in json.load(urllib.request.urlopen(req))["data"].values()}
     load_existing()
-    print(f"{len(seen)} games on disk, {len(missing(names, target))}/{len(names)} champions under {target}", flush=True)
+    print(f"{len(seen)} games on disk, patch {PATCH or 'any'}, {len(missing(names, target))}/{len(names)} champions under {target}", flush=True)
 
     start = int(time.time()) - days * 86400
     threads = [threading.Thread(target=run, args=(c, list(names), target, start)) for c in CLUSTERS]
@@ -131,4 +148,4 @@ def main(target=100, days=30):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(int(a[0]) if a else 100, int(a[1]) if len(a) > 1 else 30)
+    main(int(a[0]) if a else 100, int(a[1]) if len(a) > 1 else 30, a[2] if len(a) > 2 else "")

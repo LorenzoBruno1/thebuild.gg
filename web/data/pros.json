@@ -1,0 +1,266 @@
+{
+ "note": "Pro players followed on the home page and /esport. One entry per solo queue account (a player may have several: the script keeps their latest game). Accounts from lolpros.gg (EUW) and trackingthepros.com (KR, NA), checked 2026-12-09; teams as announced for 2027. Names change often: re-check in January.",
+ "players": [
+  {
+   "name": "Caps",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "G2 Caps#1323"
+  },
+  {
+   "name": "Hans Sama",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "02170216#EUW"
+  },
+  {
+   "name": "Hans Sama",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "G2 Hans Sama#12838"
+  },
+  {
+   "name": "Lyncas",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "G2 top boy#lync1"
+  },
+  {
+   "name": "Rooster",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "G2 Rooster#0428"
+  },
+  {
+   "name": "Mikyx",
+   "team": "G2",
+   "region": "EUW",
+   "riotId": "RenoirDessendre#Miky"
+  },
+  {
+   "name": "Labrov",
+   "region": "EUW",
+   "riotId": "G2 Labrov#8085"
+  },
+  {
+   "name": "BrokenBlade",
+   "team": "MKOI",
+   "region": "EUW",
+   "riotId": "BrokenBlade#1819"
+  },
+  {
+   "name": "Elyoya",
+   "team": "MKOI",
+   "region": "EUW",
+   "riotId": "Elyo#Umi"
+  },
+  {
+   "name": "Carzzy",
+   "team": "MKOI",
+   "region": "EUW",
+   "riotId": "hovinko z kose#marek"
+  },
+  {
+   "name": "Alvaro",
+   "team": "MKOI",
+   "region": "EUW",
+   "riotId": "alvarooo#000"
+  },
+  {
+   "name": "SkewMond",
+   "team": "KC",
+   "region": "EUW",
+   "riotId": "KC SkewMond#33275"
+  },
+  {
+   "name": "Caliste",
+   "team": "KC",
+   "region": "EUW",
+   "riotId": "KC NEXT ADKING#EUW"
+  },
+  {
+   "name": "Canna",
+   "team": "KC",
+   "region": "EUW",
+   "riotId": "Katze#myao"
+  },
+  {
+   "name": "Kyeahoo",
+   "team": "KC",
+   "region": "EUW",
+   "riotId": "kyeahOOOOOOOOOOO#FFFFF"
+  },
+  {
+   "name": "Busio",
+   "team": "KC",
+   "region": "EUW",
+   "riotId": "basil#fan"
+  },
+  {
+   "name": "Yike",
+   "region": "EUW",
+   "riotId": "Yiken#1111"
+  },
+  {
+   "name": "Targamas",
+   "region": "EUW",
+   "riotId": "Targamas#5555"
+  },
+  {
+   "name": "Vladi",
+   "team": "FNC",
+   "region": "EUW",
+   "riotId": "doggokule#000"
+  },
+  {
+   "name": "Razork",
+   "region": "EUW",
+   "riotId": "Cachorro Alpha#razzz"
+  },
+  {
+   "name": "Upset",
+   "region": "EUW",
+   "riotId": "Upset#1006"
+  },
+  {
+   "name": "Agurin",
+   "region": "EUW",
+   "riotId": "EMPEROR AGURIN#ROYAL"
+  },
+  {
+   "name": "Thebausffs",
+   "region": "EUW",
+   "riotId": "Thebausffs#COOL"
+  },
+  {
+   "name": "Nemesis",
+   "region": "EUW",
+   "riotId": "Dzukill#KISS"
+  },
+  {
+   "name": "Rekkles",
+   "region": "EUW",
+   "riotId": "Rekkles#1996"
+  },
+  {
+   "name": "Humanoid",
+   "region": "EUW",
+   "riotId": "Marek Brazda1#DOG"
+  },
+  {
+   "name": "Jackies",
+   "region": "EUW",
+   "riotId": "HF Jackies#FUEGO"
+  },
+  {
+   "name": "Bwipo",
+   "region": "EUW",
+   "riotId": "I will trade#NA1"
+  },
+  {
+   "name": "Faker",
+   "team": "T1",
+   "region": "KR",
+   "riotId": "Hide on bush#KR1"
+  },
+  {
+   "name": "Keria",
+   "team": "T1",
+   "region": "KR",
+   "riotId": "Keria#zxcv"
+  },
+  {
+   "name": "Oner",
+   "team": "T1",
+   "region": "KR",
+   "riotId": "오 너#111"
+  },
+  {
+   "name": "Zeus",
+   "team": "T1",
+   "region": "KR",
+   "riotId": "Zeus#IlI"
+  },
+  {
+   "name": "Peyz",
+   "team": "T1",
+   "region": "KR",
+   "riotId": "Peyz#KR11"
+  },
+  {
+   "name": "Doran",
+   "team": "DK",
+   "region": "KR",
+   "riotId": "어리고싶다#KR1"
+  },
+  {
+   "name": "ShowMaker",
+   "team": "DK",
+   "region": "KR",
+   "riotId": "MIDKING#asd"
+  },
+  {
+   "name": "Gumayusi",
+   "team": "HLE",
+   "region": "KR",
+   "riotId": "HLE Gumayusi#0298"
+  },
+  {
+   "name": "Zeka",
+   "team": "HLE",
+   "region": "KR",
+   "riotId": "suis#kr7"
+  },
+  {
+   "name": "Kiin",
+   "team": "HLE",
+   "region": "KR",
+   "riotId": "kiin#KR1"
+  },
+  {
+   "name": "Canyon",
+   "team": "HLE",
+   "region": "KR",
+   "riotId": "JUGKlNG#kr"
+  },
+  {
+   "name": "Chovy",
+   "team": "GEN",
+   "region": "KR",
+   "riotId": "허거덩#0303"
+  },
+  {
+   "name": "Ruler",
+   "team": "GEN",
+   "region": "KR",
+   "riotId": "황금고블린1#KR1"
+  },
+  {
+   "name": "Bdd",
+   "team": "KT",
+   "region": "KR",
+   "riotId": "기찮게하지마#KR1"
+  },
+  {
+   "name": "Doublelift",
+   "region": "NA",
+   "riotId": "Doublelift#NA01"
+  },
+  {
+   "name": "Bjergsen",
+   "region": "NA",
+   "riotId": "shinje#yama"
+  },
+  {
+   "name": "CoreJJ",
+   "region": "KR",
+   "riotId": "CoreJJ#LCS"
+  },
+  {
+   "name": "Jojopyun",
+   "team": "MKOI",
+   "region": "NA",
+   "riotId": "solar eclipse#9998"
+  }
+ ]
+}

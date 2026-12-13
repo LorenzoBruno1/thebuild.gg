@@ -1,16 +1,14 @@
-"use client";
-import { useParams } from "next/navigation";
 import { Header } from "@/components/Header";
 import { IntroSkeleton } from "@/components/Draft";
-import { parseRiotId } from "@/lib/regions";
 
-/** The typed Riot ID lands in the header (view transition), and the face-off slots wait for the champions. */
+/**
+ * The face-off slots wait for the champions. A server component: the header and the brand card are in the
+ * reader's language (lib/lang reads the cookie, which a client component cannot), so the typed Riot ID is not echoed here.
+ */
 export default function Loading() {
-  const { region, riotId } = useParams<{ region: string; riotId: string }>();
-  const id = parseRiotId(decodeURIComponent(riotId));
   return (
     <>
-      <Header riotId={id ? `${id.name}#${id.tag}` : undefined} region={region} />
+      <Header />
       <IntroSkeleton />
     </>
   );

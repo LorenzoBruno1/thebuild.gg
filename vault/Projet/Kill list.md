@@ -2,7 +2,7 @@
 type: projet
 maj: 2026-11-27
 ---
-# Kill list pixelbuild.gg
+# Kill list thebuild.gg
 
 Principe : site web. Builds par champion et matchup, puis (V2) build adapté aux adversaires dès le chargement. **Pas de conseil pendant la partie, pas d'overlay.** Idées : [[Idées]]
 
@@ -11,7 +11,7 @@ Principe : site web. Builds par champion et matchup, puis (V2) build adapté aux
 - ~~Faire valider la reco en partie~~ : plus nécessaire (abandonnée)
 - [x] Clé de dev obtenue
 - [ ] Clé de production (une fois le prototype en ligne)
-- [ ] Nom de domaine pixelbuild.gg
+- [ ] Nom de domaine thebuild.gg
 - [ ] RSO : plus tard
 - [ ] Analyse des concurrents (its-mino, Mobalytics, U.GG, OP.GG, LoLalytics, Porofessor web)
 

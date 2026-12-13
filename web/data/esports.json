@@ -1,0 +1,593 @@
+{
+  "updated": "2026-12-09",
+  "note": "Only sourced facts. Each entry carries its source. Checked 2026-12-09.",
+  "featured": {
+    "event": "Worlds 2026",
+    "winner": "BLG",
+    "winnerName": "Bilibili Gaming",
+    "runnerUp": "GEN",
+    "runnerUpName": "Gen.G",
+    "score": [
+      3,
+      1
+    ],
+    "mvp": "Knight",
+    "date": "2026-11-14",
+    "place": {
+      "fr": "Barclays Center, New York",
+      "en": "Barclays Center, New York"
+    },
+    "line": {
+      "fr": "Premier titre de BLG, et premier titre mondial de la LPL depuis EDG en 2021.",
+      "en": "BLG's first title, and the LPL's first world title since EDG in 2021."
+    },
+    "source": "https://www.invenglobal.com/articles/28661/bilibili-gaming-win-worlds-2026-beating-geng-3-1-in-the-final"
+  },
+  "facts": [
+    {
+      "fr": "Dates",
+      "en": "Dates",
+      "value": {
+        "fr": "15 oct. → 14 nov. 2026",
+        "en": "Oct 15 → Nov 14, 2026"
+      },
+      "source": "https://lolesports.com/en-US/news/msi-and-worlds-updates"
+    },
+    {
+      "fr": "Lieux",
+      "en": "Venues",
+      "value": {
+        "fr": "Los Angeles, Allen (Texas), New York",
+        "en": "Los Angeles, Allen (Texas), New York"
+      },
+      "source": "https://lolesports.com/en-US/news/msi-and-worlds-updates"
+    },
+    {
+      "fr": "Pic d'audience de la finale (hors Chine)",
+      "en": "Final peak viewers (outside China)",
+      "value": {
+        "fr": "3,98 M",
+        "en": "3.98M"
+      },
+      "source": "https://www.strafe.com/news/read/worlds-2026-viewership-drops-41-outside-china-but-bilibili-draws-millions/"
+    }
+  ],
+  "bracket": [
+    {
+      "stage": "QF",
+      "date": "2026-11-03T22:00:00Z",
+      "a": "IG",
+      "b": "TES",
+      "score": [
+        3,
+        1
+      ],
+      "source": "https://www.strafe.com/news/read/ig-eliminate-tes-3-1-at-worlds-2026-return-to-semifinals-after-seven-years/"
+    },
+    {
+      "stage": "QF",
+      "date": "2026-11-04T22:00:00Z",
+      "a": "GEN",
+      "b": "LYON",
+      "score": [
+        3,
+        0
+      ],
+      "source": "https://www.gosugamers.net/lol/news/79472-gen-g-sweep-lyon-out-of-worlds-2026-to-advance-to-the-semifinals"
+    },
+    {
+      "stage": "QF",
+      "date": "2026-11-05T22:00:00Z",
+      "a": "BLG",
+      "b": "DK",
+      "score": [
+        3,
+        0
+      ],
+      "source": "https://www.strafe.com/news/read/blg-sweeps-dplus-kia-3-0-to-reach-worlds-2026-semifinals/"
+    },
+    {
+      "stage": "QF",
+      "date": "2026-11-06T22:00:00Z",
+      "a": "T1",
+      "b": "KC",
+      "score": [
+        3,
+        1
+      ],
+      "source": "https://www.gosugamers.net/lol/news/79481-t1-defeat-karmine-corp-to-advance-to-worlds-2026-semifinals"
+    },
+    {
+      "stage": "SF",
+      "date": "2026-11-07T22:00:00Z",
+      "a": "GEN",
+      "b": "IG",
+      "score": [
+        3,
+        0
+      ],
+      "source": "https://strafe.com/news/read/geng-become-first-team-to-reach-worlds-2026-final-after-3-0-sweep-of-ig"
+    },
+    {
+      "stage": "SF",
+      "date": "2026-11-08T22:00:00Z",
+      "a": "BLG",
+      "b": "T1",
+      "score": [
+        3,
+        1
+      ],
+      "source": "https://www.strafe.com/news/read/blg-beat-geng-3-1-to-claim-first-worlds-title/"
+    },
+    {
+      "stage": "F",
+      "date": "2026-11-14T19:00:00Z",
+      "a": "BLG",
+      "b": "GEN",
+      "score": [
+        3,
+        1
+      ],
+      "source": "https://www.strafe.com/news/read/blg-beat-geng-3-1-to-claim-first-worlds-title/"
+    }
+  ],
+  "matches": [
+    {
+      "league": "WLD",
+      "date": "2026-11-14T19:00:00Z",
+      "a": "BLG",
+      "b": "GEN",
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-08T22:00:00Z",
+      "a": "BLG",
+      "b": "T1",
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-07T22:00:00Z",
+      "a": "GEN",
+      "b": "IG",
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-06T22:00:00Z",
+      "a": "T1",
+      "b": "KC",
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-05T22:00:00Z",
+      "a": "BLG",
+      "b": "DK",
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-04T22:00:00Z",
+      "a": "GEN",
+      "b": "LYON",
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "league": "WLD",
+      "date": "2026-11-03T22:00:00Z",
+      "a": "IG",
+      "b": "TES",
+      "score": [
+        3,
+        1
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "LEC Winter 2027",
+      "league": "LEC",
+      "start": "2027-01-15",
+      "end": "2027-03-14",
+      "source": "https://lolesports.com/fr-FR"
+    },
+    {
+      "name": "LCK Cup 2027",
+      "league": "LCK",
+      "start": null,
+      "when": {
+        "fr": "Date à venir",
+        "en": "Date TBA"
+      },
+      "source": "https://lolesports.com/en-US/news/lol-esports-2027-and-beyond"
+    },
+    {
+      "name": "LPL League Cup 2027",
+      "league": "LPL",
+      "start": null,
+      "when": {
+        "fr": "Début 2027, date à venir",
+        "en": "Early 2027, date TBA"
+      },
+      "source": "https://www.strafe.com/news/read/lec-2027-transfer-market-tracker-all-moves-so-far/"
+    },
+    {
+      "name": "First Stand 2027",
+      "league": "INTL",
+      "start": null,
+      "when": {
+        "fr": "En Chine, dates annoncées en janvier",
+        "en": "In China, dates due in January"
+      },
+      "source": "https://lolesports.com/en-US/news/lol-esports-2027-and-beyond"
+    }
+  ],
+  "rosters": [
+    {
+      "team": "T1",
+      "date": "2026-11-25",
+      "fr": "Zeus revient au top à la place de Doran : Zeus, Oner, Faker, Peyz, Keria.",
+      "en": "Zeus returns at top in place of Doran: Zeus, Oner, Faker, Peyz, Keria.",
+      "source": "https://www.strafe.com/news/read/t1-officially-announces-zeus-return-for-2027-lck-season/"
+    },
+    {
+      "team": "GEN",
+      "date": "2026-11-24",
+      "fr": "Siwoo, Sharvel et Cloud arrivent autour de Chovy et Ruler. Kiin, Canyon et Duro partent.",
+      "en": "Siwoo, Sharvel and Cloud join Chovy and Ruler. Kiin, Canyon and Duro leave.",
+      "source": "https://www.invenglobal.com/articles/29049/geng-completes-2027-roster-with-signings-of-siwoo-sharvel-and-cloud"
+    },
+    {
+      "team": "HLE",
+      "date": "2026-11-28",
+      "fr": "Kiin, Canyon, Zeka, Gumayusi et Career.",
+      "en": "Kiin, Canyon, Zeka, Gumayusi and Career.",
+      "source": "https://www.strafe.com/news/read/hanwha-life-esports-signs-career-to-complete-2027-lck-roster/"
+    },
+    {
+      "team": "DK",
+      "date": "2026-11-23",
+      "fr": "Doran, Kanavi et Delight rejoignent ShowMaker et Smash.",
+      "en": "Doran, Kanavi and Delight join ShowMaker and Smash.",
+      "source": "https://insider-gaming.com/dplus-kia-sign-doran-kanavi-lck-2027/"
+    },
+    {
+      "team": "KT",
+      "date": "2026-11-25",
+      "fr": "Raptor, Taeyoon et Kellin arrivent de BNK FEARX. PerfecT et Bdd restent.",
+      "en": "Raptor, Taeyoon and Kellin join from BNK FEARX. PerfecT and Bdd stay.",
+      "source": "https://theloadout.com/kt-rolster-lock-in-raptor-taeyoon-kellin-2027-lck"
+    },
+    {
+      "team": "G2",
+      "date": "2026-11-30",
+      "fr": "Rooster, Lyncas et Mikyx arrivent. Caps et Hans Sama restent, BrokenBlade et Labrov partent.",
+      "en": "Rooster, Lyncas and Mikyx join. Caps and Hans Sama stay, BrokenBlade and Labrov leave.",
+      "source": "https://www.invenglobal.com/articles/29282/g2-esports-unveils-2027-league-of-legends-roster"
+    },
+    {
+      "team": "KC",
+      "date": "2026-11-23",
+      "fr": "SkewMond arrive à la jungle, Yike part. Caliste et Kyeahoo prolongent.",
+      "en": "SkewMond joins at jungle, Yike leaves. Caliste and Kyeahoo re-sign.",
+      "source": "https://www.strafe.com/news/read/lec-2027-transfer-market-tracker-all-moves-so-far/"
+    },
+    {
+      "team": "MKOI",
+      "date": "2026-12-01",
+      "fr": "BrokenBlade et Carzzy arrivent. Elyoya, Jojopyun et Alvaro restent.",
+      "en": "BrokenBlade and Carzzy join. Elyoya, Jojopyun and Alvaro stay.",
+      "source": "https://www.strafe.com/news/read/lec-2027-transfer-market-tracker-all-moves-so-far/"
+    },
+    {
+      "team": "FNC",
+      "date": "2026-11-20",
+      "fr": "Razork, Lospa et Upset quittent l'équipe.",
+      "en": "Razork, Lospa and Upset leave.",
+      "source": "https://www.strafe.com/news/read/lec-2027-transfer-market-tracker-all-moves-so-far/"
+    }
+  ],
+  "schedule": [
+    {
+      "league": "LEC",
+      "date": "2027-01-15T16:00:00Z",
+      "a": "VIT",
+      "b": "GX",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-15T18:15:00Z",
+      "a": "MKOI",
+      "b": "KC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-16T16:00:00Z",
+      "a": "SHFT",
+      "b": "NAVI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-16T18:15:00Z",
+      "a": "G2",
+      "b": "TH",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-17T16:00:00Z",
+      "a": "GX",
+      "b": "SK",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-17T18:15:00Z",
+      "a": "KC",
+      "b": "FNC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-18T16:00:00Z",
+      "a": "TH",
+      "b": "SHFT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-18T18:15:00Z",
+      "a": "FNC",
+      "b": "MKOI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-21T16:00:00Z",
+      "a": "SHFT",
+      "b": "SK",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-21T18:15:00Z",
+      "a": "NAVI",
+      "b": "GX",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-22T16:00:00Z",
+      "a": "VIT",
+      "b": "FNC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-22T18:15:00Z",
+      "a": "SK",
+      "b": "KC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-23T16:00:00Z",
+      "a": "GX",
+      "b": "G2",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-23T18:15:00Z",
+      "a": "TH",
+      "b": "MKOI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-24T13:00:00Z",
+      "a": "SK",
+      "b": "NAVI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-24T15:15:00Z",
+      "a": "FNC",
+      "b": "SHFT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-24T17:30:00Z",
+      "a": "MKOI",
+      "b": "VIT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-25T16:00:00Z",
+      "a": "G2",
+      "b": "SHFT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-25T18:15:00Z",
+      "a": "KC",
+      "b": "TH",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-28T16:00:00Z",
+      "a": "VIT",
+      "b": "G2",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-28T18:15:00Z",
+      "a": "FNC",
+      "b": "TH",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-29T16:00:00Z",
+      "a": "SHFT",
+      "b": "VIT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-29T18:15:00Z",
+      "a": "GX",
+      "b": "MKOI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-30T16:00:00Z",
+      "a": "SK",
+      "b": "FNC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-30T18:15:00Z",
+      "a": "NAVI",
+      "b": "KC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-31T13:00:00Z",
+      "a": "GX",
+      "b": "SHFT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-31T15:15:00Z",
+      "a": "MKOI",
+      "b": "NAVI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-01-31T17:30:00Z",
+      "a": "G2",
+      "b": "FNC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-01T16:00:00Z",
+      "a": "TH",
+      "b": "SK",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-01T18:15:00Z",
+      "a": "KC",
+      "b": "GX",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-04T16:00:00Z",
+      "a": "SK",
+      "b": "MKOI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-04T18:15:00Z",
+      "a": "FNC",
+      "b": "NAVI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-05T16:00:00Z",
+      "a": "VIT",
+      "b": "TH",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-05T18:15:00Z",
+      "a": "G2",
+      "b": "SK",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-06T16:00:00Z",
+      "a": "SHFT",
+      "b": "MKOI",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-06T18:15:00Z",
+      "a": "TH",
+      "b": "GX",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-07T13:00:00Z",
+      "a": "SK",
+      "b": "VIT",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-07T15:15:00Z",
+      "a": "GX",
+      "b": "FNC",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-07T17:30:00Z",
+      "a": "MKOI",
+      "b": "G2",
+      "bo": 3
+    },
+    {
+      "league": "LEC",
+      "date": "2027-02-08T16:00:00Z",
+      "a": "KC",
+      "b": "SHFT",
+      "bo": 3
+    }
+  ],
+  "scheduleSource": "https://lolesports.com/fr-FR"
+}

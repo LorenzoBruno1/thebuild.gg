@@ -1,46 +1,63 @@
+"use client";
+// Client: the game page's loading screen (a client component) renders this header too.
 import Link from "next/link";
-import { SLOGAN } from "@/lib/brand";
+import { useEffect, useState } from "react";
+import { COMMON } from "@/lib/i18n";
+import { AccountLink } from "./AccountLink";
+import { useLang } from "./LangProvider";
+import { LangSwitch } from "./LangSwitch";
 import { SearchForm } from "./SearchForm";
+import { TbMark } from "./LogoMarks";
+import { NavPill } from "./NavPill";
 
-/** The mark: three blocks stepping up, a build taking shape, in the brand gradient. */
+/** The mark: the TB monogram (components/LogoMarks.tsx) — the T's crossbar over a shared stem, the B's bowls as two stat bars. */
 export function Mark({ className = "size-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={`mark shrink-0 drop-shadow-[0_0_10px_rgb(110_100_255/0.7)] ${className}`}>
-      <defs><linearGradient id="pb-mark" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#8b5cf6" /><stop offset=".55" stopColor="#3ea6ff" /><stop offset="1" stopColor="#22e3c4" /></linearGradient></defs>
-      <g fill="url(#pb-mark)"><rect x="2" y="14" width="6" height="8" rx="1.5" /><rect x="9" y="8" width="6" height="14" rx="1.5" /><rect x="16" y="2" width="6" height="20" rx="1.5" /></g>
-    </svg>
-  );
+  return <TbMark id="tb-mark" className={`drop-shadow-[0_0_10px_rgb(93_179_95/0.45)] ${className}`} />;
 }
 
 /** Mark and wordmark. `tagline`: the slogan under the name (wide screens only, so the header stays one row on phones). */
 export function Logo({ className = "", tagline = false }: { className?: string; tagline?: boolean }) {
+  const { slogan } = COMMON[useLang()];
   return (
-    <Link href="/" className={`flex min-h-10 shrink-0 items-center gap-2.5 text-ink ${className}`} aria-label={`pixelbuild.gg: ${SLOGAN}`}>
+    <Link href="/" className={`flex min-h-10 shrink-0 items-center gap-2.5 text-ink ${className}`} aria-label={`thebuild.gg: ${slogan}`}>
       <Mark />
       <span className="leading-none">
-        <span className={`font-display text-xl font-bold tracking-tight ${tagline ? "hidden sm:block" : "block"}`}>pixel<span className="grad-text">build</span><span className="text-mute">.gg</span></span>
-        {tagline && <span className="mt-1 hidden text-[10px] font-medium tracking-wide text-mute lg:block">{SLOGAN}</span>}
+        <span className={`font-display text-xl font-bold tracking-tight ${tagline ? "hidden sm:block" : "block"}`}>the<span className="grad-text">build</span><span className="text-mute">.gg</span></span>
+        {tagline && <span className="mt-1 hidden text-[10px] font-medium tracking-wide text-mute lg:block">{slogan}</span>}
       </span>
     </Link>
   );
 }
 
-/** One fixed-height row: brand left, the Riot ID search in the middle, navigation right. */
+/** One fixed-height row: brand left, the Riot ID search in the middle, navigation and language right. Labels never wrap. */
 export function Header({ riotId, region }: { riotId?: string; region?: string }) {
+  const t = COMMON[useLang()].nav;
+  // At the very top the header melts into the page: no background, no line. Once the page scrolls it gets a solid
+  // background of the page's own colour, so nothing shows through its labels, still with no line or shadow.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 2);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
-    <header className="sticky top-0 z-50 bg-deep/70 backdrop-blur-xl">
-      <div className="mx-auto grid h-16 max-w-[1240px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 sm:gap-6 sm:px-6 lg:grid-cols-[1fr_minmax(0,34rem)_1fr]">
-        <Logo tagline />
-        <SearchForm variant="compact" defaultValue={riotId} defaultRegion={region} />
-        <nav className="hidden justify-self-end sm:block">
-          <Link href="/build" className="inline-flex h-9 items-center gap-2 rounded-full bg-white/[0.06] px-4 text-sm font-semibold text-ink ring-1 ring-white/10 transition-colors hover:bg-white/[0.12]">
-            <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 text-label"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z" /></svg>
-            Champion builds
-          </Link>
+    <header className={`site-head sticky top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-3 sm:gap-5 sm:px-6">
+        <Logo />
+        <div className="min-w-0 flex-1 lg:mx-auto lg:max-w-[30rem]">
+          <SearchForm variant="compact" defaultValue={riotId} defaultRegion={region} />
+        </div>
+        <nav className="hidden items-center gap-1 font-cond text-sm font-bold uppercase tracking-[0.08em] lg:flex">
+          <NavPill href="/tier-list">{t.tierList}</NavPill>
+          <NavPill href="/build">{t.champions}</NavPill>
+          <NavPill href="/counters">Counters</NavPill>
+          <NavPill href="/item">{t.items}</NavPill>
         </nav>
+        <AccountLink />
+        {/* Signed in, the language sits in the account menu: this switch hides (globals.css, .hdr-lang). */}
+        <LangSwitch className="hdr-lang" />
       </div>
-      {/* a lit hairline instead of a flat border */}
-      <div aria-hidden className="h-px bg-gradient-to-r from-transparent via-[#6e78ff]/60 to-transparent" />
     </header>
   );
 }

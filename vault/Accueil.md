@@ -1,4 +1,4 @@
-# pixelbuild.gg, second brain
+# thebuild.gg, second brain
 
 - [[Kill list]] : tout ce qu'il reste à faire
 - [[Idées]] : le book de toutes nos idées (V2, V3…)

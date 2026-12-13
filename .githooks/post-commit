@@ -1,0 +1,18 @@
+#!/bin/sh
+# Envoi automatique : après un commit sur une branche de travail, pousse la branche sur GitHub
+# quand N commits attendent (10 par défaut), ou tout de suite si la branche n'existe pas encore là-bas.
+# Ne tourne qu'au moment du commit, en arrière-plan : aucun programme ne reste en mémoire.
+# Régler N :  git config thebuild.pushEvery 5      Couper :  git config thebuild.pushEvery 0
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+[ "$branch" = "main" ] && exit 0
+every=$(git config --get thebuild.pushEvery || echo 10)
+[ "$every" -gt 0 ] 2>/dev/null || exit 0
+if git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+  waiting=$(git rev-list --count "origin/$branch..HEAD")
+else
+  waiting=$every
+fi
+[ "$waiting" -ge "$every" ] || exit 0
+log="$(git rev-parse --git-dir)/auto-push.log"
+( { date; git push --quiet -u origin "$branch"; echo "fin: $?"; } >"$log" 2>&1 & )
+exit 0

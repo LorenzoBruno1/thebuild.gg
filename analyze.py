@@ -3,7 +3,7 @@
 Usage: python3 analyze.py
 Writes web/data/builds/{championKey}.json and web/data/builds/_profiles.json (enemy-profile tags measured from games).
 """
-import collections, glob, gzip, json, os, statistics, urllib.request, zlib
+import collections, datetime, glob, gzip, json, os, statistics, urllib.request, zlib
 
 import comp_model
 
@@ -106,14 +106,39 @@ assert skill_order(["QWEQQRQWQWRWWEEREE"] * 30 + ["QWEQQRQWQW"] * 10) == "QWEQQR
 LANE = {"TOP": "TOP", "MIDDLE": "MIDDLE", "BOTTOM": "BOTTOM", "UTILITY": "BOTTOM"}
 
 
+# Jungle camps of the blue team in game units (blue base bottom left). Red-team positions are mirrored onto these.
+CAMP_XY = {"blue": (3821, 8101), "gromp": (2288, 8448), "wolves": (3783, 6495),
+           "raptors": (7061, 5325), "red": (7762, 4011), "krugs": (8394, 2641)}
+RIFT = 14870
+
+
+def start_camp(pos, team):
+    """The camp a jungler waits at one minute in (camps spawn later), as if on the blue side. None if not at one."""
+    x, y = (pos["x"], pos["y"]) if team == 100 else (RIFT - pos["x"], RIFT - pos["y"])
+    camp, xy = min(CAMP_XY.items(), key=lambda c: (c[1][0] - x) ** 2 + (c[1][1] - y) ** 2)
+    return camp if (xy[0] - x) ** 2 + (xy[1] - y) ** 2 < 1500 ** 2 else None
+
+
+assert start_camp({"x": 3700, "y": 8000}, 100) == "blue" and start_camp({"x": RIFT - 7700, "y": RIFT - 4000}, 200) == "red"
+assert start_camp({"x": 7400, "y": 7400}, 100) is None  # mid lane
+
+
 def gank_profile(rows):
-    """When a jungler gets a first kill in a lane (before 10:00) and which lane it is."""
+    """When a jungler gets a first kill in a lane (before 10:00) and which lane it is; where they start their clear.
+    firstGank: lane of the first kill they take part in before 10:00 (a successful gank, not an attempt), share of the
+    games that have one, and the win rate of those games. starts: the camp they stand at at 1:00, with its win rate."""
     firsts = [r["first"] for r in rows if r["first"] is not None]
     lanes = collections.Counter(l for r in rows for l in r["lanes"])
     total = sum(lanes.values()) or 1
+    ganked = [r for r in rows if r["lanes"]]
+    started = [r for r in rows if r.get("start")]
+    by = lambda rs, key, values: {v: {"share": ratio(len(g := [r for r in rs if key(r) == v]), len(rs)), "winRate": ratio(sum(r["win"] for r in g), len(g))}
+                                  for v in values if any(key(r) == v for r in rs)}
     return {"games": len(rows), "firstKill": round(statistics.median(firsts) / 60000, 2) if firsts else None,
             "before4": ratio(sum(t < 240_000 for t in firsts), len(rows)),
-            "lanes": {l: ratio(lanes[l], total) for l in ("TOP", "MIDDLE", "BOTTOM")}}
+            "lanes": {l: ratio(lanes[l], total) for l in ("TOP", "MIDDLE", "BOTTOM")},
+            "firstGank": by(ganked, lambda r: r["lanes"][0], ("TOP", "MIDDLE", "BOTTOM")),
+            "starts": by(started, lambda r: r["start"], CAMP_XY)}
 
 
 def first_back(rows, min_games=10):
@@ -202,8 +227,10 @@ def main():
                 # early lane kills: the jungler is credited, the victim is an enemy laner, before 10:00
                 early = [(t, LANE[who[v]["teamPosition"]]) for t, v, credit in takedowns
                          if t < 600_000 and p["puuid"] in credit and who[v]["teamId"] != p["teamId"] and who[v].get("teamPosition") in LANE]
-                junglers.append(dict(champ=p["championId"], keystone=p["perks"]["styles"][0]["selections"][0]["perk"],
-                                     first=early[0][0] if early else None, lanes=[l for _, l in early]))
+                pos = frames[1]["participantFrames"].get(str(p["participantId"]), {}).get("position") if len(frames) > 1 else None
+                junglers.append(dict(champ=p["championId"], keystone=p["perks"]["styles"][0]["selections"][0]["perk"], win=p["win"],
+                                     first=early[0][0] if early else None, lanes=[l for _, l in early],
+                                     start=start_camp(pos, p["teamId"]) if pos else None))
         for p in parts:
             if not p.get("teamPosition"):
                 continue
@@ -379,7 +406,7 @@ def main():
             )
         if roles:
             with open(os.path.join(OUT, f"{champ['id']}.json"), "w") as f:
-                json.dump({"patch": patch, "patches": dict(patches), "champion": champ["id"], "roles": roles}, f, indent=1)
+                json.dump({"patch": patch, "patches": dict(patches), "updated": datetime.date.today().isoformat(), "champion": champ["id"], "roles": roles}, f, indent=1)
     by_jungler = collections.defaultdict(list)
     for r in junglers:
         by_jungler[r["champ"]].append(r)
@@ -390,9 +417,12 @@ def main():
                 keys = collections.defaultdict(list)
                 for r in rows:
                     keys[r["keystone"]].append(r)
-                out[champs[c]["id"]] = dict(gank_profile(rows), byKeystone={str(k): gank_profile(v) for k, v in keys.items() if len(v) >= 30})
-        json.dump(out, f, indent=1)
+                # per keystone: only the kill timing and lanes (Kayn's form); starts and first ganks stay champion-wide to keep the file small
+                lean = lambda g: {k: g[k] for k in ("games", "firstKill", "before4", "lanes")}
+                out[champs[c]["id"]] = dict(gank_profile(rows), byKeystone={str(k): lean(gank_profile(v)) for k, v in keys.items() if len(v) >= 30})
+        json.dump(out, f, separators=(",", ":"))
         assert len(out) >= 20 and all(abs(sum(v["lanes"].values()) - 1) < 0.02 for v in out.values()), len(out)
+        assert all(abs(sum(x["share"] for x in v["firstGank"].values()) - 1) < 0.02 for v in out.values())
     with open(os.path.join(OUT, "_profiles.json"), "w") as f:
         json.dump({champs[c]["id"]: x for c, x in prof.items() if c in champs}, f, indent=1)
 

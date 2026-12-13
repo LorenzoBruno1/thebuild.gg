@@ -10,7 +10,7 @@ web
 League of Legends players, from mid ranks up to high elo, about to play a ranked or normal game. They type their Riot ID during champion select or the loading screen to see who they are up against and what to buy. Two equal scenes (confirmed): a phone held in one hand during the 1–2 minute loading screen, and a PC second monitor kept open beside the client.
 
 ## Product Purpose
-pixelbuild.gg turns a Riot ID into the build for this exact game: both teams, then the starting items, boots, core, situational items, runes, spells and skill order for the player's champion, adapted to the enemy composition. Each choice shows its numbers (win rate, share of high-elo players, game count) and a one-line reason. Success: in 3 seconds the player knows who is across, what to buy first, and why.
+thebuild.gg turns a Riot ID into the build for this exact game: both teams, then the starting items, boots, core, situational items, runes, spells and skill order for the player's champion, adapted to the enemy composition. Each choice shows its numbers (win rate, share of high-elo players, game count) and a one-line reason. Success: in 3 seconds the player knows who is across, what to buy first, and why.
 
 ## Positioning
 The build adapts to the enemy composition of the live game (anti-heal because there are 3 healers, Zhonya first because of Zed + Kha'Zix) and says why in one line, built from high-elo match data. It is cleaner, lighter and faster than OP.GG or dpm.lol. Planned: player profiles, dashboards, predicting enemy builds.
@@ -27,7 +27,7 @@ The build adapts to the enemy composition of the live game (anti-heal because th
 - Build numbers are synthetic placeholders until the data session ships real aggregates (5 champions mocked).
 
 ## Brand Commitments
-- Name: pixelbuild.gg.
+- Name: thebuild.gg.
 - Personality (confirmed): precise and calm. A precision instrument, data first, confident, no gamer-RGB noise. It should stand out from OP.GG by being clean.
 
 ## Evidence on Hand

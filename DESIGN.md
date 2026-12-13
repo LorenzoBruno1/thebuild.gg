@@ -1,5 +1,5 @@
 ---
-name: pixelbuild.gg
+name: thebuild.gg
 description: The build for the game you're about to play, drawn as a broadcast pick-and-ban graphic.
 colors:
   night: "#0a0f1e"
@@ -10,8 +10,8 @@ colors:
   mute: "#8d9ab8"
   ally: "#3fa7ff"
   enemy: "#ff4d5e"
-  gold: "#c9a65b"
-  gold-hi: "#e3c47f"
+  accent: "#2ee6c5"
+  accent-hi: "#8af3e0"
 typography:
   display:
     fontFamily: "Saira Condensed, Arial Narrow, sans-serif"
@@ -59,14 +59,14 @@ spacing:
   xl: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.gold}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.night}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "0 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.gold-hi}"
+    backgroundColor: "{colors.accent-hi}"
     textColor: "{colors.night}"
   button-secondary:
     backgroundColor: "transparent"
@@ -92,7 +92,7 @@ components:
     rounded: "{rounded.none}"
     padding: "4px 10px"
   role-chip-active:
-    backgroundColor: "{colors.gold}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.night}"
   section-label:
     backgroundColor: "{colors.panel}"
@@ -101,7 +101,7 @@ components:
     rounded: "{rounded.none}"
     padding: "6px 12px"
   first-buy-label:
-    backgroundColor: "{colors.gold}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.night}"
     rounded: "{rounded.none}"
     padding: "8px 16px"
@@ -117,13 +117,13 @@ components:
     size: "32px"
 ---
 
-# Design System: pixelbuild.gg
+# Design System: thebuild.gg
 
 ## Overview
 
 **Creative North Star: "The Broadcast Desk"**
 
-Every surface reads like an esports broadcast graphic laid over a night studio: ten tall loading-art columns locked in across a centre seam, then flat lower-third bars and an analyst's ruled table underneath. The ground is near-black navy, the information sits on hairlines, and colour is a team signal, never decoration. It is precise and calm: dense where the player scans numbers, loud only in the one gold bar that answers "what do I buy first".
+Every surface reads like an esports broadcast graphic laid over a night studio: ten tall loading-art columns locked in across a centre seam, then flat lower-third bars and an analyst's ruled table underneath. The ground is near-black navy, the information sits on hairlines, and colour is a team signal, never decoration. It is precise and calm: dense where the player scans numbers, loud only in the one accent bar that answers "what do I buy first".
 
 Depth comes from the champion art itself, darkened by a bottom gradient into the ground so names and ranks read on top of it. Everything else is flat: no shadows, no cards with soft corners, no glass. Structure is drawn with 1px lines and solid colour label blocks, the grammar of a TV lower third.
 
@@ -131,7 +131,7 @@ The build is server-rendered with almost no client motion. The one signature mot
 
 **Key Characteristics:**
 - Night navy ground, two tones deep (night for surfaces, deep for the page field).
-- Team colour as the only chromatic code: ally blue left, enemy red right, gold for the player and for action.
+- Team colour as the only chromatic code: ally blue left, enemy red right, mint accent for the player and for action.
 - Saira Condensed caps for every label and name; Barlow with tabular figures for prose and numbers.
 - Square corners everywhere; 2px only on game icons.
 - Hairline rules and solid label blocks instead of cards and shadows.
@@ -141,8 +141,8 @@ The build is server-rendered with almost no client motion. The one signature mot
 A night-studio palette: three dark navies, two text greys, and three signal colours that each mean exactly one thing on the draft.
 
 ### Primary
-- **Trophy Gold** (gold): the player's own column (inset ring, top bar, "You" tag), the Buy first label block, every primary action fill (Lock in, Go, Check again), the active role chip, the draft seam and "vs", section underlines at 40% opacity, focus outline, text selection, and the input caret.
-- **Lit Gold** (gold-hi): hover fill of gold buttons only.
+- **Signal Mint** (accent): the player's own column (inset ring, top bar, "You" tag), the Buy first label block, every primary action fill (Lock in, Go, Check again), the active role chip, the draft seam and "vs", section underlines at 40% opacity, focus outline, text selection, and the input caret.
+- **Lit Mint** (accent-hi): hover fill of accent buttons only.
 
 ### Secondary
 - **Ally Blue** (ally): ally column top bars, "Your team" heading, ally border in the phone player list. Also, at 12% fill, the option tags ("Most played", "Best win rate", "Fits this game", "Rush").
@@ -161,7 +161,7 @@ A night-studio palette: three dark navies, two text greys, and three signal colo
 ### Named Rules
 **The Team Code Rule.** Blue is always the ally side, red always the enemy side, and they never trade places. On desktop allies sit left and enemies right, mirrored so lane faces lane.
 
-**The One Warm Accent Rule.** Gold is the only warm colour. At full strength it marks the player, the first buy and the primary action (plus "build" in the wordmark); at 40-60% it draws the seam and the rules that frame the answer. The contract wanted gold reserved for "you" and the first buy alone; the build also spends it on actions, chips and focus.
+**The One Accent Rule.** Mint, the last colour of the logo gradient, is the only accent: it stays clear of ally blue and enemy red, so it never reads as a win or a loss. At full strength it marks the player, the first buy and the primary action (plus "build" in the wordmark); at 40-60% it draws the seam and the rules that frame the answer. The contract wanted accent reserved for "you" and the first buy alone; the build also spends it on actions, chips and focus.
 
 ## Typography
 
@@ -187,7 +187,7 @@ A night-studio palette: three dark navies, two text greys, and three signal colo
 
 Mobile-first Tailwind on a 4px base. Page gutters step 12px, 24px from sm, 32px from lg. The game page content is capped at 1400px with a 300px sticky skyscraper ad column from lg; the home hero text sits in a 768px column over a full-bleed draft backdrop.
 
-The draft is the structural spine. From md: ally row, a 48px seam column with a vertical gold hairline and "vs", enemy row reversed, columns 4px apart, 300px tall at lg (220px at sm, 112px on phone). Below md the two rows stack with a horizontal seam, and player details move into a collapsible list under the draft because the columns are too narrow.
+The draft is the structural spine. From md: ally row, a 48px seam column with a vertical accent hairline and "vs", enemy row reversed, columns 4px apart, 300px tall at lg (220px at sm, 112px on phone). Below md the two rows stack with a horizontal seam, and player details move into a collapsible list under the draft because the columns are too narrow.
 
 Build sections are ruled lists, not grids of cards: each row is option on the left, a fixed 256px three-column stat block on the right from sm, stacking below sm. Spells and skill order share a two-column grid from md.
 
@@ -202,49 +202,49 @@ Flat. There is no box-shadow anywhere in the build. Depth comes from three thing
 
 ## Shapes
 
-Square. Containers, buttons, inputs, chips and draft columns have no radius; outlines are drawn with 1px rings (`ring-1`) rather than borders so they never change layout. Game icons from Data Dragon take a 2px corner. Rune icons are clipped to circles because the rune artwork is circular. Coloured top bars on draft columns are 3px; the player's column adds a 2px inset gold ring.
+Square. Containers, buttons, inputs, chips and draft columns have no radius; outlines are drawn with 1px rings (`ring-1`) rather than borders so they never change layout. Game icons from Data Dragon take a 2px corner. Rune icons are clipped to circles because the rune artwork is circular. Coloured top bars on draft columns are 3px; the player's column adds a 2px inset accent ring.
 
 ## Components
 
 ### Buttons
 Solid, square, caption-cased.
 - **Shape:** square corners (0px), 44px tall in state panels.
-- **Primary:** gold fill, night text, Saira 700 caps; hover to lit gold.
+- **Primary:** accent fill, night text, Saira 700 caps; hover to lit accent.
 - **Secondary:** transparent with a 1px hairline ring and ink text; hover brightens the ring to muted steel.
-- **Search submit:** gold block fused to the right end of the search field ("Lock in" on hero, "Go" in the header), 70% opacity while busy.
+- **Search submit:** accent block fused to the right end of the search field ("Lock in" on hero, "Go" in the header), 70% opacity while busy.
 
 ### Chips
-- **Role chips:** caption caps 12px, 1px ring. Unselected: mute text on hairline ring, ink on hover. Active: gold fill, night text, gold ring.
+- **Role chips:** caption caps 12px, 1px ring. Unselected: mute text on hairline ring, ink on hover. Active: accent fill, night text, accent ring.
 - **Option tags:** caption 11px on a 12% ally-blue tint with ally text. "Low sample" uses a 15% enemy-red tint.
 
 ### Cards / Containers
 - **Corner Style:** square.
 - **Background:** night for the first-buy bar and panels; panel for label blocks.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px hairline ring; the first-buy bar uses a 60% gold ring.
+- **Border:** 1px hairline ring; the first-buy bar uses a 60% accent ring.
 - **Internal Padding:** 12px phone, 16px from sm; state panels 32px vertical.
 
 ### Inputs / Fields
 - **Style:** night fill (90% on hero), 1px hairline ring, square, no native outline. Hero search is 64px / 72px tall with 18-20px text; compact header search 40px with 14px text. Server select sits inside the field behind a hairline divider, in caption caps.
-- **Focus:** the whole field's ring turns gold (focus-within); caret is gold. Elsewhere the global focus style is a 2px gold outline offset 2px.
+- **Focus:** the whole field's ring turns accent (focus-within); caret is accent. Elsewhere the global focus style is a 2px accent outline offset 2px.
 - **Error:** message below in enemy red, announced as an alert.
 
 ### Navigation
-Slim night header with a hairline bottom rule: wordmark ("pixel" ink, "build" gold, ".gg" mute) in caption caps, a single "Builds" link in mute caps (ink on hover), and the compact search pushed right, full width on phone.
+Slim night header with a hairline bottom rule: wordmark ("pixel" ink, "build" accent, ".gg" mute) in caption caps, a single "Builds" link in mute caps (ink on hover), and the compact search pushed right, full width on phone.
 
 ### Draft Column (signature)
-Tall loading-art tile on a panel fill: 3px team-colour top bar (gold for the player), role code on a deep 80% tag top-left, gold "You" tag top-right, then champion name in caption caps, Riot ID, rank and spell/keystone icons over the deep gradient. Locks in with the stepped clip-path reveal: 280ms in 4 steps, 70ms stagger from the seam outward, brightness flash to normal. Ranks stream in later behind a pulsing skeleton bar.
+Tall loading-art tile on a panel fill: 3px team-colour top bar (accent for the player), role code on a deep 80% tag top-left, accent "You" tag top-right, then champion name in caption caps, Riot ID, rank and spell/keystone icons over the deep gradient. Locks in with the stepped clip-path reveal: 280ms in 4 steps, 70ms stagger from the seam outward, brightness flash to normal. Ranks stream in later behind a pulsing skeleton bar.
 
 ### First-Buy Lower Third (signature)
-Night bar with a 60% gold ring and a solid gold "Buy first" label block on the left (144px wide from sm, full-width strip on phone). Starter items, a gold "then", the first core item at 56px, each with name in caption title size and a one-line reason in mute. Fades up 6px over 400ms after the draft has locked in.
+Night bar with a 60% accent ring and a solid accent "Buy first" label block on the left (144px wide from sm, full-width strip on phone). Starter items, a accent "then", the first core item at 56px, each with name in caption title size and a one-line reason in mute. Fades up 6px over 400ms after the draft has locked in.
 
 ### Section Label
-Every build section opens with a solid label block (panel fill, or gold fill for "Why, for this game") sitting on a 40% gold underline, with right-aligned stat column headers in micro caps.
+Every build section opens with a solid label block (panel fill, or accent fill for "Why, for this game") sitting on a 40% accent underline, with right-aligned stat column headers in micro caps.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep ally blue on the left and enemy red on the right, with the gold seam between them.
+- **Do** keep ally blue on the left and enemy red on the right, with the accent seam between them.
 - **Do** set every label, name and button in Saira Condensed caps with 0.08em tracking.
 - **Do** put win rate, share and game count beside every option, in Barlow tabular figures, with a "Low sample" tag under the threshold.
 - **Do** separate with 1px hairline rings and tone steps (deep, night, panel).
@@ -263,6 +263,6 @@ Requested by Lorenzo after the first build; this section overrides earlier layou
 
 - **Home** is a single question and one field ("What's your Riot ID?"), like a chat prompt. No art behind it. A 3px strip, half enemy red and half ally blue, is the only brand cue.
 - **Riot ID travel**: the search bar is a shared element (`<ViewTransition name="riot-id">` in `SearchForm`). On submit it morphs from the centre of the home page to the header, top-left, right after the logo (450 ms).
-- **Face-off intro** (`Intro` in `components/Draft.tsx`): under the header, enemies on top (red), your team below (blue), a gold "VS" between them. Columns lock in one by one, VS punches once, then the whole stage shrinks toward the team list after 1.9 s. `loading.tsx` shows the same geometry as skeleton slots, so champions lock into them. Not rendered with `prefers-reduced-motion`, and not replayed when the role is corrected (`?role=`).
+- **Face-off intro** (`Intro` in `components/Draft.tsx`): under the header, enemies on top (red), your team below (blue), a accent "VS" between them. Columns lock in one by one, VS punches once, then the whole stage shrinks toward the team list after 1.9 s. `loading.tsx` shows the same geometry as skeleton slots, so champions lock into them. Not rendered with `prefers-reduced-motion`, and not replayed when the role is corrected (`?role=`).
 - **Working layout**: a 300px left column (compact teams, enemies first, then bans and a 300x250 ad) and the build on the right taking the rest (about 78% at 1440px). The build flows in two columns from `xl`. On phones the teams become two icon strips with player details behind a disclosure.
 - The header is one sticky 56px row on every page except home.

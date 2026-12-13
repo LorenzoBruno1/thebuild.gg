@@ -1,0 +1,2125 @@
+{
+ "Aatrox": {
+  "kind": "Bruiser qui domine la lane",
+  "danger": "Les bords de ses Q",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Aatrox gagne en touchant le bord extérieur de ses trois coups de Q, qui te projettent chacun en l'air, et il se soigne grâce aux dégâts qu'il inflige. Avec son R actif, il se soigne plus, va plus vite et gagne les longs combats.",
+   "Avance vers lui ou décale-toi sur le côté pour éviter les bords du Q, plutôt que de reculer tout droit. Sa chaîne W te ramène au centre si tu restes dedans, donc sors-en tout de suite. Combats-le après qu'il a raté son Q."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Ahri": {
+  "kind": "Mage de pick",
+  "danger": "Charme puis burst",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Ahri poke et nettoie les vagues avec son Q, puis cherche à placer un charme avec son E, qui t'attire vers elle et prépare tout son combo. Son R lui donne plusieurs dashs pour chasser, esquiver ou fuir.",
+   "Reste derrière tes sbires pour que son E ne puisse pas t'atteindre, et esquive sur le côté quand elle le lance. Une fois son E utilisé, elle a peu de menace de kill pendant un moment : trade à ce moment-là. Ne la chasse pas tant que son R est disponible."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Akali": {
+  "kind": "Assassin qui snowball",
+  "danger": "All-in au niveau 6",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Akali est faible dans les premiers niveaux, puis devient difficile à attraper. Son voile W la cache, son E lui permet de revenir en dash sur une cible marquée, et son R lui donne deux dashs qui finissent par une exécution sur les cibles basses en vie.",
+   "Punis-la tôt, quand elle manque d'énergie et n'a pas de R. Quand elle pose son W, éloigne-toi du voile au lieu de combattre dedans. Esquive le shuriken de son E et garde assez de PV pour que son R ne puisse pas te finir."
+  ],
+  "early": 2,
+  "kill": 5,
+  "scaling": 4
+ },
+ "Akshan": {
+  "kind": "Tireur assassin qui roam",
+  "danger": "Roams et trades courts",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Akshan domine sa lane avec son boomerang Q et ses attaques rapides, puis utilise le camouflage de son W pour quitter la lane sans être vu et apparaître ailleurs. Son E, qui le fait tourner autour des murs, lui donne de fortes poursuites, et tuer quelqu'un avec lui ressuscite les alliés que cette personne a tués.",
+   "Ping quand il disparaît et évite que ta vague soit poussée gratuitement sous ta tour. Son balancement E s'arrête quand il touche un champion ou un mur, donc place-toi sur sa trajectoire. Cache-toi derrière des sbires ou des alliés quand il canalise son R."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Alistar": {
+  "kind": "Tank d'engage",
+  "danger": "Coup de tête et Atomiseur",
+  "when": "dès le niveau 2",
+  "notes": [
+   "Alistar veut foncer sur toi avec son W et te projeter en l'air avec son Q, pour te bloquer sur place pour son équipe. Son E ajoute un stun s'il reste près de toi, et son R le rend très difficile à tuer.",
+   "Garde tes distances et surveille son Flash, qu'il utilise pour lancer le combo de loin. S'il utilise son W seul, il te repousse : place-toi dos à un endroit sûr. Ne gaspille pas tes dégâts sur lui pendant son R."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 3
+ },
+ "Ambessa": {
+  "kind": "Skirmisher mobile",
+  "danger": "Trades longs avec dashs",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Ambessa dash après chaque compétence, donc elle entre et sort des trades en permanence. Son Q frappe fort au bout de la lame, son W la protège et punit les dégâts qu'il bloque, et son R la téléporte sur le champion le plus éloigné d'une ligne pour le neutraliser.",
+   "Ne lance pas tes gros dégâts dans son W pendant qu'elle se protège. Elle dépend de son énergie, donc retrade quand elle a utilisé plusieurs compétences. En teamfight, évite d'être la dernière cible d'une ligne derrière ton équipe, à cause de son R."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Amumu": {
+  "kind": "Tank d'engage",
+  "danger": "Bandelette puis ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Amumu cherche à toucher sa bandelette Q, qui te stun et le tire jusqu'à toi, puis utilise son R pour stun tout le monde autour de lui. Il a deux charges de Q, donc un premier Q réussi mène souvent à un deuxième.",
+   "Reste derrière tes sbires, car son Q s'arrête sur la première unité touchée. Ne te regroupe pas serré quand il est proche avec son R prêt. Une fois ses deux Q ratés, il n'a plus aucun moyen de t'atteindre : c'est le moment de combattre."
+  ],
+  "jungle": "Il gank avec son Q depuis le brouillard ou les buissons : garde des sbires entre toi et son entrée probable, et respecte-le dès qu'il a son R.",
+  "early": 2,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Anivia": {
+  "kind": "Mage de contrôle",
+  "danger": "Mur et contrôle de zone",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Anivia contrôle l'espace. Son Q stun quand il te traverse ou explose sur toi, son E inflige de gros dégâts aux cibles gelées, son W crée un mur qui bloque ton chemin, et son R est une tempête qui grandit, ralentit et inflige des dégâts dans une zone.",
+   "Son Q avance lentement, donc esquive-le sur le côté et elle perd l'essentiel de son burst. Son passif œuf la ressuscite : n'engage que si tu peux aussi tuer l'œuf. Ne combats pas dans son R ni dans des passages étroits où son W peut te piéger."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Annie": {
+  "kind": "Mage de burst",
+  "danger": "Stun puis burst",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Annie charge un stun en lançant des compétences, puis l'applique avec son sort de dégâts suivant. Avec le stun prêt et son R disponible, elle peut te stun avec Tibbers et te retirer la majorité de tes PV d'un coup, souvent avec Flash.",
+   "Surveille l'indicateur de stun sur elle. Quand il est prêt, reste hors de portée de son Q, de son W et de son Flash. Elle a peu de portée et aucun dash, donc poke-la de loin et trade juste après qu'elle a utilisé son stun sur autre chose."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Aphelios": {
+  "kind": "Tireur qui scale",
+  "danger": "Dégâts de zone en teamfight",
+  "when": "après deux objets",
+  "notes": [
+   "Aphelios alterne entre cinq armes, chacune changeant ses attaques et son Q. Certaines combinaisons donnent du poke à longue portée, d'autres te root, et le lance-flammes avec son R touche toute une équipe. Il est au plus fort dans les combats groupés en fin de partie.",
+   "Il n'a pas de dash et fuit lentement, donc il est vulnérable à quiconque l'atteint. Regarde quelles armes il porte avant de combattre. Écarte-toi quand il a le lance-flammes et évite d'être ralenti quand il tient le canon qui root."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Ashe": {
+  "kind": "Tireuse utilitaire",
+  "danger": "Flèche puis pick",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Ashe te ralentit à chaque attaque et avec sa volée W, ce qui la rend difficile à fuir ou à atteindre. Son R est une flèche globale qui stun le premier champion touché, d'autant plus longtemps qu'elle a voyagé loin, et lance des combats de n'importe où.",
+   "Elle n'a ni dash ni outil défensif, donc elle meurt quand quelqu'un arrive sur elle. Reste derrière tes sbires pour bloquer son W. Bouge de façon imprévisible quand son R est disponible, et sache que son E révèle où se trouve ton jungler."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "AurelionSol": {
+  "kind": "Mage qui scale",
+  "danger": "Dégâts de zone en fin de partie",
+  "when": "après deux objets",
+  "notes": [
+   "Aurelion Sol récupère de la Poussière d'étoile toute la partie, ce qui agrandit et renforce ses compétences. Son Q est un souffle canalisé, son E est un trou noir qui attire et exécute les cibles basses en vie, son W lui permet de voler au-dessus des murs, et son R stun une zone.",
+   "Il est faible en début de partie et doit rester immobile ou avancer lentement pendant qu'il canalise son Q : mets-lui la pression et all-in le dans les premiers niveaux. Sors vite de la zone de son E. Termine la partie tôt si tu peux, car il scale mieux que presque tout le monde."
+  ],
+  "early": 1,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Aurora": {
+  "kind": "Mage de burst mobile",
+  "danger": "Piégé dans son ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Aurora trade par petits bursts. Elle te maudit avec son Q et le relance pour ramener les dégâts à travers toi, ralentit avec son E en sautant en arrière, et utilise son W pour bondir et devenir invisible. Son R crée une zone dont il est difficile de sortir.",
+   "Esquive le premier Q sur le côté pour que la relance n'ait rien à ramener. Son W est sa principale fuite, donc engage une fois qu'elle l'a utilisé. Quand elle lance son R, combats-la à l'intérieur ou attends qu'il se termine, plutôt que de courir vers le bord."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Azir": {
+  "kind": "Mage de contrôle qui scale",
+  "danger": "Dégâts de zone de ses soldats",
+  "when": "après deux objets",
+  "notes": [
+   "Azir place des soldats de sable avec son W et leur ordonne d'attaquer tout ce qui est proche, ce qui lui donne des dégâts continus à longue portée. Il déplace ses soldats avec son Q, dash vers eux avec son E, et le mur de son R repousse les ennemis, parfois dans son équipe.",
+   "Ses dégâts n'existent qu'autour de ses soldats : éloigne-toi d'eux et attends qu'ils disparaissent avant de trade. Il est faible dans les premiers niveaux et quand on le dive, surtout après son E. Évite de te placer entre lui et sa tour."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Bard": {
+  "kind": "Support qui roam",
+  "danger": "Roams et picks au stun",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Bard quitte souvent la lane pour ramasser des carillons et gank les autres lanes par les tunnels de son E. Son Q stun s'il te touche puis touche un mur ou un deuxième ennemi, et son R fige tout dans une zone, tours comprises.",
+   "Ne reste pas près des murs ni aligné avec un allié ou un sbire quand il vise avec son Q. Signale quand il quitte la lane et punis son partenaire pendant son absence. Quand son R touche, profite de la stase pour te replacer avant qu'elle se termine."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Belveth": {
+  "kind": "Skirmisher qui scale",
+  "danger": "Snowball par les objectifs",
+  "when": "après sa première vraie forme",
+  "notes": [
+   "Bel'Veth gagne de la vitesse d'attaque sans limite au fil de la partie. Elle dash plusieurs fois avec son Q, projette en l'air avec son W et canalise son E pour réduire les dégâts et se soigner. La vraie forme de son R après un kill la rend beaucoup plus forte.",
+   "Interromps son E ou sors-en, car elle est immobile pendant qu'elle le canalise. Garde tes contrôles pour après son W. Conteste les monstres épiques du Néant, car leurs restes lui donnent une forme renforcée qui pousse les lanes et gagne les combats."
+  ],
+  "jungle": "Elle gank avec les dashs de son Q et le knock-up de son W : reste loin du côté de la rivière et wardes avant de pousser au-delà du milieu.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Blitzcrank": {
+  "kind": "Support à grappin",
+  "danger": "Se faire grappiner",
+  "when": "dès le niveau 1",
+  "notes": [
+   "Blitzcrank ne veut qu'une chose : toucher son Q, qui t'attire dans son équipe. Il enchaîne avec le knock-up de son E et le silence de son R, et un seul grappin sur une cible fragile signifie généralement un kill.",
+   "Garde des sbires entre toi et lui en permanence, car son Q s'arrête sur la première unité. Son W l'accélère pour trouver un angle, puis le ralentit ensuite. Quand son Q rate, tu as une longue fenêtre pour trade ou engager."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 2
+ },
+ "Brand": {
+  "kind": "Mage à dégâts de burst",
+  "danger": "Ultime qui rebondit en teamfight",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Brand t'enflamme avec chaque compétence et inflige de gros dégâts selon tes PV max une fois les cumuls posés. Son Q stun les cibles enflammées, son W est une explosion de zone retardée, et son R rebondit entre les ennemis proches.",
+   "Reste loin de tes alliés et de tes sbires quand il a son R, pour qu'il n'ait rien sur quoi rebondir. Esquive son W en bougeant dès que le cercle apparaît. Il n'a aucune fuite, donc quiconque l'atteint peut le tuer rapidement."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Braum": {
+  "kind": "Tank support protecteur",
+  "danger": "Trades avec le stun de son passif",
+  "when": "niveaux 1 à 3",
+  "notes": [
+   "Braum te marque avec son Q ou une attaque, et après quelques coups de plus de sa part ou de ses alliés, tu es stun. Le bouclier de son E bloque les projectiles venant d'une direction, et son R projette en l'air sur une ligne et laisse une zone qui ralentit.",
+   "Une fois marqué, recule jusqu'à ce que les cumuls disparaissent au lieu de continuer à trade. Reste derrière tes sbires pour bloquer son Q. Ne lance pas tes projectiles importants dans son E : attends qu'il se termine ou attaque sous un autre angle."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 3
+ },
+ "Briar": {
+  "kind": "Diver de début de partie",
+  "danger": "All-in en frénésie",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Briar entre en frénésie avec son W puis poursuit l'ennemi le plus proche sans contrôle, en attaquant vite et en se soignant avec la relance du W. Son Q te stun à son arrivée, et son R est un skillshot à longue portée qui l'envoie droit sur le champion touché.",
+   "Elle ne peut pas arrêter sa poursuite sans utiliser son E, donc emmène-la sous ta tour ou dans ton équipe. Les contrôles et la réduction de soins la neutralisent. Esquive son R, et place-toi derrière un tank pour que la frénésie le cible à ta place."
+  ],
+  "jungle": "Elle fonce sur toi avec son W et stun avec son Q : reste près de ta tour quand tu es bas en vie et garde un dash pour son Q.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Caitlyn": {
+  "kind": "Tireuse qui domine la lane",
+  "danger": "Portée et pression sur la tour",
+  "when": "niveaux 1 à 6",
+  "notes": [
+   "Caitlyn a la plus longue portée d'attaque de la lane et s'en sert pour te toucher gratuitement et prendre les plaques de tour. Ses pièges W et son filet E préparent des attaques renforcées à longue portée, et son R est un tir de loin qui finit les cibles basses en vie.",
+   "Ne marche pas sur ses pièges, et attends-toi à en avoir un sous toi dès que tu es immobilisé. Son E la repousse en arrière, donc engage après qu'elle l'a utilisé. Place-toi derrière un allié pour bloquer son R, et rentre à la base plutôt que de rester en lane bas en vie."
+  ],
+  "early": 5,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Camille": {
+  "kind": "Duelliste qui dive",
+  "danger": "Enfermé dans son ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Camille utilise son E pour s'accrocher à un mur et en repartir en dash, en stunnant le champion qu'elle touche. Son deuxième Q inflige de gros dégâts bruts, et son R enferme une cible dans une zone dont elle ne peut pas sortir, ce qui rend ses dives très fiables.",
+   "Reste loin des murs pour réduire les angles de son E, et décale-toi sur le côté quand elle s'élance depuis un mur. Trade quand le bouclier de son passif est tombé. Une fois pris dans son R, rends les coups avec ton équipe proche au lieu d'essayer de fuir."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Cassiopeia": {
+  "kind": "Mage à dégâts continus",
+  "danger": "Combats longs empoisonné",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Cassiopeia t'empoisonne avec son Q ou son W puis lance son E en boucle sur la cible empoisonnée, ce qui inflige des dégâts constants et la soigne. Son W empêche les dashs, et son R stun tous ceux qui la regardent et ralentit ceux qui regardent ailleurs.",
+   "Esquive son Q : sans poison, son E est faible, donc tes trades restent courts et sûrs. Sors de son W plutôt que de combattre dedans. Tourne ton champion dos à elle quand elle lance son R. Elle est lente, donc mets-lui la pression de loin."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Chogath": {
+  "kind": "Tank qui scale",
+  "danger": "Exécution en dégâts bruts",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Cho'Gath grandit et devient plus résistant à chaque fois que son R tue une unité. Il te projette en l'air avec un Q retardé, te réduit au silence avec son W, puis utilise son R pour une grosse quantité de dégâts bruts qui achève les champions et vole les monstres épiques.",
+   "Bouge en permanence, car son Q a un délai net et un marqueur visible. S'il touche, attends-toi au combo complet. Garde plus de PV que le seuil où son R peut t'exécuter, et fais attention en contestant les objectifs contre lui, car son R fait plus de dégâts que la plupart des outils de finition."
+  ],
+  "jungle": "Ses ganks dépendent de son Q : bouge de façon imprévisible quand il apparaît et ne reste pas immobile dans la vague.",
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Corki": {
+  "kind": "Tireur de poke",
+  "danger": "Poke aux missiles",
+  "when": "après deux objets",
+  "notes": [
+   "Corki mélange attaques et dégâts de compétences. Il poke de loin avec les missiles de son R, dont un sur trois frappe plus fort, utilise son Q pour des dégâts de zone et son E pour réduire tes résistances au corps à corps. Son vol W est à la fois son engage et sa fuite.",
+   "Reste derrière tes sbires pour bloquer les missiles de son R, et respecte le gros missile. Son W est sa seule sortie, donc engage juste après qu'il l'a utilisé vers l'avant. Il est plus faible avant ses objets, donc exploite ton avantage tôt."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Darius": {
+  "kind": "Juggernaut qui domine la lane",
+  "danger": "Saignement au maximum",
+  "when": "dès le niveau 1",
+  "notes": [
+   "Darius cumule un saignement à chaque coup. Au maximum de cumuls, il gagne un gros bonus de dégâts, et son R exécute en dégâts bruts et se réinitialise après un kill. Son E t'attire vers lui et son Q le soigne quand le bord de la lame touche.",
+   "Ne prends jamais de trades longs contre lui. Quand il lance son Q, rentre dans l'anneau à côté de lui pour éviter le bord de la lame et lui refuser le soin. Il n'a pas de dash, donc garde tes distances, surtout une fois son E utilisé."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Diana": {
+  "kind": "Assassin qui dive",
+  "danger": "All-in au niveau 6",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Diana lance un Q en arc, puis dash sur la cible marquée avec son E, qui se recharge quand il est utilisé sur une cible touchée par le Q. Son R attire les ennemis proches et inflige plus de dégâts pour chaque champion pris, donc elle est au plus fort contre les équipes groupées.",
+   "Esquive son Q et elle doit choisir entre un seul dash et aucune recharge. Ses trades se gagnent grâce au bouclier de son W, donc attends qu'il se termine. Écartez-vous en teamfight pour que son R attire le moins de monde possible."
+  ],
+  "jungle": "Elle gank en touchant son Q puis en arrivant avec son E : esquive l'arc du Q et garde assez de PV contre son burst après le niveau 6.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "DrMundo": {
+  "kind": "Tank qui scale",
+  "danger": "Frontline impossible à tuer",
+  "when": "après deux objets",
+  "notes": [
+   "Dr. Mundo lance des couperets Q qui ralentissent et infligent des dégâts selon tes PV actuels, et son passif bloque le premier effet d'immobilisation. Avec son R, il régénère une grande partie de ses PV et fonce sur ton équipe.",
+   "Reste derrière tes sbires pour bloquer son Q, et marche sur la fiole qu'il fait tomber quand son passif est cassé pour retarder sa recharge. La réduction de soins est importante contre son R. Il est faible en début de partie, donc prive-le de farm avant qu'il devienne difficile à tuer."
+  ],
+  "jungle": "Il a besoin de toucher son Q pour te ralentir pendant ses ganks : garde des sbires entre vous et éloigne-toi, il n'a pas de dash.",
+  "early": 2,
+  "kill": 2,
+  "scaling": 5
+ },
+ "Draven": {
+  "kind": "Tireur qui domine la lane",
+  "danger": "Kills précoces qui font snowball",
+  "when": "dès le niveau 1",
+  "notes": [
+   "Draven inflige plus de dégâts en attaques de base que n'importe quel autre tireur en début de partie, en rattrapant les haches tournoyantes de son Q. Chaque kill lui rapporte de l'or bonus, donc un ou deux kills tôt lui permettent de prendre le contrôle de la partie.",
+   "L'endroit où tombe la hache est visible : sers-t'en pour prévoir où il va marcher et frappe-le là. Évite les all-in en début de partie et laisse filer quelques sbires plutôt qu'un kill. Il n'a pas de dash, donc il est vulnérable aux ganks."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Ekko": {
+  "kind": "Assassin qui snowball",
+  "danger": "Burst avec sortie sûre",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Ekko arrive en dash avec son E, place un troisième coup pour du burst et un bonus de vitesse, et peut stun une zone avec son W retardé. Son R le ramène là où il était quelques secondes plus tôt, en le soignant et en infligeant des dégâts autour de ce point.",
+   "Surveille la formation de la zone de son W et sors-en avant qu'elle s'active. Son ombre montre où son R va l'emmener : reste loin de cet endroit et ne dépense pas tout sur lui avant qu'il l'ait utilisé. Punis-le tôt."
+  ],
+  "jungle": "Il place souvent son W sur la lane depuis le brouillard avant d'arriver : sors de la zone tout de suite et éloigne-toi de sa portée de dash.",
+  "early": 2,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Elise": {
+  "kind": "Diveuse de début de partie",
+  "danger": "Cocon puis burst",
+  "when": "niveaux 3 à 9",
+  "notes": [
+   "Elise te stun avec le cocon de son E en forme humaine, puis passe en forme d'araignée pour te burst, avec un Q d'araignée qui frappe plus fort quand tu es bas en vie. Son E d'araignée la rend inciblable, ce qui rend ses dives sous tour sans risque pour elle.",
+   "Reste derrière tes sbires, car le cocon s'arrête sur la première unité. S'il rate, sa menace chute nettement. Elle perd en puissance au fil de la partie, donc joue prudemment pendant les premiers niveaux et évite de rester en lane bas en vie."
+  ],
+  "jungle": "Elle dive sous les tours tôt : ne reste pas en lane avec peu de PV et garde des sbires entre toi et son cocon.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 1
+ },
+ "Evelynn": {
+  "kind": "Assassin furtive",
+  "danger": "Burst invisible",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Evelynn devient camouflée en permanence hors combat à partir du niveau 6 et apparaît à côté des cibles isolées. Son W te marque et, après un délai, te charme. Elle te burst ensuite avec son Q et son E, et son R exécute les cibles basses en vie tout en la faisant reculer.",
+   "Quand la marque de son W apparaît sur toi, va vers tes alliés ou ta tour avant qu'elle finisse de se charger. Pose des balises de contrôle sur ses trajets et évite de te balader seul. Elle est faible avant le niveau 6, donc l'envahir ou lui mettre la pression tôt rapporte."
+  ],
+  "jungle": "À partir du niveau 6 elle arrive sans être vue : garde une balise de contrôle dans le buisson de ta lane et recule quand la marque de son W apparaît.",
+  "early": 1,
+  "kill": 5,
+  "scaling": 4
+ },
+ "Ezreal": {
+  "kind": "Tireur de poke",
+  "danger": "Poke au Q à longue portée",
+  "when": "après deux objets",
+  "notes": [
+   "Ezreal joue à distance, en touchant des Q qui réduisent ses temps de recharge et en utilisant son W pour te marquer et infliger des dégâts en plus. Son blink E le rend très difficile à attraper, et son R est un tir global qui traverse tout sur son passage.",
+   "Reste derrière tes sbires, car son Q s'arrête sur la première unité touchée. Quand il utilise son E vers l'avant ou sans réfléchir, il n'a plus de fuite pendant un moment : engage à ce moment-là. Il est faible avant ses premiers objets, donc mets-lui la pression tôt."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Fiddlesticks": {
+  "kind": "Mage d'embuscade en teamfight",
+  "danger": "Ultime depuis le brouillard",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Fiddlesticks canalise son R hors de vue puis se téléporte sur ton équipe, en infligeant de gros dégâts de zone tout en terrorisant avec son Q et en réduisant au silence avec son E. Son W draine les PV de tout le monde autour et le maintient en vie pendant le combat.",
+   "Warde les buissons et les murs autour de chaque objectif, car son R a besoin d'une canalisation sans être vu. N'importe quel contrôle interrompt son W, donc garde-en un pour ça. Vérifie bien les épouvantails suspects et ne te regroupe pas dans les passages étroits quand il a disparu."
+  ],
+  "jungle": "À partir du niveau 6 il canalise son R depuis un buisson sans ward ou derrière un mur : warde profond des deux côtés et ne t'avance pas trop.",
+  "early": 2,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Fiora": {
+  "kind": "Duelliste qui scale",
+  "danger": "Perdre chaque duel",
+  "when": "après deux objets",
+  "notes": [
+   "Fiora révèle un point faible sur un côté de toi et inflige des dégâts bruts et se soigne quand elle le touche avec son Q ou une attaque. Son W pare brièvement tous les dégâts et effets et te stun s'il bloque un contrôle.",
+   "Tourne le point vital vers un mur ou à l'opposé d'elle pour qu'elle ne puisse pas l'atteindre. Ne lance pas tes contrôles dans son W : appâte-le d'abord avec une compétence moins importante. Évite les longs combats isolés, surtout dans son R, où quatre points vitaux la soignent."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Fizz": {
+  "kind": "Assassin de burst",
+  "danger": "All-in au niveau 6",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Fizz te traverse en dash avec son Q, saute avec son E en devenant inciblable pour esquiver tes compétences, et lance avec son R un poisson qui se colle à toi puis te projette en l'air. Un R touché de loin signifie généralement que son combo complet tue une cible fragile.",
+   "Harcèle-le dans les premiers niveaux, quand il est faible et au corps à corps. Garde ta compétence clé jusqu'à ce qu'il ait utilisé son E. Esquive son R sur le côté ou place-toi derrière des sbires, et garde en tête qu'il devient plus fort plus il voyage loin."
+  ],
+  "early": 2,
+  "kill": 5,
+  "scaling": 3
+ },
+ "Galio": {
+  "kind": "Tank mage qui roam",
+  "danger": "Ultime sur ton dive",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Galio nettoie les vagues vite avec son Q, puis rejoint les combats ailleurs avec son R, en atterrissant sur un allié et en projetant en l'air tout le monde autour. Au corps à corps, il dash avec son E et provoque avec un W chargé, qui réduit aussi les dégâts qu'il subit.",
+   "Son E commence par un petit pas en arrière, ce qui te laisse le temps de l'esquiver sur le côté. Préviens ton équipe quand il a son R et évitez de dive ses alliés à ce moment-là. Il est fort contre les dégâts magiques et plus faible contre les dégâts physiques continus."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Gangplank": {
+  "kind": "Combattant qui scale",
+  "danger": "Dégâts en chaîne des barils",
+  "when": "après deux objets",
+  "notes": [
+   "Gangplank pose des barils avec son E et les fait exploser avec son Q ou une attaque, ce qui inflige de gros dégâts de zone qui ignorent une partie de ton armure et ralentissent. Son W retire les contrôles et le soigne, et son R est une zone globale de dégâts et de ralentissement.",
+   "Attaque ses barils pour les détruire toi-même : donner le dernier coup juste avant lui empêche l'explosion. Il est faible dans les all-in en début de partie une fois son W utilisé. Ne reste pas près d'une chaîne de barils quand il s'approche."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Garen": {
+  "kind": "Juggernaut simple",
+  "danger": "Silence puis exécution",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Garen fonce sur toi avec son Q, qui l'accélère et te réduit au silence, puis tourne avec son E et finit avec son R, une exécution qui inflige plus de dégâts plus tu es bas en vie. Il régénère vite quand il n'a pas été touché récemment.",
+   "Continue de le toucher un peu pour bloquer la régénération de son passif. Il n'a ni dash ni compétence à distance, donc ralentis-le ou kite-le quand son Q est actif. Reste bien au-dessus du seuil de PV où son Q, son E et son R ensemble te finiraient."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Gnar": {
+  "kind": "Domine la lane en se transformant",
+  "danger": "Engage de Méga Gnar",
+  "when": "quand sa rage est pleine",
+  "notes": [
+   "Mini Gnar est un champion rapide à distance qui kite avec les ralentissements de son Q et la vitesse de son W. Quand sa rage est pleine, il se transforme en Méga Gnar, un tank avec un stun sur son W et un R qui projette les ennemis contre les murs pour un long stun.",
+   "Surveille sa barre de rage. Combats-le quand il est petit et fragile, ou juste après qu'il redevient petit et ne peut plus accumuler de rage pendant un moment. Quand il est sur le point de se transformer, éloigne-toi des murs et ne te regroupe pas près d'eux."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Gragas": {
+  "kind": "Bruiser mage perturbateur",
+  "danger": "Envoyé dans son équipe",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Gragas dash avec son E, en stunnant le premier ennemi qu'il touche, et utilise son R pour lancer un tonneau qui repousse tout le monde loin de son centre. Un bon R t'envoie dans son équipe ou coupe ton équipe en deux. Son W réduit les dégâts qu'il subit.",
+   "Reste derrière tes sbires pour que son E les touche en premier. Fais attention à sa position par rapport à toi, car son R te repousse loin du point d'impact. Ses trades reposent sur son E, donc punis-le quand il est en recharge."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Graves": {
+  "kind": "Jungler carry",
+  "danger": "Burst à courte portée",
+  "when": "après son premier objet",
+  "notes": [
+   "Graves tire des coups de fusil à courte portée qui frappent plus fort de près. Son Q explose plus tôt contre les murs, son W aveugle une zone, son E est un dash qui lui donne de l'armure, et son R est un tir long qui le fait reculer.",
+   "Ses attaques s'arrêtent sur la première unité touchée, donc combats-le derrière des sbires et loin des murs. Il doit recharger après deux tirs : c'est ta fenêtre. Sors de son W au lieu de combattre aveuglé dedans."
+  ],
+  "jungle": "Il gank en arrivant avec son E pour tirer de près : reste derrière tes sbires et attends-toi à ce qu'il envahisse ton jungler tôt.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Gwen": {
+  "kind": "Skirmisher qui scale",
+  "danger": "Combats longs",
+  "when": "après deux objets",
+  "notes": [
+   "Gwen accumule des cumuls avec ses attaques et les libère avec son Q, dont le centre inflige des dégâts bruts. La brume de son W la rend inciblable pour ceux qui sont dehors, son E est un petit dash avec de la vitesse d'attaque, et son R lance des aiguilles qui ralentissent, jusqu'à trois fois.",
+   "Trade juste après son Q, quand ses cumuls sont dépensés. Quand elle lance son W, entre dans la brume pour continuer à combattre ou désengage jusqu'à ce qu'elle se termine. Mets-lui la pression tôt, car elle devient forte contre les tanks et les cibles fragiles plus tard."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Hecarim": {
+  "kind": "Combattant d'engage qui dive",
+  "danger": "Charge dans la backline",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Hecarim prend de la vitesse avec son E et repousse la cible qu'il charge, en frappant plus fort plus il a couru longtemps. Son R est un long dash qui terrorise tout le monde autour du point d'arrivée, et son W le soigne grâce aux dégâts infligés autour de lui.",
+   "Les ralentissements et les contrôles arrêtent sa charge avant qu'elle arrive. Place-toi pour que le recul de son E te pousse vers ta tour, pas loin d'elle. Écartez-vous contre son R, et focus-le après, car sa fuite est utilisée."
+  ],
+  "jungle": "Il descend les lanes par derrière avec son E : warde l'entrée de la lane derrière toi et garde un dash ou un contrôle pour sa charge.",
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Heimerdinger": {
+  "kind": "Mage de contrôle de zone",
+  "danger": "Combattre au milieu de ses tourelles",
+  "when": "dès que ses tourelles sont posées",
+  "notes": [
+   "Heimerdinger construit un nid de tourelles Q et gagne tout combat qui a lieu dedans. Les tourelles poussent la vague pour lui, et sa grenade E te stun sur place pour que les tourelles et les roquettes de son W touchent toutes.",
+   "Détruis les tourelles une par une quand elles sont posées seules, et ne le chasse jamais dans un groupe de trois. Esquive son E avant de t'engager. Son R améliore une compétence, donc attends qu'il l'utilise avant un dive ou un long combat."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Hwei": {
+  "kind": "Mage de contrôle à longue portée",
+  "danger": "Contrôles enchaînés",
+  "when": "dès que son E touche",
+  "notes": [
+   "Hwei choisit un sort parmi trois livres : Q pour les dégâts, W pour l'utilitaire, E pour le contrôle. Il veut d'abord toucher un sort E, puis enchaîner avec un Q à longue portée et son R, qui ralentit et explose autour de sa cible.",
+   "Tous ses sorts sont des skillshots et il n'a pas de dash, donc bouge sur les côtés en permanence et va sur lui une fois son E utilisé. Si son R se colle à toi, éloigne-toi de ton équipe au lieu d'aller vers elle."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Illaoi": {
+  "kind": "Juggernaut de lane",
+  "danger": "Combattre pendant son ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Illaoi combat autour des tentacules qui poussent sur les murs proches. Son E arrache ton esprit pour qu'elle puisse te frapper à distance, et son R fait apparaître un tentacule pour chaque champion autour d'elle, puis la soigne à chaque coup de tentacule.",
+   "Reste derrière tes sbires pour bloquer son E ; s'il touche, sors de sa portée au lieu de combattre. Quand elle lance son R, quitte la zone et reviens une fois qu'il est terminé. Ne la gank pas en groupe après le niveau 6 sans contrôles."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Irelia": {
+  "kind": "Duelliste qui snowball",
+  "danger": "All-in avec passif chargé",
+  "when": "avec une grosse vague",
+  "notes": [
+   "Irelia dash avec son Q, qui se recharge quand il tue un sbire ou touche une cible marquée. Elle charge son passif sur une vague basse en vie, puis te saute dessus avec toute sa vitesse d'attaque, un stun avec son E et des marques avec son R.",
+   "Trade quand son passif n'est pas chargé et que la vague est petite. Regarde où tombe la première lame de son E et sors de la ligne entre les deux. Ne combats pas au milieu de sbires qu'elle peut tuer en un Q."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Ivern": {
+  "kind": "Jungler support",
+  "danger": "Ses carrys renforcés",
+  "when": "dans les combats groupés",
+  "notes": [
+   "Ivern fait peu de dégâts lui-même. Il root une cible avec son Q pour que ses alliés puissent dash dessus, protège ses coéquipiers avec un bouclier E qui explose et ralentit, crée des buissons avec son W et envoie Daisy, la sentinelle de son R, projeter les ennemis en l'air.",
+   "Son Q est bloqué par les sbires, donc reste derrière ta vague quand il est proche. Tue Daisy ou éloigne-toi d'elle plutôt que de l'ignorer. Il est fragile quand il est pris seul, donc punis-le loin de son équipe."
+  ],
+  "jungle": "Il gank avec un root Q qui permet à son laner de dash sur toi : reste derrière tes sbires et attends-le tôt, car il nettoie ses camps vite.",
+  "early": 2,
+  "kill": 1,
+  "scaling": 3
+ },
+ "Janna": {
+  "kind": "Enchanteresse de désengage",
+  "danger": "Ton engage annulé",
+  "when": "tant que son R est disponible",
+  "notes": [
+   "Janna protège son carry et arrête les dives. La tornade de son Q projette en l'air quiconque dash dedans, le bouclier de son E ajoute des dégâts d'attaque, et son R repousse tous les ennemis tout en soignant son équipe.",
+   "Appâte son Q avant d'engager : une tornade chargée est lente et facile à voir. Elle est très fragile et son ralentissement W lui coûte de la vitesse de déplacement pendant sa recharge, donc cible-la en premier quand elle avance pour l'utiliser."
+  ],
+  "early": 2,
+  "kill": 1,
+  "scaling": 3
+ },
+ "JarvanIV": {
+  "kind": "Diver de début de partie",
+  "danger": "Engage drapeau et charge",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Jarvan lance son drapeau E et se tire jusqu'à lui avec son Q, en projetant en l'air tout le monde sur la ligne. Il enchaîne avec le ralentissement de son W, puis enferme sa cible dans l'arène de son R pour que son équipe la finisse.",
+   "Sors de la ligne entre lui et le drapeau dès qu'il tombe. Garde un dash ou ton Flash pour franchir le mur de son R. Il perd en puissance dans les longs combats de fin de partie, donc joue lentement et évite de donner des kills tôt."
+  ],
+  "jungle": "Il gank de loin avec son E puis son Q par-dessus les murs : garde la vague près de ta tour et décale-toi sur le côté quand le drapeau tombe.",
+  "early": 4,
+  "kill": 3,
+  "scaling": 2
+ },
+ "Jax": {
+  "kind": "Duelliste qui scale",
+  "danger": "Longs duels en side lane",
+  "when": "après deux objets",
+  "notes": [
+   "Jax saute avec son Q, réinitialise son attaque avec son W et esquive toutes les attaques de base pendant son E avant de stun autour de lui. Son R ajoute des résistances et des dégâts, ce qui fait de lui l'un des meilleurs duellistes en fin de partie.",
+   "N'attaque pas dans son E : recule quand il commence à tourner et trade une fois qu'il est terminé. Il est faible dans les premiers niveaux, donc mets-lui la pression tôt et prive-le de farm avant qu'il ait ses objets."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Jayce": {
+  "kind": "Poke qui domine la lane",
+  "danger": "Poke et all-in en début de partie",
+  "when": "niveaux 1 à 8",
+  "notes": [
+   "Jayce alterne entre un canon à distance et un marteau au corps à corps. Il poke avec un Q de canon tiré à travers la porte de son E, puis passe en marteau pour sauter sur une cible affaiblie et la repousser avec son E.",
+   "Reste derrière tes sbires pour que le Q accéléré les touche à ta place. Après son saut au Q de marteau, il n'a plus de fuite pendant un moment : retrade à ce moment-là. Il faiblit en fin de partie ; survis à la lane et dépasse-le."
+  ],
+  "jungle": "Il gank avec un long Q accéléré puis un saut de marteau : reste derrière tes sbires et garde beaucoup de PV quand il a disparu de la carte.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Jhin": {
+  "kind": "Tireur utilitaire",
+  "danger": "Root à longue portée",
+  "when": "dès qu'un allié te touche",
+  "notes": [
+   "Jhin tire quatre fois puis recharge, et le quatrième tir est toujours critique et exécute. Son W root de très loin si tu as été touché récemment par lui, un allié ou un piège, et son R snipe les cibles qui fuient.",
+   "Recule quand il a son quatrième tir et combats pendant son rechargement. Il n'a pas de dash, donc quiconque l'atteint gagne. Pendant son R, bouge sur le côté ou cache-toi derrière un coéquipier, car les tirs s'arrêtent sur le premier champion touché."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Jinx": {
+  "kind": "Hypercarry qui scale",
+  "danger": "Remises à zéro après un kill",
+  "when": "dans les teamfights de fin de partie",
+  "notes": [
+   "Jinx alterne avec son Q entre une mitrailleuse rapide et des roquettes à longue portée qui touchent en zone. Après chaque kill ou assist, elle gagne un gros bonus de vitesse de déplacement et d'attaque, ce qui lui permet de nettoyer tout un combat.",
+   "Elle n'a pas de dash. Esquive le ralentissement de son W et évite de marcher sur les pièges de son E, puis va sur elle. Mets-lui une grosse pression en lane et focus-la avant le premier kill d'un combat."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 5
+ },
+ "KSante": {
+  "kind": "Tank duelliste",
+  "danger": "Isolé par son R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "K'Sante est un tank qui ralentit et attire avec son Q, stun avec un W chargé et se protège avec les dashs de son E. Son R te projette à travers un mur, loin de ton équipe, et le transforme en combattant fragile mais à gros dégâts.",
+   "Évite de rester à côté d'un mur quand il a son R. Une fois en mode All Out, ses défenses tombent, donc rends les coups avec ton équipe au lieu de fuir. Esquive le W chargé et le troisième Q qui attire, qui est bien annoncé."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Kaisa": {
+  "kind": "Tireuse de burst qui scale",
+  "danger": "Burst et dive sur une cible isolée",
+  "when": "après deux objets",
+  "notes": [
+   "Kai'Sa accumule du plasma avec ses attaques et ses sorts pour infliger du burst au cinquième coup. Son Q inflige beaucoup plus de dégâts à une cible isolée, son W marque de loin, et son R lui permet de dash sur n'importe quel ennemi marqué avec un bouclier.",
+   "Reste près des sbires ou des alliés pour que son Q répartisse ses missiles. Esquive son W, car il permet le dive de son R. Sa portée d'attaque est courte et sa lane est faible avant l'évolution de ses compétences, donc mets-lui la pression tôt."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Kalista": {
+  "kind": "Domine la lane en début de partie",
+  "danger": "Lances accumulées",
+  "when": "niveaux 1 à 6",
+  "notes": [
+   "Kalista fait un bond après chaque attaque, ce qui la rend difficile à attraper. Chaque attaque plante une lance et son E les arrache toutes pour des dégâts et un ralentissement. Son R ramène son allié lié en sécurité, puis le relance dans le combat.",
+   "Arrête les trades avant que les lances s'accumulent, et ne reste pas bas en vie près d'elle. Les ralentissements et les stuns stoppent ses bonds et elle meurt vite quand elle est bloquée. Elle perd en puissance plus tard, donc ne donne ni kills ni objectifs tôt."
+  ],
+  "early": 5,
+  "kill": 3,
+  "scaling": 2
+ },
+ "Karma": {
+  "kind": "Enchanteresse qui domine la lane",
+  "danger": "Poke au Q renforcé",
+  "when": "dès le niveau 1",
+  "notes": [
+   "Karma a son R dès le niveau 1, et il renforce son prochain sort. En lane, elle l'utilise sur son Q pour une grosse explosion qui ralentit. Le lien de son W root si tu restes à portée, et son E protège et accélère ses alliés.",
+   "Reste derrière tes sbires pour bloquer son Q, et casse le lien de son W en marchant ou en dashant tout de suite. Sa force est le début de partie ; plus tard, elle apporte surtout des boucliers et de la vitesse, donc trade légèrement et attends."
+  ],
+  "early": 5,
+  "kill": 2,
+  "scaling": 2
+ },
+ "Karthus": {
+  "kind": "Mage à dégâts qui scale",
+  "danger": "Ultime global pour finir",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Karthus spamme son Q, qui frappe plus fort sur une cible seule, ralentit avec le mur de son W et brûle tout ce qui est près de lui avec son E. Son R inflige des dégâts à tous les champions ennemis de la carte, et il continue de lancer des sorts un moment après sa mort.",
+   "Ne reste jamais sur la carte bas en vie une fois qu'il est niveau 6 : rentre à la base ou garde un bouclier prêt. Il n'a pas de dash et est faible tôt, donc dive-le, puis éloigne-toi de son corps après sa mort."
+  ],
+  "jungle": "Ses ganks sont faibles et reposent sur le ralentissement de son mur W ; la vraie menace est son R qui finit les laners bas en vie depuis l'autre bout de la carte.",
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Kassadin": {
+  "kind": "Mage assassin qui scale",
+  "danger": "Burst aux blinks répétés",
+  "when": "après le niveau 11",
+  "notes": [
+   "Kassadin est faible tôt et très fort tard. Son Q lui donne un bouclier contre les dégâts magiques et interrompt les canalisations, et son R est un blink à faible recharge qui inflige plus de dégâts à chaque fois qu'il l'enchaîne.",
+   "Punis-le fort avant le niveau 6, surtout avec des attaques de base, que le bouclier de son Q ne bloque pas. Prive-le de farm et termine la partie tôt. Plus tard, restez groupés et gardez vos contrôles pour le moment où il arrive en blink."
+  ],
+  "early": 1,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Katarina": {
+  "kind": "Assassin à remises à zéro",
+  "danger": "Remises à zéro en teamfight",
+  "when": "quand les contrôles sont utilisés",
+  "notes": [
+   "Katarina lance des dagues avec son Q et son W, puis se téléporte dessus avec son E pour trancher tout ce qui est autour. Chaque kill ou assist réinitialise ses compétences, et la canalisation de son R déchiquette tous les ennemis autour d'elle et réduit leurs soins.",
+   "Reste loin des dagues au sol : c'est de là que viennent ses dégâts. Garde un stun, un silence ou un knock-up pour interrompre son R. Elle n'a aucun contrôle elle-même, donc punis-la quand son E est en recharge."
+  ],
+  "early": 2,
+  "kill": 5,
+  "scaling": 4
+ },
+ "Kayle": {
+  "kind": "Hypercarry qui scale",
+  "danger": "Carry à distance en fin de partie",
+  "when": "dès le niveau 11",
+  "notes": [
+   "Kayle commence comme une championne de mêlée faible et s'améliore avec les niveaux : attaques à distance au niveau 6, vagues de zone au 11, dégâts bruts au 16. Son W la soigne et l'accélère, et son R rend un allié invulnérable pendant un court moment.",
+   "Attaque-la en permanence dans les premiers niveaux, freeze la vague près de ta tour et prive-la de farm. Plus tard, appâte son R avant d'utiliser ton burst, puis tue-la quand l'invulnérabilité se termine. Termine la partie avant qu'elle soit complètement améliorée."
+  ],
+  "early": 1,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Kayn": {
+  "kind": "Jungler qui se transforme",
+  "danger": "Dives à travers les murs",
+  "when": "après sa transformation",
+  "notes": [
+   "Kayn traverse les murs avec son E et se transforme une fois qu'il a assez combattu. La forme rouge est un bruiser qui se soigne avec un knock-up sur son W ; la forme bleue est un assassin à longue portée avec un gros burst. Son R le rend inciblable à l'intérieur d'une cible.",
+   "Il est faible avant sa transformation, donc envahis-le et dispute les premiers objectifs. Warde au-delà des murs, pas seulement les chemins. Contre la forme rouge, prends de la réduction de soins et kite ; contre la forme bleue, restez groupés et gardez vos contrôles pour la fin de son R."
+  ],
+  "jungle": "Il gank à travers les murs avec son E sous des angles inattendus : warde derrière ta lane et esquive son W, qui ralentit sur une ligne.",
+  "early": 2,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Kennen": {
+  "kind": "Mage de teamfight",
+  "danger": "Ultime de flanc qui stun",
+  "when": "dans les combats groupés",
+  "notes": [
+   "Kennen te marque avec chaque compétence et stun à la troisième marque. En lane, il poke avec son Q et ses attaques renforcées. En teamfight, il arrive vite avec son E et lance son R, une tempête qui frappe et stun tout le monde autour de lui.",
+   "Reste derrière tes sbires pour bloquer son Q et éloigne-toi quand tu as deux marques. Ne vous regroupez pas serrés quand il a disparu : il cherche les flancs. Bloque-le ou burst-le quand il arrive, puisqu'il doit s'approcher."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Khazix": {
+  "kind": "Assassin des cibles isolées",
+  "danger": "Être pris seul",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Kha'Zix inflige beaucoup plus de dégâts avec son Q à une cible sans allié proche. Il arrive en sautant avec son E, ralentit avec son W et devient invisible avec son R pour se replacer. Chaque rang de son R fait évoluer une compétence, souvent pour réinitialiser son saut après un kill.",
+   "Reste à côté de tes sbires, d'une tour ou d'un coéquipier : rien que ça retire une grande partie de son burst. Garde de la vision dans ta jungle et ne rentre pas seul dans le brouillard. Il a du mal dans les combats groupés, donc déplacez-vous en équipe."
+  ],
+  "jungle": "Il saute par-dessus les murs avec son E sur les laners isolés : colle tes sbires et warde les buissons depuis lesquels il peut sauter.",
+  "early": 3,
+  "kill": 5,
+  "scaling": 3
+ },
+ "Kindred": {
+  "kind": "Jungler tireur qui scale",
+  "danger": "Accumulation de marques",
+  "when": "pendant tout le début de partie",
+  "notes": [
+   "Kindred marque des champions et des camps de jungle et gagne de la portée et des dégâts permanents pour chaque marque récupérée. Ils bondissent avec leur Q, ralentissent et exécutent avec leur E au troisième coup, et leur R empêche tout le monde dans la zone de mourir.",
+   "Regarde quel camp est marqué et conteste-le en surnombre : refuser les marques retarde leur montée en puissance. Kindred est fragile, donc les gros contrôles le tuent. Pendant son R, sors de la zone ou attends et frappe quand il se termine."
+  ],
+  "jungle": "Ils gank avec le ralentissement du E et les bonds du Q, souvent sur le laner qu'ils ont marqué : si tu es marqué, joue plus en retrait.",
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Kled": {
+  "kind": "Diver de début de partie",
+  "danger": "All-in prolongé",
+  "when": "niveaux 1 à 9",
+  "notes": [
+   "Kled combat sur sa monture. La corde de son Q t'attire si tu restes à portée, son W lui donne une salve d'attaques rapides et son E dash deux fois. Quand sa monture s'enfuit il est faible, mais il la récupère en continuant à combattre.",
+   "Esquive son Q ou sors du lien tout de suite. Trade pendant que son W est en recharge. Quand il est à pied, finis-le vite ou recule : ne le laisse pas te frapper, toi et les sbires, pour récupérer sa monture."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "KogMaw": {
+  "kind": "Hypercarry qui scale",
+  "danger": "Dégâts continus à longue portée",
+  "when": "après trois objets",
+  "notes": [
+   "Kog'Maw augmente sa portée d'attaque avec son W et déchiquette n'importe quelle cible, tanks compris. Son E ralentit sur une ligne, son R bombarde de loin et frappe plus fort les cibles basses en vie. Après sa mort, son cadavre court vers toi et explose.",
+   "Il n'a pas de dash et il est lent. Combats-le quand son W est en recharge, ou dive-le avec n'importe quel outil d'approche. Il est faible en lane, donc mets-lui la pression tôt. Éloigne-toi de son corps après l'avoir tué."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 5
+ },
+ "Leblanc": {
+  "kind": "Assassin qui snowball",
+  "danger": "Burst de loin",
+  "when": "dès le niveau 6",
+  "notes": [
+   "LeBlanc arrive en dash avec son W, te marque avec son Q et fait exploser la marque avec un autre sort, puis retourne à son point de départ. La chaîne de son E root si tu restes attaché, et son R répète son dernier sort.",
+   "Reste derrière tes sbires pour bloquer son E. Après son W, le point de retour est l'endroit où elle va réapparaître, donc vise tes compétences là. Elle perd en puissance quand elle est en retard, donc ne donne pas de kills tôt et restez groupés plus tard."
+  ],
+  "early": 4,
+  "kill": 5,
+  "scaling": 2
+ },
+ "LeeSin": {
+  "kind": "Skirmisher de début de partie",
+  "danger": "Se faire attraper",
+  "when": "avant deux objets",
+  "notes": [
+   "Lee Sin veut des kills tôt. Il touche son Q, puis le relance pour dash sur la cible, saute sur des wards ou des alliés avec son W pour se replacer, et frappe une cible avec son R, souvent pour la renvoyer dans son équipe.",
+   "Reste derrière tes sbires pour que son Q ne puisse pas t'atteindre. En teamfight, surveille s'il saute derrière ton carry et garde de l'espace entre lui et ce carry. Il faiblit en fin de partie, donc évite les escarmouches tôt et échange plutôt des objectifs."
+  ],
+  "jungle": "Il gank tôt et souvent, et doit toucher son Q pour t'atteindre : garde des sbires entre toi et la rivière.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Leona": {
+  "kind": "Tank support d'engage",
+  "danger": "All-in aux stuns enchaînés",
+  "when": "dès le niveau 2",
+  "notes": [
+   "Leona dash sur le dernier champion touché par son E, puis stun avec son Q et encaisse les dégâts avec son W. Son R est un stun de zone à longue portée avec un ralentissement. Elle fait peu de dégâts seule et compte sur ses alliés pour suivre.",
+   "Reste derrière tes sbires ou esquive son E sur le côté : c'est son seul moyen d'arriver. Si elle le rate, trade fort pendant qu'il est en recharge. Ne la combats pas avec son carry quand tu es bas en vie, et écartez-vous quand son R arrive."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 2
+ },
+ "Lillia": {
+  "kind": "Skirmisher qui kite",
+  "danger": "Sommeil sur toute l'équipe",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Lillia gagne de la vitesse de déplacement à chaque fois que son Q touche, et le bord extérieur inflige des dégâts bruts. Elle te brûle avec un passif de dégâts sur la durée, ralentit de loin avec son E qui roule, puis endort tous les ennemis brûlés avec son R.",
+   "Combats-la dans des espaces étroits et reste proche, à l'intérieur du bord de son Q. Les contrôles stoppent l'accumulation de sa vitesse. Quand le sommeil arrive, écartez-vous pour ne pas tous vous faire toucher ensemble au réveil. Esquive le centre de son W."
+  ],
+  "jungle": "Elle gank avec le ralentissement à longue portée de son E qui roule, puis te rattrape : reste derrière tes sbires, qui arrêtent la boule.",
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Lissandra": {
+  "kind": "Mage de contrôle d'engage",
+  "danger": "Bloqué à l'engage",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Lissandra envoie la griffe de son E vers l'avant et s'y téléporte, root tout le monde autour d'elle avec son W et stun une cible avec son R. Elle peut aussi lancer son R sur elle-même pour devenir inciblable et se soigner au milieu d'un combat.",
+   "Surveille la griffe de son E ; quand elle avance vers toi, recule avant qu'elle arrive. Sa portée est courte, donc poke-la hors de portée de son Q. Attends la fin de son R sur elle-même avant de dépenser tes compétences importantes."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Locke": {
+  "kind": "Assassin mobile",
+  "danger": "Burst sur marques et exécution",
+  "when": "après que son Q t'a marqué",
+  "notes": [
+   "Locke lance des clous avec son Q qui te marquent, puis consomme les marques avec ses attaques pour des dégâts en plus. Son E le téléporte et le fait dash vers sa cible suivante, et son R peut exécuter les ennemis bas en vie et le rend plus fort pour chaque champion scellé.",
+   "Esquive son Q : sans marques, ses attaques font beaucoup moins mal. Son W l'accélère mais lui inflige des dégâts, donc frappe-le fort pendant qu'il est actif, avant qu'il en récupère une partie. Ne reste pas bas en vie près de son R."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Lucian": {
+  "kind": "Domine la lane en début de partie",
+  "danger": "Trades courts en burst",
+  "when": "niveaux 1 à 9",
+  "notes": [
+   "Lucian tire deux fois après chaque compétence, donc il trade par salves rapides : dash E, Q à travers toi, W, avec des attaques entre chaque. Son Q traverse les sbires pour te toucher derrière eux, et son R est un long flot de balles.",
+   "Ne t'aligne pas derrière un sbire qu'il peut cibler avec son Q. Sa portée est courte, donc garde l'avantage de portée ou punis-le une fois son E utilisé. Esquive son R sur le côté, il tire dans une seule direction. Il perd en puissance plus tard ; joue prudent tôt."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Lulu": {
+  "kind": "Enchanteresse protectrice",
+  "danger": "Ton dive neutralisé",
+  "when": "en milieu et fin de partie",
+  "notes": [
+   "Lulu rend un allié très difficile à tuer. Son W métamorphose un ennemi pour qu'il ne puisse ni attaquer ni lancer de sorts, son E protège, et son R agrandit un allié, lui donne des PV et projette en l'air tout le monde autour. Son Q ralentit depuis deux angles.",
+   "Appâte son W et son R avant de t'engager sur son carry, ou tue Lulu d'abord : elle est fragile. En lane, elle poke avec son Q et ses attaques, donc trade quand son Q est en recharge et punis-la quand elle avance."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 4
+ },
+ "Lux": {
+  "kind": "Mage d'artillerie à burst",
+  "danger": "Entrave puis combo complet",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Lux root jusqu'à deux cibles avec son Q, ralentit une zone avec son E et tire un laser R à longue portée avec une recharge courte. Un Q touché signifie généralement que tout le combo suit, ce qui tue les cibles fragiles au niveau 6.",
+   "Garde un sbire entre toi et elle, en sachant que son Q traverse la première cible touchée. Quand son Q rate, elle n'a aucune fuite et elle est facile à tuer. Sors vite de son E, avant qu'elle le fasse exploser."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Malphite": {
+  "kind": "Tank d'engage",
+  "danger": "Knock-up impossible à arrêter",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Malphite charge avec son R et projette en l'air tout le monde là où il atterrit ; il ne peut pas être interrompu. En lane, il poke avec son Q, qui te ralentit et te vole de la vitesse de déplacement, et son E réduit la vitesse d'attaque des ennemis proches.",
+   "Restez écartés une fois qu'il est niveau 6 pour que son R ne touche qu'une personne, et garde ton Flash pour ça quand tu peux. Casse le bouclier de son passif avec un petit coup avant de trade. Il est au plus fort contre les équipes à dégâts physiques."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Malzahar": {
+  "kind": "Mage de contrôle qui pousse les vagues",
+  "danger": "Neutralisation ciblée",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Malzahar pousse les vagues avec son E, qui se propage depuis les sbires qui meurent, et avec les voidlings de son W. Son Q réduit au silence sur une ligne. Son R neutralise une cible pendant toute sa durée en lui infligeant des dégâts, ce qui signifie souvent la mort si ses alliés sont proches.",
+   "Son passif bloque un effet de contrôle ; retire-le avec un petit coup avant d'utiliser ton sort important. Tue les voidlings ou éloigne-toi d'eux. N'importe quel stun ou silence sur lui annule son R, donc reste près d'un allié qui en a un."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Maokai": {
+  "kind": "Tank d'engage",
+  "danger": "Roots et pousses dans les buissons",
+  "when": "autour des objectifs",
+  "notes": [
+   "Maokai dash sur une cible avec son W, en devenant inciblable pendant le trajet, et la root. Son Q te repousse, les pousses de son E frappent beaucoup plus fort quand elles sont lancées dans un buisson, et son R envoie un large mur de racines vers l'avant.",
+   "N'entre pas dans un buisson qu'il a rempli de pousses ; déclenche-les avec un sbire ou depuis le bord. Son R est lent, donc décale-toi sur le côté ou traverse-le en dash. Il se soigne grâce à son passif, donc les trades courts l'avantagent."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "MasterYi": {
+  "kind": "Hypercarry qui scale",
+  "danger": "Remises à zéro en teamfight",
+  "when": "après deux objets",
+  "notes": [
+   "Master Yi devient inciblable pendant son Q en frappant plusieurs ennemis, inflige des dégâts bruts avec son E, et son R le rend rapide et insensible aux ralentissements. Chaque kill ou assist prolonge son R et réduit ses temps de recharge, donc il enchaîne les kills.",
+   "Garde ton stun, ton root ou ton knock-up jusqu'à ce qu'il sorte de son Q, puis burst-le : il est fragile. Il canalise son W pour se soigner et subir moins de dégâts. Envahis-le et combats-le tôt, quand son clear le laisse faible."
+  ],
+  "jungle": "Il n'a aucun contrôle, donc ses ganks ont besoin que tu sois bas en vie ou trop avancé : garde beaucoup de PV et il devra repartir.",
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Mel": {
+  "kind": "Mage d'artillerie à burst",
+  "danger": "Exécution par cumuls",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Mel accumule de l'Accablement sur toi à chaque coup de ses attaques et de ses sorts. Son Q est une salve à longue portée, son E root en son centre et ralentit autour, et son R frappe tous les ennemis marqués où qu'ils soient.",
+   "Son W détruit les projectiles et répond avec des missiles, donc ne lance pas ton projectile clé dedans : appâte-le d'abord. Recule quand tes cumuls sont élevés et laisse-les expirer. Elle n'a pas de dash, donc punis un E raté."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Milio": {
+  "kind": "Support enchanteur",
+  "danger": "Son carry te dépasse en portée",
+  "when": "en milieu et fin de partie",
+  "notes": [
+   "Milio protège son carry et l'aide à tenir. La zone de son W soigne et ajoute de la portée d'attaque, son E donne des boucliers et de la vitesse de déplacement avec deux charges, et son R soigne son équipe et retire leurs contrôles.",
+   "Son seul outil de peel est son Q, un coup de pied qui repousse un ennemi ; esquive-le ou appâte-le avant de dive. Attends son R avant d'utiliser ton contrôle principal. Il est fragile, donc attrape-le quand il avance."
+  ],
+  "early": 2,
+  "kill": 1,
+  "scaling": 4
+ },
+ "MissFortune": {
+  "kind": "Tireuse qui domine la lane",
+  "danger": "Ultime canalisé",
+  "when": "dans les combats groupés",
+  "notes": [
+   "Miss Fortune poke avec son Q, qui rebondit d'une première cible sur une cible derrière elle et frappe beaucoup plus fort si la première meurt. Son E ralentit une zone, et son R est un cône de balles canalisé qui détruit une équipe groupée.",
+   "Ne reste pas derrière des sbires bas en vie. Pendant son R, sors du cône ou interromps-la avec n'importe quel stun, silence ou knock-up. La toucher lui retire la vitesse de déplacement de son W. Elle n'a pas de dash, donc va la chercher."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "MonkeyKing": {
+  "kind": "Diver de teamfight",
+  "danger": "Engage au double knock-up",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Wukong dash sur toi avec son E, frappe avec un Q renforcé et laisse un clone avec son W pendant qu'il devient invisible. Son R est une rotation qui projette en l'air tout le monde autour de lui et peut être relancée une deuxième fois.",
+   "S'il s'arrête soudainement, c'est probablement le clone : il est tout près et invisible. Écartez-vous en teamfight pour que son R touche moins de monde, et éloigne-toi entre les deux rotations. Trade quand son E est en recharge."
+  ],
+  "jungle": "Il gank en approchant invisible avec son W, puis son E sur toi : warde profond et ne fais pas confiance à un Wukong immobile.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Mordekaiser": {
+  "kind": "Juggernaut de lane",
+  "danger": "Duel forcé dans son R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Mordekaiser frappe fort avec son Q, encore plus sur une cible seule, t'attire avec son E et absorbe les dégâts dans le bouclier de son W. Son R emmène un ennemi dans un royaume à part pour un duel et lui vole une partie de ses statistiques.",
+   "Il est lent et n'a pas de dash : esquive son Q et son E sur le côté, puis éloigne-toi au lieu de combattre dans l'aura de son passif. Dans son R, cours et kite jusqu'à la fin au lieu de trade. Les effets qui retirent les contrôles l'annulent."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Morgana": {
+  "kind": "Mage support de pick",
+  "danger": "Long root de son entrave",
+  "when": "dès que son Q est disponible",
+  "notes": [
+   "Le Q de Morgana root une cible très longtemps, assez pour que son équipe la tue. Le bouclier de son E bloque les contrôles sur un allié, son W brûle le sol, et son R lie les ennemis proches, puis les stun.",
+   "Reste derrière tes sbires contre son Q ; quand elle le rate, tu as une longue fenêtre pour trade. Appâte son E avant d'utiliser un contrôle sur son carry. Sors du lien de son R en marchant ou en dashant avant que le stun se déclenche."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Naafiri": {
+  "kind": "Assassin qui snowball",
+  "danger": "Dive sur les cibles isolées",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Naafiri veut toucher ses deux dagues Q, puis dash sur toi avec son R et son E pendant que sa meute mord. Elle tue vite les cibles isolées et fragiles et utilise son W pour devenir inciblable pile quand tu ripostes.",
+   "Esquive le premier Q sur le côté pour que le second perde ses dégâts bonus, et nettoie sa meute avec des dégâts de zone quand tu peux. Garde tes contrôles jusqu'à la fin de son W, et reste près de tes alliés une fois qu'elle a son R."
+  ],
+  "jungle": "Elle arrive en dash avec son R de très loin : garde la vague près de ta tour une fois qu'elle est niveau 6.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Nami": {
+  "kind": "Enchanteresse qui domine la lane",
+  "danger": "Bulle puis trade",
+  "when": "niveaux 1 à 6",
+  "notes": [
+   "Nami gagne la lane par des trades courts : son W rebondit entre alliés et ennemis pour soigner et infliger des dégâts, et son E renforce les attaques de son partenaire avec un ralentissement. Une bulle Q touchée te suspend assez longtemps pour perdre la plupart de tes PV.",
+   "La bulle Q est lente et tombe après un délai, donc bouge sur le côté en permanence et ne reste jamais immobile pour last hit. Ne reste pas collé à ton partenaire de lane, ce qui donne des rebonds à son W, et esquive son R sur le côté plutôt qu'en reculant."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Nasus": {
+  "kind": "Juggernaut qui scale",
+  "danger": "Cumuls de Q sans pression",
+  "when": "après deux objets",
+  "notes": [
+   "Nasus est faible tôt et ne veut que last hit avec son Q, qui grandit définitivement à chaque kill. Laissé tranquille, il devient un tank qui détruit les tours et les carrys, tandis que son W paralyse la vitesse de déplacement et d'attaque de sa cible.",
+   "Punis-le dans les premiers niveaux à chaque fois qu'il avance pour last hit avec son Q, et garde la vague loin de sa tour pour que ses cumuls lui coûtent des PV. Plus tard, ne le combats pas pendant son R ; kite-le et reviens quand il se termine."
+  ],
+  "early": 1,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Nautilus": {
+  "kind": "Tank d'engage",
+  "danger": "Se faire grappiner",
+  "when": "dès le niveau 2",
+  "notes": [
+   "Nautilus cherche à toucher un grappin Q pour lancer une chaîne de contrôles : le grappin le tire jusqu'à toi, sa première attaque root, son E ralentit, et son R est un knock-up ciblé qui suit sa cible et touche tout le monde sur son chemin.",
+   "Reste derrière tes sbires pour bloquer son Q et trade pendant qu'il est indisponible, car il n'a pas d'autre moyen de t'atteindre. Le bouclier de son W rend les trades courts mauvais, donc attends qu'il se termine. Quand son R cible un allié, sors de sa trajectoire."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Neeko": {
+  "kind": "Mage de pick à burst",
+  "danger": "Engage R déguisée",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Neeko poke avec son Q et cherche à te root avec son E, qui dure plus longtemps s'il traverse d'abord des sbires. Sa vraie menace est son R : elle se déguise en sbire ou en allié, s'approche, puis stun et burst tout ce qui est autour d'elle.",
+   "Ne reste jamais juste derrière tes sbires contre son E, et considère tout sbire ou allié qui bouge bizarrement comme Neeko. Son R a une préparation visible une fois lancé, donc garde un dash ou ton Flash pour ça et évitez de vous regrouper serrés."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Nidalee": {
+  "kind": "Jungler de début de partie",
+  "danger": "Javelot puis exécution",
+  "when": "avant le milieu de partie",
+  "notes": [
+   "Nidalee veut finir la partie tôt. Son javelot Q à longue portée inflige plus de dégâts plus il voyage loin et te marque, ce qui lui permet de bondir très loin en forme de couguar et de te finir avec une morsure Q qui exécute.",
+   "Reste derrière des sbires ou des alliés pour que le javelot ne puisse pas t'atteindre, et attention aux pièges W dans les buissons qui te révèlent. Si elle rate son javelot, elle a peu de burst : combats-la à ce moment-là. Elle perd beaucoup en puissance dans les parties longues."
+  ],
+  "jungle": "Elle clear vite et envahit tôt : warde les entrées de ta jungle et reste derrière tes sbires quand elle apparaît.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 1
+ },
+ "Nilah": {
+  "kind": "Carry de mêlée qui scale",
+  "danger": "All-in avec son R",
+  "when": "après deux objets",
+  "notes": [
+   "Nilah est une carry à courte portée qui arrive en dash avec son E, puis rassemble tout le monde avec son R en se soignant et en protégeant elle-même et ses alliés proches. Son W lui fait esquiver toutes les attaques de base, ce qui neutralise les champions à attaques pendant sa durée.",
+   "Punis-la tôt, quand sa portée est courte et qu'elle doit venir sur toi pour farm. Ne gaspille pas d'attaques dans son W : utilise des compétences ou recule jusqu'à la fin. Plus tard, garde tes contrôles pour le moment où elle arrive avec son E."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Nocturne": {
+  "kind": "Assassin qui dive",
+  "danger": "Dive R depuis les ténèbres",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Nocturne lance son R pour couper la vision de ton équipe et voler sur une cible depuis très loin. Il te poursuit ensuite le long de la traînée de son Q et te terrorise avec son E si tu restes trop longtemps dans son lien.",
+   "Quand l'écran devient sombre, va tout de suite vers ta tour ou tes alliés. Casse le lien de son E en sortant de sa portée en marchant ou en dashant, et souviens-toi que le bouclier anti-sort de son W bloque une compétence : appâte-le d'abord avec un sort mineur."
+  ],
+  "jungle": "À partir du niveau 6 son R t'atteint de très loin : joue près de ta tour dès qu'il est disponible.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Nunu": {
+  "kind": "Jungler de contrôle des objectifs",
+  "danger": "Boule de neige depuis le brouillard",
+  "when": "pendant tout le début de partie",
+  "notes": [
+   "Nunu fait rouler une boule de neige W qui grossit et accélère plus elle voyage loin, puis te projette en l'air, te root avec son E et canalise son R par-dessus. La morsure de son Q le rend aussi très fort pour sécuriser les dragons et les autres objectifs.",
+   "La boule de neige tourne mal, donc décale-toi au dernier moment au lieu de courir en ligne droite. Sors du blizzard de son R en marchant ou en dashant avant qu'il se termine, et interromps la canalisation avec n'importe quel contrôle."
+  ],
+  "jungle": "Il gank souvent avec une boule de neige W lancée de loin : warde profond et esquive-la au dernier moment.",
+  "early": 4,
+  "kill": 3,
+  "scaling": 2
+ },
+ "Olaf": {
+  "kind": "Juggernaut de début de partie",
+  "danger": "Poursuite impossible à arrêter",
+  "when": "niveaux 1 à 9",
+  "notes": [
+   "Olaf te ralentit avec sa hache Q lancée, la ramasse pour la relancer, et te poursuit en attaquant plus vite et en se soignant plus quand ses PV baissent. Son R le rend insensible aux contrôles, donc rien ne l'empêche d'atteindre tes carrys.",
+   "Esquive sa hache Q et place-toi pour qu'il doive s'éloigner de toi pour la ramasser. Ne le combats pas bas en vie en début de partie, quand il est au plus fort. Pendant son R, kite en reculant au lieu d'utiliser tes contrôles, puis retourne-toi quand il se termine."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Orianna": {
+  "kind": "Mage de contrôle",
+  "danger": "Onde de choc R en teamfight",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Orianna combat à travers sa boule. Elle la déplace avec son Q, inflige des dégâts et ralentit avec son W, et protège ses alliés en la posant sur eux avec son E. Son R attire tout le monde près de la boule, ce qui décide les teamfights quand il touche plusieurs personnes.",
+   "Sache toujours où est la boule et évite de rester près d'elle, surtout quand elle est sur un allié qui dive. Elle n'a pas de dash, donc elle est vulnérable aux engages et aux ganks dès que sa boule est loin."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Ornn": {
+  "kind": "Tank d'engage qui scale",
+  "danger": "Engage R à longue portée",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Ornn est difficile à tuer et améliore les objets de son équipe au fil de la partie. Il crée un pilier avec son Q et fonce dedans avec son E pour te projeter en l'air, et son R envoie un bélier qu'il peut rediriger pour projeter toute une équipe.",
+   "Reste loin des murs et des piliers de son Q pour que son E ne puisse pas te projeter. Son W le rend inarrêtable et te marque pour une grosse attaque derrière, donc recule après. Esquive sur le côté la deuxième charge de son R, qui arrive dans ton dos."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Pantheon": {
+  "kind": "Diver de début de partie",
+  "danger": "Stun ciblé",
+  "when": "niveaux 1 à 6",
+  "notes": [
+   "Pantheon domine le début de partie. Il saute sur toi avec un stun W impossible à esquiver, enchaîne avec une lance Q renforcée qui frappe plus fort les cibles basses en vie, et bloque les dégâts venant de face avec son E. Son R le fait atterrir à l'autre bout de la carte.",
+   "Garde assez de PV pour que son W puis son Q ne puissent pas te tuer, et trade après qu'il a utilisé sa compétence renforcée. Passe derrière lui pendant son E, qui ne bloque que de face. Il faiblit régulièrement, donc éviter de mourir tôt suffit généralement."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 1
+ },
+ "Poppy": {
+  "kind": "Tank anti-dash",
+  "danger": "Stun contre un mur",
+  "when": "dès qu'il y a un mur proche",
+  "notes": [
+   "Poppy charge avec son E et te stun si elle t'emmène contre un mur. Son W arrête les dashs ennemis autour d'elle et les cloue au sol, ce qui en fait un bon counter des champions mobiles, et son R projette ses cibles très loin.",
+   "Place-toi pour qu'il n'y ait pas de mur derrière toi sur la trajectoire de son E, surtout dans la jungle et près des tours. Ne dash pas pendant que son W est actif. Marche sur le bouclier qu'elle fait tomber après l'attaque de son passif pour le lui refuser."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Pyke": {
+  "kind": "Support assassin qui roam",
+  "danger": "Grappin puis exécution R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Pyke t'attire avec un grappin Q chargé, te traverse en dash avec son E pour stun, et exécute les cibles basses en vie avec son R, qui se recharge après un kill et partage l'or. Il roam en permanence grâce au camouflage et à la vitesse de son W.",
+   "Reste derrière tes sbires contre son grappin Q et surveille le chemin de retour de son E, car le stun touche sur le trajet de retour vers son point de départ. Garde beaucoup de PV après le niveau 6, et souviens-toi qu'il récupère la plupart des dégâts récents quand il n'est pas vu."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Qiyana": {
+  "kind": "Assassin de burst",
+  "danger": "Stun R près des murs",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Qiyana choisit un élément avec son W pour renforcer son Q : un root avec l'eau, du camouflage avec l'herbe, ou des dégâts en plus sur les cibles basses en vie avec les murs. L'onde de choc de son R stun tous ceux qu'elle pousse contre le terrain et prépare un combo de burst complet.",
+   "Combats-la dans les zones dégagées, loin des murs, de la rivière et des buissons, où son R est beaucoup plus faible. Elle doit dash sur toi avec son E pour infliger des dégâts, donc garde tes contrôles pour ce moment. Révèle sa zone de camouflage d'herbe quand tu peux."
+  ],
+  "jungle": "Elle gank à travers les murs et les buissons et stun avec son R contre le terrain : reste à découvert et warde les buissons.",
+  "early": 3,
+  "kill": 5,
+  "scaling": 2
+ },
+ "Quinn": {
+  "kind": "Domine la lane et roam",
+  "danger": "Harcèlement à distance et roams",
+  "when": "niveaux 1 à 9",
+  "notes": [
+   "Quinn domine les champions de mêlée avec ses attaques à distance, son Q qui réduit ta vision et son E, qui te frappe et la fait rebondir hors de portée. Avec son R, elle traverse la carte à grande vitesse pour attraper des cibles isolées dans les autres lanes.",
+   "Son E repousse tout engage, donc attends qu'il soit utilisé avant de t'engager avec ton propre dash. Elle est fragile une fois attrapée et a une courte portée pour une championne à distance. Quand elle disparaît de la lane, préviens ton équipe qu'elle roam."
+  ],
+  "jungle": "Elle arrive très vite avec son R sous des angles inattendus : warde profond et respecte-la dès qu'elle a disparu.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Rakan": {
+  "kind": "Enchanteur d'engage",
+  "danger": "Knock-up W soudain",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Rakan engage plus vite que tu ne peux réagir : il sprinte avec son R en charmant tous ceux qu'il touche, puis place son W pour projeter le groupe en l'air. Il fuit juste après en dashant sur un allié avec son E, qui le protège aussi.",
+   "Surveille sa distance avec toi une fois qu'il a son R et reste écarté de tes coéquipiers. Son W a un court délai avant le knock-up, donc un dash rapide l'évite. Punis-le quand son E est utilisé, car il n'a alors plus de sortie."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 3
+ },
+ "Rammus": {
+  "kind": "Tank anti-attaques",
+  "danger": "Bloqué par sa provocation",
+  "when": "pendant les ganks et les teamfights",
+  "notes": [
+   "Rammus arrive en roulant à grande vitesse avec son Q, puis provoque une cible avec son E pour la forcer à l'attaquer pendant que son W renvoie les dégâts et augmente ses résistances. Il punit les équipes qui comptent sur les attaques de base.",
+   "Bloque sa roulade Q avec un allié résistant ou un sbire pour qu'elle s'arrête tôt, et ne l'attaque pas pendant que son W est actif. Il fait peu de dégâts seul et souffre contre les dégâts magiques et les compétences qui déchiquettent les tanks."
+  ],
+  "jungle": "Il gank en arrivant à toute vitesse avec son Q : warde tôt pour pouvoir reculer avant qu'il arrive.",
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "RekSai": {
+  "kind": "Diveuse de début de partie",
+  "danger": "Ganks et dives précoces",
+  "when": "avant le milieu de partie",
+  "notes": [
+   "Rek'Sai se déplace sous terre en sentant tes mouvements à travers le brouillard, et te projette en l'air en sortant de terre avec son W. Elle enchaîne avec des attaques Q renforcées, une morsure E et un R qui la rend inciblable avant de bondir pour finir une cible marquée.",
+   "Elle place des tunnels avec son E sous terre pour se déplacer vite, donc détruis-les en marchant sur l'entrée. Attends-toi à un knock-up dès qu'elle approche sous terre, et garde un dash pour ça. Sa force diminue au fil de la partie."
+  ],
+  "jungle": "Elle gank tôt et souvent, en creusant des tunnels à travers les murs jusqu'à la lane : warde la rivière dès les premières minutes.",
+  "early": 5,
+  "kill": 3,
+  "scaling": 2
+ },
+ "Rell": {
+  "kind": "Tank d'engage",
+  "danger": "Chute du W puis R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Rell bondit avec son W pour projeter en l'air tous ceux sur qui elle atterrit, stun en ligne avec son Q, qui brise aussi les boucliers, et attire toute ton équipe vers elle avec son R. Elle prépare les kills de ses alliés plutôt que d'infliger elle-même des dégâts.",
+   "Après son W, elle est à pied et lente : éloigne-toi d'elle et punis-la si son équipe ne suit pas. Reste écarté contre son R, et garde un dash pour la chute de son W, vers laquelle elle peut accélérer avec son E."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Renata": {
+  "kind": "Enchanteresse de teamfight",
+  "danger": "Vague de folie du R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Renata te root avec son Q et peut te lancer vers son équipe ou loin d'un allié. Son W retarde la mort d'un allié et le ressuscite s'il participe à un kill, et la vague de son R pousse tous ceux qu'elle touche à attaquer leurs propres coéquipiers.",
+   "Reste derrière tes sbires contre son Q. Quand un de ses alliés a son W, arrête d'attaquer cette cible ou désengage pour qu'il n'obtienne aucun kill. La vague du R est large mais lente : sors-en sur le côté et évite de te regrouper dans les couloirs étroits."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 4
+ },
+ "Renekton": {
+  "kind": "Combattant qui domine la lane",
+  "danger": "Trade avec W renforcé",
+  "when": "niveaux 3 à 9",
+  "notes": [
+   "Renekton accumule de la fureur en attaquant et la dépense pour renforcer une compétence. Il arrive en dash avec son E, stun avec son W, se soigne avec son Q et repart en dash avant que tu répondes. Avec son R, il gagne des PV et remporte les combats prolongés en début de partie.",
+   "Surveille sa barre de fureur : quand elle est pleine, son stun dure plus longtemps et brise les boucliers, donc trade quand elle est basse. Punis-le après qu'il a utilisé ses deux dashs E. Joue prudemment au début et laisse la partie durer, là où il pèse moins."
+  ],
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Rengar": {
+  "kind": "Assassin de burst",
+  "danger": "One-shot depuis le camouflage",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Rengar bondit depuis les buissons et depuis le camouflage de son R pour tuer une cible fragile en une seule rotation renforcée. Son R révèle aussi l'ennemi le plus proche de lui, et son W renforcé retire les contrôles, ce qui le rend difficile à arrêter.",
+   "En lane, reste loin des buissons où il pourrait se cacher, car il ne peut bondir que depuis ceux-ci. Quand le signal d'alerte apparaît au-dessus de toi pendant son R, va près de tes alliés. Les cibles résistantes et les équipes groupées lui laissent peu à faire."
+  ],
+  "jungle": "Il bondit depuis les buissons de la lane au début et depuis le camouflage de son R plus tard : warde les buissons et restez groupés.",
+  "early": 3,
+  "kill": 5,
+  "scaling": 3
+ },
+ "Riven": {
+  "kind": "Combattante mobile à combos",
+  "danger": "All-in rapide en combo",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Riven enchaîne trois dashs Q, un stun W et un dash E avec bouclier dans des trades rapides, en glissant des attaques entre chaque. Son R augmente ses dégâts et lui permet de lancer une vague qui frappe plus fort les cibles basses en vie.",
+   "Ses compétences ont de longs temps de recharge au début, donc trade juste après qu'elle a utilisé ses trois Q et son E. Ne reste pas bas en vie une fois qu'elle a son R. Un contrôle au milieu de son combo lui fait perdre la plupart de ses dégâts."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Rumble": {
+  "kind": "Mage qui domine la lane",
+  "danger": "Trades prolongés au lance-flammes",
+  "when": "dès le niveau 3",
+  "notes": [
+   "Rumble te brûle avec le lance-flammes de son Q à courte portée, ralentit avec les harpons de son E et se protège avec son W. Ses compétences sont plus fortes quand sa surchauffe est haute, et son R pose une longue ligne de feu qui gagne les combats dans les zones étroites.",
+   "Reste hors de portée de son Q ou sors-en tout droit au lieu de trade dedans. Quand il surchauffe, il ne peut plus lancer de compétences : c'est ta fenêtre pour combattre. Quitte tout de suite la ligne de son R et évite de combattre dans les couloirs de la jungle et les fosses."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Ryze": {
+  "kind": "Mage de combat qui scale",
+  "danger": "Rotation de sorts prolongée",
+  "when": "après deux objets",
+  "notes": [
+   "Ryze est faible au début et scale très fort. Il te marque avec son E, puis utilise son Q pour plus de dégâts ou son W pour un root, et répète le cycle rapidement. Son R le téléporte avec ses alliés proches sur une distance moyenne pour contourner ou fuir.",
+   "Sa portée est courte pour un mage, donc mets-lui la pression tôt et refuse-lui le farm avant qu'il ait des objets. Reste loin des sbires marqués par son E, car son Q se propage d'eux jusqu'à toi. Engage directement sur lui, car il n'a pas de dash."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Samira": {
+  "kind": "Carry d'all-in à resets",
+  "danger": "R après avoir monté son style",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Samira enchaîne différentes attaques et compétences pour monter sa note de style, puis déclenche son R, qui touche tout le monde autour d'elle et la soigne beaucoup. Le dash de son E se réinitialise après un kill, et son W détruit les projectiles entrants pendant un moment.",
+   "Garde tes gros contrôles pour elle et utilise-les une fois son W utilisé, car il bloque les projectiles. Elle doit dash au corps à corps à travers une cible, donc reste loin des sbires bas en vie près de toi. N'importe quel stun ou knock-up interrompt son R."
+  ],
+  "early": 3,
+  "kill": 5,
+  "scaling": 4
+ },
+ "Sejuani": {
+  "kind": "Tank d'engage de teamfight",
+  "danger": "Stun R à longue portée",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Sejuani charge avec son Q pour te projeter en l'air, applique du givre avec son W et avec les attaques de ses alliés de mêlée, puis te gèle avec son E. Son R est une bola à longue portée qui stun le premier champion touché, plus longtemps plus elle voyage loin.",
+   "Esquive son R sur le côté, c'est un projectile lent, ou laisse un tank l'absorber. Combats loin de ses coéquipiers de mêlée pour que le givre s'accumule lentement. Elle clear lentement et est faible en duel au début, donc mets la pression sur sa jungle avant le niveau 6."
+  ],
+  "jungle": "Elle gank avec un dash Q par-dessus les murs et un long stun R : garde tes distances avec les murs fins.",
+  "early": 2,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Senna": {
+  "kind": "Support de poke qui scale",
+  "danger": "Poke à longue portée",
+  "when": "pendant toute la phase de lane",
+  "notes": [
+   "Senna récolte des âmes pour gagner portée, dégâts et chances de coup critique sans limite, donc elle devient un deuxième carry en fin de partie. Son Q traverse les sbires pour te toucher de très loin tout en soignant ses alliés, et son W root la première cible touchée et celles à proximité.",
+   "Elle attaque lentement et est très fragile, donc engage directement sur elle à chaque fois qu'elle avance pour attaquer. Ne t'aligne pas derrière des sbires ou des alliés qu'elle peut cibler avec son Q. Les parties courtes lui refusent les cumuls dont elle a besoin."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 5
+ },
+ "Seraphine": {
+  "kind": "Mage enchanteresse de teamfight",
+  "danger": "Charme R à travers les alliés",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Seraphine poke avec son Q, protège et accélère son équipe avec son W, et ralentit ou root avec son E. Son R charme tout le monde sur une longue ligne et gagne de la portée à chaque fois qu'il traverse un champion, allié ou ennemi.",
+   "Elle n'a pas de dash et peu de dégâts seule, donc engage directement sur elle, surtout par le côté. Ne t'aligne pas avec tes coéquipiers devant elle. Son E devient un root ou un stun si tu es déjà ralenti."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Sett": {
+  "kind": "Juggernaut qui domine la lane",
+  "danger": "Coup de poing W en dégâts bruts",
+  "when": "niveaux 1 à 9",
+  "notes": [
+   "Sett gagne les combats directs au début avec deux coups de poing Q rapides et un E qui t'attire et stun s'il attrape des ennemis des deux côtés. Les dégâts qu'il subit chargent son W, un bouclier et une énorme frappe centrale en dégâts bruts.",
+   "Trade par petites salves puis recule, et esquive la ligne centrale de son W quand il le prépare bas en vie. Évite d'avoir des sbires en face de toi pour son E. Son R écrase une cible sur ton équipe, donc reste à l'écart des tanks."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Shaco": {
+  "kind": "Assassin farceur camouflé",
+  "danger": "Coup dans le dos depuis le camouflage",
+  "when": "niveaux 2 à 9",
+  "notes": [
+   "Shaco se téléporte invisible avec son Q et ouvre avec une grosse attaque par derrière, où il inflige des dégâts en plus. Il cache des boîtes W qui terrifient ceux qui passent à côté, ralentit avec son E, et son R crée un clone qui explose à sa mort.",
+   "Fais-lui face quand il apparaît, car son bonus s'applique par derrière. Évite d'entrer dans les buissons non wardés et les passages étroits où attendent les boîtes, et révèle-les quand c'est possible. Il est fragile, donc reste près de tes alliés et retourne-toi contre lui après son Q."
+  ],
+  "jungle": "Il gank très tôt depuis le camouflage et sous des angles bizarres : joue prudemment dès le niveau 2 et warde tes buissons latéraux.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Shen": {
+  "kind": "Tank support global",
+  "danger": "R sur une autre lane",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Shen est un dueliste résistant au début : son Q renforce ses attaques quand sa lame spirituelle te traverse en revenant, son W bloque toutes les attaques de base dans une zone, et son E est un dash qui provoque. Son R protège un allié n'importe où et le téléporte jusqu'à lui.",
+   "Évite de te placer entre lui et sa lame spirituelle, et n'attaque pas dans la zone de son W. Esquive sur le côté le dash de son E, son seul engage. Préviens ton équipe au niveau 6, et pousse la vague ou interromps la canalisation de son R quand il part."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Shyvana": {
+  "kind": "Combattante dragon qui scale",
+  "danger": "Engage en forme de dragon",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Shyvana est bien plus forte en forme de dragon. Son R bondit en avant et fait fuir les ennemis sur son chemin, puis chaque compétence de base est renforcée : son Q gagne une lourde frappe en plus sur une seule cible, son W la soigne et son E traverse les cibles en laissant du feu.",
+   "Combats-la avant qu'elle ait son R ou une fois sa forme de dragon terminée, quand son kit est bien plus faible. Sors sur le côté de la trajectoire du bond de son R, sors de l'explosion de son W, qui se déclenche après un délai, et quitte la traînée de feu de son E."
+  ],
+  "jungle": "Ses ganks sont faibles sans R et reposent sur le ralentissement de son E : punis-la tôt et respecte son bond plus tard.",
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Singed": {
+  "kind": "Split pusher en proxy",
+  "danger": "Le poursuivre dans le poison",
+  "when": "à tout moment",
+  "notes": [
+   "Singed court partout en laissant une traînée de poison Q et veut que tu le suives dedans. Il te projette par-dessus son épaule avec son E, te root si tu atterris dans la zone ralentissante de son W, et son R le rend rapide et très résistant.",
+   "Ne le poursuis pas : chaque pas dans le poison te coûte des PV. Le harcèlement à distance dans les premiers niveaux lui fait très mal, car il doit s'approcher pour farm. Garde tes distances près de la zone de son W, qui t'empêche aussi de dash."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Sion": {
+  "kind": "Tank de siège qui scale",
+  "danger": "Knock-up du Q chargé",
+  "when": "en lane et en teamfight",
+  "notes": [
+   "Sion gagne des PV définitifs avec son W et avec les kills, donc il devient énorme. Un Q complètement chargé projette en l'air et stun une large zone, son E ralentit et réduit l'armure, et son R est une longue charge inarrêtable qui stun à l'impact.",
+   "Sors de la zone de son Q ou interromps la charge avec un contrôle. Esquive son R au dernier moment sur le côté, car il tourne lentement en chargeant. Après sa mort, il revit brièvement et attaque vite, donc éloigne-toi de son corps au lieu de rester à côté."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Sivir": {
+  "kind": "Tireuse de waveclear",
+  "danger": "Push de vague sans fin",
+  "when": "à partir du milieu de partie",
+  "notes": [
+   "Sivir nettoie les vagues instantanément avec les attaques rebondissantes de son W et le boomerang de son Q, qui touche à l'aller et au retour. Le bouclier anti-sort de son E bloque une compétence et lui rend des ressources, et son R donne de la vitesse à toute son équipe pour engager ou fuir.",
+   "Appâte le bouclier anti-sort de son E avec une compétence mineure avant d'en utiliser une importante. Sa portée d'attaque est courte, donc elle s'expose quand elle avance pour combattre. Sors de la ligne de son Q et ne reste pas dans tes sbires contre son W."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Skarner": {
+  "kind": "Tank d'engage",
+  "danger": "Suppression et traîne du R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Skarner charge à travers les murs avec son E et écrase ceux qu'il attrape contre le mur suivant pour les stun. Son R neutralise les champions devant lui et les traîne partout où il marche, généralement droit vers son équipe ou sous sa tour.",
+   "Esquive la charge de son E sur le côté et reste loin des murs qu'il pourrait traverser. Son R a une courte préparation devant lui, donc écarte-toi ou sors en dash, et garde tes distances avec tes coéquipiers pour qu'il n'attrape qu'un seul d'entre vous."
+  ],
+  "jungle": "Il gank en chargeant à travers les murs avec son E : reste loin des murs fins et warde derrière.",
+  "early": 3,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Smolder": {
+  "kind": "Hypercarry qui scale",
+  "danger": "Q cumulé en fin de partie",
+  "when": "une fois ses cumuls terminés",
+  "notes": [
+   "Smolder est faible en lane et accumule des cumuls en touchant les champions avec ses compétences et en tuant des sbires avec son Q. Avec assez de cumuls, son Q explose, se propage et brûle, et il devient un carry à longue portée qui fait fondre des équipes entières en sécurité.",
+   "Mets-lui beaucoup de pression au début, quand sa portée et ses dégâts sont faibles, et refuse-lui les last hits au Q. Reste hors de la ligne de l'éternuement de son W. Son E lui permet de voler par-dessus les murs pour fuir, donc engage après qu'il l'a utilisé. Finis la partie avant qu'il ait tous ses cumuls."
+  ],
+  "early": 1,
+  "kill": 2,
+  "scaling": 5
+ },
+ "Sona": {
+  "kind": "Enchanteresse qui scale",
+  "danger": "Stun R en teamfight",
+  "when": "après la phase de lane",
+  "notes": [
+   "Sona est très fragile au début et devient une machine à auras en fin de partie, en alternant les dégâts de son Q, les soins et boucliers de son W et la vitesse de son E pour toute son équipe. Son R est une large ligne qui stun tous ceux qu'elle touche et commence à gagner les combats.",
+   "Attaque-la en lane à chaque fois qu'elle avance pour poke avec son Q : elle n'a pas de fuite et meurt au moindre engage. Chaque troisième compétence renforce sa prochaine attaque, donc respecte-la. Reste écarté contre son R et esquive-le sur le côté."
+  ],
+  "early": 2,
+  "kill": 2,
+  "scaling": 5
+ },
+ "Soraka": {
+  "kind": "Enchanteresse soigneuse",
+  "danger": "Annule tes dégâts",
+  "when": "dans chaque combat prolongé",
+  "notes": [
+   "Soraka garde ses alliés en vie en dépensant ses propres PV pour les soins de son W, et se soigne elle-même en touchant des champions ennemis avec son Q. La zone de son E réduit au silence puis root ceux qui y restent, et son R soigne toute son équipe n'importe où sur la carte.",
+   "Esquive son Q pour l'empêcher de récupérer des PV : elle n'aura alors plus de ressources pour soigner. En combat, tue-la ou éloigne-la d'abord plutôt que l'allié qu'elle soigne. Quitte la zone de son E avant le root, et attends-toi à son R quand quelqu'un est bas en vie."
+  ],
+  "early": 3,
+  "kill": 1,
+  "scaling": 4
+ },
+ "Swain": {
+  "kind": "Mage de combat qui draine",
+  "danger": "Longs combats dans son R",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Swain veut de longs combats au milieu de ton équipe. Son E revient vers lui et root, ce qui lui permet de t'attirer plus près, et son R draine les PV de tous ceux à proximité tant qu'il continue à drainer des champions. Son W révèle et ralentit de très loin.",
+   "Son E ne root qu'au retour, donc décale-toi sur le côté après son passage. Sors de la portée de son R au lieu de combattre dedans, et utilise de la réduction de soins si tu en as. Il est lent et n'a pas de dash, donc kite-le."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Sylas": {
+  "kind": "Mage de combat d'escarmouche",
+  "danger": "Utilise ta propre ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Sylas dash avec son E, puis lance une chaîne qui stun et le tire jusqu'à toi. Il burst avec son Q et son W, qui le soigne beaucoup quand il est bas en vie, et renforce ses attaques après chaque sort. Son R vole l'ultime d'un ennemi.",
+   "Esquive ou bloque la deuxième chaîne de son E avec des sbires : sans elle, il ne peut pas t'atteindre. Ne trade pas quand il est bas en vie et que son W est disponible. Réfléchis à l'ultime de ton équipe la plus dangereuse entre ses mains et joue autour."
+  ],
+  "jungle": "Il gank avec la chaîne de son E, que les sbires bloquent : reste derrière ta vague quand il apparaît.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Syndra": {
+  "kind": "Mage de contrôle à burst",
+  "danger": "Stun puis burst",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Syndra place des sphères avec son Q, puis les pousse avec son E pour stun tout ce qui est sur la ligne. Son R lance toutes les sphères présentes sur une seule cible, donc plus il y a de sphères autour d'elle, plus il frappe fort.",
+   "Reste hors de la ligne entre elle et ses sphères pour que son E ne puisse pas te stun. Trade une fois son E utilisé, car c'est sa seule défense. Après le niveau 6, garde tes PV hauts et compte les sphères."
+  ],
+  "early": 3,
+  "kill": 5,
+  "scaling": 4
+ },
+ "TahmKench": {
+  "kind": "Tank de lane résistant",
+  "danger": "Stun de la langue avec cumuls",
+  "when": "dans les longs trades au corps à corps",
+  "notes": [
+   "Tahm Kench accumule son passif sur toi avec ses attaques et le coup de langue de son Q. Avec tous les cumuls, son Q stun et son R lui permet de te dévorer. Son Q le soigne, son E transforme les dégâts subis en bouclier, et son R peut aussi sauver un allié.",
+   "Esquive son Q sur le côté ou reste derrière tes sbires, et garde des trades courts pour qu'il n'atteigne jamais tous ses cumuls. Le plongeon de son W montre où il atterrit : sors de la zone. Attends-toi à ce qu'une partie de tes dégâts lui revienne en bouclier."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Taliyah": {
+  "kind": "Mage de contrôle qui roam",
+  "danger": "Combo W puis E",
+  "when": "dans les combats en rivière et en jungle",
+  "notes": [
+   "Taliyah éparpille des pierres avec son E, puis te projette à travers avec son W pour de gros dégâts, et finit avec une rafale de rochers Q. Son R crée un long mur qu'elle peut chevaucher, pour gank ou pour couper un combat en deux.",
+   "L'éruption de son W a un court délai, donc esquive-la sur le côté et ne dash jamais à travers le champ de son E. Son Q est plus faible quand elle le lance sur un sol déjà utilisé. Attends-toi à la voir dans les autres lanes une fois qu'elle a son R."
+  ],
+  "jungle": "Elle te coupe la retraite avec le mur de son R ou te renvoie avec son W : warde profond et pars avant que le mur se ferme.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Talon": {
+  "kind": "Assassin qui roam",
+  "danger": "Roams par-dessus les murs",
+  "when": "après avoir poussé sa vague",
+  "notes": [
+   "Talon veut te toucher trois fois pour déclencher son saignement : les lames de son W à l'aller et au retour, le bond de son Q, puis une attaque. Son E lui permet de sauter par-dessus les murs pour roam vite, et son R le rend invisible avec un bonus de vitesse.",
+   "Décale-toi sur le côté après le premier coup du W pour que les lames ratent au retour : sans elles, son combo ne suffit pas. Garde tes distances quand il atteint le niveau 2 en premier. Quand il disparaît de ta vue, préviens tout de suite ton équipe."
+  ],
+  "jungle": "Il saute par-dessus les murs avec son E pour arriver sous des angles non wardés et peut approcher invisible avec son R : garde ta vague loin des murs latéraux.",
+  "early": 4,
+  "kill": 5,
+  "scaling": 2
+ },
+ "Taric": {
+  "kind": "Tank support protecteur",
+  "danger": "Ultime d'invulnérabilité",
+  "when": "dans les combats groupés",
+  "notes": [
+   "Taric soigne avec son Q, se lie à un allié avec son W pour que ses sorts partent de lui et de cet allié, et stun en ligne avec son E. Son R rend ses alliés proches invulnérables après un délai, ce qui retourne les dives et les teamfights.",
+   "Le stun de son E a un délai bien visible et part de lui et de son allié lié, donc sors des deux lignes. Quand il lance son R, finis le kill avant qu'il s'active ou désengage et reviens quand il se termine."
+  ],
+  "early": 2,
+  "kill": 1,
+  "scaling": 4
+ },
+ "Teemo": {
+  "kind": "Poke qui domine la lane",
+  "danger": "Harcèlement au poison",
+  "when": "pendant toute la phase de lane",
+  "notes": [
+   "Teemo t'use avec les attaques de base empoisonnées de son E et t'aveugle avec son Q, ce qui fait rater tes propres attaques. Après le niveau 6, il remplit la lane, les buissons et la rivière de champignons R cachés qui ralentissent et brûlent.",
+   "N'attaque pas pendant l'aveuglement de son Q : attends qu'il se termine, puis engage, car il est fragile une fois atteint. Le sprint de son W est sa seule fuite. Révèle et nettoie les champignons, et évite de le poursuivre à travers les buissons."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Thresh": {
+  "kind": "Support à hook qui fait des plays",
+  "danger": "Se faire hook",
+  "when": "dès que son Q est disponible",
+  "notes": [
+   "Thresh cherche des hooks Q, puis vole jusqu'à la cible et enchaîne avec le fouet de son E et la cage de son R, dont les murs ralentissent fortement. La lanterne de son W attire un allié jusqu'à lui, pour amener un jungler ou sauver un carry.",
+   "Garde des sbires entre toi et lui, et punis-le quand il rate son Q, qui a un long temps de recharge. Une lanterne lancée dans un buisson annonce généralement un gank. Ne traverse pas les murs de son R sauf si tu n'as pas le choix."
+  ],
+  "early": 4,
+  "kill": 2,
+  "scaling": 3
+ },
+ "Tristana": {
+  "kind": "Tireuse d'all-in",
+  "danger": "All-in avec son saut",
+  "when": "quand son E est sur toi",
+  "notes": [
+   "Tristana pose une bombe E sur toi, la charge avec ses attaques et saute avec son W pour la faire exploser. Les kills et les explosions avec tous les cumuls réinitialisent son W, donc elle peut enchaîner les sauts. Son R repousse ceux qui l'atteignent.",
+   "Quand son E est sur toi, recule pour qu'elle ne puisse pas le charger, ou combats seulement si tu gagnes avant l'explosion. Punis-la fort quand elle saute sans obtenir de kill, car son W est alors indisponible. Appâte son R avant de la dive."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Trundle": {
+  "kind": "Juggernaut dueliste",
+  "danger": "Duels prolongés",
+  "when": "dans sa zone gelée",
+  "notes": [
+   "Trundle gagne les combats directs : la morsure de son Q vole des dégâts d'attaque, la zone de son W lui donne de la vitesse, de la vitesse d'attaque et des soins plus forts, et le pilier de son E te bloque et te ralentit. Son R draine les PV et les résistances d'une cible, généralement le tank.",
+   "Ne le combats pas dans la zone de son W : sors-en et attends qu'elle se termine. Reste loin des murs où le pilier peut te piéger. Les trades courts et le kite le battent, les longs échanges au corps à corps non."
+  ],
+  "jungle": "Il te fonce dessus à travers la zone de son W et te bloque le passage avec le pilier de son E : reste loin des murs.",
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Tryndamere": {
+  "kind": "Dueliste de split push",
+  "danger": "All-in immortel",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Tryndamere accumule de la fureur en attaquant, ce qui augmente ses chances de coup critique. Il se soigne avec son Q, te traverse en tournoyant avec son E, et te ralentit avec son W si tu lui tournes le dos. Son R l'empêche de mourir pendant quelques secondes.",
+   "Trade quand sa barre de fureur est vide, et fais-lui face quand il lance son W pour que le ralentissement échoue. Quand son R s'active, éloigne-toi ou neutralise-le, puis tue-le quand il expire. Ne le combats pas bas en vie."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "TwistedFate": {
+  "kind": "Mage global qui roam",
+  "danger": "Ganks R sur les autres lanes",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Twisted Fate nettoie les vagues avec les cartes de son Q et choisit une carte W : l'or stun, le rouge ralentit une zone, le bleu rend du mana. Son R révèle tous les champions ennemis et lui permet de se téléporter loin pour gank les autres lanes.",
+   "Surveille la carte au-dessus de sa tête et reste hors de portée quand elle est dorée. Il est fragile et sans dash, donc mets-lui la pression tôt. Après le niveau 6, pousse sa vague et préviens tes coéquipiers quand il disparaît."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Twitch": {
+  "kind": "Hypercarry camouflé",
+  "danger": "Embuscade depuis le camouflage",
+  "when": "à partir du milieu de partie",
+  "notes": [
+   "Twitch devient invisible avec son Q pour contourner ou roam, puis ouvre avec un bonus de vitesse d'attaque. Ses attaques accumulent du poison que son E fait exploser, son W ralentit une zone, et son R lui donne des attaques à longue portée qui traversent toute ton équipe.",
+   "Il est fragile, donc n'importe quel contrôle sur lui gagne généralement le combat. Garde de la vision sur les flancs avant les objectifs et ne t'aligne pas pour son R. En lane, désengage quand tes cumuls de poison deviennent élevés."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Udyr": {
+  "kind": "Juggernaut à postures",
+  "danger": "Se faire rattraper",
+  "when": "quand son E est disponible",
+  "notes": [
+   "Udyr n'a pas de skillshots. Il sprinte vers toi avec son E et stun avec sa première attaque, puis alterne entre son Q pour des dégâts sur une cible, son W pour un bouclier et des soins, et son R pour une tempête qui ralentit autour de lui.",
+   "Kite-le : une fois le stun et la vitesse de son E utilisés, il a du mal à rester sur une cible. Il doit marcher jusqu'à toi, donc les ralentissements et le peel marchent bien. Évite les espaces étroits où la tempête de son R couvre tout le monde."
+  ],
+  "jungle": "Il arrive en lane en sprintant avec son E et stun avec son premier coup : garde tes distances et garde ton dash pour après le stun.",
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Urgot": {
+  "kind": "Juggernaut de lane",
+  "danger": "Exécution bas en vie",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Urgot tire des décharges de fusil avec ses pattes en se déplaçant autour de toi, et son W lui permet de tirer en continu en marchant. Son E fonce en avant et te renvoie derrière lui. Son R est une foreuse qui t'exécute quand tes PV sont bas.",
+   "Esquive son E sur le côté, son principal engage, puis trade pendant qu'il est indisponible. Évite de tourner autour de lui, ce qui donne un tir à chaque patte. Après le niveau 6, ne reste pas en lane bas en vie, et esquive la foreuse de son R sur le côté."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Varus": {
+  "kind": "Tireur de poke",
+  "danger": "Poke puis root",
+  "when": "avant les objectifs",
+  "notes": [
+   "Varus charge son Q pour une longue flèche perçante, accumule de la corruption sur toi avec ses attaques et la fait exploser avec ses compétences, et ralentit une zone avec son E. Son R est une vrille rapide qui te root et se propage aux alliés proches.",
+   "Bouge sur le côté pendant qu'il charge son Q : il est ralenti et ne peut pas attaquer pendant ce temps. Il n'a pas de dash, donc engage sur lui après son R. Quand un allié est root, éloigne-toi pour que la chaîne s'arrête."
+  ],
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Vayne": {
+  "kind": "Tireuse dueliste qui scale",
+  "danger": "Duels en dégâts bruts",
+  "when": "après deux objets",
+  "notes": [
+   "Vayne inflige des dégâts bruts toutes les trois attaques ou compétences sur la même cible, ce qui fait fondre même les tanks. Son Q est une courte roulade, son E te repousse et te stun si tu touches un mur, et son R ajoute des dégâts et du camouflage à sa roulade.",
+   "Ne te place jamais près d'un mur quand elle te fait face. Elle a une courte portée et est faible au début, donc mets-lui la pression et refuse-lui le farm avant qu'elle ait des objets. Dans les combats de fin de partie, garde tes contrôles pour le moment où elle réapparaît."
+  ],
+  "early": 2,
+  "kill": 4,
+  "scaling": 5
+ },
+ "Veigar": {
+  "kind": "Mage de burst qui scale",
+  "danger": "Cage puis burst",
+  "when": "à partir du milieu de partie",
+  "notes": [
+   "Veigar gagne de la puissance définitive avec les last hits de son Q et en touchant des champions, donc il grandit toute la partie. Son E crée une cage dont les murs stun, son W fait tomber un météore après un délai, et son R frappe plus fort plus tes PV sont bas.",
+   "Combats-le tôt, quand ses sorts sont faibles et qu'il n'a pas de fuite. Dans la cage, reste au milieu et ne touche jamais le bord. Plus tard, ne reste pas près de lui dès que tes PV ne sont plus hauts."
+  ],
+  "early": 2,
+  "kill": 5,
+  "scaling": 5
+ },
+ "Velkoz": {
+  "kind": "Mage d'artillerie",
+  "danger": "Knock-up puis rayon",
+  "when": "quand son E touche",
+  "notes": [
+   "Vel'Koz poke avec son Q, un projectile qui se divise à angle droit, et son W, une faille qui entre en éruption une deuxième fois. Son E te projette en l'air après un court délai, et son R est un rayon canalisé qui suit sa visée et ajoute des dégâts bruts.",
+   "Surveille le Q qui se divise et arrive par le côté, pas seulement le tir en ligne droite. Esquive son E sur le côté, car il prépare tout le reste. Il est immobile et canalise son R sans bouger, donc interromps-le ou saute-lui dessus quand son E est indisponible."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Vex": {
+  "kind": "Mage de burst anti-dash",
+  "danger": "Peur puis ultime",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Vex renforce régulièrement son prochain sort pour terrifier, et ce renforcement revient plus vite quand des ennemis dashent ou se téléportent près d'elle. Son Q est un tir long, son W un bouclier avec une explosion, son E une zone ralentissante, et son R la fait voler sur un champion marqué.",
+   "Regarde sa barre de ressource : quand la peur est prête, ne dash pas sur elle. Esquive le projectile de son R sur le côté ; si la suite tue, elle peut le relancer. Trade après qu'elle a utilisé la peur, hors de portée de son W."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Vi": {
+  "kind": "Diveuse de verrouillage",
+  "danger": "Ultime inarrêtable",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Vi charge son Q pour dash et repousser, réduit l'armure toutes les trois attaques avec son W, et réinitialise son attaque avec son E. Son R cible un champion, ne peut pas être arrêté, et le projette en l'air en écartant tous ceux sur son chemin.",
+   "Esquive la charge de son Q sur le côté ou en dash : elle est ralentie pendant qu'elle la prépare. Tu ne peux pas esquiver son R, donc les carrys doivent rester près d'alliés capables de la peel ou de la tuer. Elle n'a pas de fuite une fois engagée."
+  ],
+  "jungle": "Elle charge son Q depuis le brouillard pour arriver en dash, et après le niveau 6 son R ne s'esquive pas : warde et reste près d'une zone sûre.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 3
+ },
+ "Viego": {
+  "kind": "Escarmoucheur à resets",
+  "danger": "Chaîne de possessions",
+  "when": "après le premier kill",
+  "notes": [
+   "Viego possède les champions qu'il aide à tuer, ce qui le soigne et lui donne leurs compétences ainsi qu'un lancer gratuit de son R, ce qui lui permet d'enchaîner dans un combat. Son Q te marque pour une double frappe, et son W est un dash chargé qui stun.",
+   "Ne mourez pas un par un : le premier kill lance sa chaîne, donc focus-le ou désengagez ensemble. Esquive sur le côté son W, qu'il doit charger. Il est inciblable pendant qu'il prend un corps, donc garde tes contrôles jusqu'à ce qu'il réapparaisse."
+  ],
+  "jungle": "Il approche camouflé dans la brume de son E autour des murs et stun avec un W chargé : esquive le dash sur le côté et évite de combattre près du terrain.",
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Viktor": {
+  "kind": "Mage de contrôle qui scale",
+  "danger": "Se faire outscale",
+  "when": "après ses améliorations de compétences",
+  "notes": [
+   "Viktor améliore ses compétences au fil de la partie. Son Q lui donne un bouclier et une attaque renforcée, son E est un laser en ligne qui explose ensuite une deuxième fois, son W ralentit puis stun dans une zone, et son R est une tempête qu'il dirige.",
+   "Esquive la ligne de son E sur le côté et trade juste après que le bouclier de son Q disparaît. Quitte le champ de son W avant le stun. Il n'a pas de dash, donc mets-lui la pression tôt, avant que son E amélioré lui permette de nettoyer les vagues en sécurité à distance."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Vladimir": {
+  "kind": "Mage de sustain qui scale",
+  "danger": "Burst en teamfight",
+  "when": "après deux objets",
+  "notes": [
+   "Vladimir se soigne à chaque Q, et un Q renforcé soigne bien plus. Son W le transforme en flaque inciblable, son E est une salve chargée autour de lui, et son R infecte une zone pour que les cibles subissent plus de dégâts, puis explose.",
+   "Punis-le tôt, quand son Q a un long temps de recharge et que son W lui coûte des PV. Recule quand sa barre indique que le Q renforcé est prêt. Plus tard, restez écartés pour que son R touche peu de monde, et garde tes contrôles jusqu'à ce qu'il ait utilisé son W."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Volibear": {
+  "kind": "Juggernaut qui dive",
+  "danger": "Dives sous tour",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Volibear te fonce dessus avec son Q pour stun, mord avec son W, puis mord la même cible une deuxième fois pour plus de dégâts et de soins. Son E appelle un éclair après un délai qui le protège. Son R est un bond qui désactive les tours, fait pour dive.",
+   "Éloigne-toi quand son Q l'accélère : il ne stun que s'il t'atteint. Désengage après le premier W pour que la deuxième morsure n'arrive jamais. Sors du cercle de son E. Bas en vie, ta tour ne te protégera pas."
+  ],
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Warwick": {
+  "kind": "Dueliste de sustain",
+  "danger": "Poursuites quand tu es bas en vie",
+  "when": "quand tu tombes bas en vie",
+  "notes": [
+   "Warwick se soigne avec ses attaques, et plus encore quand il est bas en vie. Son Q mord et suit tes dashs, son W traque les ennemis blessés et l'accélère vers eux, son E réduit les dégâts puis terrifie, et son R est un long bond qui neutralise.",
+   "Ne juge pas le combat à sa barre de vie : il se soigne le plus quand il est presque mort, donc le burst et la réduction de soins comptent. Esquive sur le côté le bond de son R, dont la portée augmente avec sa vitesse, et sors de son E avant la peur."
+  ],
+  "jungle": "Il gagne de la vitesse vers les cibles basses en vie et bondit avec son R : ne reste pas en lane blessé et esquive le bond sur le côté.",
+  "early": 4,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Xayah": {
+  "kind": "Tireuse à plumes",
+  "danger": "Root au rappel des plumes",
+  "when": "quand des plumes sont derrière toi",
+  "notes": [
+   "Xayah laisse des plumes au sol avec ses attaques, son Q et son R, puis les rappelle avec son E, ce qui te root si assez de plumes te touchent. Son W augmente sa vitesse d'attaque, et son R la rend inciblable pendant un moment.",
+   "Regarde où sont les plumes et ne te place jamais entre elles et Xayah. Ne gaspille pas tes compétences clés tant qu'elle peut encore utiliser son R pour les esquiver. Engage après son R et son E, quand elle n'a plus de défense."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Xerath": {
+  "kind": "Mage d'artillerie",
+  "danger": "Poke à longue portée",
+  "when": "avant chaque objectif",
+  "notes": [
+   "Xerath a plus de portée que presque tout le monde. Son Q est une ligne chargée qu'il vise en étant ralenti, son W une zone à retardement qui ralentit, son E un stun qui dure plus longtemps de loin, et son R une série de tirs à très longue portée lancés sans bouger.",
+   "Garde des déplacements imprévisibles et reste derrière tes sbires pour bloquer son E. Il est sans défense de près, donc atteins-le quand son E est indisponible. Pendant son R, change sans cesse de direction ou quitte la zone, car chaque tir est petit."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "XinZhao": {
+  "kind": "Jungler dueliste de début de partie",
+  "danger": "Ganks et invasions précoces",
+  "when": "en début de partie",
+  "notes": [
+   "Xin Zhao fonce sur toi avec son E, te projette en l'air avec la troisième attaque de son Q, et ralentit avec l'estoc de son W. Son R repousse tout le monde sauf la cible défiée et bloque les dégâts des ennemis éloignés.",
+   "Esquive l'estoc de son W sur le côté : s'il touche, son E porte beaucoup plus loin. Garde les combats contre lui courts et à distance, ou évite-les au début. Après son R, les champions à distance doivent s'approcher de lui pour infliger des dégâts."
+  ],
+  "jungle": "Il te marque à distance avec son W, puis dash loin avec son E et te projette en l'air au troisième coup : esquive son W et garde tes distances.",
+  "early": 5,
+  "kill": 4,
+  "scaling": 2
+ },
+ "Yasuo": {
+  "kind": "Escarmoucheur qui scale",
+  "danger": "Tornade puis ultime",
+  "when": "quand son Q est chargé",
+  "notes": [
+   "Yasuo dash à travers les sbires avec son E, charge deux fois son Q pour lancer une tornade qui projette en l'air, et enchaîne avec son R sur tous ceux qui sont en l'air. Son W est un mur qui bloque les projectiles, et le bouclier de son passif absorbe ton premier poke.",
+   "Combats loin de ta vague de sbires pour qu'il n'ait rien à traverser en dash. Surveille le vent autour de son épée et esquive la tornade sur le côté. Casse le bouclier de son passif avec un coup avant de trade, et appâte son W avant d'utiliser tes projectiles importants."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Yone": {
+  "kind": "Escarmoucheur qui scale",
+  "danger": "All-in en forme spirituelle",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Yone charge deux fois son Q pour un dash qui projette en l'air, et son W le protège tout en infligeant des dégâts. Son E envoie son esprit en avant pour combattre, puis le ramène d'un coup et répète une partie des dégâts. Son R est un long dash qui t'attire.",
+   "Quand il utilise son E, souviens-toi qu'il doit revenir à son point de départ : recule, puis punis-le là-bas. Esquive sur le côté son troisième Q et son R, deux lignes étroites. Sans son E, il n'a aucune sortie sûre."
+  ],
+  "early": 3,
+  "kill": 4,
+  "scaling": 4
+ },
+ "Yorick": {
+  "kind": "Juggernaut de split push",
+  "danger": "Perdre des tours",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Yorick fait sortir des goules des tombes avec son Q, te piège dans un mur W, et te marque avec son E pour que les goules te sautent dessus. Son R invoque la Vierge, qui combat à ses côtés et pousse une lane latérale sans relâche.",
+   "Tue d'abord les goules, elles sont fragiles, et attaque le mur de son W pour en sortir. Esquive son E sur le côté, car la plupart de ses dégâts suivent. N'ignore pas sa lane latérale, et évite les duels quand la Vierge et les goules sont là."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Yunara": {
+  "kind": "Tireuse à attaques qui scale",
+  "danger": "Attaques de base qui se propagent",
+  "when": "pendant son Q et son R",
+  "notes": [
+   "Yunara est une tireuse à attaques de base. Son Q lui donne de la vitesse d'attaque, des dégâts à l'impact en plus et des attaques qui se propagent aux ennemis proches. Son R la met dans un état transcendant qui transforme son W en laser ralentissant et son E en dash.",
+   "Ne reste pas à côté de sbires ou de coéquipiers quand son Q est actif, car ses attaques se propagent. Hors de son R, son E ne donne que de la vitesse de déplacement, donc elle n'a pas de dash : engage à ce moment-là. Esquive la perle de son W sur le côté pour éviter le ralentissement."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Yuumi": {
+  "kind": "Enchanteresse attachée",
+  "danger": "Un carry renforcé",
+  "when": "après la phase de lane",
+  "notes": [
+   "Yuumi s'attache à un allié avec son W et devient inciblable pendant qu'elle soigne avec son E, ralentit avec les missiles de son Q, et lance les vagues de son R qui soignent ses alliés et te ralentissent. Elle rend un carry fort bien plus difficile à tuer.",
+   "Mets la pression sur le champion sur lequel elle est : au début, sa lane combat presque à un joueur de moins. Frappe-la à chaque fois qu'elle se détache. Bloque son Q avec des sbires, et prends de la réduction de soins une fois que son carry a des objets."
+  ],
+  "early": 1,
+  "kill": 1,
+  "scaling": 4
+ },
+ "Zaahen": {
+  "kind": "Combattant de mêlée à sustain",
+  "danger": "Longs trades au corps à corps",
+  "when": "quand son W t'attire",
+  "notes": [
+   "Zaahen combat au corps à corps et se soigne en combattant. Son Q est une double entaille qui le soigne, avec une relance qui te projette en l'air. Son W frappe d'estoc en ligne et t'attire vers lui, et son E est un dash avec une entaille autour de lui.",
+   "Esquive sur le côté l'estoc de son W, c'est ce qui te ramène dans sa portée. Trade après qu'il a utilisé son E, quand il ne peut ni suivre ni partir. Évite les longs combats, car son Q et l'estoc vers le bas de son R le soignent tous les deux."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 3
+ },
+ "Zac": {
+  "kind": "Tank d'engage",
+  "danger": "Bond à longue portée",
+  "when": "dès qu'il n'est pas visible",
+  "notes": [
+   "Zac charge son E pour bondir très loin et projeter en l'air tous ceux là où il atterrit. Son Q lie deux cibles ensemble, son W inflige des dégâts autour de lui, et son R rebondit sur ton équipe. Quand il meurt, il se divise en gouttes et peut revivre.",
+   "Warde loin de ta lane, car son bond vient d'au-delà de la vision normale. Les contrôles interrompent la charge de son E. Marche sur les gouttes qu'il laisse tomber pour lui refuser ses soins, et tue les morceaux quand il se divise."
+  ],
+  "jungle": "Il bondit de très loin hors de la vision avec un E chargé : warde plus profond que d'habitude et sors de la zone d'atterrissage.",
+  "early": 3,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Zed": {
+  "kind": "Assassin qui snowball",
+  "danger": "All-in au niveau 6",
+  "when": "dès le niveau 6",
+  "notes": [
+   "Zed utilise son W pour envoyer une ombre qui copie les shurikens de son Q et l'entaille de son E, et il peut échanger sa place avec elle. Son R le rend inciblable, le place derrière toi et te marque pour exploser en reprenant une partie des dégâts infligés.",
+   "Trade quand son W est indisponible, car c'est à la fois son poke et sa fuite. Quand il lance son R, il apparaît toujours derrière toi : marche sur le côté pour esquiver les shurikens. Il peut revenir à l'ombre de son R, donc punis-le là-bas."
+  ],
+  "early": 3,
+  "kill": 5,
+  "scaling": 3
+ },
+ "Zeri": {
+  "kind": "Tireuse mobile qui scale",
+  "danger": "Cumuls de vitesse en combat",
+  "when": "pendant son ultime",
+  "notes": [
+   "Zeri attaque avec son Q, une rafale de tirs qui peut être bloquée ou esquivée. Son E dash par-dessus les murs, son W tire une impulsion ralentissante qui se prolonge à travers le terrain, et son R lui donne une vitesse cumulable et des tirs en chaîne tant qu'elle touche des champions.",
+   "Reste derrière tes sbires pour bloquer son Q en lane, où elle est faible. En combat, neutralise-la tôt ou éloigne-toi pour que les cumuls de son R s'épuisent. Ne la poursuis pas le long de murs qu'elle peut franchir avec son E."
+  ],
+  "early": 2,
+  "kill": 3,
+  "scaling": 5
+ },
+ "Ziggs": {
+  "kind": "Mage de siège",
+  "danger": "Sièges de tour rapides",
+  "when": "quand les tours sont basses",
+  "notes": [
+   "Ziggs poke avec les bombes rebondissantes de son Q, ralentit avec le champ de mines de son E, et utilise son W pour te repousser ou se propulser lui-même. Son W détruit aussi les tours basses en vie, et son R est une énorme bombe à longue portée, plus forte en son centre.",
+   "Bouge sur le côté quand il lance son Q, qui continue de rebondir tout droit vers l'avant. Défends les tours avant qu'elles soient assez basses pour son W. Il est fragile une fois son W utilisé, donc engage sur lui à ce moment-là."
+  ],
+  "early": 3,
+  "kill": 3,
+  "scaling": 4
+ },
+ "Zilean": {
+  "kind": "Mage support utilitaire",
+  "danger": "Stun à double bombe",
+  "when": "dès que son Q est disponible",
+  "notes": [
+   "Zilean colle une bombe Q sur toi, la réinitialise avec son W, et une deuxième bombe sur la même cible stun tout le monde autour. Son E accélère un allié ou te ralentit fortement, et son R ressuscite celui qui meurt pendant qu'il est actif.",
+   "Dès que la première bombe touche, éloigne-toi de tes alliés et des sbires qu'il pourrait bombarder pour te stun. Vérifie son R avant de tout dépenser sur une cible : change de cible ou attends qu'il disparaisse, puis finis le kill."
+  ],
+  "early": 3,
+  "kill": 2,
+  "scaling": 4
+ },
+ "Zoe": {
+  "kind": "Mage de burst à longue portée",
+  "danger": "Sommeil puis long Q",
+  "when": "quand son E touche",
+  "notes": [
+   "Le Q de Zoe frappe plus fort plus il voyage loin, donc elle le lance vers l'arrière, puis le redirige. Son E te rend somnolent, puis t'endort, et va plus loin à travers les murs. Son R est un court saut qui la ramène, et son W ramasse des sorts.",
+   "Reste derrière tes sbires : ils bloquent son Q et son E. Si son E touche, marche vers un endroit sûr avant de t'endormir. Elle revient à son point de départ après chaque R, donc punis-la là-bas. Évite de rester derrière des murs fins."
+  ],
+  "early": 3,
+  "kill": 5,
+  "scaling": 3
+ },
+ "Zyra": {
+  "kind": "Mage de zone à plantes",
+  "danger": "Root puis plantes",
+  "when": "dans les passages étroits",
+  "notes": [
+   "Zyra place des graines avec son W, puis les fait pousser en plantes avec son Q, qui tirent à distance, ou avec son E, qui ralentissent. Son E est une ligne qui root. Son R couvre une grande zone, te projette en l'air après un délai et rend ses plantes furieuses.",
+   "Esquive son E sur le côté, car le root prépare tout le reste. Marche sur les graines pour les détruire, ou tue les plantes, qui meurent en quelques coups. Elle est fragile et n'a pas de dash, donc atteins-la quand son E est indisponible."
+  ],
+  "jungle": "Elle gank en touchant le root de son E à distance et en faisant pousser des plantes sur toi : esquive la liane sur le côté et sors de la portée des plantes.",
+  "early": 4,
+  "kill": 3,
+  "scaling": 3
+ }
+}

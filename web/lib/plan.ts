@@ -1,6 +1,7 @@
 // Pure: two build paths (aggressive / safe) adapted to the enemy comp, and how to play the lane.
 // Tested in plan.test.ts. No I/O: data comes in as arguments.
 import type { ChampInfo, Role, RoleBuild } from "./recommend";
+import { dict, localeOf, type Lang } from "./i18n.ts";
 
 /** Measured in real games by the data session (data/builds/_profiles.json), keyed by champion id. */
 export type Profile = { apShare: number; tags: string[] };
@@ -19,15 +20,97 @@ export type CompModel = {
 export type Lift = { item: number; base: number; p: number; lift: number; because: string | null; champions: string[] };
 
 const TAG: Record<string, string> = { healers: "Healer", tanks: "Tank", assassins: "Assassin", heavyCC: "HeavyCC", allyTanks: "Tank", allyHeavyCC: "HeavyCC" };
-/** feature -> [reason when above average, reason when below]. Same wording as comp_model.py. */
-const LABELS: Record<string, [string, string]> = {
+/** feature -> [reason when above average, reason when below]. English: same wording as comp_model.py. */
+const LABELS = dict<Record<string, [string, string]>>({
   enemyAPShare: ["magic damage", "physical damage"], healers: ["healers", "few healers"], tanks: ["tanks", "few tanks"],
   assassins: ["assassins", "few assassins"], heavyCC: ["heavy crowd control", "little crowd control"],
   ranged: ["ranged champions", "few ranged champions"],
   allyAPShare: ["your team deals mostly magic damage", "your team deals mostly physical damage"],
   allyTanks: ["your team has tanks", "your team has no tank"],
   allyHeavyCC: ["your team has heavy crowd control", "your team has little crowd control"],
-};
+}, {
+  fr: {
+    enemyAPShare: ["dégâts magiques", "dégâts physiques"], healers: ["soigneurs", "peu de soigneurs"], tanks: ["tanks", "peu de tanks"],
+    assassins: ["assassins", "peu d'assassins"], heavyCC: ["beaucoup de contrôles", "peu de contrôles"],
+    ranged: ["champions à distance", "peu de champions à distance"],
+    allyAPShare: ["ton équipe fait surtout des dégâts magiques", "ton équipe fait surtout des dégâts physiques"],
+    allyTanks: ["ton équipe a des tanks", "ton équipe n'a pas de tank"],
+    allyHeavyCC: ["ton équipe a beaucoup de contrôles", "ton équipe a peu de contrôles"],
+  },
+});
+
+/** Every sentence this module writes, per language. */
+const T = dict({
+  instead: (p: string, verb: "open" | "boots") => `${p} of players ${verb === "open" ? "open with it" : "take these"} instead`,
+  adapted: (from: string, to: string, why?: string) => `${from} → ${to} of players against this comp${why ? ` (${why})` : ""}`,
+  lead: (mine: string, lead: string, k: "ahead" | "behind", other: string) => `${mine} of players buy it here when ${lead}+ gold ${k}, ${other} when ${k === "ahead" ? "behind" : "ahead"}`,
+  antiHeal: "Anti-heal does not stack: if a teammate already has it, buy this instead",
+  level2: (bot: boolean): string => (bot ? "the first wave and three melee minions of the second" : "the first wave and one melee minion of the second"),
+  wave: "Wave",
+  push: ["Push the wave", (a: string, b: string) => `${a} pokes ${b} under tower, and ${b} cannot engage through a big wave. Ward the river first.`] as readonly [string, (a: string, b: string) => string],
+  fight: ["Fight for the push", (a: string, b: string) => `Do not let ${a} shove you under tower. Hit level 2 first, then ${b} engages.`] as readonly [string, (a: string, b: string) => string],
+  hold: ["Hold the wave near your tower", (a: string) => `${a} needs you far from it to engage. Step up only when the engage is down.`] as readonly [string, (a: string) => string],
+  giveUp: ["Give up the push", "They are stronger early. Farm near your tower, no trades before your key items."] as readonly [string, string],
+  level2Push: ["Push for level 2", (l: string) => `You are stronger early. Reach level 2 first (${l}), then trade.`] as readonly [string, (l: string) => string],
+  even: ["Match their push", "Even lane. Never get stuck under tower; trade when their main spell is down."] as readonly [string, string],
+  danger: "Danger",
+  with: (name?: string) => `With ${name ?? "your partner"}`,
+  together: "Trade together",
+  scaling: "Scaling",
+  outscale: ["You outscale", "Do not force fights early. Farm and stay alive: the game comes to you."] as readonly [string, string],
+  outscaled: ["They outscale", "Get a lead early: kills, plates, dragons. An even lane favours them."] as readonly [string, string],
+  ward: (t: string) => `Ward the river by ${t}`,
+  firstKill: "first lane kill",
+  before4: "kill before 4:00",
+  inLane: "of his kills in your lane",
+  and: " and ",
+  kayn: (rune: string | undefined, blue: boolean, prey: string, many: boolean) =>
+    `${rune ?? "This rune"} means ${blue ? "Shadow Assassin" : "Rhaast"}: he charges his form on ${blue ? "ranged" : "melee"} champions. ${prey ? `${prey} ${many ? "are" : "is"} ${blue ? "ranged" : "melee"}: expect him early.` : "Your lane is not his first target."}`,
+  jungler: "Jungler",
+  track: "Track their jungler",
+  partner: {
+    engage: (n: string) => `Play around ${n}'s engage: be in range to follow up the moment it lands.`,
+    heal: (n: string) => `${n} keeps you healthy: trade often, long lanes are yours.`,
+    carry: (n: string) => `${n} is your win condition: keep them alive first, look for plays second.`,
+    trade: (n: string) => `Trade at the same time as ${n}: two spell rotations together win the lane.`,
+  },
+}, {
+  fr: {
+    instead: (p, verb) => `${p} des joueurs ${verb === "open" ? "commencent plutôt par celui-ci" : "prennent plutôt celles-ci"}`,
+    adapted: (from, to, why) => `${from} → ${to} des joueurs contre cette compo${why ? ` (${why})` : ""}`,
+    lead: (mine, lead, k, other) => `${mine} des joueurs l'achètent ici avec ${lead}+ golds ${k === "ahead" ? "d'avance" : "de retard"}, ${other} quand ils sont en ${k === "ahead" ? "retard" : "avance"}`,
+    antiHeal: "L'anti-heal ne se cumule pas : si un allié l'a déjà, achète plutôt ceci",
+    level2: (bot) => (bot ? "la première vague et trois sbires de mêlée de la deuxième" : "la première vague et un sbire de mêlée de la deuxième"),
+    wave: "Vague",
+    push: ["Push la vague", (a, b) => `${a} poke ${b} sous sa tour, et ${b} ne peut pas engager à travers une grosse vague. Warde la rivière d'abord.`],
+    fight: ["Bats-toi pour le push", (a, b) => `Ne laisse pas ${a} te push sous ta tour. Prends le niveau 2 en premier, puis ${b} engage.`],
+    hold: ["Garde la vague près de ta tour", (a) => `${a} a besoin que tu sois loin de ta tour pour engager. Avance seulement quand son engage est utilisé.`],
+    giveUp: ["Laisse-leur le push", "Ils sont plus forts en early. Farm près de ta tour, pas de trade avant tes objets clés."],
+    level2Push: ["Push pour le niveau 2", (l) => `Tu es plus fort en early. Prends le niveau 2 en premier (${l}), puis trade.`],
+    even: ["Suis leur push", "Lane égale. Ne reste jamais bloqué sous ta tour, trade quand leur sort principal est utilisé."],
+    danger: "Danger",
+    with: (name) => `Avec ${name ?? "ton partenaire"}`,
+    together: "Tradez ensemble",
+    scaling: "Fin de partie",
+    outscale: ["Tu scales mieux", "Ne force pas les combats en early. Farm et reste en vie : la partie vient à toi."],
+    outscaled: ["Ils scalent mieux", "Prends l'avance tôt : kills, plates, dragons. Une lane égale les avantage."],
+    ward: (t) => `Warde la rivière avant ${t}`,
+    firstKill: "premier kill en lane",
+    before4: "kill avant 4:00",
+    inLane: "de ses kills dans ta lane",
+    and: " et ",
+    kayn: (rune, blue, prey, many) =>
+      `${rune ?? "Cette rune"} annonce ${blue ? "l'Assassin de l'ombre" : "Rhaast"} : il charge sa forme sur les champions ${blue ? "à distance" : "de mêlée"}. ${prey ? `${prey} ${many ? "sont" : "est"} ${blue ? "à distance" : "de mêlée"} : attends-le tôt.` : "Ta lane n'est pas sa première cible."}`,
+    jungler: "Jungler",
+    track: "Surveille leur jungler",
+    partner: {
+      engage: (n) => `Joue autour de l'engage de ${n} : sois à portée pour suivre dès qu'il touche.`,
+      heal: (n) => `${n} te garde en vie : trade souvent, les longues lanes sont pour toi.`,
+      carry: (n) => `${n} est ta win condition : garde-le en vie d'abord, cherche les actions ensuite.`,
+      trade: (n) => `Trade en même temps que ${n} : deux rotations de sorts ensemble gagnent la lane.`,
+    },
+  },
+});
 
 const logit = (p: number) => Math.log(Math.min(Math.max(p, 0.01), 0.99) / (1 - Math.min(Math.max(p, 0.01), 0.99)));
 
@@ -35,7 +118,7 @@ const logit = (p: number) => Math.log(Math.min(Math.max(p, 0.01), 0.99) / (1 - M
  * How much this game's teams raise each item's play rate for this champion-role, best lift first.
  * `allies`: your 4 teammates. Left out (team unknown), the ally traits stay at their average and move nothing.
  */
-export function compLifts(model: CompModel, data: Pick<RealRole, "group" | "itemRates">, enemies: ChampInfo[], profiles: Profiles, allies?: ChampInfo[]): Lift[] {
+export function compLifts(model: CompModel, data: Pick<RealRole, "group" | "itemRates">, enemies: ChampInfo[], profiles: Profiles, allies?: ChampInfo[], lang: Lang = "en"): Lift[] {
   const weights = model.groups[data.group ?? ""]?.items;
   if (!weights || !data.itemRates || !(enemies.length || allies?.length)) return [];
   const ranged = new Set(model.ranged);
@@ -60,7 +143,7 @@ export function compLifts(model: CompModel, data: Pick<RealRole, "group" | "item
     const top = contrib.reduce((best, c, i) => (Math.abs(c) > Math.abs(contrib[best]) ? i : best), 0);
     const f = model.features[top];
     const more = z[top] > 0;
-    const because = contrib[top] ? (LABELS[f]?.[more ? 0 : 1] ?? null) : null;
+    const because = contrib[top] ? (LABELS[lang][f]?.[more ? 0 : 1] ?? null) : null;
     const side = f.startsWith("ally") ? mates : enemies;
     const champions = more && TAG[f] ? tagged(side, f).map((c) => c.name) : [];
     out.push({ item: Number(id), base, p, lift: p - base, because, champions });
@@ -146,7 +229,8 @@ export const MIN_LIFT = 0.03;
 const SLOTS = 5;
 /** A second choice is shown from this play rate. */
 const MIN_ALT = 0.2;
-const pct = (x: number) => `${Math.round(x * 100)}%`;
+/** Whole percent in the reader's format: 34% / 34 %. */
+const pctIn = (lang: Lang) => (x: number) => new Intl.NumberFormat(localeOf(lang), { style: "percent", maximumFractionDigits: 0 }).format(x);
 
 /**
  * The one build we recommend: what high-elo players buy, in buying order, adjusted to the enemy comp.
@@ -155,20 +239,21 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
  * `boots`: pass recommend()'s list (comp-matched boots first) to adapt the boots too.
  * `antiHeal(item)`: true for Grievous Wounds items. The effect does not stack, so such a slot gets an "ally has it" swap.
  */
-export function bestBuild(data: RealRole, lifts: Lift[], offense: (item: number) => number, boots: (RoleBuild["boots"][number] & { matched?: string })[] = data.boots, antiHeal: (item: number) => boolean = () => false): Build {
+export function bestBuild(data: RealRole, lifts: Lift[], offense: (item: number) => number, boots: (RoleBuild["boots"][number] & { matched?: string })[] = data.boots, antiHeal: (item: number) => boolean = () => false, lang: Lang = "en"): Build {
+  const t = T[lang], pct = pctIn(lang);
   const pool = data.items?.length ? data.items : (data.core[0]?.items ?? []).map((item) => ({ item, share: data.core[0].share }));
   const firsts = data.firstItem?.length ? data.firstItem : pool.slice(0, 1);
   const bootIds = new Set(data.boots.map((b) => b.item));
   const lifted = new Map(lifts.filter((l) => l.lift >= MIN_LIFT && !bootIds.has(l.item)).map((l) => [l.item, l]));
   const slots: BuildSlot[] = [];
   const has = (id: number) => slots.some((c) => c.item === id) || bootIds.has(id);
-  const alt = (main: number, other: { item: number; share: number } | undefined, verb: string): Swap[] => {
+  const alt = (main: number, other: { item: number; share: number } | undefined, verb: "open" | "boots"): Swap[] => {
     if (!other || other.share < MIN_ALT) return [];
     const d = offense(other.item) - offense(main);
-    return [{ item: other.item, kind: d > 0 ? "damage" : d < 0 ? "safe" : "option", text: `${pct(other.share)} of players ${verb} instead` }];
+    return [{ item: other.item, kind: d > 0 ? "damage" : d < 0 ? "safe" : "option", text: t.instead(pct(other.share), verb) }];
   };
 
-  if (firsts[0]) slots.push({ item: firsts[0].item, share: firsts[0].share, swaps: alt(firsts[0].item, firsts[1], "open with it") });
+  if (firsts[0]) slots.push({ item: firsts[0].item, share: firsts[0].share, swaps: alt(firsts[0].item, firsts[1], "open") });
   // 2nd and 3rd: the item bought most often in that position, all lane states together.
   for (const pos of ["secondItem", "thirdItem"] as const) {
     const count = new Map<number, number>();
@@ -189,17 +274,17 @@ export function bestBuild(data: RealRole, lifts: Lift[], offense: (item: number)
   for (const c of slots) {
     const l = lifted.get(c.item);
     const who = l?.champions.length ? `: ${l.champions.join(", ")}` : "";
-    if (l) c.adapted = `${pct(l.base)} → ${pct(l.p)} of players against this comp${l.because ? ` (${l.because}${who})` : ""}`;
+    if (l) c.adapted = t.adapted(pct(l.base), pct(l.p), l.because ? `${l.because}${who}` : undefined);
   }
   // Lane state: an item clearly favoured when ahead or behind becomes a swap on its slot.
   const swing = laneSwing(data.gameState?.shifts, 9);
-  const lead = (data.gameState?.lead ?? 1000).toLocaleString("en-US");
+  const lead = (data.gameState?.lead ?? 1000).toLocaleString(localeOf(lang));
   for (const k of ["ahead", "behind"] as const) {
     for (const x of swing[k]) {
       const slot = slots[x.slot === "secondItem" ? 1 : 2];
       if (!slot || slot.item === x.item || bootIds.has(x.item) || slot.swaps.some((w) => w.kind === k)) continue;
       const [mine, other] = k === "ahead" ? [x.aheadShare, x.behindShare] : [x.behindShare, x.aheadShare];
-      slot.swaps.push({ item: x.item, kind: k, text: `${pct(mine)} of players buy it here when ${lead}+ gold ${k}, ${pct(other)} when ${k === "ahead" ? "behind" : "ahead"}` });
+      slot.swaps.push({ item: x.item, kind: k, text: t.lead(pct(mine), lead, k, pct(other)) });
     }
   }
 
@@ -207,13 +292,13 @@ export function bestBuild(data: RealRole, lifts: Lift[], offense: (item: number)
   for (const c of slots) c.swaps = c.swaps.filter((w) => w.kind === "ahead" || w.kind === "behind" || !slots.some((o) => o.item === w.item));
   for (const c of slots) {
     const other = antiHeal(c.item) && pool.find((o) => !has(o.item) && !antiHeal(o.item));
-    if (other) c.swaps.push({ item: other.item, kind: "ally", text: "Anti-heal does not stack: if a teammate already has it, buy this instead" });
+    if (other) c.swaps.push({ item: other.item, kind: "ally", text: t.antiHeal });
   }
   // Boots: the most played pair stays the pick; a pair that fits this comp is a swap, not the default.
   const b = [...boots].sort((x, y) => y.share - x.share)[0];
   const fit = boots.find((o) => o.matched && o.item !== b?.item);
   const pair: BuildSlot | undefined = b && { item: b.item, share: b.share, adapted: b.matched, boots: true,
-    swaps: fit ? [{ item: fit.item, kind: "comp", text: fit.matched! }] : alt(b.item, boots.find((o) => !o.when && o.item !== b.item), "take these") };
+    swaps: fit ? [{ item: fit.item, kind: "comp", text: fit.matched! }] : alt(b.item, boots.find((o) => !o.when && o.item !== b.item), "boots") };
   return { starter: data.starter[0], boots: pair, slots };
 }
 
@@ -255,7 +340,19 @@ type Who = { id: string; name: string };
  * lane states (gold at 10 by matchup) when the data session ships them.
  */
 /** When and where a jungler gets a first lane kill (data: analyze.py gank_profile). Minutes are decimal. */
-export type Ganks = { games: number; firstKill: number | null; before4: number; lanes: Record<"TOP" | "MIDDLE" | "BOTTOM", number>; byKeystone?: Record<string, Ganks> };
+export type JungleCamp = "blue" | "gromp" | "wolves" | "raptors" | "red" | "krugs";
+/** share: of the games; winRate: of those games. */
+export type Split = { share: number; winRate: number };
+/**
+ * firstGank: lane of the first kill the jungler takes part in before 10:00 (a successful gank; failed ones leave no trace).
+ * starts: the camp they stand at at 1:00, named as on the blue side. Champion-wide only, not in byKeystone.
+ * Riot records no camp kills and positions only once a minute, so the full clear order cannot be measured.
+ */
+export type Ganks = {
+  games: number; firstKill: number | null; before4: number; lanes: Record<"TOP" | "MIDDLE" | "BOTTOM", number>;
+  firstGank?: Partial<Record<"TOP" | "MIDDLE" | "BOTTOM", Split>>; starts?: Partial<Record<JungleCamp, Split>>;
+  byKeystone?: Record<string, Ganks>;
+};
 const clock = (min: number) => `${Math.floor(min)}:${String(Math.round((min % 1) * 60)).padStart(2, "0")}`;
 const LANE_OF: Partial<Record<Role, "TOP" | "MIDDLE" | "BOTTOM">> = { TOP: "TOP", MIDDLE: "MIDDLE", BOTTOM: "BOTTOM", UTILITY: "BOTTOM" };
 /** Kayn's keystone gives away his form: burst runes for Shadow Assassin (orbs from ranged champions), Conqueror for Rhaast (melee). */
@@ -267,9 +364,11 @@ export type LaneCtx = {
   jungler?: Who & { keystone?: number };
   kit: (id: string) => Kit | undefined; profiles: Profiles; ranged: (id: string) => boolean;
   partnerLine?: string; ganks?: (id: string) => Ganks | undefined; runeName?: (id: number) => string | undefined;
+  lang?: Lang;
 };
 
-export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, ranged, partnerLine, ganks, runeName }: LaneCtx): Tip[] {
+export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, ranged, partnerLine, ganks, runeName, lang = "en" }: LaneCtx): Tip[] {
+  const t = T[lang], pct = pctIn(lang);
   const tips: Tip[] = [];
   const tags = (c: Who) => profiles[c.id]?.tags ?? [];
   const kind = (c: Who) => kit(c.id)?.kind ?? "";
@@ -278,28 +377,28 @@ export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, range
   const avg = (team: Who[], k: "early" | "scaling") => team.reduce((sum, c) => sum + (kit(c.id)?.[k] ?? 3), 0) / Math.max(1, team.length);
   const ours = [me, ...(mate ? [mate] : [])];
   const bot = role === "BOTTOM" || role === "UTILITY";
-  const level2 = bot ? "the first wave and three melee minions of the second" : "the first wave and one melee minion of the second";
+  const level2 = t.level2(bot);
 
   if (role !== "JUNGLE" && laners.length) {
     const ourPoke = ours.find(poke), ourEngage = ours.find(engage);
     const theirPoke = laners.find(poke), theirEngage = laners.find(engage);
     const early = avg(ours, "early") - avg(laners, "early");
-    const wave = (title: string, text: string) => tips.push({ kind: "wave", label: "Wave", title, text });
-    if (ourPoke && theirEngage && !(ourEngage && theirPoke)) wave("Push the wave", `${ourPoke.name} pokes ${theirEngage.name} under tower, and ${theirEngage.name} cannot engage through a big wave. Ward the river first.`);
-    else if (ourEngage && theirPoke) wave("Fight for the push", `Do not let ${theirPoke.name} shove you under tower. Hit level 2 first, then ${ourEngage.name} engages.`);
-    else if (theirEngage) wave("Hold the wave near your tower", `${theirEngage.name} needs you far from it to engage. Step up only when the engage is down.`);
-    else if (early <= -1) wave("Give up the push", "They are stronger early. Farm near your tower, no trades before your key items.");
-    else if (early >= 1) wave("Push for level 2", `You are stronger early. Reach level 2 first (${level2}), then trade.`);
-    else wave("Match their push", "Even lane. Never get stuck under tower; trade when their main spell is down.");
+    const wave = (title: string, text: string) => tips.push({ kind: "wave", label: t.wave, title, text });
+    if (ourPoke && theirEngage && !(ourEngage && theirPoke)) wave(t.push[0], t.push[1](ourPoke.name, theirEngage.name));
+    else if (ourEngage && theirPoke) wave(t.fight[0], t.fight[1](theirPoke.name, ourEngage.name));
+    else if (theirEngage) wave(t.hold[0], t.hold[1](theirEngage.name));
+    else if (early <= -1) wave(...t.giveUp);
+    else if (early >= 1) wave(t.level2Push[0], t.level2Push[1](level2));
+    else wave(...t.even);
     const threat = [...laners].sort((x, y) => (kit(y.id)?.kill ?? 0) - (kit(x.id)?.kill ?? 0))[0];
     const k = kit(threat.id);
-    if (k) tips.push({ kind: "danger", champ: threat.id, label: `Danger · ${threat.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${(k.notes[1] ?? "").split(/(?<=\.)\s/)[0]}` });
-    // Partner lines read "<what to do>: <how>".
-    const [head, ...rest] = (partnerLine ?? "").split(": ");
-    if (partnerLine) tips.push({ kind: "team", champ: mate?.id, label: `With ${mate?.name ?? "your partner"}`, title: rest.length ? head : "Trade together", text: rest.length ? `${rest.join(": ")[0].toUpperCase()}${rest.join(": ").slice(1)}` : partnerLine });
+    if (k) tips.push({ kind: "danger", champ: threat.id, label: `${t.danger} · ${threat.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${(k.notes[1] ?? "").split(/(?<=\.)\s/)[0]}` });
+    // Partner lines read "<what to do>: <how>" (French: "<what to do> : <how>").
+    const [head, ...rest] = (partnerLine ?? "").split(/ ?: /);
+    if (partnerLine) tips.push({ kind: "team", champ: mate?.id, label: t.with(mate?.name), title: rest.length ? head : t.together, text: rest.length ? `${rest.join(": ")[0].toUpperCase()}${rest.join(": ").slice(1)}` : partnerLine });
     const late = avg(ours, "scaling") - avg(laners, "scaling");
-    if (late >= 1) tips.push({ kind: "win", label: "Scaling", title: "You outscale", text: "Do not force fights early. Farm and stay alive: the game comes to you." });
-    else if (late <= -1) tips.push({ kind: "win", label: "Scaling", title: "They outscale", text: "Get a lead early: kills, plates, dragons. An even lane favours them." });
+    if (late >= 1) tips.push({ kind: "win", label: t.scaling, title: t.outscale[0], text: t.outscale[1] });
+    else if (late <= -1) tips.push({ kind: "win", label: t.scaling, title: t.outscaled[0], text: t.outscaled[1] });
   }
   if (jungler) {
     const all = ganks?.(jungler.id);
@@ -310,18 +409,18 @@ export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, range
     const stats: [string, string][] = [];
     let title = "", text = kit(jungler.id)?.jungle?.split(/(?<=[.;])\s/)[0] ?? "";
     if (g?.firstKill) {
-      title = lane ? `Ward the river by ${clock(Math.max(1.5, g.firstKill - 1))}` : "";
-      stats.push([clock(g.firstKill), "first lane kill"], [pct(g.before4), "kill before 4:00"]);
-      if (lane) stats.push([pct(g.lanes[lane]), "of his kills in your lane"]);
+      title = lane ? t.ward(clock(Math.max(1.5, g.firstKill - 1))) : "";
+      stats.push([clock(g.firstKill), t.firstKill], [pct(g.before4), t.before4]);
+      if (lane) stats.push([pct(g.lanes[lane]), t.inLane]);
     }
     if (jungler.id === "Kayn" && jungler.keystone !== undefined && role !== "JUNGLE") {
-      const list = (cs: Who[]) => cs.map((c) => c.name).join(" and ");
+      const list = (cs: Who[]) => cs.map((c) => c.name).join(t.and);
       const far = ours.filter((c) => ranged(c.id)), close = ours.filter((c) => !ranged(c.id));
       const blue = KAYN_BLUE.includes(jungler.keystone), red = jungler.keystone === KAYN_RED;
       const prey = blue ? far : close;
-      if (blue || red) text = `${rune ?? "This rune"} means ${blue ? "Shadow Assassin" : "Rhaast"}: he charges his form on ${blue ? "ranged" : "melee"} champions. ${prey.length ? `${list(prey)} ${prey.length > 1 ? "are" : "is"} ${blue ? "ranged" : "melee"}: expect him early.` : "Your lane is not his first target."}`;
+      if (blue || red) text = t.kayn(rune, blue, list(prey), prey.length > 1);
     }
-    if (title || text) tips.push({ kind: "jungle", champ: jungler.id, label: `Jungler · ${jungler.name}${rune ? ` · ${rune}` : ""}`, title: title || "Track their jungler", text, ...(stats.length && { stats }) });
+    if (title || text) tips.push({ kind: "jungle", champ: jungler.id, label: `${t.jungler} · ${jungler.name}${rune ? ` · ${rune}` : ""}`, title: title || t.track, text, ...(stats.length && { stats }) });
   }
   return tips;
 }
@@ -361,7 +460,7 @@ export const MIN_MATCHUP_GAMES = 10;
 const verdictOf = (games: number, winRate: number | null): Verdict =>
   winRate === null || games < MIN_MATCHUP_GAMES ? "unknown" : winRate > 0.52 ? "favoured" : winRate < 0.48 ? "hard" : "even";
 
-export function playstyle(me: Player, allies: Player[], enemies: Player[], vs: RealRole["vs"], profiles: Profiles): Playstyle {
+export function playstyle(me: Player, allies: Player[], enemies: Player[], vs: RealRole["vs"], profiles: Profiles, lang: Lang = "en"): Playstyle {
   const role = me.role;
   const inLane = (p: Player) => !!role && !!p.role && (BOT.includes(role) ? BOT.includes(p.role) : p.role === role);
   const laners = enemies.filter(inLane);
@@ -387,10 +486,8 @@ export function playstyle(me: Player, allies: Player[], enemies: Player[], vs: R
   if (partner) {
     const t = profiles[partner.champ.id]?.tags ?? [];
     const n = partner.champ.name;
-    line = t.includes("HeavyCC") ? `Play around ${n}'s engage: be in range to follow up the moment it lands.`
-      : t.includes("Healer") ? `${n} keeps you healthy: trade often, long lanes are yours.`
-      : partner.champ.tags.includes("Marksman") ? `${n} is your win condition: keep them alive first, look for plays second.`
-      : `Trade at the same time as ${n}: two spell rotations together win the lane.`;
+    const say = T[lang].partner;
+    line = t.includes("HeavyCC") ? say.engage(n) : t.includes("Healer") ? say.heal(n) : partner.champ.tags.includes("Marksman") ? say.carry(n) : say.trade(n);
   }
 
   const dangers = [...laners, ...(jungler ? [jungler] : [])].filter((e) => (profiles[e.champ.id]?.tags ?? []).some((t) => t === "Assassin" || t === "HeavyCC")).length;

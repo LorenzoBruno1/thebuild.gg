@@ -1,0 +1,1173 @@
+{
+  "patch": "26.24",
+  "ddragon": "16.24",
+  "date": "2026-12-09",
+  "source": {
+    "title": "League of Legends Patch 26.24 Notes (Riot Games)",
+    "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
+    "urlFr": "https://www.leagueoflegends.com/fr-fr/news/game-updates/league-of-legends-patch-26-24-notes/"
+  },
+  "summary": {
+    "en": "The last patch of 2026: Vayne, Akshan and Kennen get stronger, Kai'Sa, Briar and Wukong lose some power, four winter skins land in the shop, ARAM: Mayhem gets its Augments rebalanced and the end of the ranked season is set for January 6.",
+    "fr": "Le dernier patch de 2026 : Vayne, Akshan et Kennen montent en puissance, Kai'Sa, Briar et Wukong redescendent, quatre skins d'hiver arrivent en boutique, l'ARAM du chaos rééquilibre ses optimisations et la saison classée s'arrête le 6 janvier."
+  },
+  "highlights": {
+    "en": "/patch/highlights-2624-en.webp",
+    "fr": "/patch/highlights-2624-fr.webp"
+  },
+  "champions": [
+    {
+      "id": "Akshan",
+      "kind": "buff",
+      "en": "Heroic Swing hits harder and keeps more on-hit; Comeuppance bullets now apply on-hit",
+      "fr": "Envolée héroïque frappe plus fort et garde plus d'effets à l'impact ; les balles de Bien mérité ! appliquent désormais les effets à l'impact",
+      "keys": [
+        "E",
+        "R"
+      ],
+      "changes": [
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "up",
+              "good": true
+            },
+            {
+              "en": "On-hit",
+              "fr": "Effets à l'impact",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "R",
+          "tags": [
+            {
+              "en": "On-hit (new)",
+              "fr": "Effets à l'impact (nouveau)",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "E",
+          "en": "Heroic Swing damage: 8/16/24/32/40 ⇒ 12/21/30/39/48 (+25% AD) × (1 + 0.3 per 100% bonus AS)",
+          "fr": "Envolée héroïque, dégâts : 8/16/24/32/40 ⇒ 12/21/30/39/48 (+25 % DA) × (1 + 0,3 par 100 % VA bonus)"
+        },
+        {
+          "k": "E",
+          "en": "On-hit and on-attack effects: 25% ⇒ 30% damage",
+          "fr": "Effets à l'impact et à l'attaque : 25 % ⇒ 30 % des dégâts"
+        },
+        {
+          "k": "E",
+          "en": "Bug fix: Hurricane no longer ignores this damage reduction",
+          "fr": "Correction : Ouragan n'ignore plus cette réduction des dégâts"
+        },
+        {
+          "k": "R",
+          "en": "New: Comeuppance bullets apply on-hit and on-attack effects at 30% damage (5/6/7 bullets)",
+          "fr": "Nouveau : les balles de Bien mérité ! appliquent les effets à l'impact et à l'attaque à 30 % (5/6/7 balles)"
+        }
+      ]
+    },
+    {
+      "id": "Briar",
+      "kind": "nerf",
+      "en": "Head Rush and her wall slam deal less",
+      "fr": "À table ! et l'impact contre un mur infligent moins de dégâts",
+      "keys": [
+        "E",
+        "Q"
+      ],
+      "changes": [
+        {
+          "k": "Q",
+          "tags": [
+            {
+              "en": "Bonus AD ratio",
+              "fr": "Ratio DA bonus",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        },
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "Q",
+          "en": "Head Rush bonus AD ratio: 80% ⇒ 60%",
+          "fr": "À table !, ratio DA bonus : 80 % ⇒ 60 %"
+        },
+        {
+          "k": "E",
+          "en": "Wall damage: 140/215/290/365/440 (+240% bonus AD) ⇒ 120/185/250/315/380 (+200% bonus AD)",
+          "fr": "Dégâts contre un mur : 140/215/290/365/440 (+240 % DA bonus) ⇒ 120/185/250/315/380 (+200 % DA bonus)"
+        },
+        {
+          "k": "E",
+          "en": "Max damage: 220/330/440/550/660 (+340% bonus AD) ⇒ 200/300/400/500/600 (+300% bonus AD)",
+          "fr": "Dégâts max : 220/330/440/550/660 (+340 % DA bonus) ⇒ 200/300/400/500/600 (+300 % DA bonus)"
+        }
+      ]
+    },
+    {
+      "id": "Darius",
+      "kind": "nerf",
+      "en": "Hemorrhage bleeds less",
+      "fr": "Hémorragie fait moins saigner",
+      "keys": [],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Bleed",
+              "fr": "Saignement",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "P",
+          "en": "Bleed per stack: 13-30 (+30% bonus AD) ⇒ 13-30 (+25% bonus AD)",
+          "fr": "Saignement par cumul : 13-30 (+30 % DA bonus) ⇒ 13-30 (+25 % DA bonus)"
+        },
+        {
+          "k": "P",
+          "en": "Max bleed: 65-150 (+150% bonus AD) ⇒ 65-150 (+125% bonus AD)",
+          "fr": "Saignement max : 65-150 (+150 % DA bonus) ⇒ 65-150 (+125 % DA bonus)"
+        }
+      ]
+    },
+    {
+      "id": "Ekko",
+      "kind": "nerf",
+      "en": "Less mana and health regen",
+      "fr": "Moins de mana et de régénération",
+      "keys": [],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Mana growth",
+              "fr": "Mana par niveau",
+              "dir": "down",
+              "good": false
+            },
+            {
+              "en": "HP regen",
+              "fr": "Régén. PV",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "Mana growth: 70 ⇒ 60 per level",
+          "fr": "Mana par niveau : 70 ⇒ 60"
+        },
+        {
+          "k": "base",
+          "en": "Health regen per 5s: 9 ⇒ 8 (+0.9 per level)",
+          "fr": "Régénération PV /5 s : 9 ⇒ 8 (+0,9 par niveau)"
+        }
+      ]
+    },
+    {
+      "id": "Ivern",
+      "kind": "adjust",
+      "en": "More AP ratios, a smaller base shield",
+      "fr": "Plus de ratios de puissance, un bouclier de base plus petit",
+      "keys": [
+        "E",
+        "Q",
+        "W"
+      ],
+      "changes": [
+        {
+          "k": "Q",
+          "tags": [
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "W",
+          "tags": [
+            {
+              "en": "On-hit",
+              "fr": "Dégâts à l'impact",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "Shield",
+              "fr": "Bouclier",
+              "dir": "same",
+              "good": null
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "Q",
+          "en": "Rootcaller AP ratio: 70% ⇒ 80%",
+          "fr": "Enracinement, ratio de puissance : 70 % ⇒ 80 %"
+        },
+        {
+          "k": "W",
+          "en": "On-hit damage: 20/27.5/35/42.5/50 + 20% AP ⇒ 20/30/40/50/60 + 30% AP",
+          "fr": "Dégâts à l'impact : 20/27,5/35/42,5/50 + 20 % PA ⇒ 20/30/40/50/60 + 30 % PA"
+        },
+        {
+          "k": "E",
+          "en": "Shield: 75/115/155/195/235 + 50% AP ⇒ 75/110/145/180/215 + 60% AP",
+          "fr": "Bouclier : 75/115/155/195/235 + 50 % PA ⇒ 75/110/145/180/215 + 60 % PA"
+        }
+      ]
+    },
+    {
+      "id": "Kaisa",
+      "kind": "nerf",
+      "en": "Icathian Rain deals less, mostly on AP builds",
+      "fr": "Pluie icathienne inflige moins, surtout en build PA",
+      "keys": [
+        "Q"
+      ],
+      "changes": [
+        {
+          "k": "Q",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "down",
+              "good": false
+            },
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "Q",
+          "en": "Damage: 40/55/70/85/100 (+20% AP) ⇒ 35/50/65/80/95 (+15% AP); bonus AD ratio unchanged (55%)",
+          "fr": "Dégâts : 40/55/70/85/100 (+20 % PA) ⇒ 35/50/65/80/95 (+15 % PA) ; ratio DA bonus inchangé (55 %)"
+        },
+        {
+          "k": "Q",
+          "en": "Max single-target, not evolved: 90-225 (+45% AP) ⇒ 78.75-213.75 (+33.75% AP)",
+          "fr": "Max sur une cible, non évolué : 90-225 (+45 % PA) ⇒ 78,75-213,75 (+33,75 % PA)"
+        },
+        {
+          "k": "Q",
+          "en": "Max single-target, evolved: 150-375 (+75% AP) ⇒ 131.25-356.25 (+56.25% AP)",
+          "fr": "Max sur une cible, évolué : 150-375 (+75 % PA) ⇒ 131,25-356,25 (+56,25 % PA)"
+        }
+      ]
+    },
+    {
+      "id": "Kennen",
+      "kind": "buff",
+      "en": "Longer, stronger attack speed from Lightning Rush, a harder-hitting storm early",
+      "fr": "Rush foudroyant donne plus de vitesse d'attaque, plus longtemps ; la tempête frappe plus fort tôt",
+      "keys": [
+        "E",
+        "R"
+      ],
+      "changes": [
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "Attack speed",
+              "fr": "Vitesse d'attaque",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "R",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "E",
+          "en": "Lightning Rush attack speed duration: 4 ⇒ 5 s",
+          "fr": "Rush foudroyant, durée de la VA : 4 ⇒ 5 s"
+        },
+        {
+          "k": "E",
+          "en": "Attack speed: 50/60/70/80/90% ⇒ 50/65/80/95/110%",
+          "fr": "Vitesse d'attaque : 50/60/70/80/90 % ⇒ 50/65/80/95/110 %"
+        },
+        {
+          "k": "R",
+          "en": "Damage per hit: 40/80/120 ⇒ 50/85/120",
+          "fr": "Dégâts par coup : 40/80/120 ⇒ 50/85/120"
+        },
+        {
+          "k": "R",
+          "en": "Max damage: 300/600/900 ⇒ 375/637.5/900",
+          "fr": "Dégâts max : 300/600/900 ⇒ 375/637,5/900"
+        }
+      ]
+    },
+    {
+      "id": "Leona",
+      "kind": "nerf",
+      "en": "Less base armor",
+      "fr": "Moins d'armure de base",
+      "keys": [],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Armor",
+              "fr": "Armure",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "Armor: 43 ⇒ 38",
+          "fr": "Armure : 43 ⇒ 38"
+        }
+      ]
+    },
+    {
+      "id": "Neeko",
+      "kind": "buff",
+      "en": "Better attacks and a longer root",
+      "fr": "De meilleures attaques et une immobilisation plus longue",
+      "keys": [
+        "E",
+        "W"
+      ],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Attack speed",
+              "fr": "Vitesse d'attaque",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "W",
+          "tags": [
+            {
+              "en": "Bonus AD ratio",
+              "fr": "Ratio DA bonus",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "Root",
+              "fr": "Immobilisation",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "Attack speed ratio: 0.67 ⇒ 0.7",
+          "fr": "Ratio de vitesse d'attaque : 0,67 ⇒ 0,7"
+        },
+        {
+          "k": "W",
+          "en": "On-hit damage: 30/65/100/135/170 (+60% AP) ⇒ now also +30% bonus AD",
+          "fr": "Dégâts à l'impact : 30/65/100/135/170 (+60 % PA) ⇒ avec en plus +30 % DA bonus"
+        },
+        {
+          "k": "E",
+          "en": "Minimum root: 0.7/0.9/1.1/1.3/1.5 s ⇒ 0.9/1.1/1.3/1.5/1.7 s",
+          "fr": "Immobilisation minimale : 0,7/0,9/1,1/1,3/1,5 s ⇒ 0,9/1,1/1,3/1,5/1,7 s"
+        }
+      ]
+    },
+    {
+      "id": "Nocturne",
+      "kind": "buff",
+      "en": "Stronger stats as he levels",
+      "fr": "Des stats plus fortes en montant de niveau",
+      "keys": [],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "AD growth",
+              "fr": "DA par niveau",
+              "dir": "up",
+              "good": true
+            },
+            {
+              "en": "Resistances",
+              "fr": "Résistances",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "AD growth: 2.6 ⇒ 3",
+          "fr": "DA par niveau : 2,6 ⇒ 3"
+        },
+        {
+          "k": "base",
+          "en": "Armor growth: 4.2 ⇒ 4.6",
+          "fr": "Armure par niveau : 4,2 ⇒ 4,6"
+        },
+        {
+          "k": "base",
+          "en": "Magic resist growth: 1.55 ⇒ 2.05",
+          "fr": "Résistance magique par niveau : 1,55 ⇒ 2,05"
+        }
+      ]
+    },
+    {
+      "id": "Rumble",
+      "kind": "buff",
+      "en": "The Equalizer burns harder",
+      "fr": "Éradication brûle plus fort",
+      "keys": [
+        "R"
+      ],
+      "changes": [
+        {
+          "k": "R",
+          "tags": [
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "R",
+          "en": "The Equalizer damage per 0.25 s, AP ratio: 10% ⇒ 12%",
+          "fr": "Éradication, ratio PA par 0,25 s : 10 % ⇒ 12 %"
+        },
+        {
+          "k": "R",
+          "en": "Max damage AP ratio: 200% ⇒ 240%",
+          "fr": "Dégâts max, ratio PA : 200 % ⇒ 240 %"
+        }
+      ]
+    },
+    {
+      "id": "Ryze",
+      "kind": "buff",
+      "en": "More AP ratio on his main spells",
+      "fr": "Plus de ratio de puissance sur ses sorts principaux",
+      "keys": [
+        "E",
+        "Q"
+      ],
+      "changes": [
+        {
+          "k": "Q",
+          "tags": [
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "E",
+          "tags": [
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "Q",
+          "en": "Overload AP ratio: 55% ⇒ 60%",
+          "fr": "Court-circuit, ratio PA : 55 % ⇒ 60 %"
+        },
+        {
+          "k": "E",
+          "en": "Spell Flux AP ratio: 50% ⇒ 60%",
+          "fr": "Flux envoûtant, ratio PA : 50 % ⇒ 60 %"
+        }
+      ]
+    },
+    {
+      "id": "Shaco",
+      "kind": "adjust",
+      "en": "Poison gains an AD ratio, boxes lose some AP",
+      "fr": "Le poison gagne un ratio DA, les boîtes perdent un peu de PA",
+      "keys": [
+        "W"
+      ],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Poison",
+              "fr": "Poison",
+              "dir": "same",
+              "good": null
+            }
+          ]
+        },
+        {
+          "k": "W",
+          "tags": [
+            {
+              "en": "AP ratio",
+              "fr": "Ratio PA",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "P",
+          "en": "Two-Shiv Poison bonus: 15-50 + 10% AP ⇒ 15-30 + 10% AP + 10% bonus AD",
+          "fr": "Poison double, bonus : 15-50 + 10 % PA ⇒ 15-30 + 10 % PA + 10 % DA bonus"
+        },
+        {
+          "k": "W",
+          "en": "Multi-target AP ratio: 12% ⇒ 10%",
+          "fr": "Ratio PA multicible : 12 % ⇒ 10 %"
+        },
+        {
+          "k": "W",
+          "en": "Single-target AP ratio: 18% ⇒ 15%",
+          "fr": "Ratio PA cible unique : 18 % ⇒ 15 %"
+        }
+      ]
+    },
+    {
+      "id": "Vayne",
+      "kind": "buff",
+      "en": "Tumble hits harder",
+      "fr": "Roulade frappe plus fort",
+      "keys": [
+        "Q"
+      ],
+      "changes": [
+        {
+          "k": "Q",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "Q",
+          "en": "Tumble bonus damage: 75/85/95/105/115% AD ⇒ 85/95/105/115/125% AD",
+          "fr": "Roulade, dégâts bonus : 75/85/95/105/115 % DA ⇒ 85/95/105/115/125 % DA"
+        }
+      ]
+    },
+    {
+      "id": "MonkeyKing",
+      "kind": "nerf",
+      "en": "A weaker clone and a longer Cyclone cooldown",
+      "fr": "Un clone plus faible et un Cyclone qui revient moins vite",
+      "keys": [
+        "R",
+        "W"
+      ],
+      "changes": [
+        {
+          "k": "W",
+          "tags": [
+            {
+              "en": "Clone damage",
+              "fr": "Dégâts du clone",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        },
+        {
+          "k": "R",
+          "tags": [
+            {
+              "en": "Cooldown",
+              "fr": "Récupération",
+              "dir": "up",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "W",
+          "en": "Decoy clone damage: 40/45/50/55/60% ⇒ 35/40/45/50/55%",
+          "fr": "Leurre, dégâts du clone : 40/45/50/55/60 % ⇒ 35/40/45/50/55 %"
+        },
+        {
+          "k": "R",
+          "en": "Cyclone cooldown: 130/110/90 ⇒ 130/120/110 s",
+          "fr": "Cyclone, récupération : 130/110/90 ⇒ 130/120/110 s"
+        }
+      ]
+    },
+    {
+      "id": "Xayah",
+      "kind": "nerf",
+      "en": "Less AD as she levels",
+      "fr": "Moins de DA en montant de niveau",
+      "keys": [],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "AD growth",
+              "fr": "DA par niveau",
+              "dir": "down",
+              "good": false
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "AD growth: 3.5 ⇒ 3 per level",
+          "fr": "DA par niveau : 3,5 ⇒ 3"
+        }
+      ]
+    },
+    {
+      "id": "Ziggs",
+      "kind": "buff",
+      "en": "More mana late and a bigger Satchel Charge",
+      "fr": "Plus de mana en fin de partie, une Charge explosive plus forte",
+      "keys": [
+        "W"
+      ],
+      "changes": [
+        {
+          "k": "",
+          "tags": [
+            {
+              "en": "Mana growth",
+              "fr": "Mana par niveau",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        },
+        {
+          "k": "W",
+          "tags": [
+            {
+              "en": "Damage",
+              "fr": "Dégâts",
+              "dir": "up",
+              "good": true
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "k": "base",
+          "en": "Mana: 480 + 23.5 per level ⇒ 420 + 40 per level",
+          "fr": "Mana : 480 + 23,5 par niveau ⇒ 420 + 40 par niveau"
+        },
+        {
+          "k": "W",
+          "en": "Satchel Charge damage: 70/105/140/175/210 ⇒ 70/115/160/205/250",
+          "fr": "Charge explosive, dégâts : 70/105/140/175/210 ⇒ 70/115/160/205/250"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": 6662,
+      "kind": "buff",
+      "en": "Iceborn Gauntlet: Ability Haste 15 ⇒ 20",
+      "fr": "Gantelet givrant : accélération de compétence 15 ⇒ 20",
+      "tags": [
+        {
+          "en": "Ability Haste",
+          "fr": "Accélération de compétence",
+          "dir": "up",
+          "good": true
+        }
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "id": "Yorick",
+      "num": 59,
+      "img": "/patch/santa-yorick.webp",
+      "en": "Santa Yorick",
+      "fr": "Père Yorick"
+    },
+    {
+      "id": "Volibear",
+      "num": 38,
+      "img": "/patch/snow-day-volibear.webp",
+      "en": "Snow Day Volibear",
+      "fr": "Volibear des neiges"
+    },
+    {
+      "id": "Riven",
+      "num": 73,
+      "img": "/patch/victorious-riven.webp",
+      "tag": {
+        "en": "Ranked reward",
+        "fr": "Récompense classée"
+      },
+      "en": "Victorious Riven",
+      "fr": "Riven héroïne de guerre"
+    },
+    {
+      "id": "Nami",
+      "num": 69,
+      "img": "/patch/winter-wonder-nami.webp",
+      "en": "Winter Wonder Nami",
+      "fr": "Nami merveille hivernale"
+    }
+  ],
+  "skinsDate": "2026-12-09",
+  "recentSkins": [
+    {
+      "id": "Neeko",
+      "num": 50,
+      "img": "/patch/cafe-cuties.webp",
+      "patch": "26.23",
+      "pos": "30% 40%",
+      "en": "Cafe Cuties Neeko",
+      "fr": "Neeko Café Chouchous"
+    },
+    {
+      "id": "Zoe",
+      "num": 45,
+      "img": "/patch/cafe-cuties.webp",
+      "patch": "26.23",
+      "pos": "80% 30%",
+      "en": "Cafe Cuties Zoe",
+      "fr": "Zoé Café Chouchous"
+    },
+    {
+      "id": "Sona",
+      "num": 77,
+      "img": "/patch/dj-sona-remix.webp",
+      "patch": "26.23",
+      "en": "DJ Sona Ultimate Remix",
+      "fr": "DJ Sona remix ultime"
+    }
+  ],
+  "previous": {
+    "patch": "26.23",
+    "date": "2026-11-17",
+    "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes/"
+  },
+  "features": [
+    {
+      "key": "voice",
+      "en": {
+        "title": "Team voice chat",
+        "points": [
+          "In test in North America and Oceania only; other regions in later patches.",
+          "Works in champion select and in game, in every queue except Classic.",
+          "Push-to-talk only, default key C. Champion info moves to Z.",
+          "Noise suppression on by default, five voice skins, and a report option for voice abuse.",
+          "Below Honor level 3 you can listen but not speak."
+        ]
+      },
+      "fr": {
+        "title": "Chat vocal d'équipe",
+        "points": [
+          "En test en Amérique du Nord et en Océanie uniquement ; les autres régions suivront dans de prochains patchs.",
+          "Actif en sélection des champions et en partie, dans toutes les files sauf Classique.",
+          "Appuyer pour parler uniquement, touche C par défaut. Les infos du champion passent sur Z.",
+          "Réduction de bruit activée par défaut, cinq voix modifiées, et un signalement pour les abus vocaux.",
+          "En dessous du niveau d'Honneur 3, tu peux écouter mais pas parler."
+        ]
+      }
+    },
+    {
+      "key": "sona",
+      "en": {
+        "title": "DJ Sona interactive music",
+        "points": [
+          "Her music is closer to the 2015 original again.",
+          "Each ability you cast adds a layer until the full track plays; dying resets the layers.",
+          "Casting R at levels 6, 11 and 16 switches to a more intense playlist.",
+          "The mute button on the HUD works properly again."
+        ]
+      },
+      "fr": {
+        "title": "Musique interactive de DJ Sona",
+        "points": [
+          "Sa musique se rapproche de nouveau de l'originale de 2015.",
+          "Chaque sort lancé ajoute une couche jusqu'au morceau complet ; mourir remet les couches à zéro.",
+          "Lancer le R aux niveaux 6, 11 et 16 fait passer à une playlist plus intense.",
+          "Le bouton muet de l'interface fonctionne de nouveau correctement."
+        ]
+      }
+    }
+  ],
+  "modes": [
+    {
+      "key": "mayhem",
+      "en": {
+        "title": "ARAM: Mayhem",
+        "points": [
+          "Hands Off The Talent: on-hit at max range 15% bonus AD + 20% AP ⇒ 22% bonus AD + 20% AP",
+          "Brass Blast: 90-160 (+80% bonus AD, +60% AP) up to 200-700 (+125% bonus AD, +90% AP)",
+          "Upgrade Sundered Sky: missing-health healing 9% ⇒ 15%",
+          "Ultra Hydra: active 6% + 10% ⇒ 4% + 7% max HP, passive 80% ⇒ 60% AD",
+          "Take 'em Down Down Down: 17% missing HP ⇒ 75-275 + 10% missing HP",
+          "Titan's Resolve: stacks per Juggernautmaxxing level 7 ⇒ 8",
+          "Big Shot: 25% bonus AD ⇒ 10% bonus AD + 40",
+          "One-Hit Wonder now also converts slot Ability Haste",
+          "Surge Field reworked into a summoner spell: a 10 s zone with +40% move speed, +150 haste and missiles dealing 30% of your damage (60 s cooldown)"
+        ]
+      },
+      "fr": {
+        "title": "ARAM du chaos",
+        "points": [
+          "Pas touche : impact à portée max 15 % DA bonus + 20 % PA ⇒ 22 % DA bonus + 20 % PA",
+          "Atomisation cuivrée : 90-160 (+80 % DA bonus, +60 % PA) jusqu'à 200-700 (+125 % DA bonus, +90 % PA)",
+          "Amélioration - Ciel éventré : soin des PV manquants 9 % ⇒ 15 %",
+          "Hydre ultra : actif 6 % + 10 % ⇒ 4 % + 7 % des PV max, passif 80 % ⇒ 60 % de DA",
+          "Guerre d'usure : 17 % des PV manquants ⇒ 75-275 + 10 % des PV manquants",
+          "Détermination du titan : cumuls par niveau de Colosse 7 ⇒ 8",
+          "Super critique : 25 % DA bonus ⇒ 10 % DA bonus + 40",
+          "Tube unique convertit aussi l'accélération de compétence d'emplacement",
+          "Champ de surcharge devient un sort d'invocateur : une zone de 10 s avec +40 % de vitesse, +150 d'accélération et des projectiles infligeant 30 % de tes dégâts (60 s de récupération)"
+        ]
+      }
+    },
+    {
+      "key": "classic",
+      "en": {
+        "title": "League Classic",
+        "points": [
+          "Its last balance patch: the queues close with patch 27.1",
+          "Urgot: attack missile speed 1300 ⇒ 1600, Acid Hunter now locks onto pets",
+          "Urgot W shield: 80-280 ⇒ 60-220 + 8% max mana (80% AP unchanged)",
+          "Urgot R cooldown 120 ⇒ 120/100/80 s, cost 120 ⇒ 100 mana"
+        ]
+      },
+      "fr": {
+        "title": "League Classic",
+        "points": [
+          "Son dernier patch d'équilibrage : les files ferment avec le patch 27.1",
+          "Urgot : vitesse du projectile 1300 ⇒ 1600, Flèche acide verrouille désormais les familiers",
+          "Bouclier du Z d'Urgot : 80-280 ⇒ 60-220 + 8 % du mana max (80 % PA inchangé)",
+          "R d'Urgot : récupération 120 ⇒ 120/100/80 s, coût 120 ⇒ 100 mana"
+        ]
+      }
+    },
+    {
+      "key": "ranked",
+      "en": {
+        "title": "Ranked",
+        "points": [
+          "Season 3 of 2026 ends on January 6, 2027 at 23:59, server time",
+          "Ranked Regalia: your loading-screen border shows the higher of your current rank and your 2026 finish",
+          "Shard transfers are off before the end of the season and come back after the rewards, in 27.1",
+          "Ranked queues close between the end of the season and the 2027 Ranked Rush"
+        ]
+      },
+      "fr": {
+        "title": "Classé",
+        "points": [
+          "La saison 3 de 2026 se termine le 6 janvier 2027 à 23 h 59, heure du serveur",
+          "Parures de classement : ta bordure d'écran de chargement montre le plus haut entre ton rang actuel et ton rang de fin 2026",
+          "Les transferts de compte entre serveurs sont coupés avant la fin de saison et reviennent après les récompenses, au 27.1",
+          "Les files classées ferment entre la fin de la saison et le Rush classé 2027"
+        ]
+      }
+    },
+    {
+      "key": "system",
+      "en": {
+        "title": "System",
+        "points": [
+          "From January, macOS 13 is the minimum (was 12)",
+          "New accounts' chat now shows Everyone by default instead of party only"
+        ]
+      },
+      "fr": {
+        "title": "Système",
+        "points": [
+          "À partir de janvier, macOS 13 est le minimum (au lieu de 12)",
+          "Le chat des nouveaux comptes affiche désormais Tout le monde par défaut au lieu du seul groupe"
+        ]
+      }
+    }
+  ],
+  "fixes": {
+    "en": [
+      "Aftershock and Glacial Augment cooldowns no longer reset after a revive",
+      "Nasus: Fury of the Sands' aura now grows with him",
+      "WASD controls: pressing Kai'Sa's E again while charging no longer stops her",
+      "Classic: Aatrox could cast Dark Flight while rooted",
+      "Classic: Fizz's Urchin Strike did not apply spell vamp",
+      "Classic: Wukong could not cast Decoy while rooted",
+      "ARAM: Mayhem: 20 Augment fixes (Dashing, Fey Magic, Bouncing Bees, Pentakill, Pandora's Box, Archmage, Tripleshot, Totentanz…)"
+    ],
+    "fr": [
+      "Les récupérations d'Après-coup et d'Optimisation glaciale ne se réinitialisent plus après une réanimation",
+      "Nasus : l'aura de Fureur des sables grandit avec lui",
+      "Contrôles ZQSD : rappuyer sur le E de Kai'Sa pendant la charge ne l'arrête plus",
+      "Classic : Aatrox pouvait lancer Vol obscur en étant immobilisé",
+      "Classic : Frappe de l'oursin de Fizz n'appliquait pas le sort vampirique",
+      "Classic : Wukong ne pouvait pas lancer Leurre en étant immobilisé",
+      "ARAM du chaos : 20 corrections d'optimisations (Ruée des braves, Féerie, Abeille bondissante, Pentakill, Boîte de Pandore, Archimage, Triple coup, Danse avec la mort…)"
+    ]
+  },
+  "winter": {
+    "hero": "/patch/winter-nexus.webp",
+    "video": {
+      "url": "https://www.youtube.com/watch?v=C06ID4xfPa0",
+      "en": "Watch the winter map trailer",
+      "fr": "Voir la bande-annonce de la carte d'hiver"
+    },
+    "intro": {
+      "en": "The snowy Summoner's Rift is back since patch 26.23 and stays until early January. Riot hasn't announced new decorations for 2026: it's the winter map from last year, with its jokes and secrets.",
+      "fr": "La Faille de l'invocateur enneigée est revenue au patch 26.23 et reste jusqu'à début janvier. Riot n'a pas annoncé de nouvelles décorations pour 2026 : c'est la carte d'hiver de l'an dernier, avec ses clins d'œil et ses secrets."
+    },
+    "changes": [
+      {
+        "en": "The Nexus sits in a glowing snow globe, with a toy poro train running around it.",
+        "fr": "Le Nexus est dans une boule à neige lumineuse, avec un petit train de poros qui tourne autour."
+      },
+      {
+        "en": "Baron Nashor wears a Santa hat, green earmuffs, mittens and a scarf.",
+        "fr": "Le Baron Nashor porte un bonnet de Noël, des cache-oreilles verts, des moufles et une écharpe."
+      },
+      {
+        "en": "The Rift Herald gets reindeer antlers, a red nose and bells.",
+        "fr": "Le Héraut de la Faille a des bois de renne, un nez rouge et des clochettes."
+      },
+      {
+        "en": "Atakhan shows up dressed as Santa.",
+        "fr": "Atakhan arrive en costume de père Noël."
+      },
+      {
+        "en": "Voidgrubs are dressed as elves, and Voidmites turn into presents.",
+        "fr": "Les larves du Néant sont déguisées en lutins, et les mites du Néant deviennent des cadeaux."
+      },
+      {
+        "en": "Minions wear winter coats; the river is frozen, with presents and poros along the banks.",
+        "fr": "Les sbires portent des manteaux d'hiver ; la rivière est gelée, avec des cadeaux et des poros sur les rives."
+      },
+      {
+        "en": "Health potions become hot chocolate, and Biscuit Delivery turns into gingerbread.",
+        "fr": "Les potions de vie deviennent des chocolats chauds, et la Livraison de biscuits se change en pain d'épices."
+      },
+      {
+        "en": "Every legacy winter skin is back in the shop while the map is live.",
+        "fr": "Tous les anciens skins d'hiver reviennent en boutique tant que la carte est en ligne."
+      }
+    ],
+    "images": [
+      {
+        "src": "/patch/winter-baron.webp",
+        "en": "Baron Nashor in his winter outfit: Santa hat and green earmuffs",
+        "fr": "Le Baron Nashor en tenue d'hiver : bonnet de Noël et cache-oreilles verts"
+      }
+    ],
+    "eggs": [
+      {
+        "en": {
+          "title": "Caedrel's crowned rat",
+          "text": "A small rat under a crown sits just over the wall from the blue-side Raptors. Fans read it as Caedrel, the \"rat king\" of Los Ratones, and the spot is where he famously cancelled his own Malzahar ultimate in 2018.",
+          "where": "Blue-side Raptors, just over the wall"
+        },
+        "fr": {
+          "title": "Le rat couronné de Caedrel",
+          "text": "Un petit rat sous une couronne est posé juste derrière le mur des Raptors côté bleu. Les joueurs y voient Caedrel, le « roi des rats » de Los Ratones, et c'est l'endroit où il avait annulé sa propre ultime de Malzahar en 2018.",
+          "where": "Raptors côté bleu, juste derrière le mur"
+        },
+        "source": "https://esports-news.co.uk/2025/11/25/caedrel-malzahar-easter-egg-on-new-lol-winter-rift-map/",
+        "x": 47,
+        "y": 57
+      },
+      {
+        "en": {
+          "title": "scarra's ward",
+          "text": "Among the wards around the Dragon pit, one wears glasses. Players read it as a nod to the streamer scarra and his famous failed ward trick.",
+          "where": "Around the Dragon pit"
+        },
+        "fr": {
+          "title": "La balise de scarra",
+          "text": "Parmi les balises autour de l'antre du Dragon, l'une porte des lunettes. Les joueurs y voient un clin d'œil au streamer scarra et à sa balise ratée devenue célèbre.",
+          "where": "Autour de l'antre du Dragon"
+        },
+        "source": "https://esports-news.co.uk/2025/11/25/caedrel-malzahar-easter-egg-on-new-lol-winter-rift-map/",
+        "x": 57,
+        "y": 66
+      },
+      {
+        "en": {
+          "title": "Lillia in sunglasses",
+          "text": "One of the gingerbread cookies is a Lillia wearing sunglasses, a nod to the Lillia player Dumbs. Riot confirmed it on X.",
+          "where": "Somewhere on the map"
+        },
+        "fr": {
+          "title": "Lillia à lunettes de soleil",
+          "text": "Un des biscuits en pain d'épices est une Lillia avec des lunettes de soleil, un clin d'œil au joueur de Lillia Dumbs. Riot l'a confirmé sur X.",
+          "where": "Quelque part sur la carte"
+        },
+        "source": "https://esports-news.co.uk/2025/11/25/caedrel-malzahar-easter-egg-on-new-lol-winter-rift-map/"
+      },
+      {
+        "en": {
+          "title": "Champion cookies",
+          "text": "Gingerbread cookies of Bard, Gragas and Senna are hidden around the map.",
+          "where": "All over the map"
+        },
+        "fr": {
+          "title": "Les biscuits champions",
+          "text": "Des biscuits en pain d'épices de Bard, Gragas et Senna sont cachés sur la carte.",
+          "where": "Un peu partout sur la carte"
+        },
+        "source": "https://esports-news.co.uk/2025/11/25/caedrel-malzahar-easter-egg-on-new-lol-winter-rift-map/"
+      },
+      {
+        "en": {
+          "title": "Urgot's snowman",
+          "text": "Riot's first look at the map showed a snowman built in the shape of Urgot.",
+          "where": "Shown in Riot's first look"
+        },
+        "fr": {
+          "title": "Le bonhomme de neige d'Urgot",
+          "text": "Le premier aperçu de la carte montrait un bonhomme de neige à la forme d'Urgot.",
+          "where": "Vu dans le premier aperçu de Riot"
+        },
+        "source": "https://esports-news.co.uk/2025/10/17/league-of-legends-winter-map-summoners-rift-returns-2025/"
+      },
+      {
+        "en": {
+          "title": "The poro train",
+          "text": "A toy train full of poros circles the Nexus. In the Practice Tool, the poros squeak.",
+          "where": "Around both Nexuses"
+        },
+        "fr": {
+          "title": "Le train de poros",
+          "text": "Un petit train rempli de poros tourne autour du Nexus. Dans l'outil d'entraînement, les poros couinent.",
+          "where": "Autour des deux Nexus"
+        },
+        "source": "https://www.pcgamesn.com/league-of-legends/patch-25-23-winter-rift",
+        "x": 17,
+        "y": 84
+      },
+      {
+        "en": {
+          "title": "The Freljord poro",
+          "text": "Not just in winter: if all five champions of your team come from the Freljord, a poro appears outside your fountain.",
+          "where": "Outside the fountain"
+        },
+        "fr": {
+          "title": "Le poro de Freljord",
+          "text": "Pas seulement en hiver : si les cinq champions de ton équipe viennent de Freljord, un poro apparaît devant ta fontaine.",
+          "where": "Devant la fontaine"
+        },
+        "source": "https://wiki.leagueoflegends.com/en-us/Easter_egg",
+        "x": 9,
+        "y": 92
+      }
+    ],
+    "map": "/patch/winter-rift.webp"
+  }
+}

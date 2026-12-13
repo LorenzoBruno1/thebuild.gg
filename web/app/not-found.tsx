@@ -1,13 +1,21 @@
 import { Header } from "@/components/Header";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
+import { dict } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 
-export default function NotFound() {
+const T = dict(
+  { title: "Page not found", text: "This page doesn't exist. Search a Riot ID above, or start from a champion.", cta: "Pick a champion" },
+  { fr: { title: "Page introuvable", text: "Cette page n'existe pas. Cherche un Riot ID en haut, ou pars d'un champion.", cta: "Choisir un champion" } },
+);
+
+export default async function NotFound() {
+  const t = T[await getLang()];
   return (
     <>
       <Header />
-      <StatePanel title="Page not found">
-        <p>This page doesn&apos;t exist. Search a Riot ID above, or start from a champion.</p>
-        <ButtonLink href="/build" primary>Pick a champion</ButtonLink>
+      <StatePanel title={t.title}>
+        <p>{t.text}</p>
+        <ButtonLink href="/build" primary>{t.cta}</ButtonLink>
       </StatePanel>
     </>
   );
