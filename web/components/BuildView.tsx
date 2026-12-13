@@ -233,7 +233,7 @@ async function SpellIcon({ id, size }: { id: number; size: number }) {
   const sp = spell(id, t.lang);
   return (
     <Tip end title={sp?.name ?? t.spell(id)} aside={sp?.cd ? t.cooldown(sp.cd) : undefined} card={sp?.desc && <span className="mt-2 block">{sp.desc}</span>}>
-      <Icon kind="spell" id={sp?.id ?? id} alt={sp?.name ?? ""} size={size} tip />
+      <Icon link kind="spell" id={sp?.id ?? id} alt={sp?.name ?? ""} size={size} tip />
     </Tip>
   );
 }

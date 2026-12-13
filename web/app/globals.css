@@ -3064,3 +3064,24 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .hc-wr > i > i { display: block; height: 100%; border-radius: 2px; background: var(--color-accent); }
 @media (max-width: 1100px) { .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hc-col { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:nth-child(-n + 2) { border-top: 0; } .hc-col:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.06); } }
 @media (max-width: 640px) { .hc { grid-template-columns: minmax(0, 1fr); } .hc-col, .hc-col:nth-child(n) { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:first-child { border-top: 0; } }
+
+/* Summoner spell pages: the rune pages' close-up, with the nine spells on one line above it. */
+.sp-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.sp-row a { position: relative; display: grid; justify-items: center; gap: 3px; padding: 20px 6px 16px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); text-align: center; transition: background 0.15s; }
+.sp-row a:first-child { border-left: 0; }
+.sp-row a:hover { background: rgb(255 255 255 / 0.03); }
+.sp-row a[aria-current] { background: linear-gradient(180deg, color-mix(in srgb, var(--rn) 16%, transparent), transparent 85%); box-shadow: inset 0 2px 0 var(--rn); }
+.sp-row img { margin-bottom: 7px; border-radius: 14px; filter: grayscale(0.5) brightness(0.8); transition: filter 0.15s, transform 0.16s ease-out; }
+.sp-row a:hover img { filter: none; transform: translateY(-2px); }
+.sp-row a[aria-current] img { filter: none; box-shadow: 0 0 0 2px var(--rn), 0 0 22px -2px color-mix(in srgb, var(--rn) 70%, transparent); }
+.sp-row b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; }
+.sp-row a[aria-current] b { color: var(--rn); }
+.sp-row small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-mute); }
+.spl .sp-medal img { border-radius: 26px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--rn) 65%, transparent), 0 10px 34px -6px color-mix(in srgb, var(--rn) 70%, transparent); }
+.spl .sp-desc { font-size: 16px; line-height: 1.7; color: var(--color-ink); }
+.spl .sp-unit { font-size: 16px; font-weight: 600; color: var(--color-mute); }
+.spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px; }
+.spl .rn-mates img { border-radius: 9px; }
+.spl .rn-legend { justify-content: flex-end; }
+@media (max-width: 980px) { .sp-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 1fr) 52px; } }

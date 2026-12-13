@@ -14,7 +14,7 @@ const T = {
 export function Footer({ lang }: { lang: Lang }) {
   const c = COMMON[lang], t = T[lang];
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/counters", "Counters"], ["/pro", "Pro builds"], ["/item", c.nav.items], ["/runes", "Runes"], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"]] },
+    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/counters", "Counters"], ["/pro", "Pro builds"], ["/item", c.nav.items], ["/runes", "Runes"], ["/spells", lang === "fr" ? "Sorts" : "Spells"], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"]] },
     { title: t.you, links: [["/account", t.account]] },
     { title: t.legal, links: [["/privacy", t.privacy], ["/terms", t.terms]] },
   ];

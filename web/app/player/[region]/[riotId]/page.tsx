@@ -822,7 +822,7 @@ function Loadout({ p, size, L }: { p: MatchPlayer; size: number; L: L }) {
   const cell = (node: React.ReactNode, key: string | number) => <span key={key} style={{ width: size, height: size }}>{node}</span>;
   return (
     <span className="grid shrink-0 grid-flow-col grid-rows-2 gap-0.5">
-      {[p.summoner1Id, p.summoner2Id].map((x, i) => { const sp = spell(x, L.lang); return cell(sp && <Icon kind="spell" id={sp.id} alt={sp.name} size={size} className="rounded" />, i); })}
+      {[p.summoner1Id, p.summoner2Id].map((x, i) => { const sp = spell(x, L.lang); return cell(sp && <Icon link kind="spell" id={sp.id} alt={sp.name} size={size} className="rounded" />, i); })}
       {cell(keystone && <Icon link kind="rune" id={keystone} alt={rune(keystone, L.lang)?.name ?? L.t.keystone} size={size} className="rounded-full bg-black/50" />, "k")}
       {cell(second && <Icon link kind="rune" id={second} alt={rune(second, L.lang)?.name ?? L.t.secondTree} size={size} className="rounded-full bg-black/50 p-[3px]" />, "s")}
     </span>

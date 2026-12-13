@@ -150,7 +150,7 @@ export default async function RunesPage(props: Props) {
               <ul className="cr-spells">
                 {r.spells.slice(0, 3).map((sp, i) => (
                   <li key={i}>
-                    <span className="cr-spell-icons">{sp.spells.map((id) => <Icon key={id} kind="spell" id={spell(id)?.id ?? id} alt="" size={40} className="!rounded-xl" />)}</span>
+                    <span className="cr-spell-icons">{sp.spells.map((id) => <Icon link key={id} kind="spell" id={spell(id)?.id ?? id} alt={spell(id, lang)?.name ?? ""} size={40} className="!rounded-xl" />)}</span>
                     <span className="cr-list-name">{sp.spells.map((id) => spell(id, lang)?.name).join(" + ")}<small>{f.n(sp.games)} {fr ? "parties" : "games"}</small></span>
                     <span className="cr-spell-num">{wr(sp.winRate * sp.games, sp.games)}<small>{fr ? "victoires" : "wins"}</small></span>
                   </li>
