@@ -132,7 +132,7 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
                 </button>
               ))}
               {pick && foes.length < 5 && (
-                <button type="button" className="bc-foe-add" aria-label={pick.labels.add} title={pick.labels.add} onClick={() => setOpen(true)}>+</button>
+                <button type="button" className="bc-foe-add" aria-label={pick.labels.add} title={pick.labels.add} onClick={() => setOpen(true)}><svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M8 3v10M3 8h10" /></svg></button>
               )}
               <span className={`bc-foe-name ${threats.length ? "is-on" : ""}`}>{threats.length ? names(threats) : pick && foes.length < 2 ? pick.labels.hint : t.nobody}</span>
             </div>

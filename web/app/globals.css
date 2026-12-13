@@ -2715,3 +2715,19 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
   .rp-switch > .rp-tabs { grid-column: 1; grid-row: 2; grid-template-columns: 1fr; align-self: center; width: auto; margin: 0; }
   .kit-col.rp-switch > .rp { grid-column: 2; grid-row: 2; }
 }
+
+/* Lane plan inside "before the game": one card per tip, side by side, the why written out (the full text and the numbers still open on hover or focus). */
+.lp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px; margin-top: 12px; }
+.lp-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 9px 11px 10px; border-radius: 12px; cursor: help; outline: none; background: color-mix(in oklab, var(--c) 7%, rgb(255 255 255 / 0.025)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 26%, transparent); transition: background-color 160ms var(--ease-out); }
+.lp-card:hover, .lp-card:focus-visible { background: color-mix(in oklab, var(--c) 13%, rgb(255 255 255 / 0.04)); }
+.lp-card-head { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.lp-card .lp-title { font-size: 12.5px; line-height: 1.2; white-space: normal; }
+.lp-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 11.5px; line-height: 1.4; color: var(--color-mute); }
+.lp-card:has(> .lp-sketch) .lp-blurb { -webkit-line-clamp: 2; }
+.lp-card:hover .lp-tip, .lp-card:focus-visible .lp-tip { opacity: 1; visibility: visible; transform: none; }
+.lp-sketch { display: block; }
+.lp-sketch svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+.lp-sketch > span { display: block; margin: 4px 0 2px; font-size: 11.5px; line-height: 1.4; color: var(--color-ink); }
+.lp-tip .lp-sketch { margin-top: 8px; padding: 6px 8px; border-radius: 9px; background: rgb(255 255 255 / 0.04); }
+.kit:has(.lp-card:hover, .lp-card:focus-visible) { z-index: 40; }
+@media (max-width: 640px) { .lp-cards { grid-auto-flow: row; grid-template-columns: 1fr; } }

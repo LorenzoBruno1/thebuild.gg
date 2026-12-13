@@ -539,6 +539,36 @@ const TIP_MARK: Partial<Record<keyof typeof TIP, ReactNode>> = {
 };
 const TIP = { wave: "var(--color-label)", danger: "var(--color-enemy)", team: "var(--color-ally)", jungle: "var(--color-accent)", win: "#a78bfa" } as const;
 
+/**
+ * A lane seen from the side, for readers who do not know what "the push" is: my tower on the left, theirs on the right,
+ * and the two minion waves fighting where the tip wants them (`at`). `caption`: say it in words under the drawing.
+ */
+function LaneSketch({ at, fr, caption }: { at: "me" | "mid" | "them"; fr: boolean; caption?: boolean }) {
+  const x = at === "me" ? 82 : at === "them" ? 126 : 104;
+  const words = fr
+    ? { me: "Les vagues se battent près de ta tour : tu farmes à l'abri.", mid: "Les vagues se battent au milieu de la lane.", them: "Ta vague avance jusqu'à leur tour : c'est ça, push." }
+    : { me: "The waves fight near your tower: you farm in safety.", mid: "The waves fight in the middle of the lane.", them: "Your wave walks up to their tower: that is pushing." };
+  const tower = (tx: number, c: string) => <g fill={c}><rect x={tx - 5.500} y="14" width="11" height="20" rx="1.5" /><path d={`M${tx - 9} 14h18l-3.500-7h-11z`} /></g>;
+  // The arrow says which wave is walking forward: theirs toward my tower, mine toward theirs.
+  const arrow = at === "me" ? `M${x + 30} 16h-18m5-4-5 4 5 4` : at === "them" ? `M${x - 30} 16h18m-5-4 5 4-5 4` : "";
+  return (
+    <span className="lp-sketch">
+      <svg viewBox="0 0 200 50" role="img" aria-label={words[at]}>
+        <path d="M4 35h192" stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" strokeLinecap="round" />
+        {tower(14, "var(--color-ally)")}{tower(186, "var(--color-enemy)")}
+        <text x="4" y="47" fontSize="8" fontWeight="700" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>
+        <text x="196" y="47" fontSize="8" fontWeight="700" textAnchor="end" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>
+        {[0, 1, 2].map((k) => <circle key={`a${k}`} cx={x - 6 - k * 9} cy="30" r="3.5" fill="var(--color-ally)" />)}
+        {[0, 1, 2].map((k) => <circle key={`e${k}`} cx={x + 6 + k * 9} cy="30" r="3.5" fill="var(--color-enemy)" />)}
+        {/* You, behind your minions. */}
+        <circle cx={x - 40} cy="27" r="6" fill="none" stroke="var(--color-ally)" strokeWidth="2" /><circle cx={x - 40} cy="27" r="2.2" fill="var(--color-ally)" />
+        {arrow && <path d={arrow} fill="none" stroke={at === "me" ? "var(--color-enemy)" : "var(--color-ally)"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
+      </svg>
+      {caption && <span>{words[at]}</span>}
+    </span>
+  );
+}
+
 /** Colour per lane verdict; the words are in T.verdict. */
 const VERDICT_TONE = { favoured: "text-ally", even: "text-ink", hard: "text-enemy", unknown: "text-mute" } as const;
 
@@ -933,26 +963,40 @@ export async function BuildView({
   const runeAlt = rune0 && r1 && r1.games >= 150 && r1.share >= rune0.share * 0.5 && Math.abs(r1.winRate - rune0.winRate) <= 0.02 ? r1 : undefined;
   const hasJungle = role === "JUNGLE" && (gankProfile(championId)?.games ?? 0) >= 30;
   // The lane plan's tips: each is its short order; the why (and the jungler's numbers) opens on hover or focus.
-  const planList = plan.length > 0 && (
-          <ol className="lp-list">
-            {plan.map((p, i) => (
-              <li key={`${p.label}-${i}`} tabIndex={0} className="lp-item" style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
-                {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
-                  : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
-                <span className="lp-title">{p.title}</span>
-                <span role="tooltip" className="lp-tip">
-                  <span className="lp-label">{p.label}</span>
-                  <span className="lp-text">{p.text}</span>
-                  {p.stats && (
-                    <span className="lp-stats">
-                      {p.stats.map(([v, l]) => <span key={l}><b>{v}</b> {l}</span>)}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ol>
+  const planItem = (p: (typeof plan)[number], i: number, card: boolean) => (
+    <li key={`${p.label}-${i}`} tabIndex={0} className={card ? "lp-card" : "lp-item"} style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
+      {card ? (
+        <>
+          <span className="lp-card-head">
+            {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
+              : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
+            <span className="lp-title">{p.title}</span>
+          </span>
+          {/* For someone new to the game, "the push" means nothing: a wave tip draws where the two waves meet. */}
+          {p.at && <LaneSketch at={p.at} fr={lang === "fr"} />}
+          <span className="lp-blurb">{p.text}</span>
+        </>
+      ) : (
+        <>
+          {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
+            : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
+          <span className="lp-title">{p.title}</span>
+        </>
+      )}
+      <span role="tooltip" className="lp-tip">
+        <span className="lp-label">{p.label}</span>
+        {p.at && <LaneSketch at={p.at} fr={lang === "fr"} caption />}
+        <span className="lp-text">{p.text}</span>
+        {p.stats && (
+          <span className="lp-stats">
+            {p.stats.map(([v, l]) => <span key={l}><b>{v}</b> {l}</span>)}
+          </span>
+        )}
+      </span>
+    </li>
   );
+  // The lane plan's tips. As chips (junglers): the short order, the why opens on hover or focus. As cards (inside "before the game"): the why is written out.
+  const planList = plan.length > 0 && <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>;
   const planInKit = !!planList && !hasJungle;
   return (
     <div className="bv space-y-5">
@@ -1056,7 +1100,7 @@ export async function BuildView({
             <div className="kit-col kit-plan">
               {/* Its own section title, like "before the game": the plan is played during the lane, and counts for more than the two blocks above it. */}
               <h3 className="hud"><span className="hud-n auto" />{t.lanePlan}</h3>
-              <div className="kit-body">{planList}</div>
+              {planList}
             </div>
           )}
           </div>
