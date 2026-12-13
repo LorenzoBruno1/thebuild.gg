@@ -31,7 +31,9 @@ const [version] = await get(`${DD}/api/versions.json`);
 const current = await fs.readFile(outJson, "utf8").then(JSON.parse).catch(() => null);
 const marker = path.join(outImg, ".version");
 const SCHEMA = 3; // bump when the shape of ddragon.json changes
-if (current?.schema === SCHEMA && current?.version === version && (await fs.readFile(marker, "utf8").catch(() => "")) === version) {
+// The large rune icons (rune pages) came later: a folder fetched before them is fetched again once.
+const hasRuneHd = await fs.stat(path.join(outImg, "rune-hd")).then(() => true, () => false);
+if (hasRuneHd && current?.schema === SCHEMA && current?.version === version && (await fs.readFile(marker, "utf8").catch(() => "")) === version) {
   console.log(`ddragon ${version} already present`);
   await sharper();
   process.exit(0);
@@ -102,13 +104,15 @@ const jobs = [
   ...Object.keys(items).map((id) => [`${DD}/cdn/${version}/img/item/${id}.png`, `item/${id}.webp`, 64]),
   ...Object.entries(runeMap).map(([id, r]) => [`${DD}/cdn/img/${r.icon}`, `rune/${id}.webp`, 64]),
   ...Object.entries(styles).map(([id, s]) => [`${DD}/cdn/img/${s.icon}`, `rune/${id}.webp`, 64]),
+  // The same rune and tree icons at up to 256 px, for the close-up of the rune pages (/runes, /rune/[id]).
+  ...[...Object.entries(runeMap), ...Object.entries(styles)].map(([id, r]) => [`${DD}/cdn/img/${r.icon}`, `rune-hd/${id}.webp`, 256]),
   ...Object.values(spells).map((s) => [`${DD}/cdn/${version}/img/spell/${s.id}.png`, `spell/${s.id}.webp`, 64]),
   // Loading-screen art (308x560 portrait), kept at source size: the draft columns.
   ...Object.values(champions).map((c) => [`${DD}/cdn/img/champion/loading/${c.id}_0.jpg`, `loading/${c.id}.webp`, [308, 560]]),
   // Splash art (1215x717), kept at source size: the home hero and the face-off banner fill wide screens.
   ...Object.values(champions).map((c) => [`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`, `splash/${c.id}.webp`, [1215, 717]]),
 ];
-for (const d of ["champion", "item", "rune", "spell", "loading", "splash", "ability"]) await fs.mkdir(path.join(outImg, d), { recursive: true });
+for (const d of ["champion", "item", "rune", "rune-hd", "spell", "loading", "splash", "ability"]) await fs.mkdir(path.join(outImg, d), { recursive: true });
 
 let n = 0;
 const worker = async () => {
