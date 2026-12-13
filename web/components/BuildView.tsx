@@ -836,8 +836,10 @@ async function JungleBlock({ championId, championName, keystone, foe }: { champi
 }
 
 export async function BuildView({
-  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start,
+  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start, noHero,
 }: {
+  /** Duel page: it draws its own banner and face-off, so the build starts at the lane plan. */
+  noHero?: boolean;
   /** Champion page with an opponent set: where "change" leads (the page without it). */
   changeFoeHref?: string;
   /** Rendered right under the banner (the matchup picker on the champion page). */
@@ -929,9 +931,9 @@ export async function BuildView({
   return (
     <div className="bv space-y-5">
       {/* The first screen: banner, lane plan and "before the game" fill the window exactly, so the next section starts below the fold instead of being cut. */}
-      <div className="bv-first">
-      <Hero me={{ id: championId, name: championName }} mate={style.mate} foe={foe?.champ} foe2={foe2?.champ}
-        role={role} patch={patch} data={data} style={style} roles={roles} roleShare={roleShare} roleHref={roleHref} fullArt={fullArt} standing={standing} changeFoeHref={changeFoeHref} />
+      <div className={`bv-first ${noHero ? "is-bare" : ""}`}>
+      {!noHero && <Hero me={{ id: championId, name: championName }} mate={style.mate} foe={foe?.champ} foe2={foe2?.champ}
+        role={role} patch={patch} data={data} style={style} roles={roles} roleShare={roleShare} roleHref={roleHref} fullArt={fullArt} standing={standing} changeFoeHref={changeFoeHref} />}
       {afterHero}
 
       {plan.length > 0 && (
