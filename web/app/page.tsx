@@ -436,7 +436,7 @@ export default async function Home() {
         </div>
 
         {/* ───────── E-sport and pro builds, side by side. Each says "soon" until its data file is filled (README, "Données attendues par l'interface"): no invented results. ───────── */}
-        <div className="relative isolate grid gap-x-8 gap-y-14 lg:grid-cols-2">
+        <div className="home-duo relative isolate grid gap-x-8 gap-y-14 lg:grid-cols-2">
           <div aria-hidden className="es-orbs"><i /><i /><i /></div>
           <section>
             <Bar label={lang === "fr" ? "E-sport" : "Esports"} sub={lang === "fr" ? "le dernier titre" : "the latest title"} href="/esport" cta={lang === "fr" ? "Tout l'e-sport" : "All esports"} />
@@ -447,7 +447,7 @@ export default async function Home() {
           </section>
           <section>
             <Bar label="Pro builds" sub={lang === "fr" ? "les dernières parties des pros" : "the pros' latest games"} />
-            <div className="mt-4">{PRO_GAMES.length > 0 ? <div className="grid gap-3"><ProChamps games={PRO_GAMES} lang={lang} max={7} /><ProBuilds games={PRO_GAMES.slice(0, 6)} lang={lang} /></div> : <p className="pro-soon"><b>{lang === "fr" ? "Bientôt" : "Soon"}</b>{lang === "fr" ? "Les builds joués par les pros en partie classée arriveront ici." : "The builds pros play in ranked games will land here."}</p>}</div>
+            <div className="mt-4">{PRO_GAMES.length > 0 ? <div className="pro-fill"><ProChamps games={PRO_GAMES} lang={lang} max={7} /><ProBuilds games={PRO_GAMES.slice(0, 6)} lang={lang} /></div> : <p className="pro-soon"><b>{lang === "fr" ? "Bientôt" : "Soon"}</b>{lang === "fr" ? "Les builds joués par les pros en partie classée arriveront ici." : "The builds pros play in ranked games will land here."}</p>}</div>
           </section>
         </div>
       </div>

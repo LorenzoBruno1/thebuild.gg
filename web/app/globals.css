@@ -2771,3 +2771,14 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .tl-picks.is-one .tl-pick-row { flex-direction: column; align-items: flex-start; padding: 10px 12px; }
 .tl-picks.is-one .tl-pick-faces { gap: 14px; flex-wrap: wrap; }
 @media (max-width: 1000px) { .tl-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tl-picks.is-one .tl-pick { grid-template-columns: minmax(0, 1fr); } }
+
+/* Home, e-sport beside pro builds: both columns end on the same line. The pro games share the height the
+   bracket leaves, and on a wide screen their items are drawn larger: the builds are what this block is for. */
+.pro-fill { display: grid; gap: 12px; }
+@media (min-width: 1024px) {
+  .home-duo > section { display: flex; flex-direction: column; }
+  .home-duo > section > :last-child { flex: 1; }
+  .pro-fill { height: 100%; grid-template-rows: auto 1fr; }
+  .pro-fill .pro-list { display: grid; grid-auto-rows: 1fr; }
+}
+@media (min-width: 1280px) { .pro-fill .pro-items { zoom: 1.2; } .pro-fill .pro-face { width: 90px; } .pro-fill .pro-kda { width: 78px; } }
