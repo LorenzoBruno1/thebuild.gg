@@ -10,7 +10,7 @@ import { analyze, clock, zoneName, type Badge, type Insight } from "@/lib/coach"
 import { championByKey, ddVersion } from "@/lib/dd";
 import { fmt, localeOf } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { parseRiotId, regionInfo } from "@/lib/regions";
+import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
 import { RiotError, getAccount, getMatch, getTimeline, getSoloRank } from "@/lib/riot";
 import { winChances } from "@/lib/winChance";
 import { WinChart } from "@/components/WinChart";
@@ -137,8 +137,8 @@ function BuildCard({ r, fr, foeName, champ }: { r: BuildReview; fr: boolean; foe
 
       {/* The minute line: one axis; your items above it, theirs below, the control wards as small marks, our average pace as notches. */}
       <div className="brv-line">
-        <span className="brv-tag is-me">{champ && <Icon kind="champion" id={champ} alt="" size={20} className="rounded-md" />}{t("You", "Toi")}</span>
-        {r.foeChamp && <span className="brv-tag is-foe"><Icon kind="champion" id={r.foeChamp} alt="" size={20} className="rounded-md" />{r.foeName}</span>}
+        <span className="brv-tag is-me">{champ && <Icon link kind="champion" id={champ} alt="" size={20} className="rounded-md" />}{t("You", "Toi")}</span>
+        {r.foeChamp && <span className="brv-tag is-foe"><Icon link kind="champion" id={r.foeChamp} alt="" size={20} className="rounded-md" />{r.foeName}</span>}
         <div className="brv-field">
           <div className="brv-axis" />
           {ticks.map((m) => <span key={m} className="brv-tick" style={{ left: x(m * 60000) }}>{m}</span>)}
@@ -256,6 +256,7 @@ export default async function MatchPage({ params }: Props) {
   const players: BarPlayer[] = [...m.info.participants].sort((x, y) => ORDER.indexOf(x.teamPosition) - ORDER.indexOf(y.teamPosition)).map((p) => {
     const c = championByKey(p.championId);
     return {
+      href: p.riotIdGameName && p.riotIdTagline ? `/player/${region}/${riotIdSlug(p.riotIdGameName, p.riotIdTagline)}` : undefined,
       name: p.riotIdGameName || c?.name || "?", champ: c?.id ?? "", champName: c?.name ?? "", ally: p.teamId === a.team, me: p.puuid === account.puuid, kda: `${p.kills}/${p.deaths}/${p.assists}`,
       values: { dmg: p.totalDamageDealtToChampions, gold: p.goldEarned, cs: p.totalMinionsKilled + p.neutralMinionsKilled, vision: p.visionScore, taken: p.totalDamageTaken ?? 0, towers: p.damageDealtToTurrets ?? 0 },
     };

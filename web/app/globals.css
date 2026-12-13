@@ -2782,3 +2782,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
   .pro-fill .pro-list { display: grid; grid-auto-rows: 1fr; }
 }
 @media (min-width: 1280px) { .pro-fill .pro-items { zoom: 1.2; } .pro-fill .pro-face { width: 90px; } .pro-fill .pro-kda { width: 78px; } }
+
+/* Game analysis, "you among the ten players": each name opens that player's profile. */
+.pb-name { border-radius: 4px; transition: color 0.15s; }
+.pb-name:hover, .pb-name:focus-visible { color: var(--color-accent-hi) !important; text-decoration: underline; text-underline-offset: 3px; }
