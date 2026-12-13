@@ -217,12 +217,13 @@ export async function ItemIcon({ id, size = 32, className = "", end }: { id: num
   );
 }
 
-async function RuneIcon({ id, size, className = "!rounded-full !bg-transparent" }: { id: number; size: number; className?: string }) {
+/** `link` (default): the icon opens the rune's page. Off inside a label or a button, where the click already does something. */
+async function RuneIcon({ id, size, className = "!rounded-full !bg-transparent", link = true }: { id: number; size: number; className?: string; link?: boolean }) {
   const { t } = await L();
   const r = rune(id, t.lang);
   return (
     <Tip title={r?.name ?? t.rune(id)} card={r?.desc && <span className="mt-2 block">{r.desc}</span>}>
-      <Icon kind="rune" id={id} alt={r?.name ?? ""} size={size} className={className} tip />
+      <Icon link={link} kind="rune" id={id} alt={r?.name ?? ""} size={size} className={className} tip />
     </Tip>
   );
 }
@@ -1077,7 +1078,7 @@ export async function BuildView({
                     return (
                       <label key={i} className="rp-tab" style={{ "--c": treeColor(tree) } as React.CSSProperties}>
                         <input type="radio" name={`rp-${championId}-${role}`} className={`rp-in-${i}`} defaultChecked={i === 0} />
-                        <RuneIcon id={id} size={22} className="!rounded-full !bg-transparent" />
+                        <RuneIcon link={false} id={id} size={22} className="!rounded-full !bg-transparent" />
                         <span className="rp-tab-name">{rune(id, lang)?.name}</span>
                         <b className={r.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(r.winRate)}</b>
                       </label>

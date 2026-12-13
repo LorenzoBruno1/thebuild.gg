@@ -105,7 +105,7 @@ export default async function RunesPage(props: Props) {
               <ul className="divide-y divide-line">
                 {stats.keystones.filter((k) => k[1] / stats.games >= 0.005).map(([id, g, w]) => (
                   <li key={id} className="grid grid-cols-[40px_1fr_auto] items-center gap-4 py-3 sm:grid-cols-[40px_1fr_220px_auto]">
-                    <Icon kind="rune" id={id} alt="" size={40} className="!rounded-full !bg-transparent" />
+                    <Icon link kind="rune" id={id} alt={name(id)} size={40} className="!rounded-full !bg-transparent" />
                     <div className="min-w-0"><p className="font-semibold">{name(id)}</p><p className="line-clamp-2 text-xs text-mute">{rune(id)?.desc}</p></div>
                     <Bar share={g / stats.games} className="hidden sm:block" />
                     <p className="text-right text-sm"><span className={`font-semibold ${wrClass(w / g, g)}`}>{pct(w / g)}</span><span className="block text-xs text-mute">{pct(g / stats.games, 0)} · {n(g)} games</span></p>
@@ -148,7 +148,7 @@ export default async function RunesPage(props: Props) {
                         {d && d.g >= MIN_DUEL ? <Link href={`/matchup/${pairSlug(c.id, foe)}`} className="flex items-center gap-3 hover:text-label">{label}</Link> : <span className="flex items-center gap-3">{label}</span>}
                         <span className="flex flex-wrap justify-end gap-3">
                           {ks.map(([id, kg, kw]) => (
-                            <span key={id} className="flex items-center gap-1.5 text-sm"><Icon kind="rune" id={id} alt={name(id)} size={26} className="!rounded-full !bg-transparent" />
+                            <span key={id} className="flex items-center gap-1.5 text-sm"><Icon link kind="rune" id={id} alt={name(id)} size={26} className="!rounded-full !bg-transparent" />
                               <span><span className="block text-xs">{pct(kg / g, 0)}</span><span className={`block text-xs ${wrClass(kw / kg, kg)}`}>{pct(kw / kg)} win</span></span></span>
                           ))}
                         </span>
@@ -210,7 +210,7 @@ export default async function RunesPage(props: Props) {
 function RunePage({ p, rank }: { p: Page; rank: number }) {
   const Row = ({ ids, big }: { ids: number[]; big?: boolean }) => (
     <span className="flex flex-wrap items-center gap-2">
-      {ids.map((id) => <span key={id} className="flex items-center gap-1.5 text-sm"><Icon kind="rune" id={id} alt="" size={big ? 40 : 28} className="!rounded-full !bg-transparent" />{name(id)}</span>)}
+      {ids.map((id) => <span key={id} className="flex items-center gap-1.5 text-sm"><Icon link kind="rune" id={id} alt={name(id)} size={big ? 40 : 28} className="!rounded-full !bg-transparent" />{name(id)}</span>)}
     </span>
   );
   return (
@@ -254,7 +254,7 @@ function Pick({ id, g, w, total, shardRow, cell }: { id: number; g: number; w: n
       {shardRow
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={`/dd/shard/${id}.png`} alt="" width={22} height={22} className="size-5.5 shrink-0" />
-        : <Icon kind="rune" id={id} alt="" size={28} className="shrink-0 !rounded-full !bg-transparent" />}
+        : <Icon link kind="rune" id={id} alt={name(id)} size={28} className="shrink-0 !rounded-full !bg-transparent" />}
       <span className="min-w-0 text-sm leading-tight">
         <span className={`block ${cell ? "max-sm:line-clamp-2 max-sm:text-xs sm:truncate" : "truncate"}`}>{shardRow ? shard(id) : name(id)}</span>
         <span className="text-xs text-mute">{pct(share, 0)}{g > 0 && <> · <span className={wrClass(w / g, g)}>{pct(w / g)}</span></>}</span>

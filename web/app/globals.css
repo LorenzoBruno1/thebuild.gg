@@ -2789,3 +2789,92 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 /* Game analysis, "you among the ten players": each name opens that player's profile. */
 .pb-name { border-radius: 4px; transition: color 0.15s; }
 .pb-name:hover, .pb-name:focus-visible { color: var(--color-accent-hi) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── Rune pages (/runes, /rune/[id]). --rn is the colour of the tree in view. ───────── */
+.rn-top h1 { font-family: var(--font-cond); font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.rn-top p { margin-top: 4px; font-size: 14px; color: var(--color-mute); }
+.rn .is-good { color: var(--color-accent); } .rn .is-bad { color: var(--color-enemy); }
+
+/* The five trees side by side: one column each, the keystones on the first line, then the three rows. */
+.rn-atlas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 20px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.rn-tree { position: relative; padding: 14px 10px 16px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); transition: background 0.25s; }
+.rn-tree:first-child { border-left: 0; }
+.rn-tree.is-on { background: linear-gradient(180deg, color-mix(in srgb, var(--rn) 13%, transparent), transparent 85%); }
+.rn-tree.is-on::before { content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--rn); }
+.rn-tree-head { display: flex; align-items: center; gap: 9px; padding: 0 4px 12px; }
+.rn-tree-head img { width: 26px; height: 26px; }
+.rn-tree-head span { display: grid; min-width: 0; }
+.rn-tree-head b { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rn); }
+.rn-tree-head small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--color-mute); }
+.rn-row { display: flex; justify-content: space-around; align-items: center; padding: 6px 0; }
+.rn-row + .rn-row { border-top: 1px dashed color-mix(in srgb, var(--rn) 16%, transparent); }
+.rn-row.is-key { padding: 4px 0 10px; }
+.rn-dot { position: relative; display: grid; place-items: center; border-radius: 50%; transition: transform 0.16s ease-out, filter 0.16s; filter: saturate(0.85) brightness(0.9); }
+.rn-dot img { display: block; border-radius: 50%; }
+.rn-row:not(.is-key) .rn-dot img { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rn) 35%, transparent); padding: 3px; }
+.rn-dot:hover, .rn-dot:focus-visible { transform: scale(1.14); filter: none; }
+.rn-dot[aria-current] { filter: none; }
+.rn-dot[aria-current]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--rn), 0 0 18px color-mix(in srgb, var(--rn) 70%, transparent); }
+
+/* The close-up. Left: the medal and the text; right: who takes it. */
+.rn-focus { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 44px; margin-top: 26px; align-items: start; }
+.rn-hero { grid-column: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: center; }
+.rn-medal { position: relative; display: grid; place-items: center; width: 200px; height: 200px; }
+.rn-focus:not(.is-key) .rn-medal { width: 170px; height: 170px; }
+.rn-medal img { position: relative; border-radius: 50%; filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--rn) 55%, transparent)); }
+.rn-focus:not(.is-key) .rn-medal img { padding: 12px; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 22%, #0e1210), #0e1210 75%); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rn) 60%, transparent); }
+.rn-medal i { position: absolute; border-radius: 50%; }
+.rn-medal i:nth-child(1) { inset: 0; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 30%, transparent), transparent 68%); }
+.rn-medal i:nth-child(2) { inset: 8px; border: 1px solid color-mix(in srgb, var(--rn) 38%, transparent); }
+.rn-medal i:nth-child(3) { inset: -6px; border: 1px dashed color-mix(in srgb, var(--rn) 26%, transparent); animation: rn-turn 60s linear infinite; }
+@keyframes rn-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rn-medal i:nth-child(3) { animation: none; } }
+.rn-kicker { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rn); }
+.rn-text h2 { margin-top: 6px; font-family: var(--font-cond); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+.rn-short { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-ink); }
+.rn-long { margin-top: 10px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.6; color: var(--color-mute); }
+.rn-stats { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.rn-stats > div { padding: 14px 0 14px 18px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.rn-stats > div:first-child { padding-left: 0; border-left: 0; }
+.rn-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
+.rn-stats dd { margin-top: 2px; font-family: var(--font-cond); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rn-stats small { font-size: 12px; color: var(--color-mute); }
+.rn-focus h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.rn-focus h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.rn-bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.rn-bar i { display: block; height: 100%; border-radius: 2px; background: var(--rn); }
+.rn-mates { grid-column: 1; margin-top: 22px; }
+.rn-mates ul { margin-top: 8px; }
+.rn-mates li a { display: grid; grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px 58px; align-items: center; gap: 12px; padding: 7px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
+.rn-mates li a:hover { background: rgba(255, 255, 255, 0.04); }
+.rn-mates li.is-on a { background: color-mix(in srgb, var(--rn) 12%, transparent); }
+.rn-mates img { border-radius: 50%; }
+.rn-mate-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.rn-mates b, .rn-mates em { text-align: right; font-size: 13.5px; font-style: normal; font-variant-numeric: tabular-nums; }
+.rn-mates b { font-weight: 700; }
+.rn-legend { display: grid; grid-template-columns: 1fr 58px 58px; gap: 12px; justify-items: end; margin-top: 2px; font-size: 10.5px; color: var(--color-mute); }
+.rn-legend span:first-child { grid-column: 2; white-space: nowrap; }
+.rn-users { grid-column: 2; grid-row: 1 / span 3; }
+.rn-users ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin-top: 6px; }
+.rn-users li { border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.rn-users li a { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 5px 12px; padding: 10px 0; transition: transform 0.15s; }
+.rn-users li a:hover { transform: translateX(3px); }
+.rn-users li a > img { grid-row: 1 / span 2; }
+.rn-user-name { display: grid; min-width: 0; line-height: 1.25; }
+.rn-user-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; }
+.rn-user-name span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-mute); }
+.rn-user-name span img { opacity: 0.7; }
+.rn-user-num { display: grid; justify-items: end; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rn-user-num b { font-family: var(--font-cond); font-size: 19px; font-weight: 800; }
+.rn-user-num em { font-size: 12px; font-style: normal; color: var(--color-mute); }
+.rn-users .rn-bar { grid-column: 2 / -1; }
+.rn-none { margin-top: 12px; font-size: 14px; color: var(--color-mute); }
+/* A rune icon that opens its rune page, anywhere on the site. */
+.rune-link { display: inline-block; line-height: 0; border-radius: 50%; transition: transform 0.15s, filter 0.15s; }
+.rune-link:hover, .rune-link:focus-visible { transform: scale(1.1); filter: brightness(1.2); }
+@media (max-width: 1000px) {
+  .rn-atlas { grid-template-columns: repeat(5, minmax(190px, 1fr)); overflow-x: auto; }
+  .rn-focus { grid-template-columns: minmax(0, 1fr); }
+  .rn-users { grid-column: 1; grid-row: auto; margin-top: 26px; }
+}
+@media (max-width: 640px) { .rn-hero { grid-template-columns: minmax(0, 1fr); justify-items: start; } .rn-users ol { grid-template-columns: minmax(0, 1fr); } .rn-mates li a { grid-template-columns: 36px minmax(0, 1fr) 52px 52px; } .rn-mates .rn-bar { display: none; } }

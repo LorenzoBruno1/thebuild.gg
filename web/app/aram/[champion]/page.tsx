@@ -67,7 +67,7 @@ export default async function AramChampionPage(props: Props) {
             <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">Runes</h2>
             <div className="flex flex-wrap items-center gap-3 bg-night p-4 ring-1 ring-line">
               {[r.keystone, ...r.perks, ...r.perks2].map((id) => (
-                <span key={id} className="flex items-center gap-1.5 text-sm"><Icon kind="rune" id={id} alt="" size={id === r.keystone ? 40 : 28} className="!rounded-full !bg-transparent" />{rune(id)?.name}</span>
+                <span key={id} className="flex items-center gap-1.5 text-sm"><Icon link kind="rune" id={id} alt={rune(id)?.name ?? ""} size={id === r.keystone ? 40 : 28} className="!rounded-full !bg-transparent" />{rune(id)?.name}</span>
               ))}
               <span className="text-xs text-mute">{r.shards.map((s) => shard(s)).join(" · ")} · {pct(r.winRate)} · {n(r.games)} games</span>
             </div>

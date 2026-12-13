@@ -4,10 +4,13 @@ type Kind = "item" | "rune" | "spell" | "champion";
 type Kind2 = Kind | "ability";
 /** `tip`: the icon sits in a <Tip>, so the native title tooltip is dropped. */
 export function Icon({ kind, id, alt, size = 32, className = "", tip, link }: { kind: Kind2; id: string | number; alt: string; size?: number; className?: string; tip?: boolean;
-  /** Champion icons only: wrap the portrait in a link to that champion's page. Not for an icon already inside a link or a button. */
+  /** Champion and rune icons: wrap the icon in a link to that champion's build page or that rune's page. Not for an icon already inside a link or a button. */
   link?: boolean }) {
   if (link && kind === "champion") {
     return <Link href={`/build/${id}`} className="champ-link" aria-label={alt || String(id)}><Icon kind={kind} id={id} alt={alt} size={size} className={className} tip={tip} /></Link>;
+  }
+  if (link && kind === "rune") {
+    return <Link href={`/rune/${id}`} className="rune-link" aria-label={alt || String(id)}><Icon kind={kind} id={id} alt={alt} size={size} className={className} tip={tip} /></Link>;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element

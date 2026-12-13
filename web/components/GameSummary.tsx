@@ -149,7 +149,7 @@ export function GameSummary({ me, all, minutes, lang, badges, champ, champName, 
             <ul className="gs-rlist">
               {runes.map((r, i) => (
                 <li key={r.id} className={i === 0 ? "is-key" : ""}>
-                  <p className="gs-rname"><Icon kind="rune" id={r.id} alt="" size={i === 0 ? 30 : 22} className="!rounded-full !bg-transparent" />{r.name}</p>
+                  <p className="gs-rname"><Icon link kind="rune" id={r.id} alt={r.name} size={i === 0 ? 30 : 22} className="!rounded-full !bg-transparent" />{r.name}</p>
                   {r.rows.map((row) => (
                     <p key={row.label} className="gs-rrow"><span>{row.label}</span>{row.share != null && <em>{d1(row.share * 100)} % {t("of your damage", "de tes dégâts")}</em>}<b>{row.value}</b></p>
                   ))}
