@@ -42,8 +42,7 @@ const NEW_CHAMPIONS = new Set(["Locke"]);
 
 /** The champion page's content under its title: shared by /build/X and the duel page /matchup/X-vs-Y. */
 /** record: the duel page's numbers for the chosen rank, shown on the face-off card in place of the build's Master+ record. */
-/** noHero: the duel page draws its own banner and face-off above. */
-export async function BuildBody({ champion, vs, roleParam, record, noHero }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number }; noHero?: boolean }) {
+export async function BuildBody({ champion, vs, roleParam, record }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number } }) {
   const me = championById(champion);
   if (!me) notFound();
   const lang = await getLang();
@@ -92,7 +91,7 @@ export async function BuildBody({ champion, vs, roleParam, record, noHero }: { c
         )}
         {rec && build ? (
           <BuildView championId={me.id} championName={me.name} patch={build.patch} role={rec.picks.role} data={data!} fullArt standing={standing}
-            changeFoeHref={enemies.length ? href([]) : undefined} enemies={foes} noHero={noHero}
+            changeFoeHref={enemies.length ? href([]) : undefined} enemies={foes}
             afterHero={enemies.length ? undefined :
               <MatchupPicker me={{ id: me.id, name: me.name }}
                 suggestions={Object.entries(data!.vs).sort((a, b) => b[1].games - a[1].games).flatMap(([key, m]) => { const c = championByKey(Number(key)); return c && c.id !== me.id ? [{ id: c.id, name: c.name, games: String(m.games) }] : []; }).slice(0, 5)} champions={allChampions().map((c) => ({ id: c.id, name: c.name }))} hrefTemplate={href([...enemyIds, "{id}"])}
