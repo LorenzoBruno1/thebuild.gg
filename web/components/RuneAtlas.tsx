@@ -71,9 +71,9 @@ export function RuneAtlas({ id, lang }: { id: number; lang: Lang }) {
               {r.treeName} · {rowLabel(r.row)}
             </p>
             <h2>{r.name}</h2>
-            {r.short && r.short !== r.long && <p className="rn-short">{r.short}</p>}
+            {r.short && <p className="rn-short">{r.short}</p>}
             </div>
-            <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{figures(line)}</p>)}</div>
+            {r.long !== r.short && <div className="rn-long">{r.long.split("\n").filter(Boolean).map((line, i) => <p key={i}>{figures(line)}</p>)}</div>}
           </div>
         </div>
 
