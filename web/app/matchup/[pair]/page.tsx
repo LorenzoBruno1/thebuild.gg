@@ -7,7 +7,7 @@ import { dayLabel } from "@/components/ChampionNav";
 import { championById } from "@/lib/dd";
 import { fmt } from "@/lib/i18n";
 import { MIN_DUEL, MIN_DUEL_INDEX, ROLE_LABEL, duelOf, loadMatchups, pairSlug, parsePair } from "@/lib/matchups";
-import { JsonLd, SITE, breadcrumb, riotPatch } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
 import { BuildBody } from "../../build/[champion]/BuildBody";
 
 type Props = { params: Promise<{ pair: string }> };
@@ -38,7 +38,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!x) return {};
   return {
     title: { absolute: `${x.a.name} vs ${x.b.name}: Build, Runes & Win Rate (${ROLE_LABEL[x.role]}, ${riotPatch(x.m.patch)})` },
-    description: answer(x),
+    description: snippet([`${x.a.name} vs ${x.b.name} (${ROLE_LABEL[x.role]}, ${riotPatch(x.m.patch)}): ${x.a.name} wins ${pct(x.d.w / x.d.g)} of ${n(x.d.g)} games, all ranks.`,
+      `${x.a.name} KDA ${x.d.k} / ${x.d.d} / ${x.d.a}.`, `The build, runes and items for this lane.`]),
     alternates: { canonical: `/matchup/${pairSlug(x.a.id, x.b.id)}` },
     // Small samples are served for players but kept out of the index: a few dozen games is not an answer.
     ...(x.d.g < MIN_DUEL_INDEX && { robots: { index: false, follow: true } }),

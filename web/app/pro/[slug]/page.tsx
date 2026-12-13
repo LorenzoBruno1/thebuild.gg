@@ -9,7 +9,7 @@ import { championById, item, rune } from "@/lib/dd";
 import { fmt } from "@/lib/i18n";
 import { ROLE_LABEL } from "@/lib/matchups";
 import { loadPro, type Pro } from "@/lib/pro";
-import { JsonLd, SITE, breadcrumb, riotPatch } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 const { n, pct } = fmt("en");
@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const top = p.champions[0] ? champ(p.champions[0].champion) : "";
   return {
     title: { absolute: `${p.name} Build: Champions, Runes & Items${top ? ` (${top})` : ""} · Pro builds` },
-    description: answer(p),
+    description: snippet([`${p.name}${p.team ? ` (${p.team})` : ""} in solo queue: ${n(p.games)} games on patch ${p.patches.map(riotPatch).join(" and ")}, ${pct(p.wins / p.games, 0)} won.`,
+      `Plays ${p.champions.slice(0, 3).map((c) => champ(c.champion)).join(", ")}.`, "Runes and items of every game."]),
     alternates: { canonical: `/pro/${p.slug}` },
   };
 }

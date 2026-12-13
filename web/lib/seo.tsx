@@ -28,6 +28,22 @@ export function buildFacts(build: ChampionBuild | null) {
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
+/** A meta description that fits a search snippet (Google cuts near 160 characters): the first part always stays,
+ *  the following ones are dropped from the end until the whole is short enough. */
+export function snippet(parts: (string | null | undefined | false)[], max = 165): string {
+  const p = parts.filter((x): x is string => !!x);
+  while (p.length > 1 && p.join(" ").length > max) p.pop();
+  return p.join(" ");
+}
+
+/** The build's meta description: the answer sentence, short. */
+export function buildSnippet(champion: string, f: NonNullable<ReturnType<typeof buildFacts>>): string {
+  const core = f.core?.join(" → ");
+  return snippet([`${champion} ${f.role} build ${f.patch}: ${[core, f.keystone].filter(Boolean).join(", ")}.`,
+    `${pct(f.winRate)} win rate over ${f.games.toLocaleString("en-US")} high-elo games.`,
+    f.hardest && `Hardest matchup: ${f.hardest.name}.`]);
+}
+
 /** One self-contained sentence with scope and sample, the kind search snippets and AI answers lift verbatim. */
 export function buildAnswer(champion: string, f: NonNullable<ReturnType<typeof buildFacts>>): string {
   const parts = [f.core?.join(" → "), f.keystone, f.skills].filter(Boolean).join(", ");

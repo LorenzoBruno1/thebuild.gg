@@ -15,7 +15,9 @@ const GROUPS = { en: ["The site", "Builds", "The numbers", "Practical"], fr: ["L
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
-  return { title: TITLE[lang], description: INTRO[lang], alternates: { canonical: "/faq" } };
+  // English search description: the page intro alone is too short for a snippet.
+  const description = lang === "en" ? "Answers about thebuild.gg: where the builds come from, how many games they use, which servers it covers and how the live game build works." : INTRO[lang];
+  return { title: TITLE[lang], description, alternates: { canonical: "/faq" } };
 }
 
 type QA = { g: number; q: string; a: ReactNode };

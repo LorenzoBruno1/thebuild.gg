@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { ChampionTabs, dayLabel } from "@/components/ChampionNav";
 import { championById, loadBuild } from "@/lib/dd";
 import { getLang } from "@/lib/lang";
-import { JsonLd, SITE, breadcrumb, buildAnswer, buildFacts } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, buildAnswer, buildFacts, buildSnippet } from "@/lib/seo";
 import { BuildBody, T } from "./BuildBody";
 
 type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ vs?: string; role?: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = lang === "en" ? buildFacts(build) : null;
   return {
     title: f ? { absolute: `${c.name} Build ${f.patch}: Runes, Items & Counters (${f.role})` } : t.title(c.name),
-    description: f ? buildAnswer(c.name, f) : t.description(c.name),
+    description: f ? buildSnippet(c.name, f) : t.description(c.name),
     alternates: { canonical: `/build/${c.id}` },
     // Thin page until the data session ships this champion.
     ...(!build && { robots: { index: false, follow: true } }),

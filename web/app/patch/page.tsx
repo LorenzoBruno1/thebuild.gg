@@ -33,7 +33,7 @@ const NOTES = patchNotes as unknown as {
 
 const T = dict({
   metaTitle: (p: string) => `LoL patch ${p}: every change, the new skins and the winter map`,
-  metaDescription: (p: string) => `League of Legends patch ${p} in one page: the winter map and its easter eggs, the new winter skins, every champion buff and nerf with its numbers, items, ARAM: Mayhem, ranked and bug fixes.`,
+  metaDescription: (p: string) => `League of Legends patch ${p} in one page: every champion buff and nerf with its numbers, items, the winter map, new skins, ARAM: Mayhem and ranked.`,
   kicker: "Patch notes", title: (p: string) => `Patch ${p}`, released: (d: string) => `Live since ${d}`,
   nav: ["Highlights", "Winter map", "Skins", "Champions", "Items", "Modes", "Fixes"],
   highlights: "The patch at a glance", highlightsSub: "Riot's summary, click to enlarge",

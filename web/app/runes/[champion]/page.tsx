@@ -8,7 +8,7 @@ import { championById, loadBuild, rune, shard, spell } from "@/lib/dd";
 import { fmt } from "@/lib/i18n";
 import { ROLE_LABEL } from "@/lib/matchups";
 import type { Role, RoleBuild } from "@/lib/recommend";
-import { JsonLd, SITE, breadcrumb, riotPatch } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
 
 type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ role?: string }> };
 type Page = RoleBuild["runes"][number];
@@ -34,7 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = x.r.runes[0], patch = riotPatch(x.build.patch);
   return {
     title: { absolute: `${x.c.name} Runes ${patch}: Best Runes & Shards (${ROLE_LABEL[x.role]})` },
-    description: `Best ${x.c.name} ${ROLE_LABEL[x.role]} runes on patch ${patch}: ${spoken(p)}. ${pct(p.winRate)} win rate over ${n(p.games)} high-elo games.`,
+    description: snippet([`Best ${x.c.name} ${ROLE_LABEL[x.role]} runes ${patch}: ${name(p.keystone)}, ${p.perks.map(name).join(", ")} + ${name(p.secondary)}.`,
+      `${pct(p.winRate)} win rate over ${n(p.games)} high-elo games.`, "Shards and summoner spells included."]),
     alternates: { canonical: `/runes/${x.c.id}` },
   };
 }
