@@ -2824,9 +2824,11 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 360px; position: relative; isolation: isolate; padding: 26px 0 28px; }
 .rn-focus:not(.is-key) .rn-hero { --mw: 164px; }
 /* The light comes from the icon and leans toward the text: an ellipse centred just right of the medal, wide over the title
-   and the summary, with only a soft spill on the medal's left (no edge there). Above, it stops on the trees' bottom rule. */
-.rn-hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 -240px; pointer-events: none;
-  background: radial-gradient(ellipse 400px 290px at calc(240px + 6px + var(--mw) * 0.95) calc(32px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%); }
+   and the summary. It never leaves the block: on the left it fades in from the block's edge (a mask, so no edge shows and
+   nothing spills past the rule above), on the right and below it fades out by itself. */
+.rn-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 400px 290px at calc(6px + var(--mw) * 0.95) calc(32px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 130px); mask-image: linear-gradient(90deg, transparent 0, #000 130px); }
 .rn-medal { position: relative; float: left; display: grid; place-items: center; width: 190px; height: 190px; margin: 6px 30px 10px 6px; }
 .rn-focus:not(.is-key) .rn-medal { width: 164px; height: 164px; }
 .rn-hero::after { content: ""; display: block; clear: both; }
