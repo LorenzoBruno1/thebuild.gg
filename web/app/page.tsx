@@ -143,7 +143,7 @@ const TRIO_CSS = `/* Frosted glass panels (home tier list and patch columns): a 
 @media (min-width: 1120px) {
   .first-screen { display: flex; flex-direction: column; height: calc(100svh - 4rem); min-height: 560px; }
   .first-screen > .trio-wrap { flex: 1 1 0%; min-height: 290px; display: flex; flex-direction: column; padding-bottom: 14px; }
-  .home-trio { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 1fr) 320px 270px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "ha hb hb" "tl pc pi"; }
+  .home-trio { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 1fr) clamp(352px, 28vw, 400px) 270px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "ha hb hb" "tl pc pi"; }
   .home-trio > * { min-height: 0; }
   /* Patch columns scroll without a visible bar; the bottom fades out to show there is more. */
 .patch-col { scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); }

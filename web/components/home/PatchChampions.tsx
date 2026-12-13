@@ -51,7 +51,7 @@ export function PatchChampions({ list, labels }: { list: PatchChamp[]; labels: L
             </span>
             <span aria-hidden className="text-white" style={{ position: "absolute", right: -6, top: -6, display: "grid", placeItems: "center", width: 14, height: 14, borderRadius: 999, fontSize: 7, lineHeight: 1, boxShadow: "0 0 0 2px #161c19", background: v.bg }}>{v.sign}</span>
           </span>
-          <span className="min-w-0 truncate font-cond text-xs font-bold tracking-[0.06em] text-mute">{c.changes.map((ch) => ch.k || "AA").join(" · ")}</span>
+          <span className="whitespace-nowrap font-cond text-xs font-bold tracking-[0.04em] text-mute">{c.changes.map((ch) => ch.k || "AA").join(" · ")}</span>
         </Link>
       </li>
     );
