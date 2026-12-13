@@ -220,18 +220,24 @@ const treeColor = (id: number) => TREES.find((t) => t.id === id)?.color ?? "#9aa
 function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number; lang: Lang; stats: RoleRunes | null; href: (i: number) => string }) {
   const fr = lang === "fr", f = fmt(lang), p = pages[at];
   const nm = (id: number) => rune(id, lang)?.name ?? String(id);
-  const Perks = ({ ids }: { ids: number[] }) => (
-    <ol className="cr-perks">
-      {ids.map((id) => {
-        const [g, w] = stats?.perks[id] ?? [0, 0];
+  /** A tree as the game lays it out: every row with all its choices in their places, the taken one lit and named beside it. */
+  const Rows = ({ rows, picked }: { rows: number[][]; picked: number[] }) => (
+    <ol className="cr-rows">
+      {rows.map((row, k) => {
+        const on = row.find((id) => picked.includes(id));
+        const [g, w] = on ? (k === 0 && rows.length === 4 ? stats?.keystones.find((x) => x[0] === on)?.slice(1) as [number, number] | undefined : stats?.perks[on]) ?? [0, 0] : [0, 0];
         return (
-          <li key={id}>
-            <Link href={`/rune/${id}`} title={fr ? `Tout sur ${nm(id)}` : `All about ${nm(id)}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hd(id)} alt="" width={52} height={52} loading="lazy" />
-              <span className="cr-perk-txt"><b>{nm(id)}</b><span>{rune(id, lang)?.desc}</span></span>
-              {stats && g > 0 && <span className="cr-perk-num"><b>{f.pct(g / stats.games, 0)}</b><em>{f.pct(w / g)} {fr ? "vict." : "wins"}</em></span>}
-            </Link>
+          <li key={k} className={on ? "" : "is-off"}>
+            <span className="cr-opts">
+              {row.map((id) => (
+                <Link key={id} href={`/rune/${id}`} title={nm(id)} aria-label={nm(id)} className={id === on ? "is-on" : ""}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hd(id)} alt="" width={46} height={46} loading="lazy" />
+                </Link>
+              ))}
+            </span>
+            {on && <span className="cr-perk-txt"><b>{nm(on)}</b><span>{rune(on, lang)?.desc}</span></span>}
+            {on && stats && g > 0 && <span className="cr-perk-num"><b>{f.pct(g / stats.games, 0)}</b><em>{f.pct(w / g)} {fr ? "vict." : "wins"}</em></span>}
           </li>
         );
       })}
@@ -272,7 +278,7 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
               <span className="rn-short">{rune(p.keystone, lang)?.desc}</span>
             </span>
           </Link>
-          <Perks ids={p.perks} />
+          <Rows rows={RUNE_TREES[p.primary] ?? []} picked={[p.keystone, ...p.perks]} />
         </article>
         <article className="cr-side" style={{ ["--rn" as string]: treeColor(p.secondary) }}>
           <Link href={`/rune/${p.secondary}`} className="cr-head">
@@ -286,15 +292,20 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
               <span className="rn-short">{TREES.find((t) => t.id === p.secondary)?.pitch[lang]}</span>
             </span>
           </Link>
-          <Perks ids={p.perks2} />
-          <ul className="cr-shards" aria-label={fr ? "Fragments" : "Stat shards"}>
-            {p.shards.map((sh, i) => (
-              <li key={i}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/dd/shard/${sh}.png`} alt="" width={22} height={22} />{shard(sh, lang)}
+          <Rows rows={RUNE_TREES[p.secondary]?.slice(1) ?? []} picked={p.perks2} />
+          <ol className="cr-rows cr-shards" aria-label={fr ? "Fragments" : "Stat shards"}>
+            {SHARD_ROWS.map((row, k) => (
+              <li key={k}>
+                <span className="cr-opts">
+                  {row.map((id, n2) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={`${id}-${n2}`} src={`/dd/shard/${id}.png`} alt="" title={shard(id, lang)} width={26} height={26} className={id === p.shards[k] ? "is-on" : ""} />
+                  ))}
+                </span>
+                <span className="cr-perk-txt"><b>{shard(p.shards[k], lang)}</b></span>
               </li>
             ))}
-          </ul>
+          </ol>
         </article>
       </div>
     </section>

@@ -2914,22 +2914,34 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .cr-head .rn-text { display: block; min-width: 0; }
 .cr-head .rn-text h2 { display: block; }
 .cr-head .rn-short { display: block; }
-.cr-perks { margin-top: 30px; }
-.cr-perks li + li { border-top: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
-.cr-perks a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px 8px; margin: 0 -8px; border-radius: 12px; transition: background 0.15s; }
-.cr-perks a:hover { background: rgb(255 255 255 / 0.04); }
-.cr-perks img { border-radius: 50%; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--rn) 50%, transparent), 0 0 18px -4px color-mix(in srgb, var(--rn) 60%, transparent); }
+/* The tree as the game shows it: each row keeps all its choices in their places; the taken one is lit, the others stay dim. */
+.cr-rows { margin-top: 30px; }
+.cr-rows li { display: grid; grid-template-columns: 196px minmax(0, 1fr) auto; align-items: center; gap: 26px; min-height: 76px; padding: 12px 0; }
+.cr-rows li + li { border-top: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-opts { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.cr-opts a { display: block; border-radius: 50%; opacity: 0.32; filter: grayscale(0.85); transition: opacity 0.15s, filter 0.15s, transform 0.16s ease-out; }
+.cr-opts a:hover { opacity: 0.85; filter: none; transform: scale(1.06); }
+.cr-opts a.is-on { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--rn), 0 0 22px -2px color-mix(in srgb, var(--rn) 75%, transparent); }
+.cr-opts a:active { transform: scale(0.96); }
+.cr-opts img { display: block; border-radius: 50%; }
+.cr-side.is-key .cr-rows li:first-child .cr-opts { padding: 0; }
+.cr-side.is-key .cr-rows li:first-child .cr-opts img { width: 44px; height: 44px; }
+.cr-shards { margin-top: 0; border-top: 1px solid var(--color-line); }
+.cr-rows.cr-shards li { min-height: 0; padding: 11px 0; border-top: 0; }
+.cr-rows.cr-shards li:first-child { padding-top: 20px; }
+.cr-shards .cr-opts { padding: 0 14px; }
+.cr-shards .cr-opts img { padding: 3px; opacity: 0.28; filter: grayscale(1); }
+.cr-shards .cr-opts img.is-on { opacity: 1; filter: none; box-shadow: 0 0 0 1.5px var(--rn), 0 0 14px -2px color-mix(in srgb, var(--rn) 70%, transparent); }
+.cr-shards .cr-perk-txt b { font-size: 14px; font-weight: 600; color: var(--color-mute); }
 .cr-perk-txt { display: grid; gap: 3px; min-width: 0; }
 .cr-perk-txt b { font-size: 16px; font-weight: 700; }
 .cr-perk-txt span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.45; color: var(--color-mute); }
 .cr-perk-num { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cr-perk-num b { font-family: var(--font-cond); font-size: 20px; font-weight: 800; color: var(--rn); }
 .cr-perk-num em { font-size: 12px; font-style: normal; color: var(--color-mute); }
-.cr-shards { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 8px; padding: 20px 0 0; border-top: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); font-size: 14px; color: var(--color-mute); }
-.cr-shards li { display: flex; align-items: center; gap: 8px; }
 .cr-sec { padding-top: 40px; border-top: 1px solid var(--color-line); }
 @media (max-width: 980px) { .cr-duo { grid-template-columns: minmax(0, 1fr); } .cr-side + .cr-side { border-top: 1px solid var(--color-line); } .cr-side + .cr-side::after { display: none; } }
-@media (max-width: 640px) { .cr-head .rn-medal { margin-left: 0; } .cr-perks a { grid-template-columns: 44px minmax(0, 1fr); } .cr-perks img { width: 44px; height: 44px; } .cr-perk-num { display: none; } }
+@media (max-width: 640px) { .cr-head .rn-medal { margin-left: 0; } .cr-rows li { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } .cr-opts img { width: 38px; height: 38px; } .cr-side.is-key .cr-rows li:first-child .cr-opts img { width: 34px; height: 34px; } .cr-perk-txt span { display: none; } .cr-perk-num { display: none; } }
 /* Foot of the page: look a champion up to open its rune page. Title and field share one line, the faces sit under it. */
 .rn-find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 22px 48px; margin-top: 46px; padding-top: 42px; border-top: 1px solid var(--color-line); }
 .rn-find h3 { font-family: var(--font-cond); font-size: 26px; font-weight: 800; line-height: 1.1; color: color-mix(in srgb, var(--rn) 45%, #fff); }
