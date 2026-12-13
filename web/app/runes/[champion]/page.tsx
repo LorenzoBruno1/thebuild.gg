@@ -95,12 +95,13 @@ export default async function RunesPage(props: Props) {
           </nav>
         )}
 
-        <p className="text-[15px] leading-relaxed text-ink/90">
-          The best {c.name} {ROLE_LABEL[role]} runes on patch {patch} are {spoken(best)}, with {best.shards.map((s) => shard(s)).join(", ")}: {pct(best.winRate)} win rate over {n(best.games)} high-elo games, picked in {pct(best.share, 0)} of them.
-        </p>
 
         <RuneSheet pages={r.runes.slice(0, 4)} at={page} lang={lang} stats={stats}
           href={(i) => `/runes/${c.id}${[role !== roles[0] && `role=${role.toLowerCase()}`, i > 0 && `page=${i + 1}`].filter(Boolean).map((q, k) => (k ? "&" : "?") + q).join("")}`} />
+
+        <p className="max-w-3xl text-sm leading-relaxed text-mute">
+          The best {c.name} {ROLE_LABEL[role]} runes on patch {patch} are {spoken(best)}, with {best.shards.map((s) => shard(s)).join(", ")}: {pct(best.winRate)} win rate over {n(best.games)} high-elo games, picked in {pct(best.share, 0)} of them.
+        </p>
 
         {stats && (
           <>
@@ -115,29 +116,6 @@ export default async function RunesPage(props: Props) {
                   </li>
                 ))}
               </ul>
-            </Section>
-
-            <Section title={`${c.name} rune by rune`} sub="How often each rune is picked, and how it does">
-              <div className="grid gap-6 lg:grid-cols-2">
-                <div className="space-y-5">
-                  <Tree id={best.primary} rows={RUNE_TREES[best.primary]?.slice(1) ?? []} s={stats} />
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase text-mute">Stat shards</p>
-                    {SHARD_ROWS.map((row, i) => (
-                      <div key={i} className="grid grid-cols-3 gap-2">
-                        {row.map((id) => { const hit = stats.shards[i].find((x) => x[0] === id); return <Pick key={id} id={id} shardRow cell g={hit?.[1] ?? 0} w={hit?.[2] ?? 0} total={stats.games} />; })}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="space-y-5">
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase text-mute">Secondary tree</p>
-                    <div className="flex flex-wrap gap-2">{stats.trees.filter((t) => t[0] !== best.primary).map(([id, g, w]) => <Pick key={id} id={id} g={g} w={w} total={stats.games} />)}</div>
-                  </div>
-                  <Tree id={best.secondary} rows={RUNE_TREES[best.secondary]?.slice(1) ?? []} s={stats} />
-                </div>
-              </div>
             </Section>
 
             {switches.length > 0 && (
@@ -233,6 +211,7 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
                 <Link key={id} href={`/rune/${id}`} title={nm(id)} aria-label={nm(id)} className={id === on ? "is-on" : ""}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={hd(id)} alt="" width={46} height={46} loading="lazy" />
+                  {stats && <small>{f.pct((k === 0 && rows.length === 4 ? stats.keystones.find((x) => x[0] === id)?.[1] ?? 0 : stats.perks[id]?.[0] ?? 0) / stats.games, 0)}</small>}
                 </Link>
               ))}
             </span>
@@ -245,7 +224,7 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
   );
   return (
     <section className="cr rn" style={{ ["--rn" as string]: treeColor(p.primary) }}>
-      {pages.length > 1 && (
+      <div className="cr-bar">
         <nav className="cr-tabs no-bar" aria-label={fr ? "Pages de runes" : "Rune pages"}>
           {pages.map((x, i) => (
             <Link key={i} href={href(i)} scroll={false} aria-current={i === at ? "page" : undefined} className="cr-tab" style={{ ["--rn" as string]: treeColor(x.primary) }}>
@@ -256,12 +235,11 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
             </Link>
           ))}
         </nav>
-      )}
-      <dl className="rn-stats cr-stats">
-        <div><dt>{fr ? "Victoires" : "Win rate"}</dt><dd className={p.winRate >= 0.52 ? "is-good" : p.winRate < 0.48 ? "is-bad" : ""}>{f.pct(p.winRate)}</dd><small>{fr ? "avec cette page" : "with this page"}</small></div>
-        <div><dt>{fr ? "Prise dans" : "Taken in"}</dt><dd>{f.pct(p.share, 0)}</dd><small>{fr ? "des parties à ce rôle" : "of games in this role"}</small></div>
-        <div><dt>{fr ? "Parties" : "Games"}</dt><dd>{f.n(p.games)}</dd><small>{fr ? "high-elo" : "high elo"}</small></div>
-      </dl>
+        <dl className="cr-figs">
+          <div><dd>{f.pct(p.share, 0)}</dd><dt>{fr ? "des parties" : "of games"}</dt></div>
+          <div><dd>{f.n(p.games)}</dd><dt>{fr ? "parties" : "games"}</dt></div>
+        </dl>
+      </div>
       <div className="cr-duo">
         <article className="cr-side is-key">
           <Link href={`/rune/${p.keystone}`} className="cr-head">
@@ -298,8 +276,11 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
               <li key={k}>
                 <span className="cr-opts">
                   {row.map((id, n2) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={`${id}-${n2}`} src={`/dd/shard/${id}.png`} alt="" title={shard(id, lang)} width={26} height={26} className={id === p.shards[k] ? "is-on" : ""} />
+                    <span key={`${id}-${n2}`} title={shard(id, lang)} className={id === p.shards[k] ? "is-on" : ""}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/dd/shard/${id}.png`} alt="" width={26} height={26} />
+                      {stats && <small>{f.pct((stats.shards[k]?.find((x) => x[0] === id)?.[1] ?? 0) / stats.games, 0)}</small>}
+                    </span>
                   ))}
                 </span>
                 <span className="cr-perk-txt"><b>{shard(p.shards[k], lang)}</b></span>
@@ -338,19 +319,6 @@ function Pick({ id, g, w, total, shardRow, cell }: { id: number; g: number; w: n
         <span className={`block ${cell ? "max-sm:line-clamp-2 max-sm:text-xs sm:truncate" : "truncate"}`}>{shardRow ? shard(id) : name(id)}</span>
         <span className="text-xs text-mute">{pct(share, 0)}{g > 0 && <> · <span className={wrClass(w / g, g)}>{pct(w / g)}</span></>}</span>
       </span>
-    </div>
-  );
-}
-
-function Tree({ id, rows, s }: { id: number; rows: number[][]; s: RoleRunes }) {
-  return (
-    <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase text-mute">{name(id)}</p>
-      {rows.map((row, i) => (
-        <div key={i} className="grid grid-cols-3 gap-2">
-          {row.map((r) => { const [g, w] = s.perks[r] ?? [0, 0]; return <Pick key={r} id={r} cell g={g} w={w} total={s.games} />; })}
-        </div>
-      ))}
     </div>
   );
 }
