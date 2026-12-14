@@ -110,8 +110,15 @@ export function StatCards({ cards, start, L, children, peek = false }: { cards: 
       </div>
 
       <div className="gs-cards" style={{ "--rc": COLOR[cmp] } as React.CSSProperties}>
-        {/* The mascot peeking over the top edge of the cards, at the right end; it ducks behind them now and then. */}
-        {peek && <span className="gs-peek" aria-hidden>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/mascot/poussin-serviette-256.webp" alt="" width={84} height={84} draggable={false} /></span>}
+        {/* The mascot peeking over the top edge of the cards, at the right end; it ducks behind them now and then until only its towel shows. */}
+        {peek && (
+          <span className="gs-peek" aria-hidden>
+            <span className="gs-peek-in">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="gs-peek-body" src="/mascot/poussin-serviette-256.webp" alt="" width={84} height={84} draggable={false} />
+            </span>
+          </span>
+        )}
         {cards.map((c) => {
           const rows = c.stats.map((s) => ({ s, r: compare(s, cmp) }));
           const score = Math.round(rows.reduce((a, x) => a + (x.r?.pct ?? 50), 0) / rows.length);

@@ -3149,10 +3149,11 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 @keyframes mascot-float { 0%, 100% { transform: translateY(3%) rotate(-4deg); } 50% { transform: translateY(-4%) rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
 
-/* The mascot peeking over the score cards: only its head shows above the edge; now and then it ducks behind and comes back. */
-.gs-peek { position: absolute; right: 30px; bottom: 100%; width: 84px; height: 49px; overflow: hidden; pointer-events: none; }
-.gs-peek img { display: block; width: 84px; height: 84px; max-width: none; animation: gs-peek-in 700ms var(--ease-out) 700ms both, gs-peek-bob 7s ease-in-out 1.6s infinite; }
-@keyframes gs-peek-in { from { transform: translateY(56px); } }
-@keyframes gs-peek-bob { 0%, 62%, 100% { transform: translateY(0); } 30% { transform: translateY(4px); } 70%, 80% { transform: translateY(40px); } 88% { transform: translateY(-2px); } }
+/* The mascot peeking over the score cards: only its head shows above the edge. It waves a wing, then ducks behind and comes back. */
+.gs-peek { position: absolute; right: 40px; bottom: 100%; width: 84px; height: 49px; overflow: hidden; pointer-events: none; }
+.gs-peek-in { position: absolute; left: 0; top: 0; width: 84px; height: 84px; animation: gs-peek-bob 5.2s cubic-bezier(0.45, 0, 0.3, 1) 600ms infinite both; }
+.gs-peek-body { position: absolute; inset: 0; display: block; width: 84px; height: 84px; max-width: none; }
+/* Down: only the folded towel shows above the edge. Up: the whole head. */
+@keyframes gs-peek-bob { 0%, 100% { transform: translateY(31px); } 11% { transform: translateY(-3px); } 16%, 56% { transform: translateY(0); } 36% { transform: translateY(3px); } 68% { transform: translateY(31px); } }
 @media (max-width: 1060px) { .gs-peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .gs-peek img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gs-peek-in { animation: none; } }
