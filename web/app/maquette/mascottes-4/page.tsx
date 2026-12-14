@@ -14,6 +14,7 @@ const Stage = ({ children, shadow = true }: { children: React.ReactNode; shadow?
     <defs>
       <radialGradient id="m4-bg" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor="#7fe6d0" stopOpacity="0.22" /><stop offset="1" stopColor="#7fe6d0" stopOpacity="0" /></radialGradient>
       <radialGradient id="m4-b" cx="0.38" cy="0.24" r="0.95"><stop offset="0" stopColor="#fff0bd" /><stop offset="0.45" stopColor="#ffd27a" /><stop offset="0.85" stopColor="#f6a552" /><stop offset="1" stopColor="#e58a44" /></radialGradient>
+      <radialGradient id="m4-o" cx="0.38" cy="0.24" r="0.95"><stop offset="0" stopColor="#ffd9a0" /><stop offset="0.45" stopColor="#ffa24a" /><stop offset="0.85" stopColor="#f07a2c" /><stop offset="1" stopColor="#d9601f" /></radialGradient>
       <linearGradient id="m4-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff9cc4" /><stop offset="1" stopColor="#e8508f" /></linearGradient>
       <linearGradient id="m4-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a6a4a" /><stop offset="1" stopColor="#4f3a28" /></linearGradient>
       <linearGradient id="m4-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#d9e6e2" /></linearGradient>
@@ -39,19 +40,28 @@ const Towel = () => (
   </g>
 );
 /** The ball itself, with wing nubs. */
-const Body = () => (
+const Body = ({ orange = false }: { orange?: boolean }) => (
   <g>
-    <path d="M46 132 Q18 140 24 172 Q44 172 56 154Z" fill="#f6a552" /><path d="M194 132 Q222 140 216 172 Q196 172 184 154Z" fill="#f6a552" />
-    <ellipse cx="120" cy="142" rx="82" ry="68" fill="url(#m4-b)" />
-    <ellipse cx="120" cy="182" rx="46" ry="22" fill="#fff3c8" opacity="0.45" />
+    <path d="M46 132 Q18 140 24 172 Q44 172 56 154Z" fill={orange ? "#ef7d2e" : "#f6a552"} /><path d="M194 132 Q222 140 216 172 Q196 172 184 154Z" fill={orange ? "#ef7d2e" : "#f6a552"} />
+    <ellipse cx="120" cy="142" rx="82" ry="68" fill={orange ? "url(#m4-o)" : "url(#m4-b)"} />
+    <ellipse cx="120" cy="182" rx="46" ry="22" fill={orange ? "#ffe0b0" : "#fff3c8"} opacity="0.45" />
     <path d="M58 112 Q72 84 100 78" stroke="#fff" strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.4" />
   </g>
 );
 /** Closed happy eyes, cheeks and the flat bill. `open` = laughing. */
-const Face = ({ open = false, glasses = false }: { open?: boolean; glasses?: boolean }) => (
+const Face = ({ open = false, glasses = false, awake = false }: { open?: boolean; glasses?: boolean; awake?: boolean }) => (
   <g>
-    <path d="M76 132 Q91 113 106 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
-    <path d="M134 132 Q149 113 164 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+    {awake ? (
+      <g>
+        <circle cx="90" cy="128" r="9" fill="#2a1a12" /><circle cx="150" cy="128" r="9" fill="#2a1a12" />
+        <circle cx="87" cy="125" r="3.400" fill="#fff" /><circle cx="147" cy="125" r="3.400" fill="#fff" />
+      </g>
+    ) : (
+      <g>
+        <path d="M76 132 Q91 113 106 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+        <path d="M134 132 Q149 113 164 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+      </g>
+    )}
     <ellipse cx="68" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" /><ellipse cx="172" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" />
     {open ? (
       <g>
@@ -79,6 +89,8 @@ const Face = ({ open = false, glasses = false }: { open?: boolean; glasses?: boo
 const Feet = () => (<g fill="#c9703a"><ellipse cx="98" cy="210" rx="17" ry="7.500" /><ellipse cx="142" cy="210" rx="17" ry="7.500" /></g>);
 
 function Debout() { return <Stage><Feet /><Petal /><Body /><Face /></Stage>; }
+/** As Ahri's orb in game: orange, eyes open, the folded towel worn like a cap. */
+function EnJeu() { return <Stage><Feet /><Body orange /><Towel /><Face awake /></Stage>; }
 function Lunettes() { return <Stage><Feet /><Petal /><Body /><Face glasses /></Stage>; }
 
 /** In the wooden bucket, towel on the head, as next to Yunara. */
@@ -123,6 +135,7 @@ function Bulle() {
 
 const POSES = [
   { C: Debout, name: "Debout", what: "Le poussin tel qu'on le voit à côté de Yunara : boule pêche, yeux fermés en deux arcs bruns, joues roses, bec plat orange, pétale rose sur la tête." },
+  { C: EnJeu, name: "Comme en jeu", what: "La version de la vidéo : c'est la boule d'Ahri pendant la partie. Plus orange, les yeux ouverts, la serviette pliée posée sur la tête." },
   { C: Bain, name: "Au bain", what: "Dans le baquet en bois cerclé de corde, serviette blanche sur la tête, comme dans l'illustration de Yunara." },
   { C: Bulle, name: "Dans la bulle", what: "Renversé dans une bulle de savon, bec grand ouvert, comme celui qu'Ahri tient au bout du doigt." },
   { C: Lunettes, name: "Avec lunettes", what: "Le même, avec les lunettes vertes que tu voulais. À garder ou non : ce n'est pas dans le jeu." },
@@ -146,7 +159,7 @@ export default function Mascottes4() {
       `}</style>
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-8 sm:px-6">
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascotte, le poussin des sources</h1>
-        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara.</p>
+        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara et la vidéo du skin d'Ahri.</p>
         <ul className="m4-list">
           {POSES.map(({ C, ...m }) => (
             <li key={m.name}>
