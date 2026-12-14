@@ -1867,6 +1867,8 @@ main { counter-reset: hud; }
 .rk-menu a:hover { background: rgb(255 255 255 / 0.07); color: var(--color-ink); }
 .rk-menu a.is-on { color: var(--color-ink); background: rgb(255 255 255 / 0.09); }
 .rk-menu a.is-on::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-hi); }
+.rk-star { flex: none; width: 20px; height: 16px; color: #e9c152; }
+.rk-cap { white-space: nowrap; margin: 6px 0 2px; padding: 8px 10px 0; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 @keyframes rk-in { from { opacity: 0; transform: translateY(-4px); } }
 /* A strip that may scroll sideways on a narrow screen, without showing a scrollbar. */
 .no-bar { scrollbar-width: none; }

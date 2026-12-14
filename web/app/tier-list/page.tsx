@@ -16,7 +16,7 @@ const T = dict(
     metaDescription: "Every League of Legends champion ranked from S+ to D in each role, from high-elo games: win rate, pick rate, sample size and worst matchups.",
     title: "Tier list",
     sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} high-elo games · ranked inside each role, ${min}+ games per champion`,
-    filterTier: "Filter by tier", role: "Role", allRoles: "All roles", rank: "Rank",
+    filterTier: "Filter by tier", role: "Role", allRoles: "All roles", rank: "Rank", source: "List shown", ownByRank: "Our figures, by rank",
     subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} ${rank} games · ranked inside each role, ${min}+ games per champion`,
     champion: "Champion", tier: "Tier", winRate: "Win rate", pickRate: "Pick rate", games: "Games", weakAgainst: "Weak against",
     counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy}: ${me} wins ${wr} over ${g} games`,
@@ -35,7 +35,7 @@ const T = dict(
       metaDescription: "Tous les champions de League of Legends classés de S+ à D dans chaque rôle, à partir de parties high-elo : taux de victoire, taux de pick, nombre de parties et pires matchups.",
       title: "Tier list",
       sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} parties high-elo · classement par rôle, ${min} parties minimum par champion`,
-      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles", rank: "Rang",
+      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles", rank: "Rang", source: "Liste affichée", ownByRank: "Nos chiffres, par rang",
       subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} parties en ${rank} · classement par rôle, ${min} parties minimum par champion`,
       champion: "Champion", tier: "Tier", winRate: "Victoires", pickRate: "Pick rate", games: "Parties", weakAgainst: "Faible contre",
       counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy} : ${me} gagne ${wr} sur ${g} parties`,
@@ -74,14 +74,16 @@ export default async function TierListPage({ searchParams }: Props) {
   const role = roleBySlug(sp.role);
   const sort: Sort = (["wr", "pr", "games"] as const).find((s) => s === sp.sort) ?? "tier";
   const tier = TIERS.find((t) => t === sp.tier);
-  // The rank the table is read from; none (or Master+) is the main high-elo table.
-  const rank = rankBySlug(sp.rank) ?? "MASTER";
+  // Which list is shown. With no rank asked for, it is the partner's list (Skill Capped), the page's main proposal;
+  // with a rank, it is our own list measured on the games of that rank (Master+ being our high-elo table).
+  const asked = rankBySlug(sp.rank);
+  const rank = asked ?? "MASTER";
   const tierlist = tierlistFor(rank);
 
   const href = (p: { role?: string | null; sort?: Sort; tier?: Tier | null; rank?: string }) => {
     const q = new URLSearchParams();
-    const rk = p.rank ?? rank;
-    if (rk !== "MASTER") q.set("rank", rk.toLowerCase());
+    const rk = p.rank ?? (asked ?? "PARTNER");
+    if (rk !== "PARTNER") q.set("rank", rk.toLowerCase());
     const r = p.role === undefined ? role?.slug : p.role;
     const s = p.sort ?? sort;
     const t = p.tier === undefined ? tier : p.tier;
@@ -92,8 +94,8 @@ export default async function TierListPage({ searchParams }: Props) {
     return `/tier-list${qs ? `?${qs}` : ""}`;
   };
 
-  // Master+ (the default view) is Skill Capped's list with our figures beside it; the other ranks are our own lists.
-  const sc = rank === "MASTER";
+  // The default view is Skill Capped's list with our figures beside it; every rank, Master+ included, is our own list.
+  const sc = !asked;
   const tiers = sc ? TIERS.filter((t) => t !== "D") : TIERS;
   let rows: TierRow[] = (sc ? partnerRows : tierlist.rows).filter((r) => (!role || r.role === role.id) && (!tier || r.tier === tier));
   const by: Record<Sort, (a: TierRow, b: TierRow) => number> = {
@@ -187,7 +189,10 @@ export default async function TierListPage({ searchParams }: Props) {
           })}
         </nav>
           <span className="flex shrink-0 items-center pb-1.5 pl-3">
-            <RankSelect value={rank} label={tx.rank} options={TIER_RANKS.map((r) => ({ id: r, label: RANK_NAMES[lang][r], href: href({ rank: r }) }))} />
+            <RankSelect value={sc ? "PARTNER" : rank} label={tx.source} options={[
+              { id: "PARTNER", label: partner.source, href: href({ rank: "PARTNER" }), star: true },
+              ...TIER_RANKS.map((r, i) => ({ id: r as string, label: RANK_NAMES[lang][r], href: href({ rank: r }), ...(i === 0 ? { group: tx.ownByRank } : null) })),
+            ]} />
           </span>
         </div>
 
