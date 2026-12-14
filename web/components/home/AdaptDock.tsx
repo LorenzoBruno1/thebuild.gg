@@ -82,10 +82,10 @@ export function AdaptDock({ draft, fr, floating = [] }: { draft: Draft; fr: bool
   }, [n]);
   return (
     <div className="r-dock" onPointerEnter={() => (held.current = true)} onPointerLeave={() => (held.current = false)}>
-      {/* The mascot in its soap bubble, three-quarter view, above the end of the build: the bubble bounces at the very moment the items change. */}
+      {/* The mascot in its soap bubble, three-quarter view, above the end of the build: it dips toward the build at the very moment the items change, as if dropping one off. */}
       <div className="r-perch" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={`r-chick${cast > 0 ? " is-cast" : ""}`} src="/mascot/poussin-bulle-256.webp" alt="" width={86} height={86} draggable={false} />
+        <img className={`r-chick${cast > 0 ? " is-cast" : ""}`} src="/mascot/poussin-bulle-256.webp" alt="" width={95} height={95} draggable={false} />
       </div>
       <div className="r-who">
         {/* eslint-disable-next-line @next/next/no-img-element */}
