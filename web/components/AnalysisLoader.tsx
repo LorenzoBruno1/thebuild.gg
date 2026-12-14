@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Mascot } from "@/components/Mascot";
 
 /** One step ticks every STEP ms; once the last one is ticked the screen holds HOLD ms, then gives way to the analysis. */
-const STEP = 340, HOLD = 380;
+const STEP = 480, HOLD = 450;
 // The loading screen and the page that replaces it are two components: they share the moment the wait began, so the
 // steps carry on where they were instead of starting again.
 let startedAt = 0, waiting = false;
@@ -14,11 +14,19 @@ function Screen({ start, ready, onDone }: { start: number; ready: boolean; onDon
   const fr = useLang() === "fr";
   const steps = fr ? ["Lecture de la partie", "Minute par minute", "Comparaison avec ton rang", "Conseils du coach"] : ["Reading the game", "Minute by minute", "Comparing with your rank", "Coach tips"];
   const [n, setN] = useState(0);
+  const ring = useRef<SVGCircleElement>(null);
   useEffect(() => {
-    const tick = () => setN(Number.isFinite(start) ? Math.max(0, Math.min(ready ? steps.length : steps.length - 1, Math.floor((performance.now() - start) / STEP))) : 0);
-    tick();
-    const id = setInterval(tick, 60);
-    return () => clearInterval(id);
+    // Every frame: the ring follows the clock itself, so it fills in one even sweep while the steps tick along it.
+    // Until the analysis is there it stops just short of full.
+    let id = 0;
+    const frame = () => {
+      const x = Number.isFinite(start) ? Math.max(0, (performance.now() - start) / (STEP * steps.length)) : 0;
+      if (ring.current) ring.current.style.strokeDashoffset = String(100 - Math.min(ready ? 1 : 0.92, x) * 100);
+      setN(Math.min(ready ? steps.length : steps.length - 1, Math.floor(x * steps.length)));
+      id = requestAnimationFrame(frame);
+    };
+    frame();
+    return () => cancelAnimationFrame(id);
   }, [start, ready, steps.length]);
   const done = n >= steps.length;
   useEffect(() => {
@@ -30,7 +38,7 @@ function Screen({ start, ready, onDone }: { start: number; ready: boolean; onDon
     <div className="an-load mx-auto max-w-[1240px] px-3 sm:px-6" role="status">
       <div>
         <div className="an-ring is-live mx-auto">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" className="bg" /><circle cx="60" cy="60" r="52" pathLength="100" className="fg" style={{ strokeDashoffset: 100 - (n / steps.length) * 100 }} /></svg>
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" className="bg" /><circle cx="60" cy="60" r="52" pathLength="100" className="fg" ref={ring} /></svg>
           <b><Mascot pose={done ? "saute" : "serviette"} size={72} decorative /></b>
         </div>
         <p className="an-title mt-5">{done ? (fr ? "Analyse prête" : "Analysis ready") : <>{fr ? "Analyse en cours" : "Analysing"}<i>.</i><i>.</i><i>.</i></>}</p>
