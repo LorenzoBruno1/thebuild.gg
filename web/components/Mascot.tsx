@@ -5,8 +5,10 @@
  */
 export const MASCOT_POSES = {
   base: { file: "poussin", alt: "Le poussin, yeux fermés, un pétale rose sur la tête", motion: "breathe" },
+  serviette: { file: "poussin-serviette", alt: "Le poussin, yeux fermés, une serviette sur la tête", motion: "breathe" },
   rire: { file: "poussin-rire", alt: "Le poussin qui rit, une serviette sur la tête", motion: "sway" },
   bulle: { file: "poussin-bulle", alt: "Le poussin qui flotte dans une bulle de savon", motion: "float" },
+  bulleRire: { file: "poussin-bulle-rire", alt: "Le poussin qui rit dans sa bulle de savon", motion: "float" },
   mousse: { file: "poussin-bulle-mousse", alt: "Le poussin hilare dans sa bulle, de la mousse sur la tête", motion: "float" },
 } as const;
 export type MascotPose = keyof typeof MASCOT_POSES;

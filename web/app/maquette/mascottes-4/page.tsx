@@ -6,9 +6,11 @@ export const metadata: Metadata = { title: "Mascotte, la collection", robots: { 
 
 /** Every pose of the mascot we have so far, as the site will show it: large, and at the small sizes used in the interface. */
 const NOTES: Record<MascotPose, { name: string; use: string }> = {
-  base: { name: "Au repos", use: "La pose de tous les jours : barre du haut, pied de page, petites touches." },
+  base: { name: "Au repos", use: "Version jaune au pétale rose, sans serviette ni ventre vert : un autre poussin que les suivants." },
+  serviette: { name: "Au repos, serviette", use: "Même famille que « Il rit » et les bulles (orange, ventre vert) : la meilleure candidate pour la pose de tous les jours." },
   rire: { name: "Il rit", use: "Une bonne nouvelle : victoire, bon score, recherche réussie." },
   bulle: { name: "Dans sa bulle", use: "L'attente : chargement d'un profil, d'une partie." },
+  bulleRire: { name: "Il rit dans sa bulle", use: "L'attente qui se termine bien, ou une bulle plus joyeuse pour les chargements." },
   mousse: { name: "Bulle et mousse", use: "Style un peu différent des trois autres (plus duveteux) : à garder pour un usage à part, ou à refaire." },
 };
 
