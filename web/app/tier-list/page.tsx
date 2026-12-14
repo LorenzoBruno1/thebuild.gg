@@ -134,42 +134,41 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Skill Capped's picks per role, as one table without boxes: a column per role, a line per kind of pick. */}
+        {/* Skill Capped's picks, one card per role lit by the art of its strongest pick: the overpowered ones large, then low elo and bans. */}
         {sc && (() => {
           const cols: TierRole[] = role ? [role.id] : TIER_ROLES.map((r) => r.id);
           const kinds = [["op", tx.op, tx.opTip], ["low", tx.low, tx.lowTip], ["bans", tx.bans, tx.bansTip]] as const;
           return (
-            <div className={`tl-picks ${role ? "is-one" : ""}`} style={{ ["--cols" as string]: cols.length }}>
-              {!role && (
-                <div className="tl-picks-row is-head">
-                  <span />
-                  {cols.map((id) => (
-                    <Link key={id} href={href({ role: TIER_ROLES.find((r) => r.id === id)!.slug })} className="tl-picks-role">
+            <div className={`tlr ${role ? "is-one" : ""}`}>
+              {cols.map((id) => {
+                const picks = partnerPicks(id);
+                const hero = championById(picks.op[0] ?? picks.low[0] ?? picks.bans[0]);
+                return (
+                  <article key={id} className="tlr-card" style={hero ? ({ "--splash": `url(/dd/splash/${hero.id}.webp)` } as React.CSSProperties) : undefined}>
+                    <Link href={href({ role: TIER_ROLES.find((r) => r.id === id)!.slug })} className="tlr-role">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/dd/position/${id}.svg`} alt="" width={14} height={14} className="size-3.5 opacity-70" />
+                      <img src={`/dd/position/${id}.svg`} alt="" width={18} height={18} />
                       {roleName[id]}
                     </Link>
-                  ))}
-                </div>
-              )}
-              {kinds.map(([k, label, tip]) => (
-                <div key={k} className={`tl-picks-row is-${k}`}>
-                  <span className="tl-picks-kind"><b>{label}</b><small>{tip}</small></span>
-                  {cols.map((id) => (
-                    <span key={id} className="tl-picks-faces">
-                      {partnerPicks(id)[k].map((cid) => {
-                        const c = championById(cid);
-                        return c && (
-                          <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
-                            <Icon kind="champion" id={c.id} alt={c.name} size={role ? 44 : 36} className="rounded-lg ring-1 ring-white/10" />
-                            {role && <span>{c.name}</span>}
-                          </Link>
-                        );
-                      })}
-                    </span>
-                  ))}
-                </div>
-              ))}
+                    {kinds.map(([k, label, tip]) => (
+                      <div key={k} className={`tlr-band is-${k}`} title={tip}>
+                        <b>{label}</b>
+                        <span className="tlr-faces">
+                          {picks[k].map((cid) => {
+                            const c = championById(cid);
+                            return c && (
+                              <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
+                                <Icon kind="champion" id={c.id} alt={c.name} size={k === "op" ? 54 : 36} />
+                                {role && <span>{c.name}</span>}
+                              </Link>
+                            );
+                          })}
+                        </span>
+                      </div>
+                    ))}
+                  </article>
+                );
+              })}
             </div>
           );
         })()}
