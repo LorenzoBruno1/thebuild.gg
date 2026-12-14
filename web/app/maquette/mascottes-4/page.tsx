@@ -1,127 +1,131 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 
-export const metadata: Metadata = { title: "Mascotte, le poussin", robots: { index: false } };
+export const metadata: Metadata = { title: "Mascotte, le poussin des sources", robots: { index: false } };
 
 /**
- * Our own chick: a hot-spring mood (towel, wooden tub, steam) and glasses,
- * drawn from scratch. It is deliberately not a copy of any game's character.
+ * The chick from the Spirit Blossom Springs skin line, redrawn in SVG from the splash arts
+ * (Ahri, Sona, Yunara): a round peach-yellow ball, eyes closed in two thick brown arcs,
+ * pink cheeks, a wide flat orange bill, tiny wing nubs, a pink petal on the head,
+ * sometimes a white towel and a wooden bucket. Used with Riot's permission (Emma, 2026-12-14).
  */
-const Stage = ({ children }: { children: React.ReactNode }) => (
+const Stage = ({ children, shadow = true }: { children: React.ReactNode; shadow?: boolean }) => (
   <svg viewBox="0 0 240 240" className="m4-svg" role="img">
     <defs>
-      <radialGradient id="m4-bg" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor="#ffe27a" stopOpacity="0.24" /><stop offset="1" stopColor="#ffe27a" stopOpacity="0" /></radialGradient>
-      <radialGradient id="m4-b" cx="0.4" cy="0.26" r="0.9"><stop offset="0" stopColor="#fff6b8" /><stop offset="0.55" stopColor="#ffdf5e" /><stop offset="1" stopColor="#eeb02e" /></radialGradient>
-      <linearGradient id="m4-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c98f56" /><stop offset="1" stopColor="#8f5d30" /></linearGradient>
+      <radialGradient id="m4-bg" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor="#7fe6d0" stopOpacity="0.22" /><stop offset="1" stopColor="#7fe6d0" stopOpacity="0" /></radialGradient>
+      <radialGradient id="m4-b" cx="0.38" cy="0.24" r="0.95"><stop offset="0" stopColor="#fff0bd" /><stop offset="0.45" stopColor="#ffd27a" /><stop offset="0.85" stopColor="#f6a552" /><stop offset="1" stopColor="#e58a44" /></radialGradient>
+      <linearGradient id="m4-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff9cc4" /><stop offset="1" stopColor="#e8508f" /></linearGradient>
+      <linearGradient id="m4-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a6a4a" /><stop offset="1" stopColor="#4f3a28" /></linearGradient>
+      <linearGradient id="m4-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#d9e6e2" /></linearGradient>
     </defs>
     <rect width="240" height="240" fill="url(#m4-bg)" />
-    <ellipse cx="120" cy="216" rx="62" ry="7" fill="#000" opacity="0.38" />
+    {shadow && <ellipse cx="120" cy="216" rx="66" ry="7" fill="#000" opacity="0.38" />}
     <g className="m4-bob">{children}</g>
   </svg>
 );
-const Eye = ({ x, y, r = 9 }: { x: number; y: number; r?: number }) => (
-  <g><circle cx={x} cy={y} r={r} fill="#17130f" /><circle cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.38} fill="#fff" /><circle cx={x + r * 0.35} cy={y + r * 0.35} r={r * 0.17} fill="#fff" opacity="0.85" /></g>
-);
-function Glasses({ x1, x2, y, r, w = 4 }: { x1: number; x2: number; y: number; r: number; w?: number }) {
-  const c = "#35c47a";
-  return (
-    <g>
-      <g fill="#fff" fillOpacity="0.14" stroke={c} strokeWidth={w}><circle cx={x1} cy={y} r={r} /><circle cx={x2} cy={y} r={r} /></g>
-      <path d={`M${x1 + r} ${y - 2} Q${(x1 + x2) / 2} ${y - 8} ${x2 - r} ${y - 2}`} stroke={c} strokeWidth={w} strokeLinecap="round" fill="none" />
-      {[x1, x2].map((x) => <path key={x} d={`M${x - r * 0.62} ${y - r * 0.2} q${r * 0.1} ${-r * 0.36} ${r * 0.42} ${-r * 0.46}`} stroke="#fff" strokeWidth={w * 0.6} strokeLinecap="round" fill="none" opacity="0.8" />)}
-    </g>
-  );
-}
-/** Head feathers, face and glasses, centred on (120, 128); shared by the three poses. */
-const Face = ({ dy = 0 }: { dy?: number }) => (
-  <g transform={`translate(0 ${dy})`}>
-    <Eye x={96} y={126} /><Eye x={144} y={126} />
-    <Glasses x1={96} x2={144} y={126} r={20} />
-    <path d="M111 141 Q120 134 129 141 Q120 153 111 141Z" fill="#f58a2e" stroke="#d9701c" strokeWidth="1.200" strokeLinejoin="round" />
-    <path d="M113 142 Q120 145 127 142" stroke="#d9701c" strokeWidth="1.400" strokeLinecap="round" fill="none" />
-    <ellipse cx="76" cy="146" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.7" /><ellipse cx="164" cy="146" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.7" />
+
+const Petal = () => (
+  <g>
+    <path d="M124 80 Q138 54 156 52 Q152 72 136 84Z" fill="#e8508f" />
+    <path d="M110 84 Q90 56 104 28 Q134 44 134 82Z" fill="url(#m4-p)" />
+    <path d="M110 70 Q106 50 110 38" stroke="#ffc4dc" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.7" />
   </g>
 );
-const Towel = ({ y = 62 }: { y?: number }) => (
-  <g transform={`rotate(-5 120 ${y + 9})`}>
-    <rect x="94" y={y} width="52" height="19" rx="7" fill="#fbfaf4" /><rect x="94" y={y + 11} width="52" height="8" rx="4" fill="#e7e3d6" />
-    <path d={`M100 ${y + 6} H140`} stroke="#35c47a" strokeWidth="3" strokeLinecap="round" />
+const Towel = () => (
+  <g transform="rotate(-6 120 72)">
+    <rect x="78" y="56" width="84" height="30" rx="14" fill="url(#m4-t)" />
+    <path d="M86 78 Q120 86 154 78" stroke="#b9cfc9" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <path d="M90 64 Q120 58 150 64" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.9" />
   </g>
 );
-const Tuft = () => (
-  <g fill="#ffd84a"><path d="M120 76 Q112 52 124 46 Q128 62 124 76Z" /><path d="M114 78 Q98 62 104 52 Q114 62 120 76Z" /><path d="M126 78 Q140 60 136 52 Q126 62 122 76Z" /></g>
+/** The ball itself, with wing nubs. */
+const Body = () => (
+  <g>
+    <path d="M46 132 Q18 140 24 172 Q44 172 56 154Z" fill="#f6a552" /><path d="M194 132 Q222 140 216 172 Q196 172 184 154Z" fill="#f6a552" />
+    <ellipse cx="120" cy="142" rx="82" ry="68" fill="url(#m4-b)" />
+    <ellipse cx="120" cy="182" rx="46" ry="22" fill="#fff3c8" opacity="0.45" />
+    <path d="M58 112 Q72 84 100 78" stroke="#fff" strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.4" />
+  </g>
 );
-const Foot = ({ x }: { x: number }) => (
-  <g stroke="#f58a2e" strokeWidth="5" strokeLinecap="round"><path d={`M${x} 200 V210 M${x} 210 l-9 4 M${x} 210 v6 M${x} 210 l9 4`} /></g>
+/** Closed happy eyes, cheeks and the flat bill. `open` = laughing. */
+const Face = ({ open = false, glasses = false }: { open?: boolean; glasses?: boolean }) => (
+  <g>
+    <path d="M76 132 Q91 113 106 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+    <path d="M134 132 Q149 113 164 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+    <ellipse cx="68" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" /><ellipse cx="172" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" />
+    {open ? (
+      <g>
+        <path d="M98 146 Q120 134 142 146 Q146 172 120 176 Q94 172 98 146Z" fill="#b8324a" />
+        <ellipse cx="120" cy="167" rx="13" ry="7" fill="#ff8f9f" />
+        <path d="M94 148 Q120 128 146 148 Q134 152 120 151 Q106 152 94 148Z" fill="#ee8a3c" />
+        <path d="M100 172 Q120 184 140 172 Q130 180 120 180 Q110 180 100 172Z" fill="#d9702c" />
+      </g>
+    ) : (
+      <g>
+        <path d="M94 150 Q120 132 146 150 Q138 164 120 164 Q102 164 94 150Z" fill="#ee8a3c" />
+        <path d="M98 152 Q120 160 142 152 Q136 164 120 164 Q104 164 98 152Z" fill="#c9602a" />
+        <path d="M106 144 Q120 138 132 143" stroke="#ffc07a" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
+      </g>
+    )}
+    {glasses && (
+      <g>
+        <g fill="#fff" fillOpacity="0.12" stroke="#35c47a" strokeWidth="4.500"><circle cx="91" cy="127" r="22" /><circle cx="149" cy="127" r="22" /></g>
+        <path d="M113 124 Q120 118 127 124" stroke="#35c47a" strokeWidth="4.500" strokeLinecap="round" fill="none" />
+        <path d="M77 120 q3 -8 11 -10 M135 120 q3 -8 11 -10" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
+      </g>
+    )}
+  </g>
 );
+const Feet = () => (<g fill="#c9703a"><ellipse cx="98" cy="210" rx="17" ry="7.500" /><ellipse cx="142" cy="210" rx="17" ry="7.500" /></g>);
 
-/** Standing: the reference pose, the one used small in the top bar. */
-function Debout() {
-  return (
-    <Stage>
-      <Foot x={102} /><Foot x={138} />
-      <Tuft />
-      <ellipse cx="54" cy="150" rx="13" ry="22" fill="#f2bb38" transform="rotate(20 54 150)" /><ellipse cx="186" cy="150" rx="13" ry="22" fill="#f2bb38" transform="rotate(-20 186 150)" />
-      <circle cx="120" cy="138" r="68" fill="url(#m4-b)" />
-      <ellipse cx="120" cy="176" rx="34" ry="22" fill="#fff8cf" opacity="0.75" />
-      <Face />
-    </Stage>
-  );
-}
+function Debout() { return <Stage><Feet /><Petal /><Body /><Face /></Stage>; }
+function Lunettes() { return <Stage><Feet /><Petal /><Body /><Face glasses /></Stage>; }
 
-/** In the tub: towel on the head, steam, wings on the rim. */
+/** In the wooden bucket, towel on the head, as next to Yunara. */
 function Bain() {
   return (
     <Stage>
-      {[[70, 44, 0], [176, 52, 0.6], [150, 26, 1.2]].map(([x, y, d]) => (
-        <path key={x} className="m4-steam" style={{ animationDelay: `-${d}s` }} d={`M${x} ${y + 30} q-9 -9 0 -17 q9 -8 0 -17`} stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.35" />
+      {[[52, 40, 0], [190, 46, 0.7], [160, 14, 1.4]].map(([x, y, d]) => (
+        <path key={x} className="m4-steam" style={{ animationDelay: `-${d}s` }} d={`M${x} ${y + 30} q-9 -9 0 -17 q9 -8 0 -17`} stroke="#bff5e6" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.4" />
       ))}
-      <Tuft />
-      <circle cx="120" cy="132" r="64" fill="url(#m4-b)" />
-      <Towel />
-      <Face dy={-8} />
-      {/* tub */}
-      <ellipse cx="120" cy="160" rx="80" ry="13" fill="#9fe6ee" /><ellipse cx="120" cy="160" rx="80" ry="13" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="2" />
-      <path d="M40 160 Q120 180 200 160 L192 208 Q120 220 48 208Z" fill="url(#m4-w)" />
-      {[68, 94, 120, 146, 172].map((x) => <path key={x} d={`M${x} ${170 - Math.abs(x - 120) * 0.05} V${214 - Math.abs(x - 120) * 0.07}`} stroke="#6f4622" strokeWidth="1.600" opacity="0.6" />)}
-      <path d="M43 176 Q120 196 197 176" stroke="#5a3a1c" strokeWidth="5" fill="none" /><path d="M47 199 Q120 214 193 199" stroke="#5a3a1c" strokeWidth="5" fill="none" />
-      {/* wings on the rim */}
-      <ellipse cx="62" cy="162" rx="16" ry="10" fill="#ffd84a" transform="rotate(-14 62 162)" /><ellipse cx="178" cy="162" rx="16" ry="10" fill="#ffd84a" transform="rotate(14 178 162)" />
+      <g transform="translate(0 -14)"><Petal /><Body /><Towel /><Face /></g>
+      {/* bucket */}
+      <path d="M40 160 Q120 178 200 160 L192 208 Q120 220 48 208Z" fill="url(#m4-w)" />
+      {[62, 84, 108, 132, 156, 178].map((x) => <path key={x} d={`M${x} ${167 + (60 - Math.abs(x - 120)) * 0.06} V${213 - Math.abs(x - 120) * 0.06}`} stroke="#2f2218" strokeWidth="2" opacity="0.7" />)}
+      <path d="M40 160 Q120 178 200 160" stroke="#a88a66" strokeWidth="5" strokeLinecap="round" fill="none" />
+      {/* rope */}
+      <path d="M44 184 Q120 202 196 184" stroke="#b79a6c" strokeWidth="9" strokeLinecap="round" fill="none" />
+      <path d="M44 184 Q120 202 196 184" stroke="#7d6644" strokeWidth="9" strokeLinecap="butt" strokeDasharray="3 9" fill="none" opacity="0.8" />
+      {/* leaf on the rim */}
+      <path d="M92 168 q-6 -12 6 -14 q4 2 4 6 q8 -4 10 4 q-4 8 -20 4Z" fill="#4f9a5a" />
     </Stage>
   );
 }
 
-/** Push-ups: headband, wings planted, a drop of sweat. */
-function Pompes() {
+/** Floating in a soap bubble, laughing, as next to Ahri. */
+function Bulle() {
   return (
-    <Stage>
-      <g className="m4-push">
-        <g stroke="#f58a2e" strokeWidth="5" strokeLinecap="round"><path d="M186 186 L204 208 M204 208 l8 -5 M204 208 h9 M204 208 l6 7" /></g>
-        <g transform="rotate(-10 120 150)">
-          <ellipse cx="120" cy="146" rx="74" ry="52" fill="url(#m4-b)" />
-          <path d="M186 132 Q206 120 204 142 Q196 150 186 146Z" fill="#f2bb38" />
-          {/* headband */}
-          <path d="M52 124 Q84 96 150 100" stroke="#f0705c" strokeWidth="9" strokeLinecap="round" fill="none" />
-          <path d="M150 100 l16 -8 M150 100 l15 5" stroke="#f0705c" strokeWidth="6" strokeLinecap="round" />
-          <g transform="translate(-18 14)">
-            <Eye x={96} y={126} /><Eye x={144} y={126} />
-            <Glasses x1={96} x2={144} y={126} r={20} />
-            <path d="M111 141 Q120 134 129 141 Q120 153 111 141Z" fill="#f58a2e" stroke="#d9701c" strokeWidth="1.200" strokeLinejoin="round" />
-            <ellipse cx="76" cy="146" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.7" /><ellipse cx="164" cy="146" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.7" />
-          </g>
-        </g>
-        <path d="M196 84 Q204 96 196 102 Q188 96 196 84Z" fill="#9fe6ee" /><path d="M212 104 Q217 112 212 116 Q207 112 212 104Z" fill="#9fe6ee" opacity="0.8" />
+    <Stage shadow={false}>
+      <defs>
+        <radialGradient id="m4-u" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.16" /><stop offset="0.8" stopColor="#bff5ff" stopOpacity="0.04" /><stop offset="1" stopColor="#ffc4ec" stopOpacity="0.3" /></radialGradient>
+      </defs>
+      <g transform="rotate(-14 120 124) translate(22 22) scale(0.82)">
+        <ellipse cx="96" cy="206" rx="16" ry="8" fill="#c9703a" transform="rotate(-20 96 206)" /><ellipse cx="146" cy="208" rx="16" ry="8" fill="#c9703a" transform="rotate(16 146 208)" />
+        <Body /><Towel /><Face open />
       </g>
-      {/* wings planted on the floor */}
-      <path d="M66 176 Q52 196 60 212 H80 Q84 194 82 180Z" fill="#f2bb38" /><path d="M118 184 Q108 200 114 212 H134 Q138 198 134 186Z" fill="#f2bb38" />
+      <circle cx="120" cy="122" r="100" fill="url(#m4-u)" stroke="#e6fbff" strokeOpacity="0.6" strokeWidth="2.500" />
+      <path d="M38 96 Q50 52 92 34" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" opacity="0.7" />
+      <circle cx="34" cy="120" r="4" fill="#fff" opacity="0.7" />
+      <path d="M196 170 Q184 196 160 208" stroke="#ffc4ec" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.6" />
     </Stage>
   );
 }
 
 const POSES = [
-  { C: Debout, name: "Debout", what: "La pose de base : une boule jaune, trois plumes sur la tête, les lunettes vertes du site. C'est celle qu'on voit en tout petit dans la barre du haut." },
-  { C: Bain, name: "Au bain", what: "Dans son baquet en bois, serviette pliée sur la tête, la vapeur qui monte. Pour les pages calmes ou l'attente d'un chargement." },
-  { C: Pompes, name: "Les pompes", what: "Bandeau rouge et goutte de sueur : pour les pages de progression, de rang, d'entraînement." },
+  { C: Debout, name: "Debout", what: "Le poussin tel qu'on le voit à côté de Yunara : boule pêche, yeux fermés en deux arcs bruns, joues roses, bec plat orange, pétale rose sur la tête." },
+  { C: Bain, name: "Au bain", what: "Dans le baquet en bois cerclé de corde, serviette blanche sur la tête, comme dans l'illustration de Yunara." },
+  { C: Bulle, name: "Dans la bulle", what: "Renversé dans une bulle de savon, bec grand ouvert, comme celui qu'Ahri tient au bout du doigt." },
+  { C: Lunettes, name: "Avec lunettes", what: "Le même, avec les lunettes vertes que tu voulais. À garder ou non : ce n'est pas dans le jeu." },
 ];
 
 export default function Mascottes4() {
@@ -129,22 +133,20 @@ export default function Mascottes4() {
     <>
       <Header />
       <style>{`
-        .m4-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 44px 40px; margin-top: 40px; }
+        .m4-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 44px 32px; margin-top: 40px; }
         .m4-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; border-radius: 28px; background: #101512; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
         .m4-bob { animation: m4-bob 3.6s ease-in-out infinite; transform-origin: 120px 210px; }
         @keyframes m4-bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-4px) scale(1.012, 0.99); } }
-        .m4-push { animation: m4-push 1.5s ease-in-out infinite; }
-        @keyframes m4-push { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
         .m4-steam { animation: m4-steam 3s ease-in-out infinite; }
-        @keyframes m4-steam { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 0.4; } 100% { transform: translateY(-12px); opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .m4-bob, .m4-push, .m4-steam { animation: none; } }
+        @keyframes m4-steam { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 0.45; } 100% { transform: translateY(-12px); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .m4-bob, .m4-steam { animation: none; } }
         .m4-small { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; color: var(--color-mute); }
         .m4-small svg { width: 44px; max-width: none; margin: 0; border-radius: 12px; }
-        .m4-small .m4-bob, .m4-small .m4-push, .m4-small .m4-steam { animation: none; }
+        .m4-small .m4-bob, .m4-small .m4-steam { animation: none; }
       `}</style>
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-8 sm:px-6">
-        <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascotte, le poussin</h1>
-        <p className="mt-1 text-sm text-mute">Notre poussin à nous, dans l'ambiance des sources chaudes, en trois poses. Dessiné de zéro : ce n'est pas une copie de celui du jeu.</p>
+        <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascotte, le poussin des sources</h1>
+        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara.</p>
         <ul className="m4-list">
           {POSES.map(({ C, ...m }) => (
             <li key={m.name}>
