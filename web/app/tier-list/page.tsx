@@ -16,7 +16,7 @@ const T = dict(
     metaDescription: "Every League of Legends champion ranked from S+ to D in each role, from high-elo games: win rate, pick rate, sample size and worst matchups.",
     title: "Tier list",
     sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} high-elo games · ranked inside each role, ${min}+ games per champion`,
-    filterTier: "Filter by tier", role: "Role", allRoles: "All roles", rank: "Rank", source: "List shown", ownByRank: "Our figures, by rank",
+    filterTier: "Filter by tier", role: "Role", allRoles: "All roles", rank: "Rank", source: "List shown", ownByRank: "By rank", general: "General",
     subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} ${rank} games · ranked inside each role, ${min}+ games per champion`,
     champion: "Champion", tier: "Tier", winRate: "Win rate", pickRate: "Pick rate", games: "Games", weakAgainst: "Weak against",
     counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy}: ${me} wins ${wr} over ${g} games`,
@@ -35,7 +35,7 @@ const T = dict(
       metaDescription: "Tous les champions de League of Legends classés de S+ à D dans chaque rôle, à partir de parties high-elo : taux de victoire, taux de pick, nombre de parties et pires matchups.",
       title: "Tier list",
       sub: (patch: string, games: string, min: number) => `Patch ${patch} · ${games} parties high-elo · classement par rôle, ${min} parties minimum par champion`,
-      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles", rank: "Rang", source: "Liste affichée", ownByRank: "Nos chiffres, par rang",
+      filterTier: "Filtrer par tier", role: "Rôle", allRoles: "Tous les rôles", rank: "Rang", source: "Liste affichée", ownByRank: "Par rang", general: "Générale",
       subRank: (patch: string, games: string, rank: string, min: number) => `Patch ${patch} · ${games} parties en ${rank} · classement par rôle, ${min} parties minimum par champion`,
       champion: "Champion", tier: "Tier", winRate: "Victoires", pickRate: "Pick rate", games: "Parties", weakAgainst: "Faible contre",
       counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy} : ${me} gagne ${wr} sur ${g} parties`,
@@ -190,7 +190,7 @@ export default async function TierListPage({ searchParams }: Props) {
         </nav>
           <span className="flex shrink-0 items-center pb-1.5 pl-3">
             <RankSelect value={sc ? "PARTNER" : rank} label={tx.source} options={[
-              { id: "PARTNER", label: partner.source, href: href({ rank: "PARTNER" }), star: true },
+              { id: "PARTNER", label: tx.general, href: href({ rank: "PARTNER" }), star: true },
               ...TIER_RANKS.map((r, i) => ({ id: r as string, label: RANK_NAMES[lang][r], href: href({ rank: r }), ...(i === 0 ? { group: tx.ownByRank } : null) })),
             ]} />
           </span>
