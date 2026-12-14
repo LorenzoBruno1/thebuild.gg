@@ -41,10 +41,10 @@ const T = dict(
       counterTitle: (enemy: string, me: string, wr: string, g: number) => `${enemy} : ${me} gagne ${wr} sur ${g} parties`,
       empty: "Aucun champion dans ce tier pour ce rôle.",
       subPartner: (patch: string, source: string, games: string) => `Patch ${patch} · tiers par ${source} · chiffres tirés de nos ${games} parties high-elo`,
-      op: "Overpowered", low: "Low elo", bans: "Bans",
+      op: "Trop forts", low: "Low elo", bans: "Bans",
       opTip: "Les picks les plus forts du patch à ce rôle", lowTip: "Des picks simples qui gagnent en low elo", bansTip: "Les trois à bannir en premier",
       up: "Monté depuis le patch d'avant", down: "Descendu depuis le patch d'avant", noData: "Trop peu de parties chez nous",
-      howPartner: (source: string) => `Les tiers, leur ordre, les flèches et les picks « Overpowered », « Low elo » et « Bans » viennent de la tier list de ${source} pour ce patch, reprise avec leur accord. Leur rang OP est affiché en S+. Le taux de victoire, le pick rate, les parties et « Faible contre » sont mesurés sur nos propres parties high-elo ; un tiret veut dire que nous avons trop peu de parties pour ce champion à ce rôle.`,
+      howPartner: (source: string) => `Les tiers, leur ordre, les flèches et les picks « Trop forts », « Low elo » et « Bans » viennent de la tier list de ${source} pour ce patch, reprise avec leur accord. Leur rang OP est affiché en S+. Le taux de victoire, le pick rate, les parties et « Faible contre » sont mesurés sur nos propres parties high-elo ; un tiret veut dire que nous avons trop peu de parties pour ce champion à ce rôle.`,
       watch: "Voir leur vidéo",
       how: "Comment on classe : chaque champion reçoit un score tiré de son taux de victoire, ramené vers 50 % quand il a peu de parties, plus un petit bonus s'il est souvent pické. Les champions sont ensuite classés dans leur rôle : les 4 % du haut en S+, les 10 % suivants en S, puis A, B, C et D. Un rôle ne compte que s'il représente au moins 10 % des parties du champion. « Faible contre » montre les trois champions adverses contre lesquels ce champion a son plus bas taux de victoire (30 parties minimum chacun).",
     },
@@ -134,7 +134,7 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Skill Capped's picks, one card per role, all in rounds: the overpowered ones large in a gold capsule, then low elo (blue) and bans (red). */}
+        {/* Skill Capped's picks, one small card per role: three slim lines of round portraits, each with its coloured label (gold, blue, red). */}
         {sc && (() => {
           const cols: TierRole[] = role ? [role.id] : TIER_ROLES.map((r) => r.id);
           const kinds = [["op", tx.op, tx.opTip], ["low", tx.low, tx.lowTip], ["bans", tx.bans, tx.bansTip]] as const;
@@ -157,7 +157,7 @@ export default async function TierListPage({ searchParams }: Props) {
                             const c = championById(cid);
                             return c && (
                               <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
-                                <Icon kind="champion" id={c.id} alt={c.name} size={k === "op" ? 54 : 36} />
+                                <Icon kind="champion" id={c.id} alt={c.name} size={role ? 36 : k === "op" ? 34 : 28} />
                                 {role && <span>{c.name}</span>}
                               </Link>
                             );
