@@ -27,6 +27,24 @@ const Eye = ({ x, y, r = 8 }: { x: number; y: number; r?: number }) => (
   </g>
 );
 
+/**
+ * A pair of glasses over two eyes: `round`, `square` (thick frames) or `half` (reading glasses, flat on top).
+ * Lenses are barely tinted so the eyes stay readable; one streak of shine on each.
+ */
+function Glasses({ x1, x2, y, r, kind = "round", color, w = 3.5, tilt = 0 }: { x1: number; x2: number; y: number; r: number; kind?: "round" | "square" | "half"; color: string; w?: number; tilt?: number }) {
+  const lens = (x: number) => kind === "round" ? <circle cx={x} cy={y} r={r} />
+    : kind === "square" ? <rect x={x - r} y={y - r * 0.82} width={r * 2} height={r * 1.64} rx={r * 0.42} />
+    : <path d={`M${x - r} ${y - r * 0.3} H${x + r} V${y} A${r} ${r * 0.9} 0 0 1 ${x - r} ${y}Z`} />;
+  return (
+    <g transform={`rotate(${tilt} ${(x1 + x2) / 2} ${y})`}>
+      <g fill="#fff" fillOpacity="0.14" stroke={color} strokeWidth={w} strokeLinejoin="round">{lens(x1)}{lens(x2)}</g>
+      <path d={`M${x1 + r} ${y - r * 0.15} Q${(x1 + x2) / 2} ${y - r * 0.55} ${x2 - r} ${y - r * 0.15}`} stroke={color} strokeWidth={w} strokeLinecap="round" fill="none" />
+      <path d={`M${x1 - r} ${y - r * 0.2} l${-r * 0.5} ${-r * 0.25} M${x2 + r} ${y - r * 0.2} l${r * 0.5} ${-r * 0.25}`} stroke={color} strokeWidth={w} strokeLinecap="round" />
+      {[x1, x2].map((x) => <path key={x} d={`M${x - r * 0.55} ${y - r * 0.1} l${r * 0.35} ${-r * 0.4}`} stroke="#fff" strokeWidth={w * 0.6} strokeLinecap="round" opacity="0.75" />)}
+    </g>
+  );
+}
+
 /** 1. Pompon: a ball of cream wool hugging a mallet as tall as itself. */
 function Pompon() {
   const tufts = Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2; return [120 + Math.cos(a) * 68, 132 + Math.sin(a) * 64, 13 + (i % 3) * 2.5] as const; });
@@ -46,6 +64,7 @@ function Pompon() {
       <ellipse cx="120" cy="132" rx="70" ry="66" fill="url(#po-b)" />
       {/* face */}
       <Eye x={84} y={126} r={8.5} /><Eye x={136} y={126} r={8.5} />
+      <Glasses x1={84} x2={136} y={126} r={18} color="#d9a23c" w={4} />
       <ellipse cx="68" cy="142" rx="10" ry="6" fill="#f5a9a0" opacity="0.6" /><ellipse cx="152" cy="142" rx="10" ry="6" fill="#f5a9a0" opacity="0.6" />
       <path d="M102 138 Q106 143 110 138 Q114 143 118 138" stroke="#5a4636" strokeWidth="2.4" strokeLinecap="round" fill="none" />
       <path d="M106 142 Q110 152 114 142Z" fill="#f08f8f" />
@@ -84,6 +103,7 @@ function Casque() {
         <circle cx="96" cy="127" r="13" fill="#f4ffe6" /><circle cx="144" cy="127" r="13" fill="#f4ffe6" />
         <circle cx="98" cy="129" r="8" fill="#17130f" /><circle cx="146" cy="129" r="8" fill="#17130f" />
         <circle cx="95" cy="125" r="3.2" fill="#fff" /><circle cx="143" cy="125" r="3.2" fill="#fff" />
+        <Glasses x1={96} x2={144} y={127} r={18} kind="square" color="#f0705c" w={4.5} />
         {/* gold trim and nose guard */}
         <path d="M46 156 Q46 172 120 178 Q194 172 194 156 L194 146 Q120 166 46 146Z" fill="url(#ca-g)" />
         <rect x="114" y="46" width="12" height="60" rx="6" fill="url(#ca-g)" />
@@ -112,6 +132,7 @@ function Goutte() {
       {/* face */}
       <ellipse cx="102" cy="134" rx="6" ry="8.5" fill="#12382c" /><ellipse cx="138" cy="134" rx="6" ry="8.5" fill="#12382c" />
       <circle cx="100" cy="130.500" r="2.4" fill="#fff" /><circle cx="136" cy="130.500" r="2.4" fill="#fff" />
+      <Glasses x1={102} x2={138} y={134} r={14} color="#fff6d8" w={2.6} />
       <path d="M114 144 Q120 150 126 144" stroke="#12382c" strokeWidth="2.6" strokeLinecap="round" fill="none" />
       <ellipse cx="88" cy="146" rx="9" ry="5" fill="#ff9fb0" opacity="0.55" /><ellipse cx="152" cy="146" rx="9" ry="5" fill="#ff9fb0" opacity="0.55" />
       {/* star */}
@@ -152,6 +173,7 @@ function Mousse() {
       {[[-4, -4], [4, -4], [-4, 4], [4, 4]].map(([dx, dy]) => <circle key={`${dx}${dy}`} cx={96 + dx} cy={112 + dy} r="1.800" fill="#e9e4d2" />)}
       <path d="M92 108 L100 116 M100 108 L92 116" stroke="#e9e4d2" strokeWidth="1.200" />
       <circle cx="146" cy="116" r="9.500" fill="#5a3a22" /><circle cx="143" cy="116" r="1.600" fill="#f1e6d0" /><circle cx="149" cy="116" r="1.600" fill="#f1e6d0" /><path d="M143 116 H149" stroke="#f1e6d0" strokeWidth="1.200" />
+      <Glasses x1={96} x2={146} y={114} r={20} kind="square" color="#3a2a1c" w={5} tilt={5} />
       {/* stitched smile, off to one side */}
       <path d="M112 136 Q124 146 138 134" stroke="#4d6612" strokeWidth="2.600" strokeDasharray="4 3.500" strokeLinecap="round" fill="none" />
       <ellipse cx="80" cy="134" rx="9" ry="5.500" fill="#f29a8a" opacity="0.55" />
@@ -185,8 +207,9 @@ function Capuche() {
       <ellipse cx="120" cy="134" rx="50" ry="42" fill="url(#cp-f)" />
       <path d="M92 130 Q100 138 108 130" stroke="#3a2e26" strokeWidth="3.200" strokeLinecap="round" fill="none" />
       <path d="M132 130 Q140 138 148 130" stroke="#3a2e26" strokeWidth="3.200" strokeLinecap="round" fill="none" />
-      <ellipse cx="120" cy="146" rx="4" ry="5" fill="#e98888" />
-      <ellipse cx="88" cy="146" rx="10" ry="6" fill="#ff9fa8" opacity="0.6" /><ellipse cx="152" cy="146" rx="10" ry="6" fill="#ff9fa8" opacity="0.6" />
+      <Glasses x1={100} x2={140} y={138} r={15} kind="half" color="#c9973a" w={3} />
+      <ellipse cx="120" cy="158" rx="4" ry="5" fill="#e98888" />
+      <ellipse cx="82" cy="154" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.6" /><ellipse cx="158" cy="154" rx="9" ry="5.500" fill="#ff9fa8" opacity="0.6" />
       {/* clasp and cape seam */}
       <path d="M120 178 V206" stroke="#2f6a40" strokeWidth="2.500" strokeLinecap="round" />
       <circle cx="120" cy="180" r="6.500" fill="#f0c75a" stroke="#b98d2a" strokeWidth="1.800" />
@@ -204,11 +227,11 @@ function Capuche() {
 }
 
 const IDEAS = [
-  { C: Pompon, name: "1. Pompon", what: "Une boule de laine crème, deux yeux ronds, une petite langue, une pousse verte sur la tête.", mark: "Elle serre contre elle un maillet aussi grand qu'elle : c'est elle qui construit." },
-  { C: Casque, name: "2. Casque", what: "Une toute petite créature cachée sous un casque de chevalier trois fois trop grand.", mark: "On ne voit que ses deux yeux dans la visière et ses pattes qui tiennent le casque. La silhouette se reconnaît de loin." },
-  { C: Goutte, name: "3. Goutte", what: "Une goutte de gelée vert menthe, avec une mèche en spirale.", mark: "Elle vit dans une des bulles de verre du site et tient une étoile dorée." },
-  { C: Mousse, name: "4. Mousse", what: "La peluche vert-jaune que tu avais préférée, retravaillée : deux boutons dépareillés pour les yeux, une oreille pliée, un sourire cousu de travers.", mark: "Une étiquette cousue à nos initiales et une ceinture à outils avec une pièce d'or." },
-  { C: Capuche, name: "5. Capuche", what: "Un petit ravioli endormi dans une capuche verte à oreilles.", mark: "Il porte une lanterne au bout d'un bâton : il éclaire le chemin du joueur." },
+  { C: Pompon, name: "1. Pompon", what: "Une boule de laine crème avec de grandes lunettes rondes dorées, une petite langue et une pousse verte sur la tête.", mark: "Elle serre contre elle un maillet aussi grand qu'elle : c'est elle qui construit." },
+  { C: Casque, name: "2. Casque", what: "Une toute petite créature cachée sous un casque de chevalier trois fois trop grand.", mark: "On ne voit que ses yeux et ses grosses lunettes rouges dans la visière. La silhouette se reconnaît de loin." },
+  { C: Goutte, name: "3. Goutte", what: "Une goutte de gelée vert menthe, avec une mèche en spirale et de fines lunettes rondes.", mark: "Elle vit dans une des bulles de verre du site et tient une étoile dorée." },
+  { C: Mousse, name: "4. Mousse", what: "La peluche vert-jaune que tu avais préférée, retravaillée : deux boutons dépareillés pour les yeux derrière de grosses lunettes en écaille posées de travers, une oreille pliée.", mark: "Une étiquette cousue à nos initiales et une ceinture à outils avec une pièce d'or." },
+  { C: Capuche, name: "5. Capuche", what: "Un petit ravioli endormi dans une capuche verte à oreilles, des lunettes de lecture en demi-lune au bout du nez.", mark: "Il porte une lanterne au bout d'un bâton : il éclaire le chemin du joueur." },
 ];
 
 export default function Mascottes2() {
@@ -228,7 +251,7 @@ export default function Mascottes2() {
       `}</style>
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-8 sm:px-6">
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascottes, deuxième série</h1>
-        <p className="mt-1 text-sm text-mute">Cinq pistes, dessinées en code : celle que tu choisis peut tout de suite bouger sur le site. Sous chacune, la même en tout petit, comme elle apparaîtrait dans la barre du haut.</p>
+        <p className="mt-1 text-sm text-mute">Cinq pistes, toutes avec des lunettes, dessinées en code : celle que tu choisis peut tout de suite bouger sur le site. Sous chacune, la même en tout petit, comme elle apparaîtrait dans la barre du haut.</p>
         <ul className="m2-list">
           {IDEAS.map(({ C, ...m }) => (
             <li key={m.name}>
