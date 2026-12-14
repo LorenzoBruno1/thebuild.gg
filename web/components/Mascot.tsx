@@ -5,6 +5,7 @@
  */
 export const MASCOT_POSES = {
   base: { file: "poussin", alt: "Le poussin, yeux fermés, un pétale rose sur la tête", motion: "breathe" },
+  troisQuarts: { file: "poussin-trois-quarts", alt: "Le poussin de trois quarts, un pétale rose sur la tête", motion: "breathe" },
   serviette: { file: "poussin-serviette", alt: "Le poussin, yeux fermés, une serviette sur la tête", motion: "breathe" },
   rire: { file: "poussin-rire", alt: "Le poussin qui rit, une serviette sur la tête", motion: "sway" },
   bulle: { file: "poussin-bulle", alt: "Le poussin qui flotte dans une bulle de savon", motion: "float" },

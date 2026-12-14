@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Mascotte, la collection", robots: { 
 /** Every pose of the mascot we have so far, as the site will show it: large, and at the small sizes used in the interface. */
 const NOTES: Record<MascotPose, { name: string; use: string }> = {
   base: { name: "Au repos", use: "Version jaune au pétale rose, sans serviette ni ventre vert : un autre poussin que les suivants." },
+  troisQuarts: { name: "De trois quarts", use: "Le poussin jaune au pétale, tourné vers la gauche : pour regarder un contenu placé à sa gauche." },
   serviette: { name: "Au repos, serviette", use: "Même famille que « Il rit » et les bulles (orange, ventre vert) : la meilleure candidate pour la pose de tous les jours." },
   rire: { name: "Il rit", use: "Une bonne nouvelle : victoire, bon score, recherche réussie." },
   bulle: { name: "Dans sa bulle", use: "L'attente : chargement d'un profil, d'une partie." },
