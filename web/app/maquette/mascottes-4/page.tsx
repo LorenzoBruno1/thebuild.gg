@@ -10,6 +10,7 @@ const NOTES: Record<MascotPose, { name: string; use: string }> = {
   troisQuarts: { name: "De trois quarts", use: "Le poussin jaune au pétale, tourné vers la gauche : pour regarder un contenu placé à sa gauche." },
   serviette: { name: "Au repos, serviette", use: "Même famille que « Il rit » et les bulles (orange, ventre vert) : la meilleure candidate pour la pose de tous les jours." },
   saute: { name: "Il saute de joie", use: "La grande bonne nouvelle : victoire, montée de rang, série de victoires." },
+  brosse: { name: "À la brosse", use: "Il travaille : mise à jour des données, nouveau patch, page en chantier. La seule pose aux yeux ouverts." },
   rire: { name: "Il rit", use: "Une bonne nouvelle : victoire, bon score, recherche réussie." },
   bulle: { name: "Dans sa bulle", use: "L'attente : chargement d'un profil, d'une partie." },
   bulleRire: { name: "Il rit dans sa bulle", use: "L'attente qui se termine bien, ou une bulle plus joyeuse pour les chargements." },
