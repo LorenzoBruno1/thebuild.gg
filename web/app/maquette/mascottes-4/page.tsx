@@ -143,13 +143,46 @@ export default function Mascottes4() {
         .m4-steam { animation: m4-steam 3s ease-in-out infinite; }
         @keyframes m4-steam { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 0.45; } 100% { transform: translateY(-12px); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .m4-bob, .m4-steam { animation: none; } }
+        .m4-real { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-top: 28px; }
+        .m4-real figure { margin: 0; text-align: center; }
+        .m4-box { display: grid; place-items: end center; height: 260px; padding: 26px 20px 30px; border-radius: 28px; background: radial-gradient(60% 60% at 50% 60%, rgb(127 230 208 / 0.16), transparent), #101512; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); position: relative; overflow: hidden; }
+        .m4-box::after { content: ""; position: absolute; left: 50%; bottom: 22px; width: 150px; height: 14px; margin-left: -75px; border-radius: 50%; background: rgb(0 0 0 / 0.42); }
+        .m4-box img { position: relative; z-index: 1; width: 190px; height: 190px; transform-origin: 50% 96%; will-change: transform; }
+        .m4-breathe img { animation: m4-breathe 2.8s ease-in-out infinite; }
+        @keyframes m4-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.035, 0.965); } }
+        .m4-hop img { animation: m4-hop 1.5s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+        .m4-hop::after { animation: m4-hop-shadow 1.5s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+        @keyframes m4-hop { 0%, 100% { transform: translateY(0) scale(1.08, 0.9); } 14% { transform: translateY(0) scale(0.95, 1.07); } 45% { transform: translateY(-46px) scale(0.98, 1.03); } 78% { transform: translateY(0) scale(0.97, 1.04); } 88% { transform: translateY(0) scale(1.1, 0.88); } }
+        @keyframes m4-hop-shadow { 0%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(0.7); opacity: 0.55; } }
+        .m4-sway img { animation: m4-sway 2.2s ease-in-out infinite; }
+        @keyframes m4-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+        .m4-poke img { transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); cursor: pointer; }
+        .m4-poke:hover img { transform: scale(1.06, 0.95); } .m4-poke:active img { transform: scale(1.14, 0.84); }
+        @media (prefers-reduced-motion: reduce) { .m4-box img, .m4-box::after { animation: none; } }
+        .m4-real figcaption { margin-top: 12px; font-size: 14px; color: var(--color-mute); }
+        .m4-real figcaption b { display: block; color: var(--color-ink); font-size: 16px; }
+        .m4-h2 { margin-top: 56px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
         .m4-small { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; color: var(--color-mute); }
         .m4-small svg { width: 44px; max-width: none; margin: 0; border-radius: 12px; }
         .m4-small .m4-bob, .m4-small .m4-steam { animation: none; }
       `}</style>
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-8 sm:px-6">
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascotte, le poussin des sources</h1>
-        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara et les vidéos des skins d'Ahri, Sona et Yunara.</p>
+        <p className="mt-1 text-sm text-mute">En haut, l'image retenue, animée de quatre façons. Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara et les vidéos des skins d'Ahri, Sona et Yunara.</p>
+        <div className="m4-real">
+          {[
+            ["m4-breathe", "Il respire", "Au repos, en continu."],
+            ["m4-hop", "Il saute", "Pour un chargement ou une bonne nouvelle."],
+            ["m4-sway", "Il se balance", "Content, pendant qu'on attend."],
+            ["m4-poke", "Il réagit", "Passe la souris dessus, puis clique."],
+          ].map(([cls, t, d]) => (
+            <figure key={cls}>
+              <div className={`m4-box ${cls}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/mascot/poussin.webp" alt="Le poussin" width={190} height={190} /></div>
+              <figcaption><b>{t}</b>{d}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <h2 className="m4-h2">Mes anciens dessins en code, pour comparer</h2>
         <ul className="m4-list">
           {POSES.map(({ C, ...m }) => (
             <li key={m.name}>
