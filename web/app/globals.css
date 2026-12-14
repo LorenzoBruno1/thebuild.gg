@@ -3136,3 +3136,15 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-stop.is-up::before { top: auto; bottom: -6px; background: #e3c46a; box-shadow: 0 0 0 3px #131816, 0 0 14px -1px #e3c46a; }
 @media (max-width: 980px) { .cs-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; } .cs-top > div:nth-child(odd) { padding-left: 0; border-left: 0; } .cs-duo { grid-template-columns: minmax(0, 1fr); } .cs-duo > * + * { border-top: 1px solid rgb(255 255 255 / 0.08); margin-top: 22px; } }
 @media (max-width: 640px) { .cs-stop small { font-size: 10.5px; } .cs-stop b { font-size: 15px; } .cs-share { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 2.6rem 3.2rem; gap: 8px; } }
+
+/* Mascot (components/Mascot.tsx): the chick moves as one block, from its feet. */
+.mascot { display: block; flex: none; transform-origin: 50% 94%; user-select: none; -webkit-user-drag: none; }
+.mascot--breathe { animation: mascot-breathe 2.8s ease-in-out infinite; }
+.mascot--sway { animation: mascot-sway 2.4s ease-in-out infinite; }
+.mascot--hop { animation: mascot-hop 1.5s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+.mascot--float { transform-origin: 50% 50%; animation: mascot-float 5s ease-in-out infinite; }
+@keyframes mascot-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.035, 0.965); } }
+@keyframes mascot-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1.08, 0.9); } 14% { transform: translateY(0) scale(0.95, 1.07); } 45% { transform: translateY(-24%) scale(0.98, 1.03); } 78% { transform: translateY(0) scale(0.97, 1.04); } 88% { transform: translateY(0) scale(1.1, 0.88); } }
+@keyframes mascot-float { 0%, 100% { transform: translateY(3%) rotate(-4deg); } 50% { transform: translateY(-4%) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
