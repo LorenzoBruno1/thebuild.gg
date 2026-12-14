@@ -378,7 +378,9 @@ export default async function MatchPage({ params }: Props) {
                       <span style={{ display: "grid", placeItems: "center", width: 20, height: 20, borderRadius: 20, background: ENEMY, color: "#0e1210", fontSize: 10.5, fontWeight: 800 }}>{i + 1}</span>
                       <span style={{ fontWeight: 800, fontVariantNumeric: "tabular-nums", width: 40 }}>{clock(d.t)}</span>
                       <span style={{ flex: "1 1 130px" }}>{t("in", "dans")} {zoneName(d.zone, lang)}</span>
-                      {d.alone && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("alone", "seul")}</span>}
+                      {d.foes >= 2 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`against ${d.foes}`, `face à ${d.foes}`)}</span>}
+                      {(d.near === 0 || (d.near == null && d.alone)) && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("no ally in reach", "aucun allié à portée")}</span>}
+                      {d.near != null && d.near > 0 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`${d.near} ${d.near > 1 ? "allies" : "ally"} in reach`, `${d.near} allié${d.near > 1 ? "s" : ""} à portée`)}</span>}
                       {(d.zone === "enemyJungle" || d.zone === "enemyBase") && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("too deep", "trop avancé")}</span>}
                       <span style={{ fontSize: 11.5, color: "var(--color-mute)", fontVariantNumeric: "tabular-nums" }}>{t("team", "équipe")} {sg(d.lead)}</span>
                     </li>

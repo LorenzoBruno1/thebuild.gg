@@ -211,16 +211,17 @@ export function getMatchRaw(cluster: string, id: string, puuid: string) {
 
 /** A game minute by minute, trimmed to what the analysis reads. `gold`, `xp`, `cs`: one value per participant id (index 0 = id 1). */
 export type Timeline = {
-  frames: { t: number; gold: number[]; xp: number[]; cs: number[]; level: number[] }[];
+  /** One reading a minute, per participant in id order. `pos` is where each one stood at that reading (absent on old data). */
+  frames: { t: number; gold: number[]; xp: number[]; cs: number[]; level: number[]; pos?: [number, number][] }[];
   kills: { t: number; killer: number; victim: number; assists: number[]; x: number; y: number; bounty: number }[];
   wards: { t: number; by: number; kind: string; placed: boolean }[];
-  monsters: { t: number; by: number; team: number; kind: string; sub?: string; assists: number[] }[];
+  monsters: { t: number; by: number; team: number; kind: string; sub?: string; assists: number[]; x?: number; y?: number }[];
   buildings: { t: number; by: number; lostBy: number; kind: string; lane: string }[];
   items: { t: number; by: number; item: number }[];
 };
 type RawFrame = {
   timestamp: number;
-  participantFrames: Record<string, { totalGold: number; xp: number; level: number; minionsKilled: number; jungleMinionsKilled: number }>;
+  participantFrames: Record<string, { totalGold: number; xp: number; level: number; minionsKilled: number; jungleMinionsKilled: number; position?: { x?: number; y?: number } }>;
   events: Record<string, unknown>[];
 };
 export const getTimeline = (cluster: string, id: string) =>
@@ -232,7 +233,7 @@ export const getTimeline = (cluster: string, id: string) =>
     for (const f of raw.info.frames) {
       const ids = Object.keys(f.participantFrames).map(Number).sort((a, b) => a - b);
       const pick = (g: (p: RawFrame["participantFrames"][string]) => number) => ids.map((i) => g(f.participantFrames[i]));
-      out.frames.push({ t: f.timestamp, gold: pick((p) => p.totalGold), xp: pick((p) => p.xp), cs: pick((p) => p.minionsKilled + p.jungleMinionsKilled), level: pick((p) => p.level) });
+      out.frames.push({ t: f.timestamp, gold: pick((p) => p.totalGold), xp: pick((p) => p.xp), cs: pick((p) => p.minionsKilled + p.jungleMinionsKilled), level: pick((p) => p.level), pos: ids.map((i): [number, number] => [num(f.participantFrames[i].position?.x), num(f.participantFrames[i].position?.y)]) });
       for (const e of f.events) {
         const t = num(e.timestamp);
         if (e.type === "CHAMPION_KILL") {
@@ -240,7 +241,7 @@ export const getTimeline = (cluster: string, id: string) =>
           out.kills.push({ t, killer: num(e.killerId), victim: num(e.victimId), assists: (e.assistingParticipantIds as number[] | undefined) ?? [], x: num(pos.x), y: num(pos.y), bounty: num(e.bounty) + num(e.shutdownBounty) });
         } else if (e.type === "WARD_PLACED") out.wards.push({ t, by: num(e.creatorId), kind: String(e.wardType ?? ""), placed: true });
         else if (e.type === "WARD_KILL") out.wards.push({ t, by: num(e.killerId), kind: String(e.wardType ?? ""), placed: false });
-        else if (e.type === "ELITE_MONSTER_KILL") out.monsters.push({ t, by: num(e.killerId), team: num(e.killerTeamId), kind: String(e.monsterType ?? ""), sub: e.monsterSubType ? String(e.monsterSubType) : undefined, assists: (e.assistingParticipantIds as number[] | undefined) ?? [] });
+        else if (e.type === "ELITE_MONSTER_KILL") out.monsters.push({ x: (e.position as { x?: number } | undefined)?.x, y: (e.position as { y?: number } | undefined)?.y, t, by: num(e.killerId), team: num(e.killerTeamId), kind: String(e.monsterType ?? ""), sub: e.monsterSubType ? String(e.monsterSubType) : undefined, assists: (e.assistingParticipantIds as number[] | undefined) ?? [] });
         else if (e.type === "BUILDING_KILL") out.buildings.push({ t, by: num(e.killerId), lostBy: num(e.teamId), kind: String(e.buildingType ?? ""), lane: String(e.laneType ?? "") });
         else if (e.type === "ITEM_PURCHASED") out.items.push({ t, by: num(e.participantId), item: num(e.itemId) });
       }
