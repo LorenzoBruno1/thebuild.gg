@@ -42,7 +42,7 @@ function Card({ title, sub, children, style, big, lead }: { title: string; sub?:
 
 function Tile({ label, value, note, tone }: { label: string; value: string; note?: string; tone?: "good" | "bad" }) {
   return (
-    <div style={{ padding: "12px 14px", borderRadius: 10, background: "rgba(255,255,255,0.035)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.06)" }}>
+    <div style={{ padding: "12px 14px", borderRadius: 10, background: "linear-gradient(180deg, rgba(181,214,167,0.10), rgba(255,255,255,0.05))", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.10)" }}>
       <p style={{ fontSize: 11, fontWeight: 700, color: "var(--color-mute)" }}>{label}</p>
       <p style={{ marginTop: 2, fontSize: 22, fontWeight: 800, lineHeight: 1.15, fontVariantNumeric: "tabular-nums", display: "flex", alignItems: "center", gap: 7 }}>
         {tone && <span aria-hidden style={{ width: 8, height: 8, borderRadius: 8, background: tone === "good" ? GOOD : ENEMY }} />}{value}
@@ -270,7 +270,7 @@ export default async function MatchPage({ params }: Props) {
   const duelCharts = a.duel ? ([[t("Gold", "Or"), a.duel.gold, "gold"], ["CS", a.duel.cs, "n"], [t("Experience", "Expérience"), a.duel.xp, "gold"]] as const) : [];
 
   return shell(<AnalysisGate>
-    <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
+    <main className="mr mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
       <Link href={back} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--color-mute)" }} className="hover:text-ink">← {t("Back to", "Retour au profil de")} {rid.name}</Link>
 
       {/* The game in one glance: the result, the KDA, three scored cards and what the runes brought in. */}
