@@ -15,7 +15,7 @@ function Screen({ start, ready, onDone }: { start: number; ready: boolean; onDon
   const steps = fr ? ["Lecture de la partie", "Minute par minute", "Comparaison avec ton rang", "Conseils du coach"] : ["Reading the game", "Minute by minute", "Comparing with your rank", "Coach tips"];
   const [n, setN] = useState(0);
   useEffect(() => {
-    const tick = () => setN(Math.min(ready ? steps.length : steps.length - 1, Math.floor((performance.now() - start) / STEP)));
+    const tick = () => setN(Number.isFinite(start) ? Math.max(0, Math.min(ready ? steps.length : steps.length - 1, Math.floor((performance.now() - start) / STEP))) : 0);
     tick();
     const id = setInterval(tick, 60);
     return () => clearInterval(id);
