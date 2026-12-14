@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Draft } from "./heroDrafts";
 import { shots, type Shot } from "./shots";
-import { Sprig } from "./Sprig";
 
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 // Where a new item flies in from, per seat: out of the field above, left and right.
@@ -54,7 +53,7 @@ export function AdaptDock({ draft, fr, floating = [] }: { draft: Draft; fr: bool
   const [n, setN] = useState(0);
   const [prev, setPrev] = useState<Shot | null>(null);
   const held = useRef(false);
-  // The helper on its bubble moves its wand at the very moment the build changes. `single`: exactly one item changed, the only case that gets a small effect.
+  // The mascot in its bubble jumps at the very moment the build changes. `single`: exactly one item changed, the only case that gets a small effect.
   const [cast, setCast] = useState(0);
   const cur = useRef(0);
   useEffect(() => {
@@ -83,9 +82,14 @@ export function AdaptDock({ draft, fr, floating = [] }: { draft: Draft; fr: bool
   }, [n]);
   return (
     <div className="r-dock" onPointerEnter={() => (held.current = true)} onPointerLeave={() => (held.current = false)}>
-      {/* The mascot on a plain glass bubble, above the end of the build, where the items change. */}
+      {/* The mascot afloat in a glass bubble, above the end of the build: it jumps at the very moment the items change. */}
       <div className="r-perch" aria-hidden>
-        <div className="r-perch-m"><Sprig cast={cast > 0} spark={cast > 0 && single} /></div>
+        <div className={`r-chick${cast > 0 ? " is-cast" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="c-idle" src="/mascot/poussin-serviette-256.webp" alt="" width={78} height={78} draggable={false} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="c-jump" src="/mascot/poussin-saute-256.webp" alt="" width={78} height={78} draggable={false} />
+        </div>
         <span className="orb r-glass" />
       </div>
       <div className="r-who">

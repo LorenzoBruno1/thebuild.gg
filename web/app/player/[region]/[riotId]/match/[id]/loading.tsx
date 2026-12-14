@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import { Header } from "@/components/Header";
 import { parseRiotId } from "@/lib/regions";
 import { useLang } from "@/components/LangProvider";
+import { Mascot } from "@/components/Mascot";
 
 /** While a game's analysis loads: a ring that fills and the steps of the analysis lighting up one after another. */
 export default function Loading() {
@@ -17,7 +18,7 @@ export default function Loading() {
         <div>
           <div className="an-ring mx-auto">
             <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" className="bg" /><circle cx="60" cy="60" r="52" pathLength="100" className="fg" /></svg>
-            <b><svg viewBox="0 0 16 16" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 13.5h12M3.5 10.5l3-3.5 2.5 2 3.5-5" /></svg></b>
+            <b><Mascot pose="serviette" size={72} decorative /></b>
           </div>
           <p className="an-title mt-5">{fr ? "Analyse en cours" : "Analysing"}<i>.</i><i>.</i><i>.</i></p>
           <div className="an-steps mt-4">{steps.map((s) => <span key={s}>{s}</span>)}</div>

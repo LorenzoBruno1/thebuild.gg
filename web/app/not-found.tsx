@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
+import { Mascot } from "@/components/Mascot";
 import { dict } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -13,7 +14,7 @@ export default async function NotFound() {
   return (
     <>
       <Header />
-      <StatePanel title={t.title}>
+      <StatePanel title={t.title} mascot={<Mascot pose="bulle" size={132} decorative />}>
         <p>{t.text}</p>
         <ButtonLink href="/build" primary>{t.cta}</ButtonLink>
       </StatePanel>
