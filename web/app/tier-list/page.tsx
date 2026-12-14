@@ -134,7 +134,7 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Skill Capped's picks, one card per role lit by the art of its strongest pick: the overpowered ones large, then low elo and bans. */}
+        {/* Skill Capped's picks, one card per role, all in rounds: the overpowered ones large in a gold capsule, then low elo (blue) and bans (red). */}
         {sc && (() => {
           const cols: TierRole[] = role ? [role.id] : TIER_ROLES.map((r) => r.id);
           const kinds = [["op", tx.op, tx.opTip], ["low", tx.low, tx.lowTip], ["bans", tx.bans, tx.bansTip]] as const;
@@ -142,9 +142,8 @@ export default async function TierListPage({ searchParams }: Props) {
             <div className={`tlr ${role ? "is-one" : ""}`}>
               {cols.map((id) => {
                 const picks = partnerPicks(id);
-                const hero = championById(picks.op[0] ?? picks.low[0] ?? picks.bans[0]);
                 return (
-                  <article key={id} className="tlr-card" style={hero ? ({ "--splash": `url(/dd/splash/${hero.id}.webp)` } as React.CSSProperties) : undefined}>
+                  <article key={id} className="tlr-card">
                     <Link href={href({ role: TIER_ROLES.find((r) => r.id === id)!.slug })} className="tlr-role">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`/dd/position/${id}.svg`} alt="" width={18} height={18} />
