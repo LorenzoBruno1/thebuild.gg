@@ -27,9 +27,8 @@ const Stage = ({ children, shadow = true }: { children: React.ReactNode; shadow?
 
 const Petal = () => (
   <g>
-    <path d="M124 80 Q138 54 156 52 Q152 72 136 84Z" fill="#e8508f" />
-    <path d="M110 84 Q90 56 104 28 Q134 44 134 82Z" fill="url(#m4-p)" />
-    <path d="M110 70 Q106 50 110 38" stroke="#ffc4dc" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.7" />
+    <path d="M104 82 Q84 62 92 40 Q124 44 138 80Z" fill="url(#m4-p)" />
+    <path d="M106 72 Q98 58 98 48" stroke="#ffc4dc" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.7" />
   </g>
 );
 const Towel = () => (
@@ -58,23 +57,23 @@ const Face = ({ open = false, glasses = false, awake = false }: { open?: boolean
       </g>
     ) : (
       <g>
-        <path d="M76 132 Q91 113 106 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
-        <path d="M134 132 Q149 113 164 132" stroke="#6b3a22" strokeWidth="7.500" strokeLinecap="round" fill="none" />
+        <path d="M78 126 Q92 117 105 129" stroke="#5a2f1c" strokeWidth="7" strokeLinecap="round" fill="none" />
+        <path d="M135 129 Q148 117 162 126" stroke="#5a2f1c" strokeWidth="7" strokeLinecap="round" fill="none" />
       </g>
     )}
-    <ellipse cx="68" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" /><ellipse cx="172" cy="150" rx="14" ry="8.500" fill="#ff7f9c" opacity="0.6" />
+    <ellipse cx="72" cy="146" rx="11" ry="7" fill="#ff7fa6" opacity="0.75" /><ellipse cx="168" cy="146" rx="11" ry="7" fill="#ff7fa6" opacity="0.75" />
     {open ? (
       <g>
         <path d="M98 146 Q120 134 142 146 Q146 172 120 176 Q94 172 98 146Z" fill="#b8324a" />
         <ellipse cx="120" cy="167" rx="13" ry="7" fill="#ff8f9f" />
-        <path d="M94 148 Q120 128 146 148 Q134 152 120 151 Q106 152 94 148Z" fill="#ee8a3c" />
-        <path d="M100 172 Q120 184 140 172 Q130 180 120 180 Q110 180 100 172Z" fill="#d9702c" />
+        <path d="M94 148 Q120 128 146 148 Q134 152 120 151 Q106 152 94 148Z" fill="#f28a62" />
+        <path d="M100 172 Q120 184 140 172 Q130 180 120 180 Q110 180 100 172Z" fill="#cf5f3c" />
       </g>
     ) : (
       <g>
-        <path d="M94 150 Q120 132 146 150 Q138 164 120 164 Q102 164 94 150Z" fill="#ee8a3c" />
-        <path d="M98 152 Q120 160 142 152 Q136 164 120 164 Q104 164 98 152Z" fill="#c9602a" />
-        <path d="M106 144 Q120 138 132 143" stroke="#ffc07a" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
+        <path d="M92 150 Q96 134 120 133 Q144 134 148 150 Q142 168 120 168 Q98 168 92 150Z" fill="#f28a62" />
+        <path d="M96 153 Q120 162 144 153 Q138 168 120 168 Q102 168 96 153Z" fill="#cf5f3c" />
+        <path d="M104 143 Q120 136 134 142" stroke="#ffc3a0" strokeWidth="3.500" strokeLinecap="round" fill="none" opacity="0.85" />
       </g>
     )}
     {glasses && (
@@ -159,7 +158,7 @@ export default function Mascottes4() {
       `}</style>
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-8 sm:px-6">
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em]">Mascotte, le poussin des sources</h1>
-        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara et la vidéo du skin d'Ahri.</p>
+        <p className="mt-1 text-sm text-mute">Le poussin des skins Sources de la Floraison spirituelle, redessiné d'après les illustrations d'Ahri, Sona et Yunara et les vidéos des skins d'Ahri, Sona et Yunara.</p>
         <ul className="m4-list">
           {POSES.map(({ C, ...m }) => (
             <li key={m.name}>
