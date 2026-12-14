@@ -48,7 +48,7 @@ const Body = ({ orange = false }: { orange?: boolean }) => (
   </g>
 );
 /** Closed happy eyes, cheeks and the flat bill. `open` = laughing. */
-const Face = ({ open = false, glasses = false, awake = false }: { open?: boolean; glasses?: boolean; awake?: boolean }) => (
+const Face = ({ open = false, awake = false }: { open?: boolean; awake?: boolean }) => (
   <g>
     {awake ? (
       <g>
@@ -76,13 +76,6 @@ const Face = ({ open = false, glasses = false, awake = false }: { open?: boolean
         <path d="M104 143 Q120 136 134 142" stroke="#ffc3a0" strokeWidth="3.500" strokeLinecap="round" fill="none" opacity="0.85" />
       </g>
     )}
-    {glasses && (
-      <g>
-        <g fill="#fff" fillOpacity="0.12" stroke="#35c47a" strokeWidth="4.500"><circle cx="91" cy="127" r="22" /><circle cx="149" cy="127" r="22" /></g>
-        <path d="M113 124 Q120 118 127 124" stroke="#35c47a" strokeWidth="4.500" strokeLinecap="round" fill="none" />
-        <path d="M77 120 q3 -8 11 -10 M135 120 q3 -8 11 -10" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
-      </g>
-    )}
   </g>
 );
 const Feet = () => (<g fill="#c9703a"><ellipse cx="98" cy="210" rx="17" ry="7.500" /><ellipse cx="142" cy="210" rx="17" ry="7.500" /></g>);
@@ -90,7 +83,6 @@ const Feet = () => (<g fill="#c9703a"><ellipse cx="98" cy="210" rx="17" ry="7.50
 function Debout() { return <Stage><Feet /><Petal /><Body /><Face /></Stage>; }
 /** As Ahri's orb in game: orange, eyes open, the folded towel worn like a cap. */
 function EnJeu() { return <Stage><Feet /><Body orange /><Towel /><Face awake /></Stage>; }
-function Lunettes() { return <Stage><Feet /><Petal /><Body /><Face glasses /></Stage>; }
 
 /** In the wooden bucket, towel on the head, as next to Yunara. */
 function Bain() {
@@ -137,7 +129,6 @@ const POSES = [
   { C: EnJeu, name: "Comme en jeu", what: "La version de la vidéo : c'est la boule d'Ahri pendant la partie. Plus orange, les yeux ouverts, la serviette pliée posée sur la tête." },
   { C: Bain, name: "Au bain", what: "Dans le baquet en bois cerclé de corde, serviette blanche sur la tête, comme dans l'illustration de Yunara." },
   { C: Bulle, name: "Dans la bulle", what: "Renversé dans une bulle de savon, bec grand ouvert, comme celui qu'Ahri tient au bout du doigt." },
-  { C: Lunettes, name: "Avec lunettes", what: "Le même, avec les lunettes vertes que tu voulais. À garder ou non : ce n'est pas dans le jeu." },
 ];
 
 export default function Mascottes4() {
