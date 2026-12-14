@@ -134,7 +134,7 @@ export default async function TierListPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Skill Capped's picks, one small card per role: three slim lines of round portraits, each with its coloured label (gold, blue, red). */}
+        {/* Skill Capped's picks, no boxes: per role, a cluster of overlapping round portraits for the strongest picks over a soft glow, and two small stacks under it (low elo, bans). */}
         {sc && (() => {
           const cols: TierRole[] = role ? [role.id] : TIER_ROLES.map((r) => r.id);
           const kinds = [["op", tx.op, tx.opTip], ["low", tx.low, tx.lowTip], ["bans", tx.bans, tx.bansTip]] as const;
@@ -157,7 +157,7 @@ export default async function TierListPage({ searchParams }: Props) {
                             const c = championById(cid);
                             return c && (
                               <Link key={cid} href={`/build/${c.id}?role=${id}`} title={c.name}>
-                                <Icon kind="champion" id={c.id} alt={c.name} size={role ? 36 : k === "op" ? 34 : 28} />
+                                <Icon kind="champion" id={c.id} alt={c.name} size={k === "op" ? 60 : 32} />
                                 {role && <span>{c.name}</span>}
                               </Link>
                             );

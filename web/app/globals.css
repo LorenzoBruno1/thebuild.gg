@@ -3175,27 +3175,39 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .mr .wc-axis span, .mr .wc-mid i { color: rgb(255 255 255 / 0.58); }
 .mr .wc-mid { border-top-color: rgb(255 255 255 / 0.3); }
 
-/* Tier list: the partner's picks, small. One light card per role; inside, three slim lines (label on the left, round
-   portraits on the right) that share their heights, so labels and faces line up from card to card. */
-.tlr { margin-top: 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.tlr-card { display: grid; align-content: start; gap: 2px; padding: 10px 12px 8px; border-radius: 16px; background: rgb(255 255 255 / 0.04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
-.tlr-role { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--color-ink); transition: color 0.15s; }
+/* Tier list: the partner's picks, drawn unlike the table under them. No boxes and no lines: per role, the strongest
+   picks overlap in a cluster (the first one larger, in the middle) over a soft gold glow, and two small stacks sit under
+   it, low elo on the left and bans on the right. Every role uses the same heights, so the five line up. */
+.tlr { margin-top: 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tlr-card { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-content: start; gap: 12px 0; padding: 0 4px 6px; }
+.tlr-card::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 14px; width: 190px; height: 110px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(233 193 82 / 0.2), transparent); }
+.tlr-role { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-cond); font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink); transition: color 0.15s; }
 .tlr-role:hover { color: var(--color-accent-hi); }
-.tlr-role img { width: 14px; height: 14px; opacity: 0.75; }
-.tlr-band { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; border-top: 1px solid rgb(255 255 255 / 0.06); }
-.tlr-band b { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: color-mix(in oklab, var(--k) 80%, white); }
-.tlr-band b::before { content: ""; width: 5px; height: 5px; border-radius: 99px; background: var(--k); }
-.tlr-band.is-op { --k: #e9c152; } .tlr-band.is-low { --k: #5fa8ea; } .tlr-band.is-bans { --k: #ea5f5f; }
-.tlr-faces { display: flex; justify-content: flex-end; gap: 5px; }
-.tlr-faces a { display: flex; align-items: center; gap: 8px; min-width: 0; border-radius: 999px; transition: transform 0.15s ease-out; }
-.tlr-faces a:hover { transform: translateY(-2px); }
-.tlr-faces img { display: block; border-radius: 999px; box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--k) 70%, transparent); }
-.tlr-band.is-op .tlr-faces img { box-shadow: 0 0 0 1.5px var(--k), 0 3px 12px -3px var(--k); }
-.tlr-faces a span { font-size: 13px; font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.tlr-role img { width: 14px; height: 14px; opacity: 0.8; }
+.tlr-band { display: grid; justify-items: center; gap: 6px; }
+.tlr-band b { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in oklab, var(--k) 80%, white); }
+.tlr-band.is-op { --k: #e9c152; grid-column: 1 / -1; } .tlr-band.is-low { --k: #5fa8ea; } .tlr-band.is-bans { --k: #ea5f5f; }
+.tlr-faces { display: flex; justify-content: center; align-items: center; }
+.tlr-faces a { position: relative; display: flex; align-items: center; border-radius: 999px; transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
+.tlr-faces a:hover { z-index: 5; transform: translateY(-3px) scale(1.06); }
+.tlr-faces img { display: block; border-radius: 999px; box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 3.5px color-mix(in oklab, var(--k) 85%, transparent); }
+/* The cluster: first pick in the middle, in front and larger; the next two tucked behind its shoulders. */
+.tlr-band.is-op .tlr-faces { height: 62px; }
+.tlr-band.is-op .tlr-faces a:nth-child(1) { order: 2; z-index: 2; }
+.tlr-band.is-op .tlr-faces a:nth-child(2) { order: 1; margin-right: -12px; }
+.tlr-band.is-op .tlr-faces a:nth-child(3) { order: 3; margin-left: -12px; }
+.tlr-band.is-op .tlr-faces a:nth-child(n + 2) img { width: 46px !important; height: 46px !important; }
+.tlr-band.is-op .tlr-faces a:nth-child(1) img { box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 4px var(--k), 0 8px 24px -4px var(--k); }
+/* The two stacks: small portraits overlapping like a pile of coins. */
+.tlr-band.is-low .tlr-faces a + a, .tlr-band.is-bans .tlr-faces a + a { margin-left: -7px; }
+.tlr-faces a span { font-size: 12.5px; font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+/* One role chosen: the same three groups side by side, spread out, each face with its name under it. */
 .tlr.is-one { grid-template-columns: minmax(0, 1fr); }
-.tlr.is-one .tlr-card { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; padding: 10px 16px; }
+.tlr.is-one .tlr-card { grid-template-columns: 1fr auto 1fr; align-items: end; gap: 0 40px; }
+.tlr.is-one .tlr-card::before { top: -6px; width: 280px; }
 .tlr.is-one .tlr-role { display: none; }
-.tlr.is-one .tlr-band { border-top: 0; justify-content: flex-start; gap: 14px; min-height: 48px; }
-.tlr.is-one .tlr-faces { flex-wrap: wrap; gap: 8px 16px; }
-@media (max-width: 1060px) { .tlr { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .tlr { grid-template-columns: minmax(0, 1fr); } .tlr.is-one .tlr-card { grid-template-columns: minmax(0, 1fr); } }
+.tlr.is-one .tlr-band.is-op { grid-column: 2; grid-row: 1; } .tlr.is-one .tlr-band.is-low { grid-column: 1; grid-row: 1; justify-self: end; } .tlr.is-one .tlr-band.is-bans { grid-column: 3; grid-row: 1; justify-self: start; }
+.tlr.is-one .tlr-faces { height: auto !important; gap: 14px; align-items: flex-end; }
+.tlr.is-one .tlr-faces a { flex-direction: column; gap: 6px; margin: 0 !important; order: 0 !important; }
+@media (max-width: 1060px) { .tlr { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } }
+@media (max-width: 640px) { .tlr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tlr.is-one .tlr-card { grid-template-columns: 1fr; gap: 16px; } .tlr.is-one .tlr-band { grid-column: 1 !important; grid-row: auto !important; justify-self: center !important; } }
