@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
 import { Mascot } from "@/components/Mascot";
+import { AnalysisGate } from "@/components/AnalysisLoader";
 import { analyze, clock, zoneName, type Badge, type Insight } from "@/lib/coach";
 import { championByKey, ddVersion } from "@/lib/dd";
 import { fmt, localeOf } from "@/lib/i18n";
@@ -268,7 +269,7 @@ export default async function MatchPage({ params }: Props) {
   const d15 = a.duel ? a.duel.gold[Math.min(15, a.duel.gold.length - 1)] : null;
   const duelCharts = a.duel ? ([[t("Gold", "Or"), a.duel.gold, "gold"], ["CS", a.duel.cs, "n"], [t("Experience", "Expérience"), a.duel.xp, "gold"]] as const) : [];
 
-  return shell(
+  return shell(<AnalysisGate>
     <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
       <Link href={back} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--color-mute)" }} className="hover:text-ink">← {t("Back to", "Retour au profil de")} {rid.name}</Link>
 
@@ -405,6 +406,6 @@ export default async function MatchPage({ params }: Props) {
       <p style={{ fontSize: 11.5, lineHeight: 1.5, color: "var(--color-mute)" }}>
         {t("Built from Riot's end-of-game numbers and one snapshot per minute. It sees gold, CS, kills, wards and objectives, not what was on your screen: use it to pick which part of the replay to watch.", "Construit à partir des chiffres de fin de partie de Riot et d'un relevé par minute. Il voit l'or, les CS, les kills, les balises et les objectifs, pas ce qui était à ton écran : sers-t'en pour choisir quel passage du replay revoir.")}
       </p>
-    </main>,
+    </main></AnalysisGate>,
   );
 }

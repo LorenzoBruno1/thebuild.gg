@@ -1801,6 +1801,19 @@ main { counter-reset: hud; }
 .gs-rrow em { color: var(--color-mute); font-weight: 700; }
 .gs-runes.is-paid .gs-rrow em { color: var(--color-accent-hi); }
 .gs-card:not(.gs-runes)::before { background: var(--splash) 72% 16% / 190% auto no-repeat; opacity: 0.42; }
+/* The runes, small: one row of little tiles, each rune a tiny category with its numbers. */
+.gs-card.gs-runes { padding: 12px 16px 14px; }
+.gs-runes h3 { font-size: 12px; letter-spacing: 0.1em; color: var(--color-mute); }
+.gs-runes .gs-paid { margin: 0 0 0 10px; font-size: 11px; }
+.gs-runes h3 { display: inline-block; }
+.gs-card .gs-rlist { margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
+.gs-rlist > li, .gs-rlist > li.is-key { padding: 8px 10px 9px; border-radius: 10px; }
+.gs-rname, .gs-rlist .is-key .gs-rname { gap: 6px !important; font-size: 12.5px !important; line-height: 1.2; }
+.gs-rname img { width: 20px !important; height: 20px !important; flex: none; }
+.gs-card li p.gs-rrow, .gs-rlist .is-key .gs-rrow { margin-top: 4px; font-size: 11.5px; line-height: 1.3; color: var(--color-mute); font-weight: 600; }
+.gs-card li p.gs-rrow b, .gs-rlist .is-key .gs-rrow b { font-size: 12.5px; }
+.gs-rrow em { font-size: 10.5px; }
+@media (max-width: 860px) { .gs-card .gs-rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Score pill v2: a bigger bold number in the ring's colour, MVP in gold, a thick ring around a dark centre. */
 .sr { width: 86px; height: 40px; gap: 5px; padding: 0 4px 0 9px; background: rgb(10 12 16 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
 .sr-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--c); }
@@ -2072,6 +2085,15 @@ summary:hover .row-open { color: var(--color-ink); background: rgb(255 255 255 /
 .an-steps span { padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--color-mute); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); opacity: 0.45; animation: an-step 0.5s ease-out forwards; }
 .an-steps span:nth-child(1) { animation-delay: 0.3s; } .an-steps span:nth-child(2) { animation-delay: 1.3s; } .an-steps span:nth-child(3) { animation-delay: 2.3s; } .an-steps span:nth-child(4) { animation-delay: 3.3s; }
 @keyframes an-step { to { opacity: 1; color: var(--color-ink); background: color-mix(in oklab, var(--color-accent-hi) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-hi) 40%, transparent); } }
+/* Live version: the steps are ticked by the page, one after another, and the ring follows them. */
+.an-ring.is-live .fg { animation: none; transition: stroke-dashoffset 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.an-steps.is-live span { animation: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
+.an-steps.is-live span::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.6; }
+.an-steps.is-live span.is-now { opacity: 0.9; color: var(--color-ink); }
+.an-steps.is-live span.is-now::before { box-shadow: inset 0 0 0 1.5px var(--color-accent-hi); animation: an-pulse 0.7s ease-in-out infinite; }
+.an-steps.is-live span.is-on { opacity: 1; color: var(--color-ink); background: color-mix(in oklab, var(--color-accent-hi) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-hi) 40%, transparent); }
+.an-steps.is-live span.is-on::before { content: "✓"; width: auto; height: auto; box-shadow: none; opacity: 1; color: var(--color-accent-hi); font-weight: 900; font-size: 12px; line-height: 1; animation: an-tick 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes an-tick { from { transform: scale(0.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .an-cta::after, .an-ring::before, .an-title i { animation: none; } }
 
 /* ───── Item page ───── */
