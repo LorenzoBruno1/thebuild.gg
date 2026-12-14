@@ -3183,7 +3183,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
    it, low elo on the left and bans on the right. Every role uses the same heights, so the five line up. */
 .tlr { margin-top: 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .tlr-card { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-content: start; gap: 12px 0; padding: 0 4px 6px; }
-.tlr-card::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 14px; width: 190px; height: 110px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(233 193 82 / 0.2), transparent); }
+.tlr-card::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 14px; width: 190px; height: 110px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(233 193 82 / 0.1), transparent); }
 .tlr-role { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-cond); font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink); transition: color 0.15s; }
 .tlr-role:hover { color: var(--color-accent-hi); }
 .tlr-role img { width: 14px; height: 14px; opacity: 0.8; }
@@ -3200,7 +3200,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .tlr-band.is-op .tlr-faces a:nth-child(2) { order: 1; margin-right: -12px; }
 .tlr-band.is-op .tlr-faces a:nth-child(3) { order: 3; margin-left: -12px; }
 .tlr-band.is-op .tlr-faces a:nth-child(n + 2) img { width: 46px !important; height: 46px !important; }
-.tlr-band.is-op .tlr-faces a:nth-child(1) img { box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 4px var(--k), 0 8px 24px -4px var(--k); }
+.tlr-band.is-op .tlr-faces a:nth-child(1) img { box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 4px var(--k), 0 6px 18px -8px color-mix(in oklab, var(--k) 70%, transparent); }
 /* The two stacks: small portraits overlapping like a pile of coins. */
 .tlr-band.is-low .tlr-faces a + a, .tlr-band.is-bans .tlr-faces a + a { margin-left: -7px; }
 .tlr-faces a span { font-size: 12.5px; font-weight: 600; color: var(--color-ink); white-space: nowrap; }
