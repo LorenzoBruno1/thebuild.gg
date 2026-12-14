@@ -74,7 +74,7 @@ function Arc({ score }: { score: number }) {
   );
 }
 
-export function StatCards({ cards, start, L, children }: { cards: CardIn[]; start: string; L: Lbl; children?: React.ReactNode }) {
+export function StatCards({ cards, start, L, children, peek = false }: { cards: CardIn[]; start: string; L: Lbl; children?: React.ReactNode; /** Show the mascot peeking over the cards. */ peek?: boolean }) {
   const has = RANKS.filter((r) => cards.some((c) => c.stats.some((s) => s.qs[r])));
   const [cmp, setCmp] = useState<string>(has.includes(start as (typeof RANKS)[number]) ? start : "game");
   const [open, setOpen] = useState(false);
@@ -110,6 +110,8 @@ export function StatCards({ cards, start, L, children }: { cards: CardIn[]; star
       </div>
 
       <div className="gs-cards" style={{ "--rc": COLOR[cmp] } as React.CSSProperties}>
+        {/* The mascot peeking over the top edge of the cards, at the right end; it ducks behind them now and then. */}
+        {peek && <span className="gs-peek" aria-hidden>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/mascot/poussin-serviette-256.webp" alt="" width={84} height={84} draggable={false} /></span>}
         {cards.map((c) => {
           const rows = c.stats.map((s) => ({ s, r: compare(s, cmp) }));
           const score = Math.round(rows.reduce((a, x) => a + (x.r?.pct ?? 50), 0) / rows.length);

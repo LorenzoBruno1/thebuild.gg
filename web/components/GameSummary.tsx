@@ -139,7 +139,7 @@ export function GameSummary({ me, all, minutes, lang, badges, champ, champName, 
 
       {children && <div className="gs-coach">{children}</div>}
 
-      <StatCards cards={cardsIn} start={startCmp} L={{ fr, role: roleName, vs: t("Compared with", "Comparé aux"), game: t("Players of this game", "Joueurs de la partie"), ranks: RANK_NAMES,
+      <StatCards peek cards={cardsIn} start={startCmp} L={{ fr, role: roleName, vs: t("Compared with", "Comparé aux"), game: t("Players of this game", "Joueurs de la partie"), ranks: RANK_NAMES,
         noteGame: t("Each card scores you against the nine other players of this game (100: best of the ten).", "Chaque carte te note par rapport aux neuf autres joueurs de la partie (100 : le meilleur des dix)."),
         noteRank: t("Each card scores you against the players of that rank at your position, per minute of game (50: the average player; about 11,000 games per rank).", "Chaque carte te note par rapport aux joueurs de ce rang à ton poste, par minute de jeu (50 : le joueur moyen ; environ 11 000 parties par rang).") }}>
         <article className={`gs-card gs-runes ${keyShare != null && keyShare >= 0.08 ? "is-paid" : ""}`}>
