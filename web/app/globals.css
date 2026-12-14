@@ -3177,5 +3177,10 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .gs-peek-body { position: absolute; inset: 0; display: block; width: 84px; height: 84px; max-width: none; }
 /* Down: only the folded towel shows above the edge. Up: the whole head. */
 @keyframes gs-peek-bob { 0%, 100% { transform: translateY(31px); } 11% { transform: translateY(-3px); } 16%, 56% { transform: translateY(0); } 36% { transform: translateY(3px); } 68% { transform: translateY(31px); } }
+/* Under the pointer it wriggles, pivoting on its feet. */
+.gs-peek { pointer-events: auto; }
+.gs-peek-body { transform-origin: 50% 85%; }
+@media (hover: hover) and (pointer: fine) { .gs-peek:hover .gs-peek-body { animation: gs-peek-wriggle 620ms ease-in-out infinite; } }
+@keyframes gs-peek-wriggle { 0%, 100% { transform: rotate(0deg) translateY(0); } 20% { transform: rotate(-7deg) translateY(-1px); } 50% { transform: rotate(6deg) translateY(-2px); } 80% { transform: rotate(-4deg) translateY(-1px); } }
 @media (max-width: 1060px) { .gs-peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .gs-peek-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gs-peek-in, .gs-peek:hover .gs-peek-body { animation: none; } }
