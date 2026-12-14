@@ -85,7 +85,7 @@ export function AdaptDock({ draft, fr, floating = [] }: { draft: Draft; fr: bool
       {/* The mascot in its soap bubble, three-quarter view, above the end of the build: the bubble bounces at the very moment the items change. */}
       <div className="r-perch" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={`r-chick${cast > 0 ? " is-cast" : ""}`} src="/mascot/poussin-bulle-256.webp" alt="" width={120} height={120} draggable={false} />
+        <img className={`r-chick${cast > 0 ? " is-cast" : ""}`} src="/mascot/poussin-bulle-256.webp" alt="" width={86} height={86} draggable={false} />
       </div>
       <div className="r-who">
         {/* eslint-disable-next-line @next/next/no-img-element */}
