@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The three scored cards of a game (combat, vision, economy or utility), measured against what the reader picks: the
@@ -13,6 +13,27 @@ import { useState } from "react";
  */
 export const RANKS = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND"] as const;
 const COLOR: Record<string, string> = { IRON: "#8a8784", BRONZE: "#c98a5c", SILVER: "#e4e7ec", GOLD: "#f2c94c", PLATINUM: "#2fb3de", EMERALD: "#3ed083", DIAMOND: "#86b1ff", game: "#b5d6a7" };
+
+/** The mascot peeking over the cards. Under the pointer it wriggles, but only while its head is out: hidden, it stays still. */
+function Peek() {
+  const box = useRef<HTMLSpanElement>(null), inner = useRef<HTMLSpanElement>(null);
+  const [wriggle, setWriggle] = useState(false);
+  const over = useRef(false), timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  useEffect(() => () => clearInterval(timer.current), []);
+  // Its head is out when the moving part sits near the top of its window.
+  const check = () => {
+    const a = box.current?.getBoundingClientRect(), b = inner.current?.getBoundingClientRect();
+    setWriggle(over.current && !!a && !!b && b.top - a.top < 8);
+  };
+  return (
+    <span className="gs-peek" aria-hidden ref={box} onMouseEnter={() => { over.current = true; check(); clearInterval(timer.current); timer.current = setInterval(check, 120); }} onMouseLeave={() => { over.current = false; clearInterval(timer.current); setWriggle(false); }}>
+      <span className="gs-peek-in" ref={inner}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={`gs-peek-body${wriggle ? " is-wriggle" : ""}`} src="/mascot/poussin-serviette-256.webp" alt="" width={84} height={84} draggable={false} />
+      </span>
+    </span>
+  );
+}
 
 export type Unit = "int" | "pct" | "sec" | "dec1";
 export type StatIn = {
@@ -112,12 +133,7 @@ export function StatCards({ cards, start, L, children, peek = false }: { cards: 
       <div className="gs-cards" style={{ "--rc": COLOR[cmp] } as React.CSSProperties}>
         {/* The mascot peeking over the top edge of the cards, at the right end; it ducks behind them now and then until only its towel shows. */}
         {peek && (
-          <span className="gs-peek" aria-hidden>
-            <span className="gs-peek-in">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="gs-peek-body" src="/mascot/poussin-serviette-256.webp" alt="" width={84} height={84} draggable={false} />
-            </span>
-          </span>
+          <Peek />
         )}
         {cards.map((c) => {
           const rows = c.stats.map((s) => ({ s, r: compare(s, cmp) }));

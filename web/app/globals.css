@@ -3180,7 +3180,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 /* Under the pointer it wriggles, pivoting on its feet. */
 .gs-peek { pointer-events: auto; }
 .gs-peek-body { transform-origin: 50% 85%; }
-@media (hover: hover) and (pointer: fine) { .gs-peek:hover .gs-peek-body { animation: gs-peek-wriggle 620ms ease-in-out infinite; } }
-@keyframes gs-peek-wriggle { 0%, 100% { transform: rotate(0deg) translateY(0); } 20% { transform: rotate(-7deg) translateY(-1px); } 50% { transform: rotate(6deg) translateY(-2px); } 80% { transform: rotate(-4deg) translateY(-1px); } }
+.gs-peek-body.is-wriggle { animation: gs-peek-wriggle 760ms ease-in-out infinite; }
+@keyframes gs-peek-wriggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-3.5deg); } 75% { transform: rotate(3.5deg); } }
 @media (max-width: 1060px) { .gs-peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .gs-peek-in, .gs-peek:hover .gs-peek-body { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gs-peek-in, .gs-peek-body.is-wriggle { animation: none; } }
