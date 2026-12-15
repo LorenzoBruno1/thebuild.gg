@@ -3217,11 +3217,15 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 @media (max-width: 1060px) { .tlr { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } }
 @media (max-width: 640px) { .tlr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tlr.is-one .tlr-card { grid-template-columns: 1fr; gap: 16px; } .tlr.is-one .tlr-band { grid-column: 1 !important; grid-row: auto !important; justify-self: center !important; } }
 
-/* A player's last five results, above their name in a game's 10-player table, only while the pointer rests on it. */
-.pf-tip { position: fixed; z-index: 70; display: flex; gap: 3px; padding: 4px; border-radius: 8px; background: rgb(20 23 27 / 0.95); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 8px 22px rgb(0 0 0 / 0.5); pointer-events: none; transform: translateY(calc(-100% - 6px)); animation: pf-in 140ms var(--ease-out); }
+/* A player's last five games, above their name in a game's 10-player table, only while the pointer rests on it: results, average score, estimated rank. */
+.pf-tip { position: fixed; z-index: 70; display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 8px; background: rgb(20 23 27 / 0.95); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 8px 22px rgb(0 0 0 / 0.5); white-space: nowrap; pointer-events: none; transform: translateY(calc(-100% - 6px)); animation: pf-in 140ms var(--ease-out); }
+.pf-res { display: flex; gap: 3px; }
 .pf-tip b { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; font-size: 10px; font-weight: 800; line-height: 1; }
 .pf-tip b.is-win { color: var(--win-ink); background: color-mix(in oklab, var(--win-ink) 16%, transparent); }
 .pf-tip b.is-loss { color: var(--loss-ink); background: color-mix(in oklab, var(--loss-ink) 16%, transparent); }
+.pf-score, .pf-rank { display: inline-flex; align-items: center; gap: 4px; height: 17px; padding: 0 4px 0 7px; border-left: 1px solid rgb(255 255 255 / 0.1); margin-left: 3px; font-size: 11px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.pf-score small { margin-left: -2px; font-size: 9px; font-weight: 600; color: var(--color-mute); }
+.pf-rank { margin-left: 0; }
 .pf-wait { display: block; width: 17px; height: 17px; border-radius: 5px; background: rgb(255 255 255 / 0.06); }
 .pf-none { padding: 1px 5px; font-size: 10.5px; color: var(--color-mute); }
 @keyframes pf-in { from { opacity: 0; transform: translateY(calc(-100% - 2px)) scale(0.97); } }
