@@ -12,9 +12,8 @@ import { Bracket, Champion, type Esports } from "@/components/home/Esport";
 import esports from "@/data/esports.json";
 import probuilds from "@/data/probuilds.json";
 import patchNotes from "@/data/patch-notes.json";
-import { abilities, allChampions, championById, loadBuild } from "@/lib/dd";
+import { abilities, allChampions, championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
-import { recommend } from "@/lib/recommend";
 import { TIER_ROLES, TIERS, tierlist } from "@/lib/tierlist";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -24,6 +23,7 @@ import { NavPill } from "@/components/NavPill";
 import { LangSwitch } from "@/components/LangSwitch";
 import { AdaptDock } from "@/components/home/AdaptDock";
 import { drafts } from "@/components/home/heroDrafts";
+import { singles } from "@/components/home/shots";
 import "./home-hero.css";
 
 // The first screen's field: item, x %, y %, size px, blur px, opacity. Still blurs and a slow drift on the compositor only, so it stays light.
@@ -54,8 +54,8 @@ const T = dict(
     allRoles: "All", colChampion: "Champion", colTier: "Tier", colPick: "Pick rate", colGames: "Games",
     patchTitle: "Patch changes", buffs: "Buffs", basic: "Basic attack", nerfs: "Nerfs", adjusted: "Adjusted", items: "Items",
     released: (d: string) => `Released ${d}`, source: "Full patch notes",
-    counters: "Lane counters", countersSub: "Who beats who", beats: "beats",
-    countersCaption: "Best lane counter picks of the patch, two per role",
+    counters: "Best counter picks", countersSub: "By role", beats: "beats",
+    countersCaption: "Best lane counter picks of the patch, three per role",
     live: "Live game", liveSub: "Example", yourTeam: "Your team", enemyTeam: "Enemy team", you: "You",
     core: "Core build", rush: "Rush", adapt: "Adapt", matchup: "Matchup",
     liveNote: "Real numbers for Kayn jungle into this comp. Your own game gets the same, the moment you search.",
@@ -73,8 +73,8 @@ const T = dict(
       allRoles: "Tous", colChampion: "Champion", colTier: "Tier", colPick: "Pick rate", colGames: "Parties",
       patchTitle: "Changements du patch", buffs: "Buffs", basic: "Attaque de base", nerfs: "Nerfs", adjusted: "Ajustés", items: "Objets",
       released: (d: string) => `Sorti le ${d}`, source: "Toutes les notes du patch",
-      counters: "Counters de lane", countersSub: "Qui bat qui", beats: "bat",
-      countersCaption: "Meilleurs counter picks de lane du patch, deux par rôle",
+      counters: "Meilleurs counter picks", countersSub: "Par rôle", beats: "bat",
+      countersCaption: "Meilleurs counter picks de lane du patch, trois par rôle",
       live: "Partie en cours", liveSub: "Exemple", yourTeam: "Ton équipe", enemyTeam: "Équipe adverse", you: "Toi",
       core: "Build de base", rush: "Rush", adapt: "Adapter", matchup: "Matchup",
       liveNote: "Vrais chiffres pour Kayn jungle contre cette compo. Ta partie reçoit la même chose dès que tu la cherches.",
@@ -142,7 +142,7 @@ const TRIO_CSS = `/* Frosted glass panels (home tier list and patch columns): a 
 @media (min-width: 1120px) {
   .first-screen { display: flex; flex-direction: column; height: calc(100svh - 4rem); min-height: 560px; }
   .first-screen > .trio-wrap { flex: 1 1 0%; min-height: 290px; display: flex; flex-direction: column; padding-bottom: 14px; }
-  .home-trio { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 1fr) 320px 270px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "ha hb hb" "tl pc pi"; }
+  .home-trio { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 1fr) clamp(352px, 28vw, 400px) 270px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "ha hb hb" "tl pc pi"; }
   .home-trio > * { min-height: 0; }
   /* Patch columns scroll without a visible bar; the bottom fades out to show there is more. */
 .patch-col { scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); }
@@ -241,22 +241,7 @@ function PatchItems({ t, lang }: { t: Txt; lang: Lang }) {
   );
 }
 
-// A real recommendation on a fixed comp: shows what the live game page does, with our data, instead of describing it.
 // Kayn jungle into three tanks: the comp triggers a rushed item, which is the point of the product.
-const EX = { me: "Kayn", role: "JUNGLE", lane: "Sejuani", allies: ["Darius", "Kayn", "Syndra", "Kaisa", "Thresh"], enemies: ["Ornn", "Sejuani", "Ahri", "Jinx", "Leona"] } as const;
-async function example(lang: Lang) {
-  const build = await loadBuild(EX.me);
-  const foes = EX.enemies.map(championById).filter((c) => c !== null);
-  const rec = build ? recommend(build, EX.role, foes, lang) : null;
-  if (!rec) return null;
-  const laneKey = championById(EX.lane)?.key;
-  return {
-    core: rec.picks.data.core[0],
-    adapt: rec.picks.active[0],
-    matchup: rec.picks.matchups.find((m) => m.championId === laneKey) ?? rec.picks.matchups[0],
-  };
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   // The home title names the searches a tracker wins (OP.GG's pattern); French keeps the slogan.
@@ -269,11 +254,15 @@ export default async function Home() {
   const f = fmt(lang);
   const roles = COMMON[lang].roles;
   const { rows, picks, patch, games } = tierlist;
-  const [ex, draft] = await Promise.all([example(lang), drafts()]);
+  const draft = await drafts();
 
   // An item shown in the dock's builds never floats in the field as well.
   const built = new Set(draft.champions.flatMap((c) => c.scenes.flatMap((sc) => sc.items.map((it) => it.id))));
-  const field = FIELD.filter(([id]) => !built.has(id)), motes = MOTES.filter(([id]) => !built.has(id));
+  // The items that arrive alone in the build below take the small seats around the name (from the ninth on): the dock makes that very bubble fly down.
+  const floating = singles(draft).slice(0, FIELD.length - 8);
+  const field = FIELD.map((slot, i): (typeof FIELD)[number] => (i >= 8 && floating[i - 8] ? [floating[i - 8], slot[1], slot[2], slot[3], slot[4], slot[5]] : slot))
+    .filter(([id], i, all) => (i >= 8 && floating.includes(id)) || (!built.has(id) && !floating.includes(id) && all.findIndex((x) => x[0] === id) === i));
+  const motes = MOTES.filter(([id]) => !built.has(id));
 
   // All roles in one ranking (score order), names and numbers ready for the client table.
   const ranked = [...rows].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
@@ -307,7 +296,7 @@ export default async function Home() {
       <section className="q-stage r-stage home-stage">
         <div className="r-field">
           {field.map(([id, x, y, s, b, o], i) => (
-            <Link key={id} href={`/item/${id}`} tabIndex={-1} title={itemText(id, lang)?.name} aria-label={itemText(id, lang)?.name} className="r-spot" style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--o": o, "--i": i, "--d": `${7 + (i % 5) * 1.3}s`, "--dx": `${(i % 2 ? 1 : -1) * (8 + s / 12)}px`, "--dy": `${(i % 3 ? -1 : 1) * (10 + s / 14)}px` } as React.CSSProperties}>
+            <Link key={id} href={`/item/${id}`} tabIndex={-1} title={itemText(id, lang)?.name} aria-label={itemText(id, lang)?.name} className="r-spot" data-item={id} style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--o": o, "--i": i, "--d": `${7 + (i % 5) * 1.3}s`, "--dx": `${(i % 2 ? 1 : -1) * (8 + s / 12)}px`, "--dy": `${(i % 3 ? -1 : 1) * (10 + s / 14)}px` } as React.CSSProperties}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className="r-orb orb" style={b ? { filter: `blur(${b}px)` } : undefined}><img src={`/items-hd/${id}.webp`} alt="" width={256} height={256} /></span>
             </Link>
@@ -319,7 +308,7 @@ export default async function Home() {
           {/* .hero-search: the top bar watches it to know when to show its own compact search. */}
           <div className="hero-search rise relative isolate w-full text-left" style={{ "--i": 2, maxWidth: "31rem", marginTop: "clamp(24px, 4.6svh, 44px)" } as React.CSSProperties}><SearchForm variant="hero" /></div>
         </div>
-        <AdaptDock draft={draft} fr={lang === "fr"} />
+        <AdaptDock draft={draft} fr={lang === "fr"} floating={floating} />
         <a href="#infos" className="home-more">{lang === "fr" ? "Tier list, patch et contres" : "Tier list, patch and counters"}
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3v10M4 9l4 4 4-4" /></svg>
         </a>
@@ -349,89 +338,41 @@ export default async function Home() {
 
       <div className="mx-auto max-w-[1240px] space-y-14 px-3 pb-20 pt-10 sm:px-6">
 
-        {/* ───────── Counters + what the live page does ───────── */}
-        <div className="grid gap-x-8 gap-y-14 lg:grid-cols-2">
-          <section>
-            <Bar label={t.counters} sub={t.countersSub} />
-            <ul aria-label={t.countersCaption} className="mt-4 overflow-hidden rounded-xl bg-night ring-1 ring-line">
-              {TIER_ROLES.map((r) => (
-                <li key={r.id} className="flex items-stretch border-b border-line last:border-b-0">
-                  <span className="flex w-11 shrink-0 items-center justify-center border-r border-line" title={roles[r.id]}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/dd/position/${r.id}.svg`} alt={roles[r.id]} width={16} height={16} className="size-4 opacity-70" />
-                  </span>
-                  <span className="grid flex-1 grid-cols-2 divide-x divide-line">
-                    {picks.filter((p) => p.role === r.id).slice(0, 2).map((p) => {
-                      const a = championById(p.id), b = championById(p.vs);
-                      if (!a || !b) return null;
-                      return (
-                        <Link key={`${p.id}-${p.vs}`} href={`/build/${a.id}?role=${p.role}&vs=${b.id}`} className="group flex min-w-0 items-center gap-2 px-3 py-2.5 transition-colors hover:bg-white/[0.03]">
-                          <Icon kind="champion" id={a.id} alt={a.name} size={32} className="shrink-0 rounded-[2px] ring-1 ring-ally/60 group-hover:ring-white/30" />
-                          <span className="min-w-0 flex-1 leading-tight">
-                            <span className="block truncate text-sm font-semibold group-hover:text-ink">{a.name}</span>
-                            <span className="block truncate text-xs text-mute">{t.beats} {b.name}</span>
+        {/* ───────── Lane counters: one column per role, the three best counter picks of the patch in each ───────── */}
+        <section>
+          <Bar label={t.counters} sub={t.countersSub} />
+          <ol aria-label={t.countersCaption} className="hc glass">
+            {TIER_ROLES.map((r) => (
+              <li key={r.id} className="hc-col">
+                <h3 className="hc-role">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/dd/position/${r.id}.svg`} alt="" width={16} height={16} />{roles[r.id]}
+                </h3>
+                <ul>
+                  {picks.filter((p) => p.role === r.id).slice(0, 3).map((p) => {
+                    const a = championById(p.id), b = championById(p.vs);
+                    if (!a || !b) return null;
+                    return (
+                      <li key={`${p.id}-${p.vs}`}>
+                        <Link href={`/build/${a.id}?role=${p.role}&vs=${b.id}`} className="hc-duel" title={`${a.name} ${t.beats} ${b.name} · ${COMMON[lang].games(f.n(p.g))}`}>
+                          <span className="hc-faces">
+                            <Icon kind="champion" id={a.id} alt="" size={46} className="hc-win" />
+                            <Icon kind="champion" id={b.id} alt="" size={26} className="hc-lose" />
                           </span>
-                          <Icon kind="champion" id={b.id} alt="" size={24} className="shrink-0 rounded-[2px] opacity-70 ring-1 ring-enemy/50" />
-                          <span className="w-12 shrink-0 text-right text-sm font-semibold tabular-nums text-ink" title={COMMON[lang].games(f.n(p.g))}>{f.pct(p.wr, 0)}</span>
+                          <span className="hc-txt"><b>{a.name}</b><small>{t.beats} {b.name}</small></span>
+                          <span className="hc-wr"><b>{f.pct(p.wr, 0)}</b><i aria-hidden><i style={{ width: `${Math.max(8, Math.min(100, ((p.wr - 0.5) / 0.2) * 100))}%` }} /></i></span>
                         </Link>
-                      );
-                    })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <Bar label={t.live} sub={t.liveSub} />
-            <div className="mt-4 overflow-hidden rounded-xl bg-night ring-1 ring-line">
-              {[{ label: t.yourTeam, team: EX.allies, ally: true }, { label: t.enemyTeam, team: EX.enemies, ally: false }].map(({ label, team, ally }) => (
-                <div key={label} className={`flex items-center gap-3 border-l-2 px-3 py-2.5 ${ally ? "border-ally" : "border-enemy border-t border-t-line"}`}>
-                  <span className="w-16 shrink-0 font-cond text-[11px] font-bold uppercase leading-tight tracking-[0.08em] text-mute">{label}</span>
-                  <span className="flex gap-1.5">
-                    {team.map((id) => {
-                      const me = id === EX.me;
-                      return (
-                        <span key={id} className="relative">
-                          <Icon kind="champion" id={id} alt={championById(id)?.name ?? id} size={36} className={`rounded-[2px] ${me ? "ring-2 ring-accent" : "ring-1 ring-white/10"}`} />
-                          {me && <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-accent px-1 font-cond text-[9px] font-bold uppercase leading-tight text-night">{t.you}</span>}
-                        </span>
-                      );
-                    })}
-                  </span>
-                </div>
-              ))}
-
-              {ex && (
-                <div className="space-y-3 border-t border-line p-3">
-                  <div className="flex items-center gap-3">
-                    <span className="w-24 shrink-0 rounded-md bg-accent/15 px-2 py-1.5 text-center font-cond text-xs font-bold uppercase tracking-[0.08em] text-accent">{t.core}</span>
-                    <span className="flex gap-1.5">
-                      {ex.core.items.map((i) => <Link key={i} href={`/item/${i}`}><Icon kind="item" id={i} alt={itemText(i, lang)?.name ?? "Item"} size={32} className="rounded-[2px] ring-1 ring-white/10 transition hover:ring-white/40" /></Link>)}
-                    </span>
-                    <span className="ml-auto text-right text-xs text-mute"><span className="font-semibold text-ink">{f.pct(ex.core.winRate)}</span><br />{COMMON[lang].games(f.n(ex.core.games))}</span>
-                  </div>
-                  {ex.adapt && (
-                    <div className="flex items-start gap-3">
-                      <span className="w-24 shrink-0 rounded-md bg-panel px-2 py-1.5 text-center font-cond text-xs font-bold uppercase tracking-[0.08em] text-ink">{ex.adapt.rush ? t.rush : t.adapt}</span>
-                      <Link href={`/item/${ex.adapt.item}`} className="shrink-0"><Icon kind="item" id={ex.adapt.item} alt={itemText(ex.adapt.item, lang)?.name ?? "Item"} size={32} className="rounded-[2px] ring-1 ring-accent/60 transition hover:ring-accent" /></Link>
-                      <p className="text-sm leading-snug"><span className="font-semibold">{itemText(ex.adapt.item, lang)?.name}</span> <span className="text-mute">{ex.adapt.reason}</span></p>
-                    </div>
-                  )}
-                  {ex.matchup && (
-                    <p className="border-t border-line pt-3 text-sm text-mute">
-                      <span className="font-semibold text-enemy">{t.matchup}</span> · {ex.matchup.note}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-            <p className="mt-2 text-xs text-mute">{t.liveNote}</p>
-          </section>
-        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* ───────── E-sport and pro builds, side by side. Each says "soon" until its data file is filled (README, "Données attendues par l'interface"): no invented results. ───────── */}
-        <div className="relative isolate grid gap-x-8 gap-y-14 lg:grid-cols-2">
+        <div className="home-duo relative isolate grid gap-x-8 gap-y-14 lg:grid-cols-2">
           <div aria-hidden className="es-orbs"><i /><i /><i /></div>
           <section>
             <Bar label={lang === "fr" ? "E-sport" : "Esports"} sub={lang === "fr" ? "le dernier titre" : "the latest title"} href="/esport" cta={lang === "fr" ? "Tout l'e-sport" : "All esports"} />
@@ -442,7 +383,7 @@ export default async function Home() {
           </section>
           <section>
             <Bar label="Pro builds" sub={lang === "fr" ? "les dernières parties des pros" : "the pros' latest games"} />
-            <div className="mt-4">{PRO_GAMES.length > 0 ? <div className="grid gap-3"><ProChamps games={PRO_GAMES} lang={lang} max={7} /><ProBuilds games={PRO_GAMES.slice(0, 6)} lang={lang} /></div> : <p className="pro-soon"><b>{lang === "fr" ? "Bientôt" : "Soon"}</b>{lang === "fr" ? "Les builds joués par les pros en partie classée arriveront ici." : "The builds pros play in ranked games will land here."}</p>}</div>
+            <div className="mt-4">{PRO_GAMES.length > 0 ? <div className="pro-fill"><ProChamps games={PRO_GAMES} lang={lang} max={7} /><ProBuilds games={PRO_GAMES.slice(0, 6)} lang={lang} /></div> : <p className="pro-soon"><b>{lang === "fr" ? "Bientôt" : "Soon"}</b>{lang === "fr" ? "Les builds joués par les pros en partie classée arriveront ici." : "The builds pros play in ranked games will land here."}</p>}</div>
           </section>
         </div>
       </div>

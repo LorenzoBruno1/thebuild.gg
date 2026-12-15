@@ -71,7 +71,7 @@ export function ProBuilds({ games, lang }: { games: ProGame[]; lang: Lang }) {
             )}
             <span className="pro-kda"><b>{k} / {d} / {a}</b><span>{g.win ? (fr ? "Victoire" : "Win") : fr ? "Défaite" : "Loss"}</span></span>
             <span className="pro-items">
-              {g.keystone !== undefined && <Icon kind="rune" id={g.keystone} alt="" size={26} className="!rounded-full !bg-transparent" />}
+              {g.keystone !== undefined && <Icon link kind="rune" id={g.keystone} alt="" size={26} className="!rounded-full !bg-transparent" />}
               {g.items.filter((id) => ddItem(id)).slice(0, 6).map((id, n) => <Link key={n} href={`/item/${id}`} className="pro-item"><Icon kind="item" id={id} alt="" size={26} className="rounded-md" /></Link>)}
             </span>
           </li>

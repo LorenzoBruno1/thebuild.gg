@@ -6,7 +6,7 @@ import type { Match, MatchPlayer, Timeline } from "./riot";
 // Thresholds are the usual coaching yardsticks (CS per minute, deaths before 14 minutes, vision per minute by role…).
 
 export type Badge = { id: string; label: string; help: string; tone: "gold" | "good" | "info" | "bad" };
-export type Insight = { kind: "good" | "bad"; title: string; text: string; weight: number };
+export type Insight = { kind: "good" | "bad"; title: string; text: string; weight: number; /** The same point in a few words with its number, for the one-line verdict. */ gist: string };
 export type Zone = "ownBase" | "enemyBase" | "top" | "mid" | "bot" | "river" | "ownJungle" | "enemyJungle";
 
 const MAP = 14870;
@@ -160,7 +160,8 @@ export type Analysis = {
   /** Per minute, me minus my lane opponent. */
   duel: { gold: number[]; cs: number[]; xp: number[] } | null;
   phases: { label: string; gold: [number, number]; cs: [number, number]; k: number; d: number; a: number }[];
-  deaths: { t: number; x: number; y: number; zone: Zone; alone: boolean; lead: number }[];
+  /** `foes`: enemies who took part in the kill. `near`: allies within reach at that moment, null when positions are unknown. `far`: distance to the closest ally. */
+  deaths: { t: number; x: number; y: number; zone: Zone; alone: boolean; lead: number; foes: number; near: number | null; far: number | null }[];
   kills: { t: number; x: number; y: number; zone: Zone }[];
   assists: { t: number; x: number; y: number }[];
   events: { t: number; kind: string; mine: boolean; label: string }[];
@@ -195,7 +196,25 @@ export function analyze(m: Match, tl: Timeline, puuid: string, lang: Lang): Anal
   const at = (arr: number[], minute: number) => arr[Math.min(arr.length - 1, minute)] ?? 0;
   const leadAt = (ms: number) => at(teamDiff, Math.floor(ms / 60000));
 
-  const deaths = tl.kills.filter((k) => k.victim === myId).map((k) => ({ t: k.t, x: k.x, y: k.y, zone: zoneOf(k.x, k.y, team), alone: !tl.kills.some((o) => o !== k && Math.abs(o.t - k.t) < 12_000 && mine(o.victim) === true && o.victim !== myId) && !tl.kills.some((o) => Math.abs(o.t - k.t) < 12_000 && mine(o.killer)), lead: leadAt(k.t) }));
+  // Where a player stood at a given moment. Riot gives positions once a minute only, so this is a straight line between the two
+  // nearest readings, or the spot where they died if they died in between: right to within a short walk, not exact.
+  const posAt = (id: number, ms: number): [number, number] | null => {
+    const i = Math.max(0, Math.min(tl.frames.length - 1, Math.floor(ms / 60000))), f = tl.frames[i], g = tl.frames[i + 1];
+    const a = f?.pos?.[id - 1], b = g?.pos?.[id - 1];
+    if (!a || (a[0] === 0 && a[1] === 0)) return null;
+    const died = tl.kills.find((k) => k.victim === id && k.t >= f.t && k.t < f.t + 60000);
+    if (died) return died.t - ms < 20_000 ? [died.x, died.y] : a;
+    if (!b) return a;
+    const k = Math.min(1, Math.max(0, (ms - f.t) / 60000));
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  };
+  const dist = (p: [number, number] | null, x: number, y: number) => (p ? Math.hypot(p[0] - x, p[1] - y) : null);
+  const REACH = 3000; // about one screen: close enough to help within a few seconds
+  const mateIds = mates.map(idOf).filter((id) => id !== myId);
+  const alliesAround = (x: number, y: number, ms: number) => mateIds.map((id) => dist(posAt(id, ms), x, y)).filter((d): d is number => d != null);
+
+  const deaths = tl.kills.filter((k) => k.victim === myId).map((k) => ({ t: k.t, x: k.x, y: k.y, zone: zoneOf(k.x, k.y, team), alone: !tl.kills.some((o) => o !== k && Math.abs(o.t - k.t) < 12_000 && mine(o.victim) === true && o.victim !== myId) && !tl.kills.some((o) => Math.abs(o.t - k.t) < 12_000 && mine(o.killer)), lead: leadAt(k.t), foes: (k.killer > 0 ? 1 : 0) + k.assists.length, around: alliesAround(k.x, k.y, k.t) }))
+    .map(({ around, ...d }) => ({ ...d, near: around.length ? around.filter((x) => x <= REACH).length : null, far: around.length ? Math.min(...around) : null }));
   const kills = tl.kills.filter((k) => k.killer === myId).map((k) => ({ t: k.t, x: k.x, y: k.y, zone: zoneOf(k.x, k.y, team) }));
   const assists = tl.kills.filter((k) => k.assists.includes(myId)).map((k) => ({ t: k.t, x: k.x, y: k.y }));
 
@@ -245,72 +264,108 @@ export function analyze(m: Match, tl: Timeline, puuid: string, lang: Lang): Anal
   }
 
   const good: Insight[] = [], bad: Insight[] = [];
-  const G = (weight: number, title: string, text: string) => good.push({ kind: "good", title, text, weight });
-  const B = (weight: number, title: string, text: string) => bad.push({ kind: "bad", title, text, weight });
+  const G = (weight: number, title: string, text: string, gist: string) => good.push({ kind: "good", title, text, weight, gist });
+  const B = (weight: number, title: string, text: string, gist: string) => bad.push({ kind: "bad", title, text, weight, gist });
   const pc = (x: number) => `${Math.round(x * 100)}${lang === "fr" ? " %" : "%"}`;
   const dec = (x: number) => x.toFixed(1).replace(".", lang === "fr" ? "," : ".");
-  const times = (list: { t: number }[]) => list.map((d) => clock(d.t)).join(", ");
   const foeName = "{foe}"; // replaced by the page with the champion's name
 
   // Lane.
   if (duel && !support && last >= 10) {
     const d15 = at(duel.gold, 15), c15 = at(duel.cs, 15), when = Math.min(15, last);
-    if (d15 >= 800) G(8, t("Lane won", "Lane gagnée"), t(`At ${when} min you were ${signed(d15)} gold and ${signed(c15)} CS ahead of ${foeName}. That lead is what lets you move first to objectives.`, `À ${when} min tu avais ${signed(d15)} or et ${signed(c15)} CS d'avance sur ${foeName}. C'est cette avance qui te permet de bouger en premier sur les objectifs.`));
-    else if (d15 <= -800) B(8, t("Lane lost", "Lane perdue"), t(`At ${when} min you were ${signed(d15)} gold and ${signed(c15)} CS behind ${foeName}. When behind, let the wave come to your tower, give up the CS that would cost you health, and trade only when your jungler is near.`, `À ${when} min tu avais ${signed(d15)} or et ${signed(c15)} CS de retard sur ${foeName}. En retard, laisse la vague venir sous ta tour, abandonne les CS qui te coûtent des PV, et n'échange que si ton jungler est à côté.`));
+    if (d15 >= 800) G(8, t("Lane won", "Lane gagnée"), t(`At ${when} min you were ${signed(d15)} gold and ${signed(c15)} CS ahead of ${foeName}. That lead is what lets you move first to objectives.`, `À ${when} min tu avais ${signed(d15)} or et ${signed(c15)} CS d'avance sur ${foeName}. C'est cette avance qui te permet de bouger en premier sur les objectifs.`), t(`your lane, won by ${signed(d15)} gold at ${when} min`, `ta lane, gagnée avec ${signed(d15)} or à ${when} min`));
+    else if (d15 <= -800) B(8, t("Lane lost", "Lane perdue"), t(`At ${when} min you were ${signed(d15)} gold and ${signed(c15)} CS behind ${foeName}. When behind, let the wave come to your tower, give up the CS that would cost you health, and trade only when your jungler is near.`, `À ${when} min tu avais ${signed(d15)} or et ${signed(c15)} CS de retard sur ${foeName}. En retard, laisse la vague venir sous ta tour, abandonne les CS qui te coûtent des PV, et n'échange que si ton jungler est à côté.`), t(`your lane, lost by ${signed(d15)} gold at ${when} min`, `ta lane, perdue avec ${signed(d15)} or à ${when} min`));
   }
   // Farm.
   if (!support && minutes > 12) {
     const cspm = csOf(me) / minutes, hi = jungle ? 5.8 : 7, lo = jungle ? 4.5 : 5.5;
     const ten = cs10 != null && !jungle ? t(` You had ${cs10} CS at 10 minutes (a good target is 70 to 80).`, ` Tu avais ${cs10} CS à 10 minutes (un bon objectif : 70 à 80).`) : "";
-    if (cspm >= hi) G(6, t("Strong farm", "Bon farm"), t(`${dec(cspm)} CS per minute.${ten} Steady gold that does not depend on kills.`, `${dec(cspm)} CS par minute.${ten} De l'or régulier qui ne dépend pas des kills.`));
-    else if (cspm < lo) B(7, t("Farm too low", "Farm trop faible"), t(`${dec(cspm)} CS per minute.${ten} Fifteen CS are worth about one kill: between fights, go back to a side wave or your camps instead of waiting in mid.`, `${dec(cspm)} CS par minute.${ten} Quinze CS valent à peu près un kill : entre deux combats, retourne sur une vague de côté ou tes camps plutôt que d'attendre au mid.`));
+    if (cspm >= hi) G(6, t("Strong farm", "Bon farm"), t(`${dec(cspm)} CS per minute.${ten} Steady gold that does not depend on kills.`, `${dec(cspm)} CS par minute.${ten} De l'or régulier qui ne dépend pas des kills.`), t(`your farm (${dec(cspm)} CS per minute)`, `ton farm (${dec(cspm)} CS par minute)`));
+    else if (cspm < lo) B(7, t("Farm too low", "Farm trop faible"), t(`${dec(cspm)} CS per minute.${ten} Fifteen CS are worth about one kill: between fights, go back to a side wave or your camps instead of waiting in mid.`, `${dec(cspm)} CS par minute.${ten} Quinze CS valent à peu près un kill : entre deux combats, retourne sur une vague de côté ou tes camps plutôt que d'attendre au mid.`), t(`your farm (${dec(cspm)} CS per minute)`, `ton farm (${dec(cspm)} CS par minute)`));
   }
   // Deaths.
+  // One death in words: when, where, against how many, and whether anyone could help.
+  const tell = (d: (typeof deaths)[number]) => {
+    const help = d.far != null && d.far > 6000 ? t(", your team on the other side of the map", ", ton équipe à l'autre bout de la carte")
+      : d.near === 0 ? t(", no ally in reach", ", aucun allié à portée") : d.near ? t(`, ${d.near} ${d.near > 1 ? "allies" : "ally"} in reach`, `, ${d.near} allié${d.near > 1 ? "s" : ""} à portée`) : "";
+    return t(`${clock(d.t)} in ${zoneName(d.zone, lang)}${d.foes >= 2 ? `, against ${d.foes}` : ""}${help}`, `${clock(d.t)} dans ${zoneName(d.zone, lang)}${d.foes >= 2 ? `, face à ${d.foes}` : ""}${help}`);
+  };
+  const tellAll = (list: typeof deaths) => list.map(tell).join(lang === "fr" ? " ; " : "; ");
+  // The death that was the easiest to see coming: the most outnumbered, the deepest.
+  const worstOf = (list: typeof deaths) => [...list].sort((x, y) => (y.foes - (y.near ?? 1) + (y.zone === "enemyJungle" || y.zone === "enemyBase" ? 1 : 0)) - (x.foes - (x.near ?? 1) + (x.zone === "enemyJungle" || x.zone === "enemyBase" ? 1 : 0)))[0];
   const early = deaths.filter((d) => d.t < 14 * 60000), deep = deaths.filter((d) => d.zone === "enemyJungle" || d.zone === "enemyBase");
   const ahead = deaths.filter((d) => d.lead >= 2000), alone = deaths.filter((d) => d.alone);
-  if (me.deaths <= 2 && minutes > 15) G(7, t("Very few deaths", "Très peu de morts"), t(`${me.deaths} death${me.deaths === 1 ? "" : "s"} in ${Math.round(minutes)} minutes: you never gave the enemy a free power spike.`, `${me.deaths} mort${me.deaths > 1 ? "s" : ""} en ${Math.round(minutes)} minutes : tu n'as jamais offert d'avance gratuite à l'adversaire.`));
-  if (early.length >= 3) B(9, t("Too many early deaths", "Trop de morts en début de partie"), t(`${early.length} deaths before 14 minutes (${times(early)}). Each one costs about 300 gold plus the waves you miss. Before trading, check where the enemy jungler was last seen.`, `${early.length} morts avant 14 minutes (${times(early)}). Chacune coûte environ 300 or plus les vagues manquées. Avant d'échanger, regarde où le jungler adverse a été vu pour la dernière fois.`));
-  if (deep.length >= 2) B(7, t("Deaths too far forward", "Morts trop avancé"), t(`${deep.length} deaths in enemy territory (${times(deep)}). Go in there only with vision and allies in range.`, `${deep.length} morts en territoire ennemi (${times(deep)}). N'y entre qu'avec de la vision et des alliés à portée.`));
-  if (ahead.length >= 2) B(6, t("Deaths while ahead", "Morts alors que l'équipe menait"), t(`${ahead.length} deaths while your team led by 2k gold or more (${times(ahead)}). With a lead, you carry a bounty: play with your team and take objectives.`, `${ahead.length} morts alors que ton équipe menait de 2k or ou plus (${times(ahead)}). En avance, tu portes une prime : joue groupé et prends des objectifs.`));
-  if (alone.length >= 3 && alone.length >= me.deaths / 2) B(5, t("Caught alone", "Pris seul"), t(`${alone.length} of your ${me.deaths} deaths happened with no teammate fighting nearby (${times(alone)}). Look at the minimap before stepping past your vision.`, `${alone.length} de tes ${me.deaths} morts ont eu lieu sans allié qui se battait à côté (${times(alone)}). Regarde la minicarte avant de dépasser ta vision.`));
+  if (me.deaths <= 2 && minutes > 15) G(7, t("Very few deaths", "Très peu de morts"), t(`${me.deaths} death${me.deaths === 1 ? "" : "s"} in ${Math.round(minutes)} minutes: you never gave the enemy a free power spike.`, `${me.deaths} mort${me.deaths > 1 ? "s" : ""} en ${Math.round(minutes)} minutes : tu n'as jamais offert d'avance gratuite à l'adversaire.`), t(`staying alive (only ${me.deaths} death${me.deaths === 1 ? "" : "s"})`, `ta survie (${me.deaths} mort${me.deaths > 1 ? "s" : ""} seulement)`));
+  if (early.length >= 3) B(9, t("Too many early deaths", "Trop de morts en début de partie"), t(`${early.length} deaths before 14 minutes (${tellAll(early)}). Each one costs about 300 gold plus the waves you miss. Before trading, check where the enemy jungler was last seen.`, `${early.length} morts avant 14 minutes (${tellAll(early)}). Chacune coûte environ 300 or plus les vagues manquées. Avant d'échanger, regarde où le jungler adverse a été vu pour la dernière fois.`), t(`your ${early.length} deaths before 14 minutes (${t("e.g. ", "dont ")}${tell(worstOf(early))})`, `tes ${early.length} morts avant 14 minutes (${t("e.g. ", "dont ")}${tell(worstOf(early))})`));
+  if (deep.length >= 2) B(7, t("Deaths too far forward", "Morts trop avancé"), t(`${deep.length} deaths in enemy territory (${tellAll(deep)}). Go in there only with vision and allies in range.`, `${deep.length} morts en territoire ennemi (${tellAll(deep)}). N'y entre qu'avec de la vision et des alliés à portée.`), t(`your ${deep.length} deaths in enemy territory (${t("e.g. ", "dont ")}${tell(worstOf(deep))})`, `tes ${deep.length} morts en territoire ennemi (${t("e.g. ", "dont ")}${tell(worstOf(deep))})`));
+  if (ahead.length >= 2) B(6, t("Deaths while ahead", "Morts alors que l'équipe menait"), t(`${ahead.length} deaths while your team led by 2k gold or more (${tellAll(ahead)}). With a lead, you carry a bounty: play with your team and take objectives.`, `${ahead.length} morts alors que ton équipe menait de 2k or ou plus (${tellAll(ahead)}). En avance, tu portes une prime : joue groupé et prends des objectifs.`), t(`your ${ahead.length} deaths while your team had the lead (${t("e.g. ", "dont ")}${tell(worstOf(ahead))})`, `tes ${ahead.length} morts alors que ton équipe avait l'avantage (${t("e.g. ", "dont ")}${tell(worstOf(ahead))})`));
+  // Placement: deaths taken alone against several enemies, with no ally close enough to help.
+  const caught = deaths.filter((d) => d.foes >= 2 && d.near === 0 && d.alone);
+  if (caught.length >= 2 || (caught.length === 1 && me.deaths <= 3)) B(8, t("Bad positioning", "Mauvais placement"),
+    t(`${caught.length} of your ${me.deaths} death${me.deaths > 1 ? "s" : ""} came alone against several enemies, with no ally close enough to help: ${caught.map(tell).join("; ")}. When several enemies are missing from the map, assume they are coming for you and back off before they show, not after.`,
+      `${caught.length} de tes ${me.deaths} mort${me.deaths > 1 ? "s" : ""} : tu étais seul face à plusieurs adversaires, sans allié assez près pour t'aider (${caught.map(tell).join(" ; ")}). Quand plusieurs adversaires ont disparu de la carte, pars du principe qu'ils viennent sur toi et recule avant de les voir, pas après.`),
+    t(`your positioning: ${caught.length} death${caught.length > 1 ? "s" : ""} alone against several enemies`, `ton placement : ${caught.length} mort${caught.length > 1 ? "s" : ""} seul face à plusieurs adversaires`));
+  else if (alone.length >= 3 && alone.length >= me.deaths / 2) B(5, t("Caught alone", "Pris seul"), t(`${alone.length} of your ${me.deaths} deaths happened with no teammate fighting nearby (${tellAll(alone)}). Look at the minimap before stepping past your vision.`, `${alone.length} de tes ${me.deaths} morts ont eu lieu sans allié qui se battait à côté (${tellAll(alone)}). Regarde la minicarte avant de dépasser ta vision.`), t(`your ${alone.length} deaths with no teammate nearby (${t("e.g. ", "dont ")}${tell(worstOf(alone))})`, `tes ${alone.length} morts sans allié à côté (${t("e.g. ", "dont ")}${tell(worstOf(alone))})`));
   const deadShare = (me.totalTimeSpentDead ?? 0) / Math.max(1, m.info.gameDuration);
-  if (deadShare > 0.14) B(5, t("A lot of time dead", "Beaucoup de temps mort"), t(`You spent ${pc(deadShare)} of the game on a grey screen (${clock((me.totalTimeSpentDead ?? 0) * 1000)}).`, `Tu as passé ${pc(deadShare)} de la partie en écran gris (${clock((me.totalTimeSpentDead ?? 0) * 1000)}).`));
+  if (deadShare > 0.14) B(5, t("A lot of time dead", "Beaucoup de temps mort"), t(`You spent ${pc(deadShare)} of the game on a grey screen (${clock((me.totalTimeSpentDead ?? 0) * 1000)}).`, `Tu as passé ${pc(deadShare)} de la partie en écran gris (${clock((me.totalTimeSpentDead ?? 0) * 1000)}).`), t(`your time spent dead (${pc(deadShare)} of the game)`, `ton temps passé mort (${pc(deadShare)} de la partie)`));
   // Vision.
   const vHi = support ? 2 : 1.1, vLo = support ? 1.3 : 0.6;
-  if (vision.perMin >= vHi) G(support ? 7 : 4, t("Good vision", "Bonne vision"), t(`Vision score ${vision.score} (${dec(vision.perMin)} per minute, ${vision.rank}${vision.rank === 1 ? "st" : vision.rank === 2 ? "nd" : vision.rank === 3 ? "rd" : "th"} of the game): ${vision.placed} wards placed, ${vision.killed} removed.`, `Score de vision de ${vision.score} (${dec(vision.perMin)} par minute, ${vision.rank}${vision.rank === 1 ? "er" : "e"} de la partie) : ${vision.placed} balises posées, ${vision.killed} détruites.`));
-  else if (vision.perMin < vLo && minutes > 15) B(support ? 8 : 5, t("Not enough vision", "Vision insuffisante"), t(`Vision score ${vision.score} (${dec(vision.perMin)} per minute): ${vision.placed} wards placed, ${vision.killed} removed. Use your trinket as soon as it is up, and ward before an objective, not during.`, `Score de vision de ${vision.score} (${dec(vision.perMin)} par minute) : ${vision.placed} balises posées, ${vision.killed} détruites. Utilise ta relique dès qu'elle est disponible, et pose la vision avant un objectif, pas pendant.`));
-  if (vision.control === 0 && minutes > 20) B(4, t("No control ward", "Aucune balise de contrôle"), t("You did not buy a single control ward. For 75 gold it gives lasting vision around dragon or Baron and removes the enemy's.", "Tu n'as acheté aucune balise de contrôle. Pour 75 or, elle donne une vision durable autour du dragon ou du Baron et retire celle de l'adversaire."));
-  else if (vision.control >= (support ? Math.max(4, minutes / 6) : 3)) G(3, t("Control wards", "Balises de contrôle"), t(`${vision.control} control wards bought.`, `${vision.control} balises de contrôle achetées.`));
+  if (vision.perMin >= vHi) G(support ? 7 : 4, t("Good vision", "Bonne vision"), t(`Vision score ${vision.score} (${dec(vision.perMin)} per minute, ${vision.rank}${vision.rank === 1 ? "st" : vision.rank === 2 ? "nd" : vision.rank === 3 ? "rd" : "th"} of the game): ${vision.placed} wards placed, ${vision.killed} removed.`, `Score de vision de ${vision.score} (${dec(vision.perMin)} par minute, ${vision.rank}${vision.rank === 1 ? "er" : "e"} de la partie) : ${vision.placed} balises posées, ${vision.killed} détruites.`), t(`your vision (${vision.placed} wards placed, score ranked ${vision.rank} of 10)`, `ta vision (${vision.placed} balises posées, ${vision.rank}${vision.rank === 1 ? "er" : "e"} score de la partie)`));
+  else if (vision.perMin < vLo && minutes > 15) B(support ? 8 : 5, t("Not enough vision", "Vision insuffisante"), t(`Vision score ${vision.score} (${dec(vision.perMin)} per minute): ${vision.placed} wards placed, ${vision.killed} removed. Use your trinket as soon as it is up, and ward before an objective, not during.`, `Score de vision de ${vision.score} (${dec(vision.perMin)} par minute) : ${vision.placed} balises posées, ${vision.killed} détruites. Utilise ta relique dès qu'elle est disponible, et pose la vision avant un objectif, pas pendant.`), t(`your vision (only ${vision.placed} wards placed)`, `ta vision (${vision.placed} balises posées seulement)`));
+  if (vision.control === 0 && minutes > 20) B(4, t("No control ward", "Aucune balise de contrôle"), t("You did not buy a single control ward. For 75 gold it gives lasting vision around dragon or Baron and removes the enemy's.", "Tu n'as acheté aucune balise de contrôle. Pour 75 or, elle donne une vision durable autour du dragon ou du Baron et retire celle de l'adversaire."), t("buying control wards (none this game)", "l'achat de balises de contrôle (aucune cette partie)"));
+  else if (vision.control >= (support ? Math.max(4, minutes / 6) : 3)) G(3, t("Control wards", "Balises de contrôle"), t(`${vision.control} control wards bought.`, `${vision.control} balises de contrôle achetées.`), t(`your ${vision.control} control wards`, `tes ${vision.control} balises de contrôle`));
   // Fights and damage.
-  if (shares.kp >= 0.65 && teamKills >= 12) G(6, t("Always in the fights", "Présent dans les combats"), t(`You took part in ${pc(shares.kp)} of your team's kills.`, `Tu as participé à ${pc(shares.kp)} des kills de ton équipe.`));
-  else if (shares.kp < 0.35 && teamKills >= 15) B(6, t("Away from the fights", "Loin des combats"), t(`You took part in only ${pc(shares.kp)} of your team's ${teamKills} kills. Watch the timers: be on your way 30 seconds before a dragon or a Baron.`, `Tu n'as participé qu'à ${pc(shares.kp)} des ${teamKills} kills de ton équipe. Surveille les chronos : sois en route 30 secondes avant un dragon ou un Baron.`));
-  if (!support && shares.dmg >= 0.3) G(6, t("Main damage dealer", "Principale source de dégâts"), t(`${pc(shares.dmg)} of your team's damage to champions (${k1(me.totalDamageDealtToChampions)}).`, `${pc(shares.dmg)} des dégâts de ton équipe aux champions (${k1(me.totalDamageDealtToChampions)}).`));
-  else if (["MIDDLE", "BOTTOM", "TOP"].includes(me.teamPosition) && shares.dmg < 0.15 && minutes > 15) B(6, t("Low damage", "Peu de dégâts"), t(`${pc(shares.dmg)} of your team's damage for ${pc(shares.gold)} of its gold. In fights, hit the closest target you can reach safely rather than waiting for the perfect one.`, `${pc(shares.dmg)} des dégâts de ton équipe pour ${pc(shares.gold)} de son or. En combat, tape la cible la plus proche que tu peux atteindre sans risque plutôt que d'attendre la cible idéale.`));
+  if (shares.kp >= 0.65 && teamKills >= 12) G(6, t("Always in the fights", "Présent dans les combats"), t(`You took part in ${pc(shares.kp)} of your team's kills.`, `Tu as participé à ${pc(shares.kp)} des kills de ton équipe.`), t(`being in the fights (${pc(shares.kp)} of your team's kills)`, `ta présence dans les combats (${pc(shares.kp)} des kills de ton équipe)`));
+  else if (shares.kp < 0.35 && teamKills >= 15) B(6, t("Away from the fights", "Loin des combats"), t(`You took part in only ${pc(shares.kp)} of your team's ${teamKills} kills. Watch the timers: be on your way 30 seconds before a dragon or a Baron.`, `Tu n'as participé qu'à ${pc(shares.kp)} des ${teamKills} kills de ton équipe. Surveille les chronos : sois en route 30 secondes avant un dragon ou un Baron.`), t(`being in the fights (only ${pc(shares.kp)} of your team's kills)`, `ta présence dans les combats (${pc(shares.kp)} des kills de ton équipe seulement)`));
+  if (!support && shares.dmg >= 0.3) G(6, t("Main damage dealer", "Principale source de dégâts"), t(`${pc(shares.dmg)} of your team's damage to champions (${k1(me.totalDamageDealtToChampions)}).`, `${pc(shares.dmg)} des dégâts de ton équipe aux champions (${k1(me.totalDamageDealtToChampions)}).`), t(`your damage (${pc(shares.dmg)} of your team's)`, `tes dégâts (${pc(shares.dmg)} de ceux de ton équipe)`));
+  else if (["MIDDLE", "BOTTOM", "TOP"].includes(me.teamPosition) && shares.dmg < 0.15 && minutes > 15) B(6, t("Low damage", "Peu de dégâts"), t(`${pc(shares.dmg)} of your team's damage for ${pc(shares.gold)} of its gold. In fights, hit the closest target you can reach safely rather than waiting for the perfect one.`, `${pc(shares.dmg)} des dégâts de ton équipe pour ${pc(shares.gold)} de son or. En combat, tape la cible la plus proche que tu peux atteindre sans risque plutôt que d'attendre la cible idéale.`), t(`your damage (${pc(shares.dmg)} of your team's)`, `tes dégâts (${pc(shares.dmg)} de ceux de ton équipe)`));
   // Objectives.
   const ours = tl.monsters.filter((e) => e.team === team), there = ours.filter((e) => e.by === myId || e.assists.includes(myId));
-  if (ours.length >= 3 && there.length / ours.length >= 0.6) G(4, t("On the objectives", "Présent sur les objectifs"), t(`You were there for ${there.length} of your team's ${ours.length} epic monsters.`, `Tu étais là sur ${there.length} des ${ours.length} monstres épiques de ton équipe.`));
-  else if (ours.length >= 3 && there.length / ours.length < 0.3) B(4, t("Missing on objectives", "Absent des objectifs"), t(`You were there for ${there.length} of your team's ${ours.length} epic monsters.`, `Tu n'étais là que sur ${there.length} des ${ours.length} monstres épiques de ton équipe.`));
-  if ((me.damageDealtToTurrets ?? 0) >= 6000) G(3, t("Pressure on towers", "Pression sur les tours"), t(`${k1(me.damageDealtToTurrets ?? 0)} damage to towers: kills only matter once they become structures.`, `${k1(me.damageDealtToTurrets ?? 0)} dégâts aux tours : les kills ne comptent que s'ils se transforment en structures.`));
+  if (ours.length >= 3 && there.length / ours.length >= 0.6) G(4, t("On the objectives", "Présent sur les objectifs"), t(`You were there for ${there.length} of your team's ${ours.length} epic monsters.`, `Tu étais là sur ${there.length} des ${ours.length} monstres épiques de ton équipe.`), t(`being at the objectives (${there.length} of ${ours.length} epic monsters)`, `ta présence sur les objectifs (${there.length} monstres épiques sur ${ours.length})`));
+  else if (ours.length >= 3 && there.length / ours.length < 0.3) B(4, t("Missing on objectives", "Absent des objectifs"), t(`You were there for ${there.length} of your team's ${ours.length} epic monsters.`, `Tu n'étais là que sur ${there.length} des ${ours.length} monstres épiques de ton équipe.`), t(`being at the objectives (${there.length} of ${ours.length} epic monsters)`, `ta présence sur les objectifs (${there.length} monstres épiques sur ${ours.length})`));
+  if ((me.damageDealtToTurrets ?? 0) >= 6000) G(3, t("Pressure on towers", "Pression sur les tours"), t(`${k1(me.damageDealtToTurrets ?? 0)} damage to towers: kills only matter once they become structures.`, `${k1(me.damageDealtToTurrets ?? 0)} dégâts aux tours : les kills ne comptent que s'ils se transforment en structures.`), t(`your pressure on towers (${k1(me.damageDealtToTurrets ?? 0)} damage)`, `ta pression sur les tours (${k1(me.damageDealtToTurrets ?? 0)} dégâts)`));
+  // Placement on objectives: the enemy takes one while the player is alive and far from it.
+  const PIT: Record<string, [number, number]> = { BARON_NASHOR: [5007, 10471], RIFTHERALD: [5007, 10471], ATAKHAN: [5007, 10471], DRAGON: [9866, 4414] };
+  const away = tl.monsters.filter((e) => e.team !== team && e.team !== 0 && PIT[e.kind]).flatMap((e) => {
+    const [x, y] = e.x && e.y ? [e.x, e.y] : PIT[e.kind];
+    const here = posAt(myId, e.t), d = dist(here, x, y);
+    if (!here || d == null || d < 6500 || deaths.some((k) => e.t - k.t >= 0 && e.t - k.t < 50_000)) return [];
+    const big = e.kind === "BARON_NASHOR" || e.kind === "ATAKHAN" || e.sub === "ELDER_DRAGON";
+    const there = alliesAround(x, y, e.t).filter((a) => a <= 3500).length;
+    if (!big && there < 2) return []; // nobody contested a small objective: being elsewhere can be the right trade
+    return [{ t: e.t, big, there, name: monster(e.kind, e.sub), zone: zoneOf(here[0], here[1], team) }];
+  });
+  if (away.some((o) => o.big) || away.length >= 2) {
+    const line = (o: (typeof away)[number]) => t(`${o.name} at ${clock(o.t)}: you were in ${zoneName(o.zone, lang)}${o.there >= 2 ? ` while ${o.there} teammates were there` : ""}`, `${o.name} à ${clock(o.t)} : tu étais dans ${zoneName(o.zone, lang)}${o.there >= 2 ? ` alors que ${o.there} alliés étaient sur place` : ""}`);
+    B(away.some((o) => o.big) ? 8 : 6, t("Far from the objectives", "Loin des objectifs"),
+      t(`The enemy took ${away.length} objective${away.length > 1 ? "s" : ""} while you were alive and too far to matter. ${away.map(line).join("; ")}. An objective is played 40 seconds before it starts: push your wave, then walk over.`,
+        `L'adversaire a pris ${away.length} objectif${away.length > 1 ? "s" : ""} pendant que tu étais en vie mais trop loin pour peser. ${away.map(line).join(" ; ")}. Un objectif se joue 40 secondes avant : pousse ta vague, puis rejoins.`),
+      t(`your positioning on objectives (${away[0].name} at ${clock(away[0].t)}: you were in ${zoneName(away[0].zone, lang)})`, `ton placement sur les objectifs (${away[0].name} à ${clock(away[0].t)} : tu étais dans ${zoneName(away[0].zone, lang)})`));
+  }
   // The game as a whole.
   const maxLead = Math.max(...teamDiff), minLead = Math.min(...teamDiff);
-  if (!me.win && maxLead >= 3500) B(8, t("A lead that slipped away", "Une avance qui s'est échappée"), t(`Your team was ${signed(maxLead)} gold ahead at ${teamDiff.indexOf(maxLead)} min and lost. With a lead, group for the next objective instead of looking for isolated kills.`, `Ton équipe avait ${signed(maxLead)} or d'avance à ${teamDiff.indexOf(maxLead)} min et a perdu. Avec une avance, groupez-vous pour le prochain objectif au lieu de chercher des kills isolés.`));
-  if (me.win && minLead <= -3500) G(7, t("Comeback", "Remontée"), t(`Your team was ${signed(minLead)} gold down at ${teamDiff.indexOf(minLead)} min and still won.`, `Ton équipe avait ${signed(minLead)} or de retard à ${teamDiff.indexOf(minLead)} min et a quand même gagné.`));
+  if (!me.win && maxLead >= 3500) B(8, t("A lead that slipped away", "Une avance qui s'est échappée"), t(`Your team was ${signed(maxLead)} gold ahead at ${teamDiff.indexOf(maxLead)} min and lost. With a lead, group for the next objective instead of looking for isolated kills.`, `Ton équipe avait ${signed(maxLead)} or d'avance à ${teamDiff.indexOf(maxLead)} min et a perdu. Avec une avance, groupez-vous pour le prochain objectif au lieu de chercher des kills isolés.`), t(`playing with a lead (${signed(maxLead)} gold at ${teamDiff.indexOf(maxLead)} min, then the loss)`, `le jeu en avance (${signed(maxLead)} or à ${teamDiff.indexOf(maxLead)} min, puis la défaite)`));
+  if (me.win && minLead <= -3500) G(7, t("Comeback", "Remontée"), t(`Your team was ${signed(minLead)} gold down at ${teamDiff.indexOf(minLead)} min and still won.`, `Ton équipe avait ${signed(minLead)} or de retard à ${teamDiff.indexOf(minLead)} min et a quand même gagné.`), t(`the comeback (${signed(minLead)} gold at ${teamDiff.indexOf(minLead)} min)`, `la remontée (${signed(minLead)} or à ${teamDiff.indexOf(minLead)} min)`));
   // First blood.
   const fb = tl.kills[0];
   if (fb) {
     const z = zoneName(zoneOf(fb.x, fb.y, team), lang);
-    if (fb.killer === myId) G(4, t("First blood", "Premier sang"), t(`You got the first kill at ${clock(fb.t)}, in ${z}.`, `Tu as fait le premier kill à ${clock(fb.t)}, dans ${z}.`));
-    else if (fb.assists.includes(myId)) G(2, t("In on first blood", "Présent sur le premier sang"), t(`You assisted the first kill at ${clock(fb.t)}, in ${z}.`, `Tu as assisté le premier kill à ${clock(fb.t)}, dans ${z}.`));
-    else if (fb.victim === myId) B(4, t("Gave first blood", "Premier sang donné"), t(`You died first, at ${clock(fb.t)}, in ${z}. The first minutes set the lane: play them around your wave, not for the kill.`, `Tu es mort en premier, à ${clock(fb.t)}, dans ${z}. Les premières minutes installent la lane : joue-les autour de ta vague, pas pour le kill.`));
+    if (fb.killer === myId) G(4, t("First blood", "Premier sang"), t(`You got the first kill at ${clock(fb.t)}, in ${z}.`, `Tu as fait le premier kill à ${clock(fb.t)}, dans ${z}.`), t(`first blood at ${clock(fb.t)}`, `le premier sang à ${clock(fb.t)}`));
+    else if (fb.assists.includes(myId)) G(2, t("In on first blood", "Présent sur le premier sang"), t(`You assisted the first kill at ${clock(fb.t)}, in ${z}.`, `Tu as assisté le premier kill à ${clock(fb.t)}, dans ${z}.`), t("being in on first blood", "ta présence sur le premier sang"));
+    else if (fb.victim === myId) B(4, t("Gave first blood", "Premier sang donné"), t(`You died first, at ${clock(fb.t)}, in ${z}. The first minutes set the lane: play them around your wave, not for the kill.`, `Tu es mort en premier, à ${clock(fb.t)}, dans ${z}. Les premières minutes installent la lane : joue-les autour de ta vague, pas pour le kill.`), t(`your early game (first blood given at ${clock(fb.t)})`, `ton début de partie (premier sang donné à ${clock(fb.t)})`));
   }
-  if (worst) B(5, t("Your weakest stretch", "Ton passage le plus faible"), t(`From ${worst.from} to ${worst.to} min you lost ${k1(-worst.swing)} gold on ${foeName}${worst.deaths ? ` (${worst.deaths} death${worst.deaths > 1 ? "s" : ""})` : ""}. Watch that part of the replay first.`, `De ${worst.from} à ${worst.to} min tu as perdu ${k1(-worst.swing)} or sur ${foeName}${worst.deaths ? ` (${worst.deaths} mort${worst.deaths > 1 ? "s" : ""})` : ""}. C'est le passage à revoir en priorité dans le replay.`));
+  if (worst) B(5, t("Your weakest stretch", "Ton passage le plus faible"), t(`From ${worst.from} to ${worst.to} min you lost ${k1(-worst.swing)} gold on ${foeName}${worst.deaths ? ` (${worst.deaths} death${worst.deaths > 1 ? "s" : ""})` : ""}. Watch that part of the replay first.`, `De ${worst.from} à ${worst.to} min tu as perdu ${k1(-worst.swing)} or sur ${foeName}${worst.deaths ? ` (${worst.deaths} mort${worst.deaths > 1 ? "s" : ""})` : ""}. C'est le passage à revoir en priorité dans le replay.`), t(`minutes ${worst.from} to ${worst.to}, where you lost ${k1(-worst.swing)} gold`, `le passage de ${worst.from} à ${worst.to} min, où tu as perdu ${k1(-worst.swing)} or`));
 
   good.sort((a, b) => b.weight - a.weight);
   bad.sort((a, b) => b.weight - a.weight);
+  // One line that says how the game went, the player's best point and the first thing to fix, each with its number.
+  const shape = me.win
+    ? minLead <= -3500 ? t("A win from behind", "Victoire arrachée") : minLead >= -1000 && maxLead >= 5000 ? t("A win in control", "Victoire maîtrisée") : t("A contested win", "Victoire disputée")
+    : maxLead >= 3500 ? t("A loss that was avoidable", "Défaite évitable") : maxLead <= 1000 && minLead <= -5000 ? t("A one-sided loss", "Défaite à sens unique") : t("A contested loss", "Défaite disputée");
   const verdict = [
-    me.win ? t("A win", "Une victoire") : t("A loss", "Une défaite"),
-    good[0] ? (me.win ? t(` carried by: ${good[0].title.toLowerCase()}`, ` portée par : ${good[0].title.toLowerCase()}`) : t(`, despite: ${good[0].title.toLowerCase()}`, `, malgré : ${good[0].title.toLowerCase()}`)) : "",
-    bad[0] ? t(`. First thing to work on: ${bad[0].title.toLowerCase()}.`, `. Premier point à travailler : ${bad[0].title.toLowerCase()}.`) : ".",
+    `${shape}.`,
+    good[0] ? t(` Your best point: ${good[0].gist}.`, ` Ton point fort : ${good[0].gist}.`) : "",
+    bad[0] ? t(` Fix first: ${bad[0].gist}.`, ` À corriger en premier : ${bad[0].gist}.`) : t(" Nothing to fix stands out.", " Rien de net à corriger."),
   ].join("");
 
   return { minutes, me, foe, myId, team, teamDiff, duel, phases, deaths, kills, assists, events, vision, shares, cs10, worst, verdict, good, bad, badges: badges(me, ps, minutes, lang) };

@@ -6,11 +6,13 @@ import { GameSummary } from "@/components/GameSummary";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
+import { Mascot } from "@/components/Mascot";
+import { AnalysisGate } from "@/components/AnalysisLoader";
 import { analyze, clock, zoneName, type Badge, type Insight } from "@/lib/coach";
 import { championByKey, ddVersion } from "@/lib/dd";
 import { fmt, localeOf } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { parseRiotId, regionInfo } from "@/lib/regions";
+import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
 import { RiotError, getAccount, getMatch, getTimeline, getSoloRank } from "@/lib/riot";
 import { winChances } from "@/lib/winChance";
 import { WinChart } from "@/components/WinChart";
@@ -28,10 +30,10 @@ const HEAD: React.CSSProperties = { fontSize: 11, fontWeight: 800, letterSpacing
 const ALLY = "#86b9e8", ENEMY = "#e8877c", GOOD = "#8fd07f";
 const TONE: Record<Badge["tone"], [string, string]> = { gold: ["rgba(233,196,106,0.16)", "#e9c46a"], good: ["rgba(143,208,127,0.16)", GOOD], info: ["rgba(134,185,232,0.16)", ALLY], bad: ["rgba(232,135,124,0.16)", ENEMY] };
 
-function Card({ title, sub, children, style, big }: { title: string; sub?: string; children: React.ReactNode; style?: React.CSSProperties; big?: boolean }) {
+function Card({ title, sub, children, style, big, lead }: { title: string; sub?: string; children: React.ReactNode; style?: React.CSSProperties; big?: boolean; /** Shown before the title (the mascot, on the coach review). */ lead?: React.ReactNode }) {
   return (
     <section className={PANEL} style={{ padding: 20, ...style }}>
-      <h2 style={big ? { ...HEAD, fontSize: 18, letterSpacing: "0.06em" } : HEAD}>{title}</h2>
+      <h2 style={{ ...(big ? { ...HEAD, fontSize: 18, letterSpacing: "0.06em" } : HEAD), ...(lead ? { display: "flex", alignItems: "center", gap: 10 } : null) }}>{lead}{title}</h2>
       {sub && <p style={{ marginTop: 4, fontSize: 12.5, lineHeight: 1.5, color: "var(--color-mute)", maxWidth: "62rem" }}>{sub}</p>}
       <div style={{ marginTop: 14 }}>{children}</div>
     </section>
@@ -40,7 +42,7 @@ function Card({ title, sub, children, style, big }: { title: string; sub?: strin
 
 function Tile({ label, value, note, tone }: { label: string; value: string; note?: string; tone?: "good" | "bad" }) {
   return (
-    <div style={{ padding: "12px 14px", borderRadius: 10, background: "rgba(255,255,255,0.035)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.06)" }}>
+    <div style={{ padding: "12px 14px", borderRadius: 10, background: "linear-gradient(180deg, rgba(181,214,167,0.10), rgba(255,255,255,0.05))", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.10)" }}>
       <p style={{ fontSize: 11, fontWeight: 700, color: "var(--color-mute)" }}>{label}</p>
       <p style={{ marginTop: 2, fontSize: 22, fontWeight: 800, lineHeight: 1.15, fontVariantNumeric: "tabular-nums", display: "flex", alignItems: "center", gap: 7 }}>
         {tone && <span aria-hidden style={{ width: 8, height: 8, borderRadius: 8, background: tone === "good" ? GOOD : ENEMY }} />}{value}
@@ -137,8 +139,8 @@ function BuildCard({ r, fr, foeName, champ }: { r: BuildReview; fr: boolean; foe
 
       {/* The minute line: one axis; your items above it, theirs below, the control wards as small marks, our average pace as notches. */}
       <div className="brv-line">
-        <span className="brv-tag is-me">{champ && <Icon kind="champion" id={champ} alt="" size={20} className="rounded-md" />}{t("You", "Toi")}</span>
-        {r.foeChamp && <span className="brv-tag is-foe"><Icon kind="champion" id={r.foeChamp} alt="" size={20} className="rounded-md" />{r.foeName}</span>}
+        <span className="brv-tag is-me">{champ && <Icon link kind="champion" id={champ} alt="" size={20} className="rounded-md" />}{t("You", "Toi")}</span>
+        {r.foeChamp && <span className="brv-tag is-foe"><Icon link kind="champion" id={r.foeChamp} alt="" size={20} className="rounded-md" />{r.foeName}</span>}
         <div className="brv-field">
           <div className="brv-axis" />
           {ticks.map((m) => <span key={m} className="brv-tick" style={{ left: x(m * 60000) }}>{m}</span>)}
@@ -256,6 +258,7 @@ export default async function MatchPage({ params }: Props) {
   const players: BarPlayer[] = [...m.info.participants].sort((x, y) => ORDER.indexOf(x.teamPosition) - ORDER.indexOf(y.teamPosition)).map((p) => {
     const c = championByKey(p.championId);
     return {
+      href: p.riotIdGameName && p.riotIdTagline ? `/player/${region}/${riotIdSlug(p.riotIdGameName, p.riotIdTagline)}` : undefined,
       name: p.riotIdGameName || c?.name || "?", champ: c?.id ?? "", champName: c?.name ?? "", ally: p.teamId === a.team, me: p.puuid === account.puuid, kda: `${p.kills}/${p.deaths}/${p.assists}`,
       values: { dmg: p.totalDamageDealtToChampions, gold: p.goldEarned, cs: p.totalMinionsKilled + p.neutralMinionsKilled, vision: p.visionScore, taken: p.totalDamageTaken ?? 0, towers: p.damageDealtToTurrets ?? 0 },
     };
@@ -266,8 +269,8 @@ export default async function MatchPage({ params }: Props) {
   const d15 = a.duel ? a.duel.gold[Math.min(15, a.duel.gold.length - 1)] : null;
   const duelCharts = a.duel ? ([[t("Gold", "Or"), a.duel.gold, "gold"], ["CS", a.duel.cs, "n"], [t("Experience", "Expérience"), a.duel.xp, "gold"]] as const) : [];
 
-  return shell(
-    <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
+  return shell(<AnalysisGate>
+    <main className="mr mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
       <Link href={back} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--color-mute)" }} className="hover:text-ink">← {t("Back to", "Retour au profil de")} {rid.name}</Link>
 
       {/* The game in one glance: the result, the KDA, three scored cards and what the runes brought in. */}
@@ -279,7 +282,7 @@ export default async function MatchPage({ params }: Props) {
         <span>{t("The coach's read", "L'avis du coach")}</span>{a.verdict}
       </GameSummary>
 
-      <Card big title={t("Coach review", "Bilan du coach")}>
+      <Card big title={t("Coach review", "Bilan du coach")} lead={<Mascot pose={me.win ? "saute" : "brosse"} size={46} motion="breathe" decorative />}>
         <div className="cb">
           <Advice kind="bad" list={bad} title={t("To work on", "À travailler")} empty={t("Nothing stands out: a clean game.", "Rien ne ressort : une partie propre.")} />
           <Advice kind="good" list={good} title={t("Done well", "Bien joué")} empty={t("No clear strength in this game's numbers.", "Aucun point fort net dans les chiffres de cette partie.")} />
@@ -376,7 +379,9 @@ export default async function MatchPage({ params }: Props) {
                       <span style={{ display: "grid", placeItems: "center", width: 20, height: 20, borderRadius: 20, background: ENEMY, color: "#0e1210", fontSize: 10.5, fontWeight: 800 }}>{i + 1}</span>
                       <span style={{ fontWeight: 800, fontVariantNumeric: "tabular-nums", width: 40 }}>{clock(d.t)}</span>
                       <span style={{ flex: "1 1 130px" }}>{t("in", "dans")} {zoneName(d.zone, lang)}</span>
-                      {d.alone && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("alone", "seul")}</span>}
+                      {d.foes >= 2 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`against ${d.foes}`, `face à ${d.foes}`)}</span>}
+                      {(d.near === 0 || (d.near == null && d.alone)) && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("no ally in reach", "aucun allié à portée")}</span>}
+                      {d.near != null && d.near > 0 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`${d.near} ${d.near > 1 ? "allies" : "ally"} in reach`, `${d.near} allié${d.near > 1 ? "s" : ""} à portée`)}</span>}
                       {(d.zone === "enemyJungle" || d.zone === "enemyBase") && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("too deep", "trop avancé")}</span>}
                       <span style={{ fontSize: 11.5, color: "var(--color-mute)", fontVariantNumeric: "tabular-nums" }}>{t("team", "équipe")} {sg(d.lead)}</span>
                     </li>
@@ -401,6 +406,6 @@ export default async function MatchPage({ params }: Props) {
       <p style={{ fontSize: 11.5, lineHeight: 1.5, color: "var(--color-mute)" }}>
         {t("Built from Riot's end-of-game numbers and one snapshot per minute. It sees gold, CS, kills, wards and objectives, not what was on your screen: use it to pick which part of the replay to watch.", "Construit à partir des chiffres de fin de partie de Riot et d'un relevé par minute. Il voit l'or, les CS, les kills, les balises et les objectifs, pas ce qui était à ton écran : sers-t'en pour choisir quel passage du replay revoir.")}
       </p>
-    </main>,
+    </main></AnalysisGate>,
   );
 }

@@ -67,5 +67,12 @@ picks.sort((a, b) => b.s - a.s);
 
 // Every build file counts the same set of games per patch.
 const out = { patch, games, minGames: MIN_GAMES, rows, picks: picks.slice(0, 40).map(({ s, ...p }) => p) };
-fs.writeFileSync(process.argv[3] ? path.resolve(process.argv[3]) : path.resolve(import.meta.dirname, "../data/tierlist.json"), JSON.stringify(out));
+const outFile = process.argv[3] ? path.resolve(process.argv[3]) : path.resolve(import.meta.dirname, "../data/tierlist.json");
+// A new patch: the list it replaces is kept beside it (tierlist.prev.json: patch, and each row's tier and rank),
+// so the tier list page can say who went up and who went down. A rerun on the same patch leaves it alone.
+if (fs.existsSync(outFile)) {
+  const old = JSON.parse(fs.readFileSync(outFile, "utf8"));
+  if (old.patch && old.patch !== patch) fs.writeFileSync(outFile.replace(/\.json$/, ".prev.json"), JSON.stringify({ patch: old.patch, rows: old.rows.map(({ id, role, tier, rank }) => ({ id, role, tier, rank })) }));
+}
+fs.writeFileSync(outFile, JSON.stringify(out));
 console.log(`tierlist ${patch}: ${rows.length} champion-roles from ~${out.games.toLocaleString("en-US")} games`);

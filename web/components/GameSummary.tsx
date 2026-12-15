@@ -139,7 +139,7 @@ export function GameSummary({ me, all, minutes, lang, badges, champ, champName, 
 
       {children && <div className="gs-coach">{children}</div>}
 
-      <StatCards cards={cardsIn} start={startCmp} L={{ fr, role: roleName, vs: t("Compared with", "Comparé aux"), game: t("Players of this game", "Joueurs de la partie"), ranks: RANK_NAMES,
+      <StatCards peek cards={cardsIn} start={startCmp} L={{ fr, role: roleName, vs: t("Compared with", "Comparé aux"), game: t("Players of this game", "Joueurs de la partie"), ranks: RANK_NAMES,
         noteGame: t("Each card scores you against the nine other players of this game (100: best of the ten).", "Chaque carte te note par rapport aux neuf autres joueurs de la partie (100 : le meilleur des dix)."),
         noteRank: t("Each card scores you against the players of that rank at your position, per minute of game (50: the average player; about 11,000 games per rank).", "Chaque carte te note par rapport aux joueurs de ce rang à ton poste, par minute de jeu (50 : le joueur moyen ; environ 11 000 parties par rang).") }}>
         <article className={`gs-card gs-runes ${keyShare != null && keyShare >= 0.08 ? "is-paid" : ""}`}>
@@ -149,7 +149,7 @@ export function GameSummary({ me, all, minutes, lang, badges, champ, champName, 
             <ul className="gs-rlist">
               {runes.map((r, i) => (
                 <li key={r.id} className={i === 0 ? "is-key" : ""}>
-                  <p className="gs-rname"><Icon kind="rune" id={r.id} alt="" size={i === 0 ? 30 : 22} className="!rounded-full !bg-transparent" />{r.name}</p>
+                  <p className="gs-rname"><Icon link kind="rune" id={r.id} alt={r.name} size={i === 0 ? 30 : 22} className="!rounded-full !bg-transparent" />{r.name}</p>
                   {r.rows.map((row) => (
                     <p key={row.label} className="gs-rrow"><span>{row.label}</span>{row.share != null && <em>{d1(row.share * 100)} % {t("of your damage", "de tes dégâts")}</em>}<b>{row.value}</b></p>
                   ))}

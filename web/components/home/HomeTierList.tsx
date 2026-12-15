@@ -65,8 +65,8 @@ export function HomeTierList({ rows: allRows, labels, fmt: allFmt, ranks, defaul
               <th className="py-2 pl-4 font-bold" style={{ width: 40 }}>#</th>
               <th className="py-2 font-bold">{labels.champion}</th>
               <th className="py-2 text-center font-bold" style={{ width: 64 }}>{labels.tier}</th>
-              <th className="py-2 font-bold" style={{ width: 132 }}>{labels.winRate}</th>
-              <th className="tl-pr py-2 font-bold" style={{ width: 96 }}>{labels.pickRate}</th>
+              <th className="py-2 text-center font-bold" style={{ width: 176 }}>{labels.winRate}</th>
+              <th className="tl-pr py-2 pr-4 text-right font-bold" style={{ width: 84, fontSize: 10 }}>{labels.pickRate}</th>
               <th className="tl-g py-2 pr-4 text-right font-bold" style={{ width: 92 }}>{labels.games}</th>
             </tr>
           </thead>
@@ -87,13 +87,13 @@ export function HomeTierList({ rows: allRows, labels, fmt: allFmt, ranks, defaul
                   </Link>
                 </td>
                 <td className="py-0.5"><span className="flex justify-center"><TierBadge tier={r.tier} size={Math.min(29, rh - 8)} /></span></td>
-                <td className="py-0.5">
+                <td className="py-0.5 text-center">
                   <span className="block font-semibold tabular-nums">{fmt.wr[i]}</span>
-                  <span className="mt-0.5 block h-1 w-14 overflow-hidden rounded-full bg-white/[0.07]">
+                  <span className="mx-auto mt-0.5 block h-1 w-14 overflow-hidden rounded-full bg-white/[0.07]">
                     <span className="block h-full rounded-full bg-white/40" style={{ width: `${Math.max(6, Math.min(100, ((r.wr - 0.46) / 0.14) * 100))}%` }} />
                   </span>
                 </td>
-                <td className="tl-pr py-0.5 tabular-nums text-mute">{fmt.pr[i]}</td>
+                <td className="tl-pr py-0.5 pr-4 text-right text-xs tabular-nums text-mute">{fmt.pr[i]}</td>
                 <td className="tl-g py-0.5 pr-4 text-right tabular-nums text-mute">{fmt.g[i]}</td>
               </tr>
             ))}

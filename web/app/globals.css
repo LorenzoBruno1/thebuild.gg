@@ -355,6 +355,10 @@ a { text-underline-offset: 3px; }
 .card:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 60px -28px rgb(0 0 0 / 0.9), 0 0 80px -30px rgb(255 255 255 / 0.12); }
 .tipx > :first-child { transition: transform 180ms cubic-bezier(0.2, 1.4, 0.4, 1), filter 180ms; }
 .tipx:hover > :first-child { transform: scale(1.14); filter: brightness(1.15); }
+/* An open tip must cover its neighbours. Animated ancestors (a skill step, a card) are stacking contexts that would trap it under whatever comes next, so they rise with it. */
+.tipx:hover, .tipx:focus-visible { z-index: 50; }
+.sko-step:has(.tipx:hover, .tipx:focus-visible) { z-index: 50; }
+.card:has(.tipx:hover, .tipx:focus-visible) { z-index: 40; }
 a.btn-grad, button.btn-grad { position: relative; overflow: hidden; }
 a.btn-grad::after, button.btn-grad::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%); transform: translateX(-120%); transition: transform 600ms; }
 a.btn-grad:hover::after, button.btn-grad:hover::after { transform: translateX(120%); }
@@ -760,6 +764,7 @@ a.btn-grad:hover::after, button.btn-grad:hover::after { transform: translateX(12
 .mu-x:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.06); }
 .mu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 2px; overflow-y: auto; padding: 12px 12px 14px; }
 .mu-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 7px 2px; border-radius: 10px; font-size: 11px; line-height: 1.2; color: var(--color-mute); transition: background-color 0.12s ease, color 0.12s ease; }
+button.mu-tile { width: 100%; }
 .mu-tile .pt { display: block; width: 48px; height: 48px; border-radius: 11px; }
 .mu-tile > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mu-tile:hover, .mu-tile:focus-visible { background: rgb(255 255 255 / 0.07); color: var(--color-ink); }
@@ -922,6 +927,10 @@ main { counter-reset: hud; }
 /* The lane plan: one slim line of short orders under the banner (the build is the page's subject). The why opens on hover or focus. */
 .lp { display: flex; align-items: center; gap: 14px; padding: 2px 6px; }
 .lp-head { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+/* The duel page's title and answer sentence, written like the lane plan line, above the face-off card. */
+.mu-lead { align-items: baseline; margin-bottom: 12px; }
+.mu-lead h1 { font-size: 14px; letter-spacing: 0.06em; color: var(--color-ink); }
+.mu-lead p { min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--color-mute); }
 .lp-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .lp-item { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 8px; border-radius: 99px; font-size: 12.5px; cursor: help; outline: none; background: color-mix(in oklab, var(--c) 9%, rgb(255 255 255 / 0.03)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 26%, transparent); transition: background 150ms var(--ease-out); }
 .lp-item:hover, .lp-item:focus-visible { background: color-mix(in oklab, var(--c) 16%, rgb(255 255 255 / 0.04)); }
@@ -1009,6 +1018,19 @@ main { counter-reset: hud; }
 .kit-title span { font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 .kit-title b { font-family: var(--font-display); font-size: 13px; font-weight: 800; line-height: 20px; }
 .kit-body { padding: 6px 0; align-self: center; width: 100%; }
+/* With the lane plan inside: skill order and summoner spells share the top row, the plan runs under both. */
+.kit-stack.has-plan { grid-template-rows: auto; gap: 12px 24px; align-content: start; }
+.kit-plan { display: block; }
+.kit-plan .lp-list { justify-content: flex-start; }
+.kit-plan .kit-body { padding: 14px 0 4px; }
+.sko-stat { margin-top: 8px; text-align: center; font-size: 11px; color: var(--color-mute); }
+@media (min-width: 700px) {
+  .kit-stack.has-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kit-stack.has-plan > .kit-plan { grid-column: 1 / -1; }
+  .kit-stack.has-plan .spl-row { flex-direction: column; gap: 10px; text-align: center; }
+}
+/* An open plan tip hangs below the block: the block rises over the next section. */
+.kit:has(.lp-item:hover, .lp-item:focus-visible) { z-index: 40; }
 .kit-foot { min-height: 26px; padding-top: 4px; font-size: 11px; color: var(--color-mute); display: flex; align-items: center; }
 @media (min-width: 1100px) {
   .kit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1330,6 +1352,14 @@ main { counter-reset: hud; }
 .bc-foe img { border-radius: 99px; filter: saturate(0.55) brightness(0.8); transition: filter 160ms var(--ease-out); }
 .bc-foe[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-enemy), 0 0 20px -4px var(--color-enemy); }
 .bc-foe[aria-pressed="true"] img { filter: none; }
+.bc-foe { position: relative; }
+/* Champion page: enemies are added by the reader (a dashed "+"), and the ones they added carry a small cross. */
+.bc-foe-add { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; font-size: 22px; font-weight: 500; line-height: 1; color: var(--color-mute); border: 1.5px dashed rgb(255 255 255 / 0.28); transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background 160ms var(--ease-out), transform 120ms var(--ease-out); }
+.bc-foe-add:hover { color: var(--color-ink); border-color: rgb(255 255 255 / 0.6); background: rgb(255 255 255 / 0.06); }
+.bc-foe-add:active { transform: scale(0.96); }
+.bc-foe-x { position: absolute; top: -4px; right: -4px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 99px; font-style: normal; font-size: 12px; line-height: 1; color: var(--color-ink); background: #2a302d; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25); opacity: 0; transition: opacity 140ms var(--ease-out); cursor: pointer; }
+.bc-foe:hover .bc-foe-x, .bc-foe:focus-within .bc-foe-x { opacity: 1; }
+@media (hover: none) { .bc-foe-x { opacity: 1; } }
 .bc-foe-name { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--color-mute); }
 .bc-foe-name.is-on { color: var(--color-enemy); }
 .bc-clock { margin-left: auto; text-align: right; }
@@ -1681,7 +1711,7 @@ main { counter-reset: hud; }
 .gs-select select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; outline: none; font: inherit; font-weight: 800; color: inherit; cursor: pointer; field-sizing: content; }
 .gs-select select option { color: #111; }
 .gs-select svg { color: var(--color-mute); pointer-events: none; }
-.gs-cards { margin-top: 12px; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); }
+.gs-cards { position: relative; margin-top: 12px; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); }
 @media (max-width: 1060px) { .gs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .gs-cards { grid-template-columns: 1fr; } .gs-kda { margin-left: 0; text-align: left; } }
 .gs-card { --tone: var(--color-mute); position: relative; padding: 16px 16px 14px; border-radius: 12px; background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015)), rgb(14 18 16 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
@@ -1771,6 +1801,19 @@ main { counter-reset: hud; }
 .gs-rrow em { color: var(--color-mute); font-weight: 700; }
 .gs-runes.is-paid .gs-rrow em { color: var(--color-accent-hi); }
 .gs-card:not(.gs-runes)::before { background: var(--splash) 72% 16% / 190% auto no-repeat; opacity: 0.42; }
+/* The runes, small: one row of little tiles, each rune a tiny category with its numbers. */
+.gs-card.gs-runes { padding: 12px 16px 14px; }
+.gs-runes h3 { font-size: 12px; letter-spacing: 0.1em; color: var(--color-mute); }
+.gs-runes .gs-paid { margin: 0 0 0 10px; font-size: 11px; }
+.gs-runes h3 { display: inline-block; }
+.gs-card .gs-rlist { margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
+.gs-rlist > li, .gs-rlist > li.is-key { padding: 8px 10px 9px; border-radius: 10px; }
+.gs-rname, .gs-rlist .is-key .gs-rname { gap: 6px !important; font-size: 12.5px !important; line-height: 1.2; }
+.gs-rname img { width: 20px !important; height: 20px !important; flex: none; }
+.gs-card li p.gs-rrow, .gs-rlist .is-key .gs-rrow { margin-top: 4px; font-size: 11.5px; line-height: 1.3; color: var(--color-mute); font-weight: 600; }
+.gs-card li p.gs-rrow b, .gs-rlist .is-key .gs-rrow b { font-size: 12.5px; }
+.gs-rrow em { font-size: 10.5px; }
+@media (max-width: 860px) { .gs-card .gs-rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Score pill v2: a bigger bold number in the ring's colour, MVP in gold, a thick ring around a dark centre. */
 .sr { width: 86px; height: 40px; gap: 5px; padding: 0 4px 0 9px; background: rgb(10 12 16 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
 .sr-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--c); }
@@ -1824,6 +1867,8 @@ main { counter-reset: hud; }
 .rk-menu a:hover { background: rgb(255 255 255 / 0.07); color: var(--color-ink); }
 .rk-menu a.is-on { color: var(--color-ink); background: rgb(255 255 255 / 0.09); }
 .rk-menu a.is-on::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-hi); }
+.rk-star { flex: none; width: 20px; height: 16px; color: #e9c152; }
+.rk-cap { white-space: nowrap; margin: 6px 0 2px; padding: 8px 10px 0; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 @keyframes rk-in { from { opacity: 0; transform: translateY(-4px); } }
 /* A strip that may scroll sideways on a narrow screen, without showing a scrollbar. */
 .no-bar { scrollbar-width: none; }
@@ -2042,6 +2087,15 @@ summary:hover .row-open { color: var(--color-ink); background: rgb(255 255 255 /
 .an-steps span { padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--color-mute); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); opacity: 0.45; animation: an-step 0.5s ease-out forwards; }
 .an-steps span:nth-child(1) { animation-delay: 0.3s; } .an-steps span:nth-child(2) { animation-delay: 1.3s; } .an-steps span:nth-child(3) { animation-delay: 2.3s; } .an-steps span:nth-child(4) { animation-delay: 3.3s; }
 @keyframes an-step { to { opacity: 1; color: var(--color-ink); background: color-mix(in oklab, var(--color-accent-hi) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-hi) 40%, transparent); } }
+/* Live version: the steps are ticked by the page, one after another, and the ring follows them. */
+.an-ring.is-live .fg { animation: none; }
+.an-steps.is-live span { animation: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
+.an-steps.is-live span::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.6; }
+.an-steps.is-live span.is-now { opacity: 0.9; color: var(--color-ink); }
+.an-steps.is-live span.is-now::before { box-shadow: inset 0 0 0 1.5px var(--color-accent-hi); animation: an-pulse 0.7s ease-in-out infinite; }
+.an-steps.is-live span.is-on { opacity: 1; color: var(--color-ink); background: color-mix(in oklab, var(--color-accent-hi) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-hi) 40%, transparent); }
+.an-steps.is-live span.is-on::before { content: "✓"; width: auto; height: auto; box-shadow: none; opacity: 1; color: var(--color-accent-hi); font-weight: 900; font-size: 12px; line-height: 1; animation: an-tick 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes an-tick { from { transform: scale(0.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .an-cta::after, .an-ring::before, .an-title i { animation: none; } }
 
 /* ───── Item page ───── */
@@ -2355,8 +2409,11 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .sb-bar { position: relative; height: 6px; border-radius: 99px; background: rgb(255 255 255 / 0.06); }
 .sb-bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: rgb(255 255 255 / 0.22); }
 .sb-bar i { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
-.sb-bar.is-up i { left: 50%; background: var(--color-accent); box-shadow: 0 0 8px rgb(124 191 110 / 0.5); }
-.sb-bar.is-down i { right: 50%; background: var(--color-enemy); box-shadow: 0 0 8px rgb(232 135 124 / 0.45); }
+/* Flat where it leaves the centre line, round only at its far end; it grows out of the line when the row appears. */
+.sb-bar.is-up i { left: 50%; border-radius: 0 99px 99px 0; transform-origin: 0 50%; background: var(--color-accent); box-shadow: 4px 0 8px -2px rgb(124 191 110 / 0.5); animation: sb-fill 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.sb-bar.is-down i { right: 50%; border-radius: 99px 0 0 99px; transform-origin: 100% 50%; background: var(--color-enemy); box-shadow: -4px 0 8px -2px rgb(232 135 124 / 0.45); animation: sb-fill 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes sb-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .sb-bar i { animation: none !important; } }
 .sb-pts { text-align: right; font-family: var(--font-display); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-mute); }
 .sb-pts.is-up { color: var(--color-accent-hi); } .sb-pts.is-down { color: var(--color-enemy); }
 .sb-sum { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 16px; font-size: 12px; color: var(--color-mute); }
@@ -2675,3 +2732,487 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pn-mode { padding: 22px 24px; }
 .pn-mode h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
 
+
+/* "Before the game" titles (runes, skill order, spells): a size up, they name what matters. */
+.kit-title { font-size: 12px; }
+/* Two rune pages on a wide screen: the two tabs stack on the left of the trees instead of lying above them, so the runes start right under the title. */
+@media (min-width: 700px) {
+  .kit-col.rp-switch { grid-template-columns: 204px minmax(0, 1fr); column-gap: 12px; }
+  .kit-col.rp-switch > .kit-title, .kit-col.rp-switch > .kit-foot { grid-column: 1 / -1; }
+  .rp-switch > .rp-tabs { grid-column: 1; grid-row: 2; grid-template-columns: 1fr; align-self: center; width: auto; margin: 0; }
+  .kit-col.rp-switch > .rp { grid-column: 2; grid-row: 2; }
+}
+
+/* Lane plan inside "before the game": one card per tip, side by side, the why written out (the full text and the numbers still open on hover or focus). */
+.lp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px; margin-top: 12px; }
+.lp-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 9px 11px 10px; border-radius: 12px; cursor: help; outline: none; background: color-mix(in oklab, var(--c) 7%, rgb(255 255 255 / 0.025)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 26%, transparent); transition: background-color 160ms var(--ease-out); }
+.lp-card:hover, .lp-card:focus-visible { background: color-mix(in oklab, var(--c) 13%, rgb(255 255 255 / 0.04)); }
+.lp-card-head { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.lp-card .lp-title { font-size: 12.5px; line-height: 1.2; white-space: normal; }
+.lp-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 11.5px; line-height: 1.4; color: var(--color-mute); }
+.lp-card:has(> .lp-sketch) .lp-blurb { -webkit-line-clamp: 2; }
+.lp-card:hover .lp-tip, .lp-card:focus-visible .lp-tip { opacity: 1; visibility: visible; transform: none; }
+.lp-sketch { display: block; }
+.lp-sketch svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+.lp-sketch > span { display: block; margin: 4px 0 2px; font-size: 11.5px; line-height: 1.4; color: var(--color-ink); }
+.lp-tip .lp-sketch { margin-top: 8px; padding: 6px 8px; border-radius: 9px; background: rgb(255 255 255 / 0.04); }
+.kit:has(.lp-card:hover, .lp-card:focus-visible) { z-index: 40; }
+@media (max-width: 640px) { .lp-cards { grid-auto-flow: row; grid-template-columns: 1fr; } }
+
+/* Bot lane plan: the lane's picture on the left (the stretch to stand in lit in the wave tip's colour), the tips as rows on the right. */
+.lp-duo { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 8px; }
+.lm { --c: var(--color-accent-hi); display: block; }
+.lm svg { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 30px -18px #000; }
+.lm-img { filter: saturate(0.85) brightness(0.82) contrast(1.05); }
+.lm-veil { fill: #0c1410; opacity: 0.14; }
+.lm-zone { filter: drop-shadow(0 0 14px var(--c)); }
+.lm-t { font-family: var(--font-cond); font-size: 44px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; paint-order: stroke; stroke: rgb(8 10 9 / 0.85); stroke-width: 9px; }
+.lm.is-big { margin-top: 8px; }
+.lm.is-big > span { display: block; margin: 6px 0 2px; font-size: 11.5px; line-height: 1.4; color: var(--color-ink); }
+.lp-rows { display: grid; gap: 4px; min-width: 0; }
+.lp-rows .lp-card { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 4px 10px 5px; border-radius: 9px; }
+.lp-rows .lp-card-head { align-items: center; }
+.lp-rows .lp-blurb { flex: 1 1 100%; -webkit-line-clamp: 1; font-size: 11px; }
+@media (max-width: 640px) { .lp-duo { grid-template-columns: 1fr; } .lm { max-width: 320px; } }
+
+/* Tier list: who moved since the patch before. A small round badge on the portrait's corner, green arrow up or red arrow down. */
+.tl-face { position: relative; display: inline-flex; flex: none; }
+.tl-move { position: absolute; top: -5px; right: -6px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; color: #0d110f; box-shadow: 0 0 0 2px var(--color-deep); }
+.tl-move.is-up { background: var(--color-ally); background: #5fd97a; }
+.tl-move.is-down { background: var(--color-enemy); }
+
+/* Tier list: Skill Capped's picks (overpowered, low elo, bans), above the role tabs. No boxes: one line per kind of pick,
+   one column per role, separated by hairlines; each kind keeps its colour on its label only. */
+
+/* Home, e-sport beside pro builds: both columns end on the same line. The pro games share the height the
+   bracket leaves, and on a wide screen their items are drawn larger: the builds are what this block is for. */
+.pro-fill { display: grid; gap: 12px; }
+@media (min-width: 1024px) {
+  .home-duo > section { display: flex; flex-direction: column; }
+  .home-duo > section > :last-child { flex: 1; }
+  .pro-fill { height: 100%; grid-template-rows: auto 1fr; }
+  .pro-fill .pro-list { display: grid; grid-auto-rows: 1fr; }
+}
+@media (min-width: 1280px) { .pro-fill .pro-items { zoom: 1.2; } .pro-fill .pro-face { width: 90px; } .pro-fill .pro-kda { width: 78px; } }
+
+/* Game analysis, "you among the ten players": each name opens that player's profile. */
+.pb-name { border-radius: 4px; transition: color 0.15s; }
+.pb-name:hover, .pb-name:focus-visible { color: var(--color-accent-hi) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── Rune pages (/runes, /rune/[id]). --rn is the colour of the tree in view. ───────── */
+.rn-top h1 { font-family: var(--font-cond); font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.rn-top p { margin-top: 4px; font-size: 14px; color: var(--color-mute); }
+.rn .is-good { color: var(--color-accent); } .rn .is-bad { color: var(--color-enemy); }
+
+/* The five trees side by side: one column each, the keystones on the first line, then the three rows. */
+.rn-atlas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 20px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.rn-tree { position: relative; padding: 14px 10px 16px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); transition: background 0.25s; }
+.rn-tree:first-child { border-left: 0; }
+.rn-tree.is-on { background: linear-gradient(180deg, color-mix(in srgb, var(--rn) 13%, transparent), transparent 85%); }
+.rn-tree.is-on::before { content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--rn); }
+.rn-tree-head { display: flex; align-items: center; gap: 9px; padding: 0 4px 12px; }
+.rn-tree-head img { width: 26px; height: 26px; }
+.rn-tree-head span { display: grid; min-width: 0; }
+.rn-tree-head b { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rn); }
+.rn-tree-head small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--color-mute); }
+.rn-row { display: flex; justify-content: space-around; align-items: center; padding: 6px 0; }
+.rn-row + .rn-row { border-top: 1px dashed color-mix(in srgb, var(--rn) 16%, transparent); }
+.rn-row.is-key { padding: 4px 0 10px; }
+.rn-dot { position: relative; display: grid; place-items: center; border-radius: 50%; transition: transform 0.16s ease-out, filter 0.16s; filter: saturate(0.85) brightness(0.9); }
+.rn-dot img { display: block; border-radius: 50%; }
+.rn-row:not(.is-key) .rn-dot img { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rn) 35%, transparent); padding: 3px; }
+.rn-dot:hover, .rn-dot:focus-visible { transform: scale(1.14); filter: none; }
+.rn-dot[aria-current] { filter: none; }
+.rn-dot[aria-current]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--rn), 0 0 18px color-mix(in srgb, var(--rn) 70%, transparent); }
+
+/* The close-up. Left: the medal and the text; right: who takes it. */
+/* Left: the medal and the text. Right: the three figures, then the choice of the row. Below, on the full width: who takes it. */
+.rn-focus { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 48px; align-items: start; }
+/* The medal sits in the top left corner of its section; the text starts on its right, on one straight edge, and takes the
+   full width once below it. A glow of the tree's colour spreads from the medal behind the title, so the two read as one block. */
+.rn-hero { --mw: 190px; grid-column: 1; grid-row: 1 / span 2; align-self: stretch; min-height: 360px; position: relative; isolation: isolate; padding: 46px 0 40px; } /* 46 px above the ring, and the same under the last line of text (its line box adds the rest) */
+.rn-focus:not(.is-key) .rn-hero { --mw: 164px; }
+/* The light comes from the icon and leans toward the text: an ellipse centred just right of the medal, wide over the title
+   and the summary. It never leaves the block: on the left it fades in from the block's edge (a mask, so no edge shows and
+   nothing spills past the rule above), on the right and below it fades out by itself. */
+.rn-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 400px 290px at calc(32px + var(--mw) * 0.95) calc(52px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 130px); mask-image: linear-gradient(90deg, transparent 0, #000 130px); }
+.rn-medal { position: relative; float: left; display: grid; place-items: center; width: 190px; height: 190px; margin: 6px 32px 16px 32px; } /* its dashed ring (6 px outside) keeps the same 26 px from the rule above, the block's left edge, the title and the text below */
+.rn-focus:not(.is-key) .rn-medal { width: 164px; height: 164px; }
+.rn-hero::after { content: ""; display: block; clear: both; }
+/* Title and summary stay in one column beside the medal; the full text starts under both, on the full width. */
+.rn-head { display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--mw) + 6px); }
+.rn-long { clear: both; }
+.rn-hero::after { content: ""; display: block; clear: both; }
+.rn-medal img { position: relative; border-radius: 50%; filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--rn) 55%, transparent)); }
+.rn-focus:not(.is-key) .rn-medal img { padding: 12px; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 22%, #0e1210), #0e1210 75%); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rn) 60%, transparent); }
+.rn-medal i { position: absolute; border-radius: 50%; }
+.rn-medal i:nth-child(1) { inset: 0; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 34%, transparent), transparent 70%); }
+.rn-medal i:nth-child(2) { inset: 8px; border: 1px solid color-mix(in srgb, var(--rn) 38%, transparent); }
+.rn-medal i:nth-child(3) { inset: -6px; border: 1px dashed color-mix(in srgb, var(--rn) 26%, transparent); animation: rn-turn 60s linear infinite; }
+@keyframes rn-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rn-medal i:nth-child(3) { animation: none; } }
+.rn-kicker { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rn); }
+/* The title catches that light on the side facing the medal. */
+.rn-text h2 { background: linear-gradient(90deg, color-mix(in srgb, var(--rn) 45%, var(--color-ink)) 0, var(--color-ink) 55%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rn-text h2 { margin-top: 6px; font-family: var(--font-cond); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; padding-bottom: 0.16em; margin-bottom: -0.16em; } /* the padding keeps the tails of g, p and y inside the painted text; the margin gives the room back */
+.rn-short { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-ink); }
+.rn-long { margin-top: 32px; font-size: 14.5px; line-height: 1.75; color: var(--color-mute); }
+.rn-long p + p { margin-top: 12px; }
+/* A heading and its short "label : value" lines, set on one line: the heading in small capitals, then each fact behind a thin rule. */
+.rn-facts { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 0; margin-top: 20px; line-height: 1.3; }
+.rn-facts dt { flex: 0 0 100%; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.rn-facts dd { display: flex; flex-direction: column; gap: 3px; padding: 1px 28px; border-left: 1px solid var(--color-line); font-size: 13.5px; white-space: nowrap; }
+.rn-facts dt + dd { padding-left: 0; border-left: 0; }
+.rn-facts dd b { font-family: var(--font-cond); font-size: 22px; font-weight: 800; }
+.rn-num { font-weight: 700; color: var(--rn); white-space: nowrap; }
+.rn-stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 46px; border-bottom: 1px solid var(--color-line); }
+.rn-stats > div { padding: 2px 0 22px 20px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.rn-stats > div:first-child { padding-left: 0; border-left: 0; }
+.rn-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
+.rn-stats dd { margin-top: 2px; font-family: var(--font-cond); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rn-stats small { font-size: 12px; color: var(--color-mute); }
+.rn-focus h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.rn-focus h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.rn-bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.rn-bar i { display: block; height: 100%; border-radius: 2px; background: var(--rn); }
+/* The row's choices share the height left down to the rule above "used by", so both columns end on it. */
+.rn-mates { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; margin-top: 24px; padding-bottom: 39px; } /* last row ends as far from the rule as the text on the left */
+.rn-mates ul { flex: 1; display: grid; grid-auto-rows: 52px; align-content: space-between; margin-top: 2px; }
+.rn-mates li { display: grid; }
+.rn-mates li a { align-self: center; }
+.rn-mates li a { display: grid; grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px 58px; align-items: center; gap: 12px; padding: 7px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
+.rn-mates li a:hover { background: rgba(255, 255, 255, 0.04); }
+.rn-mates li.is-on a { background: color-mix(in srgb, var(--rn) 12%, transparent); }
+.rn-mates img { border-radius: 50%; }
+.rn-mate-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.rn-mates b, .rn-mates em { text-align: right; font-size: 13.5px; font-style: normal; font-variant-numeric: tabular-nums; }
+.rn-mates b { font-weight: 700; }
+/* The two number columns are named above the list, so the last row ends on the rule. */
+.rn-legend { display: grid; grid-template-columns: 1fr 58px 58px; gap: 12px; justify-items: end; margin-top: 8px; font-size: 10.5px; color: var(--color-mute); }
+.rn-legend span:first-child { grid-column: 2; white-space: nowrap; }
+/* Used by: its own section on the full width, under a rule both columns end on. Seven champions per line, most frequent first. */
+.rn-users { grid-column: 1 / -1; grid-row: 3; padding-top: 42px; border-top: 1px solid var(--color-line); }
+/* A champion's rune page (/runes/<champion>), in the close-up's manner: tabs for the pages, three figures, then two lit halves. */
+.cr-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 40px; border-bottom: 1px solid var(--color-line); }
+.cr-tabs { flex: 0 0 auto; display: flex; gap: 36px; max-width: 100%; overflow-x: auto; }
+.cr-figs { flex: none; display: flex; margin-left: auto; padding-bottom: 14px; }
+.cr-figs > div { display: flex; align-items: baseline; gap: 8px; padding: 0 22px; border-left: 1px solid var(--color-line); }
+.cr-figs > div:last-child { padding-right: 0; }
+.cr-figs > div:first-child { padding-left: 0; border-left: 0; }
+.cr-figs dd { font-family: var(--font-cond); font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.cr-figs dt { font-size: 13px; color: var(--color-mute); }
+@media (max-width: 980px) { .cr-bar { flex-direction: column; align-items: stretch; } .cr-figs { margin-left: 0; } .cr-figs > div:first-child { padding-left: 0; border-left: 0; } }
+.cr-tab { flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: -1px; padding: 4px 0 16px; border-bottom: 2px solid transparent; color: var(--color-mute); transition: color 0.15s; }
+.cr-tab:hover { color: var(--color-ink); }
+.cr-tab[aria-current] { border-color: var(--rn); color: var(--color-ink); }
+.cr-tab img { border-radius: 50%; opacity: 0.6; transition: opacity 0.15s; }
+.cr-tab:hover img, .cr-tab[aria-current] img { opacity: 1; filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--rn) 60%, transparent)); }
+.cr-tab > span { display: grid; line-height: 1.25; }
+.cr-tab b { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.cr-tab[aria-current] b { color: var(--rn); }
+.cr-tab small { font-size: 14px; font-weight: 600; }
+.cr-tab em { margin-left: 4px; font-family: var(--font-cond); font-size: 20px; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cr-duo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 48px; }
+.cr-side { --mw: 190px; position: relative; isolation: isolate; padding: 46px 0 34px; }
+.cr-side:not(.is-key) { --mw: 164px; }
+.cr-side::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 400px 290px at calc(32px + var(--mw) * 0.95) calc(52px + var(--mw) / 2), color-mix(in srgb, var(--rn) 24%, transparent) 0, color-mix(in srgb, var(--rn) 13%, transparent) 32%, color-mix(in srgb, var(--rn) 5%, transparent) 64%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 130px); mask-image: linear-gradient(90deg, transparent 0, #000 130px); }
+.cr-side + .cr-side::after { content: ""; position: absolute; left: -24px; top: 46px; bottom: 40px; width: 1px; background: var(--color-line); }
+.cr-head { display: flex; align-items: center; }
+.cr-head .rn-medal { float: none; flex: none; width: var(--mw); height: var(--mw); margin: 6px 32px 6px 32px; transition: transform 0.2s ease-out; }
+.cr-head:hover .rn-medal { transform: scale(1.03); }
+.cr-side:not(.is-key) .rn-medal img { padding: 14px; }
+.cr-head .rn-text { display: block; min-width: 0; }
+.cr-head .rn-text h2 { display: block; }
+.cr-head .rn-short { display: block; }
+/* The tree as the game shows it: each row keeps all its choices in their places; the taken one is lit, the others stay dim. */
+.cr-rows { margin-top: 30px; }
+.cr-rows li { display: grid; grid-template-columns: 196px minmax(0, 1fr) auto; align-items: center; gap: 26px; min-height: 76px; padding: 12px 0; }
+.cr-rows li + li { border-top: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-opts { display: flex; align-items: flex-start; justify-content: space-between; padding: 0 4px; }
+.cr-opts small { display: block; margin-top: 5px; text-align: center; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-mute); }
+.cr-opts .is-on small { color: var(--rn); font-weight: 700; }
+.cr-opts a { display: block; opacity: 0.4; filter: grayscale(0.85); transition: opacity 0.15s, filter 0.15s, transform 0.16s ease-out; }
+.cr-opts a:hover { opacity: 0.85; filter: none; transform: scale(1.06); }
+.cr-opts a.is-on { opacity: 1; filter: none; }
+.cr-opts a.is-on img { box-shadow: 0 0 0 2px var(--rn), 0 0 22px -2px color-mix(in srgb, var(--rn) 75%, transparent); }
+.cr-opts a:active { transform: scale(0.96); }
+.cr-opts img { display: block; border-radius: 50%; }
+.cr-side.is-key .cr-rows li:first-child .cr-opts { padding: 0; }
+.cr-side.is-key .cr-rows li:first-child .cr-opts img { width: 44px; height: 44px; }
+.cr-shards { margin-top: 0; border-top: 1px solid var(--color-line); }
+.cr-rows.cr-shards li { min-height: 0; padding: 11px 0; border-top: 0; }
+.cr-rows.cr-shards li:first-child { padding-top: 20px; }
+.cr-shards .cr-opts { padding: 0 10px; }
+.cr-shards .cr-opts span { display: grid; justify-items: center; width: 34px; opacity: 0.4; filter: grayscale(1); }
+.cr-shards .cr-opts span.is-on { opacity: 1; filter: none; }
+.cr-shards .cr-opts img { padding: 3px; }
+.cr-shards .cr-opts .is-on img { box-shadow: 0 0 0 1.5px var(--rn), 0 0 14px -2px color-mix(in srgb, var(--rn) 70%, transparent); }
+.cr-shards .cr-perk-txt b { font-size: 14px; font-weight: 600; color: var(--color-mute); }
+.cr-perk-txt { display: grid; gap: 3px; min-width: 0; }
+.cr-perk-txt b { font-size: 16px; font-weight: 700; }
+.cr-perk-txt span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.45; color: var(--color-mute); }
+.cr-perk-num { display: grid; justify-items: end; gap: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cr-perk-num b { font-family: var(--font-cond); font-size: 20px; font-weight: 800; color: var(--rn); }
+.cr-perk-num em { font-size: 12px; font-style: normal; color: var(--color-mute); }
+/* Under the tree: the rest of the champion's rune figures, each block under a rule with a small-capitals title, no boxes. */
+.cr-more > section { padding: 42px 0 46px; border-top: 1px solid var(--color-line); }
+.cr-more h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.cr-more h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.cr-more .is-thin { color: var(--color-mute); }
+.cr-cols { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px 48px; align-items: start; }
+.cr-legend { display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--color-mute); }
+.cr-legend span { width: 96px; text-align: right; } .cr-legend span + span { width: 58px; }
+.cr-list { margin-top: 4px; }
+.cr-list a { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 150px) 46px 58px; align-items: center; gap: 12px; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; transition: background 0.15s; }
+.cr-list a:hover { background: rgb(255 255 255 / 0.04); }
+.cr-list img { border-radius: 50%; }
+.cr-list b, .cr-list em { text-align: right; font-size: 13.5px; font-style: normal; font-variant-numeric: tabular-nums; }
+.cr-list-name { display: grid; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.cr-list-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; color: var(--color-mute); }
+.cr-spells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+.cr-spells li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 2px 28px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.cr-spells li:first-child { padding-left: 0; border-left: 0; }
+.cr-spell-icons { display: flex; gap: 6px; }
+.cr-spell-num { display: grid; justify-items: end; }
+.cr-spell-num em { font-family: var(--font-cond); font-size: 22px; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cr-spell-num small { font-size: 11.5px; color: var(--color-mute); }
+.cr-foes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 12px; }
+.cr-foes li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-foe { display: flex; align-items: center; gap: 12px; min-width: 0; }
+a.cr-foe:hover .cr-list-name { color: var(--rn); }
+.cr-foe-runes { display: flex; gap: 22px; }
+.cr-foe-runes a { display: flex; align-items: center; gap: 8px; transition: transform 0.16s ease-out; }
+.cr-foe-runes a:hover { transform: translateY(-2px); }
+.cr-foe-runes img { border-radius: 50%; }
+.cr-foe-runes span { display: grid; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.cr-foe-runes b { font-size: 14px; font-weight: 700; }
+.cr-foe-runes em { font-size: 12px; font-style: normal; }
+.cr-pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 12px; }
+.cr-pros li > * { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--color-line) 80%, transparent); }
+.cr-pros a:hover .cr-list-name { color: var(--rn); }
+.cr-pros img { border-radius: 50%; }
+.cr-pros em { font-size: 12.5px; font-style: normal; color: var(--color-mute); white-space: nowrap; }
+.cr-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; margin-top: 26px; }
+.cr-faq > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 10px; align-content: start; }
+.cr-faq i { grid-row: span 2; font-family: var(--font-cond); font-size: 20px; font-style: normal; font-weight: 800; line-height: 1.2; color: var(--rn); opacity: 0.8; }
+.cr-faq dt { font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+.cr-faq dd { font-size: 14.5px; line-height: 1.65; color: var(--color-mute); }
+.cr-next { padding-top: 26px; border-top: 1px solid var(--color-line); font-size: 14.5px; font-weight: 600; }
+.cr-next a { color: var(--rn); } .cr-next a:hover { text-decoration: underline; }
+@media (max-width: 980px) { .cr-cols, .cr-foes, .cr-faq { grid-template-columns: minmax(0, 1fr); } .cr-spells { grid-template-columns: minmax(0, 1fr); gap: 14px; } .cr-spells li { padding: 0; border-left: 0; } }
+@media (max-width: 640px) { .cr-list a { grid-template-columns: 36px minmax(0, 1fr) 46px 58px; } .cr-list .rn-bar { display: none; } .cr-pros { grid-template-columns: minmax(0, 1fr); } .cr-foe-runes { gap: 12px; } }
+@media (max-width: 980px) { .cr-duo { grid-template-columns: minmax(0, 1fr); } .cr-side + .cr-side { border-top: 1px solid var(--color-line); } .cr-side + .cr-side::after { display: none; } }
+@media (max-width: 640px) { .cr-head .rn-medal { margin-left: 0; } .cr-rows li { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } .cr-opts img { width: 38px; height: 38px; } .cr-side.is-key .cr-rows li:first-child .cr-opts img { width: 34px; height: 34px; } .cr-perk-txt span { display: none; } .cr-perk-num { display: none; } }
+/* Foot of the page: look a champion up to open its rune page. Title and field share one line, the faces sit under it. */
+.rn-find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 22px 48px; margin-top: 46px; padding-top: 42px; border-top: 1px solid var(--color-line); }
+.rn-find h3 { font-family: var(--font-cond); font-size: 26px; font-weight: 800; line-height: 1.1; color: color-mix(in srgb, var(--rn) 45%, #fff); }
+.rn-find-say p { margin-top: 6px; font-size: 14.5px; color: var(--color-mute); }
+.rn-find-form { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 99px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); color: var(--color-mute); transition: box-shadow 0.15s ease-out; }
+.rn-find-form:focus-within { box-shadow: inset 0 0 0 1.5px var(--rn), 0 0 24px -8px var(--rn); color: var(--rn); }
+.rn-find-form input { flex: 1; min-width: 0; height: 100%; background: none; font-size: 15px; color: var(--color-ink); outline: none; }
+.rn-find-form input::placeholder { color: var(--color-mute); }
+.rn-find-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.rn-find-list a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background 0.15s, transform 0.16s ease-out; }
+.rn-find-list a:hover { background: rgb(255 255 255 / 0.05); transform: translateY(-2px); }
+.rn-find-list a:active { transform: scale(0.97); }
+.rn-find-list img { flex: none; width: 44px; height: 44px; border-radius: 12px; }
+.rn-find-list span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rn-find-none { grid-column: 1 / -1; padding: 12px 0; font-size: 14px; color: var(--color-mute); }
+@media (max-width: 980px) { .rn-find { grid-template-columns: minmax(0, 1fr); } .rn-find-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rn-find-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rn-users ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 0; margin-top: 18px; }
+.rn-users li { padding: 0 14px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.rn-users li:nth-child(7n + 1) { padding-left: 0; border-left: 0; }
+.rn-users li:nth-child(7n) { padding-right: 0; }
+.rn-users li a { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 12px 12px; transition: transform 0.16s ease-out; }
+.rn-users li a:hover { transform: translateY(-3px); }
+.rn-users li a > img { width: 52px; height: 52px; }
+.rn-user-name { display: grid; min-width: 0; line-height: 1.25; }
+.rn-user-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; }
+.rn-user-name span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-mute); }
+.rn-user-name span img { opacity: 0.7; }
+.rn-user-num { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.rn-user-num b { font-family: var(--font-cond); font-size: 24px; font-weight: 800; line-height: 1; }
+.rn-user-num em { font-size: 12.5px; font-style: normal; color: var(--color-mute); }
+.rn-users .rn-bar { grid-column: 1 / -1; margin-top: -6px; }
+.rn-none { margin-top: 12px; font-size: 14px; color: var(--color-mute); }
+/* A rune icon that opens its rune page, anywhere on the site. */
+.rune-link { display: inline-block; line-height: 0; border-radius: 50%; transition: transform 0.15s, filter 0.15s; }
+.rune-link:hover, .rune-link:focus-visible { transform: scale(1.1); filter: brightness(1.2); }
+@media (max-width: 1000px) {
+  .rn-atlas { grid-template-columns: repeat(5, minmax(190px, 1fr)); overflow-x: auto; }
+  .rn-focus { grid-template-columns: minmax(0, 1fr); }
+  .rn-hero, .rn-stats, .rn-mates, .rn-users { grid-column: 1; grid-row: auto; }
+  .rn-users ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rn-users li, .rn-users li:nth-child(n) { padding: 0 10px; border-left: 0; }
+}
+@media (max-width: 640px) { .rn-medal { width: 120px !important; height: 120px !important; margin-right: 16px; } .rn-medal img { width: 84px; height: 84px; } .rn-users ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rn-mates li a { grid-template-columns: 36px minmax(0, 1fr) 52px 52px; } .rn-mates .rn-bar { display: none; } }
+
+/* Home, lane counters: one glass panel on the full width, a column per role behind thin rules, three duels in each. */
+.hc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 16px; border-radius: 16px; overflow: hidden; }
+.hc-col { padding: 14px 10px 12px; border-left: 1px solid rgb(255 255 255 / 0.06); }
+.hc-col:first-child { border-left: 0; }
+.hc-role { display: flex; align-items: center; gap: 8px; padding: 0 8px 10px; font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
+.hc-role img { opacity: 0.8; }
+.hc-duel { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 12px; transition: background-color 0.15s, transform 0.16s ease-out; }
+.hc-duel:hover { background: rgb(255 255 255 / 0.06); }
+.hc-duel:active { transform: scale(0.98); }
+.hc-faces { position: relative; display: block; width: 58px; height: 50px; }
+.hc-faces .hc-win { border-radius: 12px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--color-accent) 60%, transparent); }
+.hc-faces .hc-lose { position: absolute; right: 0; bottom: 0; border-radius: 8px; filter: grayscale(0.55) brightness(0.8); box-shadow: 0 0 0 2px #151b18, 0 0 0 3px color-mix(in srgb, var(--color-enemy) 55%, transparent); }
+.hc-txt { display: grid; min-width: 0; line-height: 1.25; }
+.hc-txt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 700; }
+.hc-txt small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--color-mute); }
+.hc-wr { display: grid; justify-items: end; gap: 4px; }
+.hc-wr b { font-family: var(--font-cond); font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-accent-hi); }
+.hc-wr > i { display: block; width: 40px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.hc-wr > i > i { display: block; height: 100%; border-radius: 2px; background: var(--color-accent); }
+@media (max-width: 1100px) { .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hc-col { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:nth-child(-n + 2) { border-top: 0; } .hc-col:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.06); } }
+@media (max-width: 640px) { .hc { grid-template-columns: minmax(0, 1fr); } .hc-col, .hc-col:nth-child(n) { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); } .hc-col:first-child { border-top: 0; } }
+
+/* Summoner spell pages: the rune pages' close-up, with the nine spells on one line above it. */
+.sp-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.sp-row a { position: relative; display: grid; justify-items: center; gap: 3px; padding: 20px 6px 16px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); text-align: center; transition: background 0.15s; }
+.sp-row a:first-child { border-left: 0; }
+.sp-row a:hover { background: rgb(255 255 255 / 0.03); }
+.sp-row a[aria-current] { background: linear-gradient(180deg, color-mix(in srgb, var(--rn) 16%, transparent), transparent 85%); box-shadow: inset 0 2px 0 var(--rn); }
+.sp-row img { margin-bottom: 7px; border-radius: 14px; filter: grayscale(0.5) brightness(0.8); transition: filter 0.15s, transform 0.16s ease-out; }
+.sp-row a:hover img { filter: none; transform: translateY(-2px); }
+.sp-row a[aria-current] img { filter: none; box-shadow: 0 0 0 2px var(--rn), 0 0 22px -2px color-mix(in srgb, var(--rn) 70%, transparent); }
+.sp-row b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; }
+.sp-row a[aria-current] b { color: var(--rn); }
+.sp-row small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-mute); }
+/* A square icon gets a square setting: no rings, one soft halo behind and a single thin frame that follows its corners. */
+.spl .sp-medal i:nth-child(2), .spl .sp-medal i:nth-child(3) { display: none; }
+.spl .sp-medal i:nth-child(1) { inset: -14px; background: radial-gradient(circle, color-mix(in srgb, var(--rn) 30%, transparent), transparent 68%); }
+.spl .sp-medal img { width: 128px; height: 128px; border-radius: 30px; outline: 1px solid color-mix(in srgb, var(--rn) 38%, transparent); outline-offset: 9px; box-shadow: 0 14px 40px -10px color-mix(in srgb, var(--rn) 75%, transparent); filter: none; }
+.spl .sp-desc { font-size: 16px; line-height: 1.7; color: var(--color-ink); }
+.spl .sp-unit { font-size: 16px; font-weight: 600; color: var(--color-mute); }
+.spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 190px) minmax(0, 1fr) 58px; }
+.spl .rn-mates img { border-radius: 9px; }
+.spl .rn-legend { justify-content: flex-end; }
+@media (max-width: 980px) { .sp-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 1fr) 52px; } }
+
+/* Champion statistics (bottom of a champion page): one card, no boxes inside; blocks sit under hairlines, titles in small capitals. */
+.cs-top { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 22px; }
+.cs-top > div { padding: 4px 22px 6px; border-left: 1px solid rgb(255 255 255 / 0.08); }
+.cs-top > div:first-child { padding-left: 0; border-left: 0; }
+.cs-top dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
+.cs-top dd { margin-top: 4px; font-family: var(--font-cond); font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cs-top dd.cs-tier { display: flex; align-items: center; height: 37px; }
+.cs-top small { display: block; margin-top: 3px; font-size: 12px; color: var(--color-mute); }
+.cs-duo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 44px; margin-top: 30px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cs-block { min-width: 0; padding: 26px 0 4px; }
+.cs-block h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.cs-block h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.cs-stack > .cs-block + .cs-block { margin-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cs-wide { margin-top: 26px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cs-none { font-size: 14px; color: var(--color-mute); }
+.cs-cap { margin: 0 6px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+.cs-matches { display: grid; gap: 18px; }
+.cs-match { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.2rem; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 10px; transition: background-color 0.15s; }
+.cs-match:hover { background: rgb(255 255 255 / 0.05); }
+.cs-share { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr) 3rem 3.8rem; align-items: center; gap: 12px; padding: 5px 6px; }
+.cs-length li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 4.2rem; align-items: center; gap: 12px; padding: 7px 6px; }
+.cs-length-name { display: grid; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.cs-length-name small { font-size: 12px; font-weight: 400; color: var(--color-mute); }
+.cs-length b { text-align: right; font-family: var(--font-cond); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cs-div { position: relative; display: block; height: 12px; }
+.cs-div::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: rgb(255 255 255 / 0.25); }
+.cs-div i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.cs-say { margin: 10px 6px 0; font-size: 14px; color: var(--color-ink); }
+.cs-profile li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 2.6rem; align-items: center; gap: 12px; padding: 8px 6px; font-size: 14.5px; font-weight: 600; }
+.cs-profile b { text-align: right; font-family: var(--font-cond); font-size: 18px; font-weight: 800; }
+.cs-profile b small { font-size: 12px; font-weight: 600; color: var(--color-mute); }
+.cs-pips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.cs-pips i { height: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.07); }
+.cs-pips i.is-on { background: var(--color-accent); box-shadow: 0 0 12px -3px var(--color-accent); }
+/* Buying pace: a line from minute 0, items under it, first back and boots above it. */
+.cs-tempo { position: relative; height: 150px; margin: 6px 44px 0 30px; }
+.cs-tempo-line { position: absolute; left: -30px; right: -44px; top: 74px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1)); }
+.cs-tempo-tick { position: absolute; top: 132px; transform: translateX(-50%); font-size: 11px; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--color-mute) 70%, transparent); white-space: nowrap; }
+.cs-tempo-tick::before { content: ""; position: absolute; left: 50%; top: -60px; width: 1px; height: 6px; background: rgb(255 255 255 / 0.22); }
+.cs-stop { position: absolute; top: 75px; display: grid; justify-items: center; gap: 1px; transform: translateX(-50%); padding-top: 14px; white-space: nowrap; }
+.cs-stop::before { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 3px #131816, 0 0 14px -1px var(--color-accent); }
+.cs-stop b { font-family: var(--font-cond); font-size: 19px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cs-stop small { font-size: 12px; color: var(--color-mute); }
+.cs-stop.is-up { top: auto; bottom: 75px; padding: 0 0 14px; }
+.cs-stop.is-up::before { top: auto; bottom: -6px; background: #e3c46a; box-shadow: 0 0 0 3px #131816, 0 0 14px -1px #e3c46a; }
+@media (max-width: 980px) { .cs-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; } .cs-top > div:nth-child(odd) { padding-left: 0; border-left: 0; } .cs-duo { grid-template-columns: minmax(0, 1fr); } .cs-duo > * + * { border-top: 1px solid rgb(255 255 255 / 0.08); margin-top: 22px; } }
+@media (max-width: 640px) { .cs-stop small { font-size: 10.5px; } .cs-stop b { font-size: 15px; } .cs-share { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 2.6rem 3.2rem; gap: 8px; } }
+
+/* Mascot (components/Mascot.tsx): the chick moves as one block, from its feet. */
+.mascot { display: block; flex: none; transform-origin: 50% 94%; user-select: none; -webkit-user-drag: none; }
+.mascot--breathe { animation: mascot-breathe 2.8s ease-in-out infinite; }
+.mascot--sway { animation: mascot-sway 2.4s ease-in-out infinite; }
+.mascot--hop { animation: mascot-hop 1.5s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+.mascot--float { transform-origin: 50% 50%; animation: mascot-float 5s ease-in-out infinite; }
+@keyframes mascot-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.035, 0.965); } }
+@keyframes mascot-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1.08, 0.9); } 14% { transform: translateY(0) scale(0.95, 1.07); } 45% { transform: translateY(-24%) scale(0.98, 1.03); } 78% { transform: translateY(0) scale(0.97, 1.04); } 88% { transform: translateY(0) scale(1.1, 0.88); } }
+@keyframes mascot-float { 0%, 100% { transform: translateY(3%) rotate(-4deg); } 50% { transform: translateY(-4%) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+
+/* The mascot peeking over the score cards: only its head shows above the edge. It waves a wing, then ducks behind and comes back. */
+.gs-peek { position: absolute; right: 40px; bottom: 100%; width: 84px; height: 49px; overflow: hidden; pointer-events: none; }
+.gs-peek-in { position: absolute; left: 0; top: 0; width: 84px; height: 84px; animation: gs-peek-bob 5.2s cubic-bezier(0.45, 0, 0.3, 1) 600ms infinite both; }
+.gs-peek-body { position: absolute; inset: 0; display: block; width: 84px; height: 84px; max-width: none; }
+/* Down: only the folded towel shows above the edge. Up: the whole head. */
+@keyframes gs-peek-bob { 0%, 100% { transform: translateY(31px); } 11% { transform: translateY(-3px); } 16%, 56% { transform: translateY(0); } 36% { transform: translateY(3px); } 68% { transform: translateY(31px); } }
+/* Under the pointer it wriggles, pivoting on its feet. */
+.gs-peek { pointer-events: auto; }
+.gs-peek-body { transform-origin: 50% 85%; }
+.gs-peek-body.is-wriggle { animation: gs-peek-wriggle 760ms ease-in-out infinite; }
+@keyframes gs-peek-wriggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-3.5deg); } 75% { transform: rotate(3.5deg); } }
+@media (max-width: 1060px) { .gs-peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gs-peek-in, .gs-peek-body.is-wriggle { animation: none; } }
+
+/* The match review, a notch brighter than the rest of the site: lighter neutral panels, clearer edges,
+   lighter small print and livelier chart bars. */
+.mr { --color-mute: #aeb9b1; }
+.mr .glass { background: linear-gradient(180deg, rgb(255 255 255 / 0.095), rgb(255 255 255 / 0.05)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(255 255 255 / 0.05); }
+.mr .wc-bar > span { background: linear-gradient(180deg, color-mix(in oklab, var(--c) 72%, transparent), color-mix(in oklab, var(--c) 24%, transparent)); opacity: 0.9; }
+.mr .wc-axis span, .mr .wc-mid i { color: rgb(255 255 255 / 0.58); }
+.mr .wc-mid { border-top-color: rgb(255 255 255 / 0.3); }
+
+/* Tier list: the partner's picks, drawn unlike the table under them. No boxes and no lines: per role, the strongest
+   picks overlap in a cluster (the first one larger, in the middle) over a soft gold glow, and two small stacks sit under
+   it, low elo on the left and bans on the right. Every role uses the same heights, so the five line up. */
+.tlr { margin-top: 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tlr-card { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-content: start; gap: 12px 0; padding: 0 4px 6px; }
+.tlr-card::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 14px; width: 190px; height: 110px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(233 193 82 / 0.1), transparent); }
+.tlr-role { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-cond); font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink); transition: color 0.15s; }
+.tlr-role:hover { color: var(--color-accent-hi); }
+.tlr-role img { width: 14px; height: 14px; opacity: 0.8; }
+.tlr-band { display: grid; justify-items: center; gap: 6px; }
+.tlr-band b { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in oklab, var(--k) 80%, white); }
+.tlr-band.is-op { --k: #e9c152; grid-column: 1 / -1; } .tlr-band.is-low { --k: #5fa8ea; } .tlr-band.is-bans { --k: #ea5f5f; }
+.tlr-faces { display: flex; justify-content: center; align-items: center; }
+.tlr-faces a { position: relative; display: flex; align-items: center; border-radius: 999px; transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
+.tlr-faces a:hover { z-index: 5; transform: translateY(-3px) scale(1.06); }
+.tlr-faces img { display: block; border-radius: 999px; box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 3.5px color-mix(in oklab, var(--k) 85%, transparent); }
+/* The cluster: first pick in the middle, in front and larger; the next two tucked behind its shoulders. */
+.tlr-band.is-op .tlr-faces { height: 62px; }
+.tlr-band.is-op .tlr-faces a:nth-child(1) { order: 2; z-index: 2; }
+.tlr-band.is-op .tlr-faces a:nth-child(2) { order: 1; margin-right: -12px; }
+.tlr-band.is-op .tlr-faces a:nth-child(3) { order: 3; margin-left: -12px; }
+.tlr-band.is-op .tlr-faces a:nth-child(n + 2) img { width: 46px !important; height: 46px !important; }
+.tlr-band.is-op .tlr-faces a:nth-child(1) img { box-shadow: 0 0 0 2px var(--color-deep, #0e1210), 0 0 0 4px var(--k), 0 6px 18px -8px color-mix(in oklab, var(--k) 70%, transparent); }
+/* The two stacks: small portraits overlapping like a pile of coins. */
+.tlr-band.is-low .tlr-faces a + a, .tlr-band.is-bans .tlr-faces a + a { margin-left: -7px; }
+.tlr-faces a span { font-size: 12.5px; font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+/* One role chosen: the same three groups side by side, spread out, each face with its name under it. */
+.tlr.is-one { grid-template-columns: minmax(0, 1fr); }
+.tlr.is-one .tlr-card { grid-template-columns: 1fr auto 1fr; align-items: end; gap: 0 40px; }
+.tlr.is-one .tlr-card::before { top: -6px; width: 280px; }
+.tlr.is-one .tlr-role { display: none; }
+.tlr.is-one .tlr-band.is-op { grid-column: 2; grid-row: 1; } .tlr.is-one .tlr-band.is-low { grid-column: 1; grid-row: 1; justify-self: end; } .tlr.is-one .tlr-band.is-bans { grid-column: 3; grid-row: 1; justify-self: start; }
+.tlr.is-one .tlr-faces { height: auto !important; gap: 14px; align-items: flex-end; }
+.tlr.is-one .tlr-faces a { flex-direction: column; gap: 6px; margin: 0 !important; order: 0 !important; }
+@media (max-width: 1060px) { .tlr { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } }
+@media (max-width: 640px) { .tlr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tlr.is-one .tlr-card { grid-template-columns: 1fr; gap: 16px; } .tlr.is-one .tlr-band { grid-column: 1 !important; grid-row: auto !important; justify-self: center !important; } }

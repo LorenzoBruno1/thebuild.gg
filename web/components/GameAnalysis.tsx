@@ -137,7 +137,7 @@ export function DiffChart({ values, height = 220, unit, fr, up, down, markers, b
   );
 }
 
-export type BarPlayer = { name: string; champ: string; champName: string; ally: boolean; me: boolean; values: Record<string, number>; kda: string };
+export type BarPlayer = { /** The player's profile page, when his Riot ID is known. */ href?: string; name: string; champ: string; champName: string; ally: boolean; me: boolean; values: Record<string, number>; kda: string };
 
 /** The ten players on one measure at a time (tabs), my team then the other; the reader's row is outlined. */
 export function PlayerBars({ players, metrics, teams, fr }: { players: BarPlayer[]; metrics: { id: string; label: string }[]; teams: [string, string]; fr: boolean }) {
@@ -155,8 +155,10 @@ export function PlayerBars({ players, metrics, teams, fr }: { players: BarPlayer
           return (
             <li key={i} title={`${p.champName} · ${p.name} · ${p.kda}`} style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 8px 4px 4px", borderRadius: 8, background: p.me ? "rgba(255,255,255,0.07)" : "transparent", boxShadow: p.me ? "inset 0 0 0 1px rgba(255,255,255,0.22)" : "none" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <a href={`/build/${p.champ}`} className="champ-link" aria-label={p.champName} style={{ flex: "none" }}><img src={`/dd/champion/${p.champ}.webp`} alt={p.champName} width={28} height={28} style={{ width: 28, height: 28, borderRadius: 6 }} /></a>
-              <span style={{ width: 96, flex: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12, fontWeight: p.me ? 800 : 500, color: p.me ? INK : MUTE }}>{p.name}</span>
+              <a href={`/build/${p.champ}`} className="champ-link" aria-label={p.champName} title={fr ? `Build de ${p.champName}` : `${p.champName} build`} style={{ flex: "none" }}><img src={`/dd/champion/${p.champ}.webp`} alt={p.champName} width={28} height={28} style={{ width: 28, height: 28, borderRadius: 6 }} /></a>
+              {p.href
+                ? <a href={p.href} className="pb-name" title={fr ? `Profil de ${p.name}` : `${p.name}'s profile`} style={{ width: 96, flex: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12, fontWeight: p.me ? 800 : 500, color: p.me ? INK : MUTE }}>{p.name}</a>
+                : <span style={{ width: 96, flex: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12, fontWeight: p.me ? 800 : 500, color: p.me ? INK : MUTE }}>{p.name}</span>}
               <span style={{ flex: 1, height: 10, borderRadius: 4, background: "rgba(255,255,255,0.05)", overflow: "hidden" }}>
                 <span style={{ display: "block", height: "100%", width: `${(v / max) * 100}%`, borderRadius: 4, background: ally ? ALLY : ENEMY, opacity: p.me ? 1 : 0.6, transition: "width .25s" }} />
               </span>

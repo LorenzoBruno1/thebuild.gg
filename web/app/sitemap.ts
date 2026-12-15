@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+import { RUNE_TREES } from "@/lib/runeTrees";
 import { allChampions, loadBuild } from "@/lib/dd";
 import { allItemIds, itemInfo } from "@/lib/items";
 import { SITE } from "@/lib/seo";
+import { SPELL_IDS, spellSlug } from "@/lib/spellAtlas";
 import { MIN_DUEL, MIN_DUEL_INDEX, duelOf, loadMatchups, pairSlug } from "@/lib/matchups";
 import { loadAram, loadAramTierList } from "@/lib/aram";
 import { loadProIndex } from "@/lib/pro";
@@ -40,6 +42,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...items.map((id) => ({ url: `${SITE}/item/${id}`, priority: 0.5 })),
     { url: `${SITE}/counters`, priority: 0.8 },
     ...matchups.map((m) => ({ url: `${SITE}/counters/${m.champion}`, lastModified: m.updated, priority: 0.6 })),
+    { url: `${SITE}/runes`, priority: 0.7 },
+    { url: `${SITE}/spells`, priority: 0.6 },
+    ...SPELL_IDS.map((id) => ({ url: `${SITE}/spell/${spellSlug(id)}`, priority: 0.5 })),
+    ...Object.values(RUNE_TREES).flat(2).map((id) => ({ url: `${SITE}/rune/${id}`, priority: 0.5 })),
     ...builds.map((b) => ({ url: `${SITE}/runes/${b.champion}`, lastModified: b.updated, priority: 0.6 })),
     ...duels,
     { url: `${SITE}/pro`, lastModified: pros.updated, priority: 0.7 },

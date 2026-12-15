@@ -329,7 +329,7 @@ export function buildSteps(build: Build, data: Pick<RealRole, "pace" | "bootsAt"
 /** Editorial sheet of a champion (data/sheets.json). Ratings are 1 to 5. */
 export type Kit = { kind: string; danger: string; when: string; notes: string[]; jungle?: string; early: number; kill: number; scaling: number };
 /** `label`: what the tip is about. `title`: the action, a few words. `text`: one short sentence. `stats`: [value, caption] key numbers. */
-export type Tip = { kind: "wave" | "danger" | "team" | "jungle" | "win"; label: string; title: string; text: string; stats?: [string, string][]; /** Champion the tip is about (Data Dragon id): shown as its portrait. */ champ?: string };
+export type Tip = { kind: "wave" | "danger" | "team" | "jungle" | "win"; label: string; title: string; text: string; stats?: [string, string][]; /** Wave tips: where the waves meet (near my tower, in the middle, near theirs), for the small lane sketch. */ at?: "me" | "mid" | "them"; /** Champion the tip is about (Data Dragon id): shown as its portrait. */ champ?: string };
 type Who = { id: string; name: string };
 
 /**
@@ -383,13 +383,13 @@ export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, range
     const ourPoke = ours.find(poke), ourEngage = ours.find(engage);
     const theirPoke = laners.find(poke), theirEngage = laners.find(engage);
     const early = avg(ours, "early") - avg(laners, "early");
-    const wave = (title: string, text: string) => tips.push({ kind: "wave", label: t.wave, title, text });
-    if (ourPoke && theirEngage && !(ourEngage && theirPoke)) wave(t.push[0], t.push[1](ourPoke.name, theirEngage.name));
-    else if (ourEngage && theirPoke) wave(t.fight[0], t.fight[1](theirPoke.name, ourEngage.name));
-    else if (theirEngage) wave(t.hold[0], t.hold[1](theirEngage.name));
-    else if (early <= -1) wave(...t.giveUp);
-    else if (early >= 1) wave(t.level2Push[0], t.level2Push[1](level2));
-    else wave(...t.even);
+    const wave = (title: string, text: string, at: Tip["at"]) => tips.push({ kind: "wave", label: t.wave, title, text, at });
+    if (ourPoke && theirEngage && !(ourEngage && theirPoke)) wave(t.push[0], t.push[1](ourPoke.name, theirEngage.name), "them");
+    else if (ourEngage && theirPoke) wave(t.fight[0], t.fight[1](theirPoke.name, ourEngage.name), "mid");
+    else if (theirEngage) wave(t.hold[0], t.hold[1](theirEngage.name), "me");
+    else if (early <= -1) wave(...t.giveUp, "me");
+    else if (early >= 1) wave(t.level2Push[0], t.level2Push[1](level2), "them");
+    else wave(...t.even, "mid");
     const threat = [...laners].sort((x, y) => (kit(y.id)?.kill ?? 0) - (kit(x.id)?.kill ?? 0))[0];
     const k = kit(threat.id);
     if (k) tips.push({ kind: "danger", champ: threat.id, label: `${t.danger} · ${threat.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${(k.notes[1] ?? "").split(/(?<=\.)\s/)[0]}` });

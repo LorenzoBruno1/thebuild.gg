@@ -217,12 +217,13 @@ export async function ItemIcon({ id, size = 32, className = "", end }: { id: num
   );
 }
 
-async function RuneIcon({ id, size, className = "!rounded-full !bg-transparent" }: { id: number; size: number; className?: string }) {
+/** `link` (default): the icon opens the rune's page. Off inside a label or a button, where the click already does something. */
+async function RuneIcon({ id, size, className = "!rounded-full !bg-transparent", link = true }: { id: number; size: number; className?: string; link?: boolean }) {
   const { t } = await L();
   const r = rune(id, t.lang);
   return (
     <Tip title={r?.name ?? t.rune(id)} card={r?.desc && <span className="mt-2 block">{r.desc}</span>}>
-      <Icon kind="rune" id={id} alt={r?.name ?? ""} size={size} className={className} tip />
+      <Icon link={link} kind="rune" id={id} alt={r?.name ?? ""} size={size} className={className} tip />
     </Tip>
   );
 }
@@ -232,7 +233,7 @@ async function SpellIcon({ id, size }: { id: number; size: number }) {
   const sp = spell(id, t.lang);
   return (
     <Tip end title={sp?.name ?? t.spell(id)} aside={sp?.cd ? t.cooldown(sp.cd) : undefined} card={sp?.desc && <span className="mt-2 block">{sp.desc}</span>}>
-      <Icon kind="spell" id={sp?.id ?? id} alt={sp?.name ?? ""} size={size} tip />
+      <Icon link kind="spell" id={sp?.id ?? id} alt={sp?.name ?? ""} size={size} tip />
     </Tip>
   );
 }
@@ -492,7 +493,7 @@ const COACH = dict<{ labels: CoachLabels; ord: (n: number) => string; lane: Reco
 } });
 
 /** Everything the adaptive build needs, worked out here so the browser only has to choose: the build for each lane state, and the answer to each enemy. */
-async function Coach({ build, data, me, enemies, start }: { build: Build; data: RealRole; me: string; enemies: ChampInfo[]; start?: number }) {
+async function Coach({ build, data, me, enemies, start, pickFoes }: { build: Build; data: RealRole; me: string; enemies: ChampInfo[]; start?: number; pickFoes?: { added: string[]; champions: { id: string; name: string }[] } }) {
   const { lang, t, pct } = await L();
   const c = COACH[lang];
   const base = build.slots.map((s) => s.item);
@@ -524,7 +525,11 @@ async function Coach({ build, data, me, enemies, start }: { build: Build; data: 
         : [{ cause: c.fed(e.name), why: `${kind}. ${c.none(me)}` }],
     };
   });
+  const fr = lang === "fr";
   return <BuildCoach start={start} pace={data.pace ?? []} items={items} boots={feet} builds={builds} foes={foes} t={c.labels}
+    pick={pickFoes && !start ? { ...pickFoes, labels: fr
+      ? { add: "Ajouter un adversaire", hint: "Ajoute les champions d'en face", search: "Cherche un champion adverse", none: "Aucun champion ne correspond à « {q} ».", close: "Fermer", remove: "Retirer {c}" }
+      : { add: "Add an enemy", hint: "Add the champions you are facing", search: "Search an enemy champion", none: "No champion matches “{q}”.", close: "Close", remove: "Remove {c}" } } : undefined}
     starter={build.starter && { items: stack(build.starter.items), label: lang === "fr" ? "Départ" : "Start" }} />;
 }
 
@@ -534,6 +539,70 @@ const TIP_MARK: Partial<Record<keyof typeof TIP, ReactNode>> = {
   win: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
 };
 const TIP = { wave: "var(--color-label)", danger: "var(--color-enemy)", team: "var(--color-ally)", jungle: "var(--color-accent)", win: "#a78bfa" } as const;
+
+/**
+ * A lane seen from the side, for readers who do not know what "the push" is: my tower on the left, theirs on the right,
+ * and the two minion waves fighting where the tip wants them (`at`). `caption`: say it in words under the drawing.
+ */
+function LaneSketch({ at, fr, caption }: { at: "me" | "mid" | "them"; fr: boolean; caption?: boolean }) {
+  const x = at === "me" ? 82 : at === "them" ? 126 : 104;
+  const words = fr
+    ? { me: "Les vagues se battent près de ta tour : tu farmes à l'abri.", mid: "Les vagues se battent au milieu de la lane.", them: "Ta vague avance jusqu'à leur tour : c'est ça, push." }
+    : { me: "The waves fight near your tower: you farm in safety.", mid: "The waves fight in the middle of the lane.", them: "Your wave walks up to their tower: that is pushing." };
+  const tower = (tx: number, c: string) => <g fill={c}><rect x={tx - 5.500} y="14" width="11" height="20" rx="1.5" /><path d={`M${tx - 9} 14h18l-3.500-7h-11z`} /></g>;
+  // The arrow says which wave is walking forward: theirs toward my tower, mine toward theirs.
+  const arrow = at === "me" ? `M${x + 30} 16h-18m5-4-5 4 5 4` : at === "them" ? `M${x - 30} 16h18m-5-4 5 4-5 4` : "";
+  return (
+    <span className="lp-sketch">
+      <svg viewBox="0 0 200 50" role="img" aria-label={words[at]}>
+        <path d="M4 35h192" stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" strokeLinecap="round" />
+        {tower(14, "var(--color-ally)")}{tower(186, "var(--color-enemy)")}
+        <text x="4" y="47" fontSize="8" fontWeight="700" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>
+        <text x="196" y="47" fontSize="8" fontWeight="700" textAnchor="end" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>
+        {[0, 1, 2].map((k) => <circle key={`a${k}`} cx={x - 6 - k * 9} cy="30" r="3.5" fill="var(--color-ally)" />)}
+        {[0, 1, 2].map((k) => <circle key={`e${k}`} cx={x + 6 + k * 9} cy="30" r="3.5" fill="var(--color-enemy)" />)}
+        {/* You, behind your minions. */}
+        <circle cx={x - 40} cy="27" r="6" fill="none" stroke="var(--color-ally)" strokeWidth="2" /><circle cx={x - 40} cy="27" r="2.2" fill="var(--color-ally)" />
+        {arrow && <path d={arrow} fill="none" stroke={at === "me" ? "var(--color-enemy)" : "var(--color-ally)"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
+      </svg>
+      {caption && <span>{words[at]}</span>}
+    </span>
+  );
+}
+
+/**
+ * The bot lane seen from above (public/map/botlane.webp: my tower bottom left, theirs top right, the lane on the diagonal),
+ * with the stretch where the wave tip wants the player lit up and their champion standing in it. `big`: the hover card's
+ * version, with the towers named and the zone said in words.
+ */
+function LaneMap({ at, champ, fr, big }: { at: "me" | "mid" | "them"; champ: string; fr: boolean; big?: boolean }) {
+  const [cx, cy] = at === "me" ? [335, 585] : at === "them" ? [672, 262] : [512, 425];
+  const words = fr
+    ? { me: "Reste ici, près de ta tour : laisse leur vague venir à toi.", mid: "Tiens le milieu de la lane : ni sous ta tour, ni sous la leur.", them: "Avance jusqu'ici : ta vague arrive sous leur tour." }
+    : { me: "Stay here, near your tower: let their wave come to you.", mid: "Hold the middle of the lane: under neither tower.", them: "Walk up to here: your wave reaches their tower." };
+  const id = `lm-${at}-${big ? "b" : "s"}`;
+  return (
+    <span className={`lm ${big ? "is-big" : ""}`}>
+      <svg viewBox="0 0 922 721" role="img" aria-label={words[at]}>
+        <defs>
+          <clipPath id={`${id}-c`}><circle cx={cx} cy={cy} r="50" /></clipPath>
+          <radialGradient id={`${id}-g`}><stop offset="0" stopColor="var(--c)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--c)" stopOpacity="0.2" /></radialGradient>
+        </defs>
+        <image href="/map/botlane.webp" width="922" height="721" preserveAspectRatio="xMidYMid slice" className="lm-img" />
+        <rect width="922" height="721" className="lm-veil" />
+        {/* The towers, so the picture has a "mine" and a "theirs". */}
+        <circle cx="190" cy="686" r="34" fill="none" stroke="var(--color-ally)" strokeWidth="7" /><circle cx="772" cy="112" r="34" fill="none" stroke="var(--color-enemy)" strokeWidth="7" />
+        {big && <text x="240" y="700" className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>}
+        {big && <text x="722" y="124" className="lm-t" textAnchor="end" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>}
+        {/* The stretch to stand in, along the lane's diagonal. */}
+        <ellipse cx={cx} cy={cy} rx="190" ry="118" transform={`rotate(-45 ${cx} ${cy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
+        <image href={`/dd/champion/${champ}.webp`} x={cx - 50} y={cy - 50} width="100" height="100" clipPath={`url(#${id}-c)`} />
+        <circle cx={cx} cy={cy} r="50" fill="none" stroke="var(--c)" strokeWidth="7" />
+      </svg>
+      {big && <span>{words[at]}</span>}
+    </span>
+  );
+}
 
 /** Colour per lane verdict; the words are in T.verdict. */
 const VERDICT_TONE = { favoured: "text-ally", even: "text-ink", hard: "text-enemy", unknown: "text-mute" } as const;
@@ -836,8 +905,10 @@ async function JungleBlock({ championId, championName, keystone, foe }: { champi
 }
 
 export async function BuildView({
-  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start,
+  championId, championName, patch, role, data, roles, roleShare, roleHref, build, style, fullArt, standing, afterHero, changeFoeHref, enemies = [], start, pickFoes,
 }: {
+  /** Champion page: the reader can add enemies to "who is taking over?" (`added`: the ones they added, removable). */
+  pickFoes?: { added: string[]; champions: { id: string; name: string }[] };
   /** Champion page with an opponent set: where "change" leads (the page without it). */
   changeFoeHref?: string;
   /** Rendered right under the banner (the matchup picker on the champion page). */
@@ -926,6 +997,49 @@ export async function BuildView({
   const r1 = data.runes[1], f = fmt(lang);
   const runeAlt = rune0 && r1 && r1.games >= 150 && r1.share >= rune0.share * 0.5 && Math.abs(r1.winRate - rune0.winRate) <= 0.02 ? r1 : undefined;
   const hasJungle = role === "JUNGLE" && (gankProfile(championId)?.games ?? 0) >= 30;
+  // The lane plan's tips: each is its short order; the why (and the jungler's numbers) opens on hover or focus.
+  const planItem = (p: (typeof plan)[number], i: number, card: boolean) => (
+    <li key={`${p.label}-${i}`} tabIndex={0} className={card ? "lp-card" : "lp-item"} style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
+      {card ? (
+        <>
+          <span className="lp-card-head">
+            {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
+              : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
+            <span className="lp-title">{p.title}</span>
+          </span>
+          {/* For someone new to the game, "the push" means nothing: a wave tip draws where the two waves meet. */}
+          {p.at && !waveAt && <LaneSketch at={p.at} fr={lang === "fr"} />}
+          <span className="lp-blurb">{p.text}</span>
+        </>
+      ) : (
+        <>
+          {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
+            : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
+          <span className="lp-title">{p.title}</span>
+        </>
+      )}
+      <span role="tooltip" className="lp-tip">
+        <span className="lp-label">{p.label}</span>
+        {p.at && (waveAt ? <LaneMap at={p.at} champ={championId} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
+        <span className="lp-text">{p.text}</span>
+        {p.stats && (
+          <span className="lp-stats">
+            {p.stats.map(([v, l]) => <span key={l}><b>{v}</b> {l}</span>)}
+          </span>
+        )}
+      </span>
+    </li>
+  );
+  // The lane plan's tips. As chips (junglers): the short order, the why opens on hover or focus. As cards (inside "before the game"): the why is written out.
+  // Bot lane: the lane's own picture stands beside the tips, with the stretch to stand in lit up (the other lanes have no picture yet and keep the cards).
+  const waveAt = (role === "BOTTOM" || role === "UTILITY") && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
+  const planList = plan.length > 0 && (waveAt ? (
+    <div className="lp-duo">
+      <LaneMap at={waveAt} champ={championId} fr={lang === "fr"} />
+      <ol className="lp-rows">{plan.map((p, i) => planItem(p, i, true))}</ol>
+    </div>
+  ) : <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>);
+  const planInKit = !!planList && !hasJungle;
   return (
     <div className="bv space-y-5">
       {/* The first screen: banner, lane plan and "before the game" fill the window exactly, so the next section starts below the fold instead of being cut. */}
@@ -934,28 +1048,11 @@ export async function BuildView({
         role={role} patch={patch} data={data} style={style} roles={roles} roleShare={roleShare} roleHref={roleHref} fullArt={fullArt} standing={standing} changeFoeHref={changeFoeHref} />
       {afterHero}
 
-      {plan.length > 0 && (
-        // One slim line: the build is the page's subject, the lane plan only a reminder. Each tip is its short order; the why (and the jungler's numbers) opens on hover or focus.
+      {/* Junglers keep the lane plan as one slim line under the banner (their "before the game" already holds the map); everyone else finds it inside "before the game", under the skill order and the spells, so the first screen is one block shorter. */}
+      {planList && hasJungle && (
         <section className="rise lp" style={{ "--i": 1 } as React.CSSProperties} aria-label={t.lanePlan}>
           <h3 className="lp-head">{t.lanePlan}</h3>
-          <ol className="lp-list">
-            {plan.map((p, i) => (
-              <li key={`${p.label}-${i}`} tabIndex={0} className="lp-item" style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
-                {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={18} className="!rounded-full" />
-                  : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lp-mark">{TIP_MARK[p.kind]}</svg>}
-                <span className="lp-title">{p.title}</span>
-                <span role="tooltip" className="lp-tip">
-                  <span className="lp-label">{p.label}</span>
-                  <span className="lp-text">{p.text}</span>
-                  {p.stats && (
-                    <span className="lp-stats">
-                      {p.stats.map(([v, l]) => <span key={l}><b>{v}</b> {l}</span>)}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ol>
+          {planList}
         </section>
       )}
 
@@ -981,7 +1078,7 @@ export async function BuildView({
                     return (
                       <label key={i} className="rp-tab" style={{ "--c": treeColor(tree) } as React.CSSProperties}>
                         <input type="radio" name={`rp-${championId}-${role}`} className={`rp-in-${i}`} defaultChecked={i === 0} />
-                        <RuneIcon id={id} size={22} className="!rounded-full !bg-transparent" />
+                        <RuneIcon link={false} id={id} size={22} className="!rounded-full !bg-transparent" />
                         <span className="rp-tab-name">{rune(id, lang)?.name}</span>
                         <b className={r.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(r.winRate)}</b>
                       </label>
@@ -1001,10 +1098,10 @@ export async function BuildView({
               </p>
             </div>
           )}
-          <div className="kit-stack">
+          <div className={`kit-stack ${planInKit ? "has-plan" : ""}`}>
           {skills && (
             <div className="kit-col">
-              <p className="kit-title">{t.maxOrder}<span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span></p>
+              <p className="kit-title">{t.maxOrder}{!planInKit && <span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span>}</p>
               {/* Only which spell to max first, second and third: three round icons joined by a line. */}
               <div className="kit-body">
                 <ol className="sko" aria-label={`${t.maxOrder}: ${maxOrder(skills.order).join(" › ")}`}>
@@ -1016,6 +1113,8 @@ export async function BuildView({
                     </li>
                   ))}
                 </ol>
+                {/* Half a column wide here: the numbers sit under the icons instead of beside the title. */}
+                {planInKit && <p className="sko-stat"><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</p>}
               </div>
               <p className="kit-foot">
                 {data.skillOrder.slice(1, 2).map((o, j) => (
@@ -1039,6 +1138,13 @@ export async function BuildView({
               </p>
             </div>
           )}
+          {planInKit && (
+            <div className="kit-col kit-plan">
+              {/* Its own section title, like "before the game": the plan is played during the lane, and counts for more than the two blocks above it. */}
+              <h3 className="hud"><span className="hud-n auto" />{t.lanePlan}</h3>
+              {planList}
+            </div>
+          )}
           </div>
         </div>
         </div>
@@ -1054,7 +1160,7 @@ export async function BuildView({
 
       <Timeline build={build} steps={steps} backs={firstBackPlan(data.firstBack, foe && { name: foe.champ.name, firstBack: foe.firstBack })}
         phases={power && { early: power.early, late: power.late, foe: power.foe.name }}
-        coach={<Coach build={build} data={data} me={championName} enemies={enemies} start={start} />} />
+        coach={<Coach build={build} data={data} me={championName} enemies={enemies} start={start} pickFoes={pickFoes} />} />
     </div>
   );
 }

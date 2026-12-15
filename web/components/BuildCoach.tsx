@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { moveTo, type LaneState } from "@/lib/adapt";
 
 export type CoachItem = { id: number; name: string; gold: number; parts: { id: number; name: string; gold: number }[] };
@@ -21,7 +22,12 @@ const icon = (kind: string, id: string | number) => `/dd/${kind}/${id}.webp`;
  * (several can be chosen: top and mid, say); the build reorders itself and says why. The game clock tells which item is being bought now; a click on an item corrects it.
  * Every build and sentence is prepared on the server: this only chooses between them.
  */
-export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter }: {
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+/** Outside a live game nobody is known on the other side: the reader adds the enemies themselves. "{q}" and "{c}" are replaced by the query and the champion's name. */
+export type CoachPick = { added: string[]; champions: { id: string; name: string }[]; labels: { add: string; hint: string; search: string; none: string; close: string; remove: string } };
+
+export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter, pick }: {
+  pick?: CoachPick;
   /** The starting items, shown before the first slot: [item id, how many]. */
   starter?: { items: [number, number][]; label: string };
   /** Game start (epoch ms) on a live game. */
@@ -30,6 +36,30 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
 }) {
   const [state, setState] = useState<LaneState>("even");
   const [fed, setFed] = useState<string[]>([]);
+  // The enemy picker: a champion list with a search field; the choice goes in the address (?team=), the server prepares that enemy's answers.
+  const router = useRouter();
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const d = dlg.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  const shown = useMemo(() => {
+    if (!pick) return [];
+    const k = norm(q), pool = pick.champions.filter((c) => !foes.some((f) => f.id === c.id));
+    return k ? [...pool.filter((c) => norm(c.name).startsWith(k)), ...pool.filter((c) => !norm(c.name).startsWith(k) && norm(c.name).includes(k))] : pool;
+  }, [q, pick, foes]);
+  const close = () => { setOpen(false); setQ(""); };
+  const setTeam = (ids: string[]) => {
+    const u = new URL(window.location.href);
+    if (ids.length) u.searchParams.set("team", ids.join(",")); else u.searchParams.delete("team");
+    router.push(`${u.pathname}${u.search.replace(/%2C/g, ",")}`, { scroll: false });
+  };
+  const addFoe = (id: string) => { close(); setFed((f) => (f.includes(id) ? f : [...f, id])); setTeam([...(pick?.added ?? []), id]); };
+  const dropFoe = (id: string) => { setFed((f) => f.filter((x) => x !== id)); setTeam((pick?.added ?? []).filter((x) => x !== id)); };
   const [here, setHere] = useState<number | null>(null);
   // The clock starts after the page is in the browser: the server does not know the reader's time.
   const [now, setNow] = useState<number | null>(null);
@@ -87,7 +117,7 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
             ))}
           </div>
         </fieldset>
-        {foes.length > 0 && (
+        {(foes.length > 0 || pick) && (
           <fieldset className="bc-q">
             <legend>{t.who}</legend>
             <div className="bc-foes">
@@ -95,10 +125,48 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
                 <button key={f.id} type="button" className="bc-foe" aria-pressed={fed.includes(f.id)} aria-label={f.name} title={f.name} onClick={() => setFed(fed.includes(f.id) ? fed.filter((x) => x !== f.id) : [...fed, f.id])}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={icon("champion", f.id)} alt="" width={40} height={40} />
+                  {pick?.added.includes(f.id) && (
+                    <i role="button" tabIndex={0} className="bc-foe-x" aria-label={pick.labels.remove.replace("{c}", f.name)} title={pick.labels.remove.replace("{c}", f.name)}
+                      onClick={(e) => { e.stopPropagation(); dropFoe(f.id); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); dropFoe(f.id); } }}>×</i>
+                  )}
                 </button>
               ))}
-              <span className={`bc-foe-name ${threats.length ? "is-on" : ""}`}>{threats.length ? names(threats) : t.nobody}</span>
+              {pick && foes.length < 5 && (
+                <button type="button" className="bc-foe-add" aria-label={pick.labels.add} title={pick.labels.add} onClick={() => setOpen(true)}><svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M8 3v10M3 8h10" /></svg></button>
+              )}
+              <span className={`bc-foe-name ${threats.length ? "is-on" : ""}`}>{threats.length ? names(threats) : pick && foes.length < 2 ? pick.labels.hint : t.nobody}</span>
             </div>
+            {pick && (
+              <dialog ref={dlg} className="mu-dlg" onClose={close} onClick={(e) => { if (e.target === dlg.current) close(); }}>
+                {open && (
+                  <>
+                    <div className="mu-dlg-head">
+                      <div className="mu-search">
+                        <svg aria-hidden viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.500 10.500 3 3" /></svg>
+                        <input autoFocus type="search" value={q} placeholder={pick.labels.search} autoComplete="off" spellCheck={false}
+                          onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && shown[0] && q) { e.preventDefault(); addFoe(shown[0].id); } }} />
+                      </div>
+                      <button type="button" onClick={close} aria-label={pick.labels.close} className="mu-x">
+                        <svg aria-hidden viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m3.500 3.500 9 9M12.500 3.500l-9 9" /></svg>
+                      </button>
+                    </div>
+                    {shown.length === 0 ? <p className="py-10 text-center text-sm text-mute">{pick.labels.none.replace("{q}", q)}</p> : (
+                      <ul className="mu-grid">
+                        {shown.map((c) => (
+                          <li key={c.id}>
+                            <button type="button" onClick={() => addFoe(c.id)} className="mu-tile">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <span className="pt"><img src={icon("champion", c.id)} alt="" width={48} height={48} loading="lazy" decoding="async" /></span>
+                              <span>{c.name}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )}
+              </dialog>
+            )}
           </fieldset>
         )}
         {secs !== null && (

@@ -68,7 +68,7 @@ const T = dict(
     retry: "Try again",
     notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
     update: "Update", inGame: "In game: see the live build", notInGame: "Not in a game right now",
-    profileNav: "Profile", champsTab: "Champions", overview: "Overview", live: "Live", builds: "Champion builds",
+    profileNav: "Profile", champsTab: "Champion pool", overview: "Overview", live: "Live",
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
     lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
     mmrEst: "Estimated MMR", lpMmr: (r: string) => `Estimated MMR: ${r}`, lpMmrHelp: "Riot does not publish MMR. This is the average solo rank of the other players in your last five solo games.",
@@ -115,7 +115,7 @@ const T = dict(
       retry: "Réessayer",
       notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
       update: "Mettre à jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
-      profileNav: "Profil", champsTab: "Champions", overview: "Vue d'ensemble", live: "En direct", builds: "Builds des champions",
+      profileNav: "Profil", champsTab: "Pool de champions", overview: "Vue d'ensemble", live: "En direct",
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
       lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
       mmrEst: "MMR estimé", lpMmr: (r: string) => `MMR estimé : ${r}`, lpMmrHelp: "Riot ne publie pas le MMR. C'est le rang solo moyen des autres joueurs de tes cinq dernières parties solo.",
@@ -822,9 +822,9 @@ function Loadout({ p, size, L }: { p: MatchPlayer; size: number; L: L }) {
   const cell = (node: React.ReactNode, key: string | number) => <span key={key} style={{ width: size, height: size }}>{node}</span>;
   return (
     <span className="grid shrink-0 grid-flow-col grid-rows-2 gap-0.5">
-      {[p.summoner1Id, p.summoner2Id].map((x, i) => { const sp = spell(x, L.lang); return cell(sp && <Icon kind="spell" id={sp.id} alt={sp.name} size={size} className="rounded" />, i); })}
-      {cell(keystone && <Icon kind="rune" id={keystone} alt={rune(keystone, L.lang)?.name ?? L.t.keystone} size={size} className="rounded-full bg-black/50" />, "k")}
-      {cell(second && <Icon kind="rune" id={second} alt={rune(second, L.lang)?.name ?? L.t.secondTree} size={size} className="rounded-full bg-black/50 p-[3px]" />, "s")}
+      {[p.summoner1Id, p.summoner2Id].map((x, i) => { const sp = spell(x, L.lang); return cell(sp && <Icon link kind="spell" id={sp.id} alt={sp.name} size={size} className="rounded" />, i); })}
+      {cell(keystone && <Icon link kind="rune" id={keystone} alt={rune(keystone, L.lang)?.name ?? L.t.keystone} size={size} className="rounded-full bg-black/50" />, "k")}
+      {cell(second && <Icon link kind="rune" id={second} alt={rune(second, L.lang)?.name ?? L.t.secondTree} size={size} className="rounded-full bg-black/50 p-[3px]" />, "s")}
     </span>
   );
 }
@@ -1218,7 +1218,7 @@ function FormLab({ lines, L, kp }: { lines: Line[]; L: L; kp: number }) {
   );
 }
 
-/** The player's best spot in our champion ladder (their most played ranked champion), as a badge under the name. */
+/** The player's place among everyone we track on their main (their most played ranked champion), as a badge under the name: "#100 Nidalee of 1,400". */
 async function ChampBadge({ ranks, L }: { ranks: Promise<Map<number, { rank: number; total: number; games: number }>>; L: L }) {
   const rk = await ranks.catch(() => null);
   if (!rk?.size) return null;
@@ -1229,7 +1229,7 @@ async function ChampBadge({ ranks, L }: { ranks: Promise<Map<number, { rank: num
     <Link href={`/build/${ch.id}`} title={L.t.champRankHelp(r.total)} className="champ-badge">
       <span className="cb-face"><Icon kind="champion" id={ch.id} alt="" size={24} /></span>
       <span className="cb-rank">#{L.f.n(r.rank)}</span>
-      <span className="cb-on">{L.lang === "fr" ? "sur" : "on"} {ch.name}</span>
+      <span className="cb-on">{ch.name} {L.lang === "fr" ? "sur" : "of"} {L.f.n(r.total)}</span>
     </Link>
   );
 }
@@ -1721,7 +1721,6 @@ export default async function PlayerPage({ params, searchParams }: Props) {
             {live && <span aria-hidden className="size-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)] motion-safe:animate-pulse" />}{t.live}
           </Link>
           {champView ? <span aria-current="page" className={tabCls(true)}>{t.champsTab}</span> : <Link href={`${self}?view=champions`} className={tabCls(false)}>{t.champsTab}</Link>}
-          <Link href="/build" className={tabCls(false)}>{t.builds}</Link>
         </nav>
       </section>
 

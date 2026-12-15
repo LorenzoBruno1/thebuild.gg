@@ -79,7 +79,7 @@ export default async function ProPage({ params }: Props) {
                 </Link>
                 <span className="w-28 text-sm text-mute">{g.vs ? <>vs <Link href={`/counters/${g.vs}`} className="hover:text-ink">{champ(g.vs)}</Link></> : "—"}</span>
                 <span className="w-20 text-sm">{g.k} / {g.d} / {g.a}</span>
-                <Icon kind="rune" id={g.keystone} alt={rune(g.keystone)?.name ?? ""} size={26} className="!rounded-full !bg-transparent" />
+                <Icon link kind="rune" id={g.keystone} alt={rune(g.keystone)?.name ?? ""} size={26} className="!rounded-full !bg-transparent" />
                 <span className="flex gap-1">{g.items.filter((i) => item(i)).map((i, k) => <ItemIcon key={k} id={i} size={26} />)}</span>
                 <span className="ml-auto text-xs text-mute">{dayLabel(new Date(g.at).toISOString().slice(0, 10))}</span>
               </li>
