@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { DEFAULT_ELO, MIN_DUEL, pairSlug, parseElo, parsePair } from "@/lib/matchups";
 import { EloFilter } from "@/components/EloFilter";
 import { JsonLd, SITE, breadcrumb } from "@/lib/seo";
-import { DuelLead, duelMeta, loadDuel } from "./duel";
+import { DuelLead, duelFaq, duelMeta, loadDuel } from "./duel";
 import { BuildBody } from "../../build/[champion]/BuildBody";
 
 type Props = { params: Promise<{ pair: string }>; searchParams: Promise<{ elo?: string; team?: string }> };
@@ -28,15 +28,26 @@ export default async function MatchupPage(props: Props) {
   const { a, b, m, role, d, elo, backAll } = x;
   const slug = pairSlug(a.id, b.id);
   const eloQ = elo === DEFAULT_ELO ? "" : `?elo=${elo}`;
+  const faq = await duelFaq(x);
   return (
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-6 px-3 pb-12 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
-          { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
+          { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } },
+          { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]} />
         {/* The title line sits above the face-off card (same look as the lane plan line); the card keeps its full size. */}
         <DuelLead x={x} />
         <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} team={(await props.searchParams).team} />
+        <section className="max-w-3xl space-y-4">
+          <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} vs {b.name}: questions</h2>
+          {faq.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold text-ink">{f.q}</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-mute">{f.a}</p>
+            </div>
+          ))}
+        </section>
         {/* The rank filter and the links to the neighbouring pages close the page. */}
         <footer className="space-y-4 border-t border-white/10 pt-6">
           <EloFilter elo={elo} href={(q) => `/matchup/${slug}${q ? `?${q}` : ""}`} />
