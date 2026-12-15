@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { LpChart, type LpChartDay, type LpChartPoint } from "@/components/LpChart";
 import { PlayerRank } from "@/components/PlayerRank";
+import { PlayerForm } from "@/components/PlayerForm";
 import FACES from "@/data/champ-faces.json";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
 import { championById, championByKey, ddVersion, rune, spell } from "@/lib/dd";
@@ -905,8 +906,12 @@ function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: strin
                         <span className="max-sm:hidden"><Loadout p={p} size={18} L={L} /></span>
                         {/* The name in a fixed width, so every rank sits in the same column. */}
                         <span className="w-[7.75rem] min-w-0 shrink-0 truncate">
-                          {who && !mine
-                            ? <Link href={`/player/${region}/${riotIdSlug(p.riotIdGameName!, p.riotIdTagline!)}`} className="font-bold text-ink hover:text-label hover:underline">{p.riotIdGameName}</Link>
+                          {/* Resting the pointer on a named player shows their last five results. */}
+                          {who && p.puuid ? <PlayerForm region={region} puuid={p.puuid} lang={L.lang}>
+                            {mine
+                              ? <span className="font-bold text-accent">{p.riotIdGameName}</span>
+                              : <Link href={`/player/${region}/${riotIdSlug(p.riotIdGameName!, p.riotIdTagline!)}`} className="font-bold text-ink hover:text-label hover:underline">{p.riotIdGameName}</Link>}
+                          </PlayerForm>
                             : <span className={`font-bold ${mine ? "text-accent" : "text-mute"}`}>{p.riotIdGameName || t.hidden}</span>}
                         </span>
                         {p.puuid && !l.remake && <PlayerRank game={l.id} region={region} puuid={p.puuid} puuids={everyone} lang={L.lang} />}
