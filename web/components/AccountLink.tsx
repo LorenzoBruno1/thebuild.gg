@@ -54,7 +54,8 @@ export function AccountLink() {
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, [open]);
 
-  const [name, tag] = me?.signedIn && me.riotId ? me.riotId.split("#") : [];
+  // Signed in without a Riot account (Google or Apple only): a plain "Account" entry, no tag.
+  const [name, tag] = me?.signedIn ? (me.riotId ? me.riotId.split("#") : [t.account, ""]) : [];
   if (!name) {
     return (
       <Link href="/account" title={t.signIn} aria-label={t.signIn}
@@ -76,7 +77,7 @@ export function AccountLink() {
 
   return (
     <div ref={box} className="relative shrink-0">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" aria-label={`${t.account}: ${me?.riotId}`} className="acc-btn">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" aria-label={me?.riotId ? `${t.account}: ${me.riotId}` : t.account} className="acc-btn">
         {face}
         <span className="hidden max-w-[8rem] truncate sm:inline">{name}</span>
         <svg aria-hidden viewBox="0 0 12 12" className={`size-3 text-mute transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m3 4.5 3 3 3-3" /></svg>
@@ -86,7 +87,7 @@ export function AccountLink() {
           <Link href={me?.profile ?? "/account"} role="menuitem" className="acc-head">
             {face}
             <span className="min-w-0">
-              <b className="block truncate">{name} <span className="font-semibold text-mute">#{tag}</span></b>
+              <b className="block truncate">{name} {tag && <span className="font-semibold text-mute">#{tag}</span>}</b>
               <small>{t.profile}</small>
             </span>
           </Link>
