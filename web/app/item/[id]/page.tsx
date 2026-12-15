@@ -7,7 +7,9 @@ import { Icon } from "@/components/Icon";
 import { championById, item as ddItem } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb } from "@/lib/seo";
+import { Byline } from "@/components/Byline";
+import { Faq } from "@/components/Faq";
+import { JsonLd, SITE, author, breadcrumb } from "@/lib/seo";
 import { championsWith, itemGuide, itemInfo, itemText, type ItemInfo } from "@/lib/items";
 import { QuestKeys, SupportQuest, isQuestItem } from "./SupportQuest";
 import { JunglePets, isJunglePet } from "./JunglePets";
@@ -115,10 +117,44 @@ async function load(params: Props["params"]) {
   return { id, lang, text, info: itemInfo(id) };
 }
 
+/** "A, B and C". */
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] ?? "");
+const sentence = (s: string) => s.trim().replace(/[.!]?$/, ".");
+/** What the item does in English: the guide's line, else Riot's, else its first effect, then its stats. */
+const doesText = (text: { plaintext: string; stats: string[]; effects: { text: string }[] }, role?: string) =>
+  [role || text.plaintext || text.effects[0]?.text, text.stats.length ? `It gives ${list(text.stats)}` : ""].filter((x): x is string => !!x).map(sentence).join(" ");
+const isWard = (info?: ItemInfo) => !!info && (info.tags.includes("Trinket") || (info.tags.includes("Consumable") && info.tags.includes("Vision")));
+const champName = (c: { id: string }) => championById(c.id)?.name;
+/** A meta description of at most `max` characters: each part, in order, joins when one of its versions still fits. */
+const fill = (parts: (string | string[] | false | null | undefined)[], max = 155) => parts.reduce<string>((out, p) =>
+  [p].flat().filter((x): x is string => !!x).map((x) => (out ? `${out} ${x}` : x)).find((x) => x.length <= max) ?? out, "");
+/** The first sentence of a text, cut at a word past `n` characters. */
+const lead = (s: string, n = 80) => {
+  const x = s.split(/\.\s+|\.(?=[A-Z])/)[0].trim().replace(/\.$/, "");
+  return x.length <= n ? `${x}.` : `${x.slice(0, x.lastIndexOf(" ", n - 1)).replace(/[,;:]$/, "")}…`;
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id, lang, text } = await load(params);
-  const desc = lang === "fr" ? `${text.name} : ce que fait l'objet, contre qui l'acheter et qui le construit en high-elo.` : `${text.name}: what the item does, who to buy it against and who builds it in high elo.`;
-  return { title: lang === "en" ? `${text.name}: Stats, Win Rate & Who Builds It` : text.name, description: desc, alternates: { canonical: `/item/${id}` } };
+  const { id, lang, text, info } = await load(params);
+  const meta = { alternates: { canonical: `/item/${id}` } };
+  if (lang === "fr") return { ...meta, title: text.name, description: `${text.name} : ce que fait l'objet, contre qui l'acheter et qui le construit en high-elo.` };
+  const f = fmt("en"), gold = ddItem(id)?.gold ?? 0, name = text.name;
+  const measured = !!info && info.games > 0;
+  const starter = !measured && !isWard(info) ? await starterInfo(id) : null;
+  const top = [...new Set((measured ? info.champions : starter?.champions ?? []).slice(0, 4).map(champName).filter((x) => !!x))].slice(0, 3) as string[];
+  const by = [3, 2, 1, 0].map((k) => (k && top.length >= k ? `, most by ${list(top.slice(0, k))}` : ""));
+  const use = measured ? by.map((b) => `Built in ${f.n(info.games)} high-elo games (${f.pct(info.winRate ?? 0)} win rate)${b}.`)
+    : starter ? by.map((b) => `Started in ${f.n(starter.games)} high-elo games (${f.pct(starter.winRate)} win rate)${b}.`) : null;
+  const names = (xs: number[]) => [3, 2, 1].map((k) => list(xs.slice(0, k).map((x) => itemText(x, "en")?.name ?? "").filter(Boolean)));
+  const said = (await itemGuide(id))?.en.role || text.plaintext || text.effects[0]?.text;
+  return {
+    ...meta,
+    // The layout adds " · thebuild.gg" (14 characters): the title stays within 60.
+    title: [`${name}: Stats & Who Builds It`, `${name}: Stats & Builds`, name].find((x) => x.length <= 46) ?? name,
+    description: fill([`${name}: ${said ? lead(said) : text.stats.length ? sentence(`It gives ${list(text.stats)}`) : ""}`.trim(), use, said && text.stats.length > 0 && `It gives ${list(text.stats)}.`,
+      gold > 0 && !(isQuestItem(id) && id !== 3865) && `Costs ${f.n(gold)} gold.`,
+      !!info?.into.length && names(info.into).map((x) => `Builds into ${x}.`), !!info?.from.length && names(info.from).map((x) => `Built from ${x}.`)]),
+  };
 }
 
 /** Section header, same as the home page: a dot, a label, a muted context, a hairline. */
@@ -150,9 +186,10 @@ function ItemChip({ id, lang }: { id: number; lang: Lang }) {
 }
 
 /** One card per team trait that moves the purchase: arrow, what, how strongly, and well-known champions with that trait. */
+/** Damage type and range: the sign of the slope picks the side, not the direction. */
+const side = (f: string) => f === "enemyAPShare" || f === "ranged" || f === "allyAPShare";
 function Drivers({ info, lang }: { info: ItemInfo; lang: Lang }) {
   const t = T[lang];
-  const side = (f: string) => f === "enemyAPShare" || f === "ranged" || f === "allyAPShare";
   const label = (f: string, w: number) => {
     const [a, b] = t.feature[f] ?? [f, f];
     return side(f) && w < 0 ? b : a;
@@ -291,7 +328,7 @@ export default async function ItemPage({ params }: Props) {
   const recipe = !!info && (info.from.length > 0 || info.into.length > 0);
   // A component nobody keeps (no games of its own): the page is about what it builds into, shown right in the hero instead of an empty "who builds it".
   // A starting item (Doran's, potions, jungle pets…): never in the finished-item totals, measured from the champions' starts instead.
-  const ward = !!info && (info.tags.includes("Trinket") || (info.tags.includes("Consumable") && info.tags.includes("Vision")));
+  const ward = isWard(info);
   const starter = !measured && !ward ? await starterInfo(id) : null;
   const component = !!info && !measured && !starter && info.into.length > 0;
   const ins = measured ? await itemInsights(id, info) : null;
@@ -302,11 +339,31 @@ export default async function ItemPage({ params }: Props) {
   const card = "rounded-xl bg-night p-4 ring-1 ring-line";
   const h3 = "font-cond text-sm font-bold uppercase tracking-[0.08em]";
 
+  // English only: the questions searched about the item, answered from the numbers shown above them.
+  const en = lang === "en", N = text.name;
+  const names = (xs: number[]) => list(xs.map((x) => itemText(x, "en")?.name ?? "").filter(Boolean));
+  const top = who.slice(0, 3).flatMap((c) => { const n = champName(c); return n ? [`${n} ${roles[c.role] ?? c.role} (${f.pct(Math.min(1, c.share), 0)} of their ${starter ? "starts" : "games"})`] : []; });
+  const slotTotal = ins ? ins.slots.reduce((n, s) => n + s.games, 0) : 0;
+  const against = (info?.drivers ?? []).filter((d) => !d.feature.startsWith("ally") && (side(d.feature) || d.w > 0))
+    .sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).slice(0, 2).map((d) => T.en.feature[d.feature]?.[side(d.feature) && d.w < 0 ? 1 : 0]).filter((x) => !!x);
+  const faq = en ? [
+    { q: `What does ${N} do?`, a: doesText(text, g?.role) },
+    gold > 0 && !upgrade && { q: `How much does ${N} cost?`, a: `${N} costs ${f.n(gold)} gold${info?.from.length ? `, built from ${names(info.from)}` : ""}.`
+      + (value ? ` Its stats alone are worth ${f.n(value.worth)} gold bought separately, passive not counted.` : "") },
+    component && { q: `What does ${N} build into?`, a: `${N} builds into ${names(info.into.slice(0, 6))}.` },
+    !component && !upgrade && top.length > 0 && { q: starter ? `Who starts with ${N}?` : `Who builds ${N}?`, a: `In our high-elo games, the champions who ${starter ? "start with" : "build"} it most are ${list(top)}.` },
+    measured && info.winRate != null && { q: `What is ${N}'s win rate?`, a: `${N} wins ${f.pct(info.winRate)} of the ${f.n(info.games)} high-elo games where it is built.` },
+    starter && { q: `What is ${N}'s win rate?`, a: `Games started with ${N} are won ${f.pct(starter.winRate)} of the time, over ${f.n(starter.games)} high-elo games.` },
+    ins?.main && slotTotal > 0 && { q: `When should you buy ${N}?`, a: `Most players finish it as their ${T.en.nth[ins.main.n - 1]}${ins.main.minute ? `, around minute ${Math.round(ins.main.minute)}` : ""} (${f.pct(ins.main.games / slotTotal, 0)} of its buys).`
+      + (against.length ? ` They buy it more often against ${list(against)}.` : "") },
+  ].filter((x): x is { q: string; a: string } => !!x) : [];
+
   return (
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-12 px-3 pb-20 pt-6 sm:px-6">
-        <JsonLd data={breadcrumb([["Home", "/"], ["Items", "/item"], [text.name, `/item/${id}`]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Items", "/item"], [text.name, `/item/${id}`]]),
+          { "@type": "WebPage", "@id": `${SITE}/item/${id}`, url: `${SITE}/item/${id}`, name: text.name, author, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <div>
           <Link href="/item" className="font-cond text-sm font-bold uppercase tracking-[0.08em] text-mute transition-colors hover:text-ink">← {t.back}</Link>
 
@@ -334,6 +391,7 @@ export default async function ItemPage({ params }: Props) {
                 </div>
 
                 <p className="mt-5 max-w-2xl text-lg leading-snug text-ink">{g?.role ?? text.plaintext}</p>
+                {en && <div className="mt-2"><Byline /></div>}
 
                 <div className="mt-4 space-y-2.5">
                   {text.stats.length > 0 && (
@@ -552,6 +610,7 @@ export default async function ItemPage({ params }: Props) {
             </ul>
           </section>
         </div>
+        <Faq title={`${N}: questions`} items={faq} />
       </main>
     </>
   );

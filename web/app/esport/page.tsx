@@ -2,19 +2,33 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Bracket, Champion, Rosters, Schedule, Upcoming, type Esports } from "@/components/home/Esport";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb } from "@/lib/seo";
+import { JsonLd, SITE, author, breadcrumb, type QA } from "@/lib/seo";
+import { Faq } from "@/components/Faq";
+import { Byline } from "@/components/Byline";
 import esports from "@/data/esports.json";
 
 // Everything we know about pro play, on one page: the last world title and its bracket, what comes next, the
 // and the confirmed roster moves. Only sourced facts (data/esports.json, checked by hand).
 const E = esports as unknown as Esports;
+const F = E.featured;
+const dayEn = (iso: string) => new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** English questions, answered only from data/esports.json. */
+const FAQ: QA[] = [
+  ...(F ? [
+    { q: `Who won ${F.event}?`, a: `${F.winnerName} won ${F.event}, beating ${F.runnerUpName} ${F.score.join("-")} in the final on ${dayEn(F.date)} at ${F.place.en}. ${F.line.en}` },
+    { q: `Who was the ${F.event} Finals MVP?`, a: `${F.mvp} was the Finals MVP of ${F.event}, won ${F.score.join("-")} by ${F.winnerName} against ${F.runnerUpName}.` },
+  ] : []),
+  ...(E.events?.length ? [{ q: "What are the next LoL esports competitions?", a: `${E.events.map((e) => `${e.name} (${e.start ? `${dayEn(e.start)}${e.end ? ` to ${dayEn(e.end)}` : ""}` : e.when?.en ?? "date TBA"})`).join(", ")}.` }] : []),
+  ...(E.rosters?.length ? [{ q: "What are the confirmed 2027 LoL roster moves?", a: E.rosters.slice(0, 3).map((r) => `${r.team}: ${r.en}`).join(" ") }] : []),
+];
 
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
   return {
-    title: fr ? "E-sport LoL : champion du monde, calendrier et transferts" : "LoL esports: world champion, schedule and roster moves",
+    title: fr ? "E-sport LoL : champion du monde, calendrier et transferts" : "LoL Esports: World Champion, Schedule, Rosters",
     alternates: { canonical: "/esport" },
-    description: fr ? "Le dernier champion du monde de League of Legends, le tableau final, les prochaines compétitions et les transferts confirmés." : "League of Legends' latest world champion, the knockout bracket, the next competitions and confirmed roster moves.",
+    description: fr ? "Le dernier champion du monde de League of Legends, le tableau final, les prochaines compétitions et les transferts confirmés." : F ? `${F.winnerName} won ${F.event}, ${F.score.join("-")} over ${F.runnerUpName}. The LoL knockout bracket, next competitions and confirmed 2027 roster moves.` : "League of Legends' latest world champion, the knockout bracket, the next competitions and confirmed roster moves.",
   };
 }
 
@@ -31,7 +45,8 @@ export default async function EsportPage() {
     <>
       <Header />
       <main className="relative isolate mx-auto max-w-[1240px] space-y-12 px-3 pb-16 pt-6 sm:px-6">
-        <JsonLd data={breadcrumb([["Home", "/"], ["Esports", "/esport"]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Esports", "/esport"]]),
+          { "@type": "WebPage", "@id": `${SITE}/esport`, url: `${SITE}/esport`, name: "LoL esports", dateModified: E.updated, author, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <div aria-hidden className="es-orbs"><i /><i /><i /></div>
         <header className="card rise p-5 sm:p-8">
           <p className="cap text-[10px] font-bold text-label">E-sport</p>
@@ -40,6 +55,7 @@ export default async function EsportPage() {
           <p className="mt-4 max-w-3xl text-base leading-[1.55] text-ink/90">
             {fr ? "Le dernier champion du monde, le tableau final des Worlds, les prochaines compétitions et les transferts confirmés pour 2027. Chaque résultat vient d'une source citée en bas de page." : "The latest world champion, the Worlds knockout bracket, the next competitions and the confirmed roster moves for 2027. Every result comes from a source listed at the bottom."}
           </p>
+          {!fr && <div className="mt-3"><Byline /></div>}
         </header>
 
         {E.featured && (
@@ -85,6 +101,8 @@ export default async function EsportPage() {
             {sources.map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer" className="break-all transition-colors hover:text-ink">{s.replace(/^https?:\/\/(www\.)?/, "")}</a></li>)}
           </ul>
         </section>
+
+        {!fr && <Faq title="LoL esports: questions" items={FAQ} />}
       </main>
     </>
   );

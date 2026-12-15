@@ -28,7 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pros = await loadProIndex();
   const aram = await loadAramTierList();
   const aramChamps = aram ? (await Promise.all(champs.map(loadAram))).filter((a) => a !== null) : [];
-  return [
+  // Pages without their own date carry the newest data date, so every URL has a lastmod.
+  const fresh = builds.reduce((d, b) => (b.updated && b.updated > d ? b.updated : d), "");
+  return ([
     { url: `${SITE}/`, priority: 1 },
     { url: `${SITE}/tier-list`, priority: 0.9 },
     { url: `${SITE}/build`, priority: 0.8 },
@@ -36,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/patch`, priority: 0.7 },
     { url: `${SITE}/esport`, priority: 0.6 },
     { url: `${SITE}/faq`, priority: 0.4 },
+    { url: `${SITE}/about`, priority: 0.3 },
     { url: `${SITE}/privacy`, priority: 0.2 },
     { url: `${SITE}/terms`, priority: 0.2 },
     ...builds.map((b) => ({ url: `${SITE}/build/${b.champion}`, lastModified: b.updated, priority: 0.7 })),
@@ -52,5 +55,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pros.pros.map((p) => ({ url: `${SITE}/pro/${p.slug}`, lastModified: pros.updated, priority: 0.5 })),
     ...(aram ? [{ url: `${SITE}/aram`, lastModified: aram.updated, priority: 0.8 }] : []),
     ...aramChamps.map((a) => ({ url: `${SITE}/aram/${a.champion}`, lastModified: a.updated, priority: 0.5 })),
-  ];
+  ] as MetadataRoute.Sitemap).map((e) => ({ lastModified: fresh || undefined, ...e }));
 }

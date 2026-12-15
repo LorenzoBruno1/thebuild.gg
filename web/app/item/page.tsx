@@ -5,7 +5,9 @@ import { Header } from "@/components/Header";
 import { item as ddItem } from "@/lib/dd";
 import { dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb } from "@/lib/seo";
+import { Byline } from "@/components/Byline";
+import { Faq } from "@/components/Faq";
+import { JsonLd, SITE, author, breadcrumb } from "@/lib/seo";
 import { allItemIds, isFinished, itemGuide, itemInfo, itemText } from "@/lib/items";
 
 const T = dict(
@@ -90,19 +92,37 @@ export default async function ItemsPage({ searchParams }: { searchParams: Promis
   const guides = new Set((await Promise.all(ids.map(async (id) => ((await itemGuide(id)) ? id : null)))).filter((x) => x !== null));
   const items: BrowserItem[] = ids.flatMap((id) => {
     const x = itemText(id, lang), info = itemInfo(id);
-    return x ? [{ id, name: x.name, gold: f.n(ddItem(id)?.gold ?? 0), games: gamesOf(id) ? t.games(f.n(gamesOf(id))) : "—", guide: guides.has(id), cats: catsOf(id) }] : [];
+    return x ? [{ id, name: x.name, gold: f.n(ddItem(id)?.gold ?? 0), games: gamesOf(id) ? t.games(f.n(gamesOf(id))) : "–", guide: guides.has(id), cats: catsOf(id) }] : [];
   });
   // Each effect shows its three most bought items and how many items it holds.
+  // English only: the most bought items, from the same counts the list is sorted by.
+  const en = lang === "en";
+  const first = (pick: (id: number) => boolean) => ids.find((id) => pick(id) && gamesOf(id) > 0);
+  const finished = (cat?: Cat) => first((id) => !!itemInfo(id)?.games && (!cat || catsOf(id).includes(cat)));
+  const top = finished(), ap = finished("ap");
+  const opener = first(isStart);
+  const about = (id: number, verb: string) => {
+    const wr = itemInfo(id)?.winRate;
+    return `${itemText(id, "en")?.name}, ${verb} in ${f.n(gamesOf(id))} of our high-elo games${wr != null && itemInfo(id)?.games ? ` (${f.pct(wr)} win rate)` : ""}.`;
+  };
+  const faq = en ? [
+    top && { q: "What is the most bought item in League of Legends?", a: about(top, "finished") },
+    ap && ap !== top && { q: "What is the most bought AP item?", a: about(ap, "finished") },
+    opener && { q: "What is the most played starting item?", a: about(opener, "started") },
+  ].filter((x): x is { q: string; a: string } => !!x) : [];
   const groups: CatGroup[] = GROUPS.map((g) => ({ key: g.key, label: t.groups[g.key], cats: g.cats.map((c) => ({ key: c, label: t.cats[c] })) }));
 
   return (
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-3 pb-20 pt-6 sm:px-6">
-        <JsonLd data={breadcrumb([["Home", "/"], ["Items", "/item"]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Items", "/item"]]),
+          { "@type": "WebPage", "@id": `${SITE}/item`, url: `${SITE}/item`, name: "League of Legends items", author, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{t.title}</h1>
         <p className="mt-1.5 max-w-2xl text-sm text-mute">{t.sub}</p>
+        {en && <div className="mt-1.5"><Byline /></div>}
         <ItemBrowser items={items} groups={groups} start={start} t={{ all: t.all, search: t.search, guide: t.guide, none: t.none, one: t.one, many: t.many, filter: t.filter }} />
+        <div className="mt-12"><Faq title="Items: questions" items={faq} /></div>
       </main>
     </>
   );

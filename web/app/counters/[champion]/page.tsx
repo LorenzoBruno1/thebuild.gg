@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
+import { Byline } from "@/components/Byline";
 import { Icon } from "@/components/Icon";
 import { ChampionNav, dayLabel } from "@/components/ChampionNav";
 import { championById } from "@/lib/dd";
@@ -9,7 +10,7 @@ import { fmt } from "@/lib/i18n";
 import { ELOS, MIN_COUNTER, MIN_DUEL, ROLE_LABEL, counterList, loadMatchups, pairSlug, parseElo, rankGames, rolesByGames, type Matchups } from "@/lib/matchups";
 import { EloFilter } from "@/components/EloFilter";
 import type { Role } from "@/lib/recommend";
-import { JsonLd, SITE, breadcrumb, riotPatch } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, riotPatch, author } from "@/lib/seo";
 
 type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ role?: string; elo?: string }> };
 const { n, pct } = fmt("en");
@@ -70,7 +71,7 @@ export default async function CountersPage(props: Props) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-8 px-3 pb-16 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [c.name, `/counters/${c.id}`]]),
-          { "@type": "WebPage", "@id": `${SITE}/counters/${c.id}`, url: `${SITE}/counters/${c.id}`, name: `${c.name} counters`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } },
+          { "@type": "WebPage", "@id": `${SITE}/counters/${c.id}`, url: `${SITE}/counters/${c.id}`, name: `${c.name} counters`, dateModified: m.updated, author, isPartOf: { "@id": `${SITE}/#website` } },
           { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]} />
         <ChampionNav id={c.id} name={c.name} tab="counters" title={`${c.name} counters`}
           facts={`Patch ${patch} · ${n(lane(m, role))} ${rank} ${ROLE_LABEL[role]} games · Updated ${dayLabel(m.updated)}`} />
@@ -90,6 +91,7 @@ export default async function CountersPage(props: Props) {
         <EloFilter elo={elo} href={(e) => q(role, e)} />
 
         <p className="text-[15px] leading-relaxed text-ink/90">{hardText} {easyText}</p>
+        <Byline updated={m.updated} />
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Column title={`Champions that counter ${c.name}`} tone="enemy" rows={hard} duel={duel} />

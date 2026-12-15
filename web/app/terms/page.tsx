@@ -6,7 +6,8 @@ import { getLang } from "@/lib/lang";
 const TITLE = { en: "Terms of use", fr: "Conditions d'utilisation" };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: TITLE[await getLang()], alternates: { canonical: "/terms" } };
+  const lang = await getLang();
+  return { title: TITLE[lang], ...(lang === "en" && { description: "The terms for using thebuild.gg: a free League of Legends build site and tracker, not affiliated with Riot Games, built from public game data." }), alternates: { canonical: "/terms" } };
 }
 
 export default async function Terms() {

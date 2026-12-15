@@ -22,7 +22,7 @@ export function buildFacts(build: ChampionBuild | null) {
     patch: riotPatch(build.patch), role: ROLE_NAME[role] ?? role, games: r.games, winRate: r.winRate,
     core: core?.length ? core : null, keystone: r.runes[0] ? rune(r.runes[0].keystone)?.name ?? null : null,
     skills: r.skillOrder[0]?.priority ?? null,
-    hardest: hard ? { name: championByKey(hard[0])?.name ?? hard[0], winRate: hard[1].winRate } : null,
+    hardest: hard ? { name: championByKey(hard[0])?.name ?? hard[0], winRate: hard[1].winRate, games: hard[1].games } : null,
   };
 }
 
@@ -62,3 +62,15 @@ export function JsonLd({ data }: { data: object | object[] }) {
   const graph = { "@context": "https://schema.org", "@graph": Array.isArray(data) ? data : [data] };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />;
 }
+
+/** The person who runs the site and signs its pages: the byline and every schema author point at /about#author. */
+export const AUTHOR_NAME = "Lorenzo Bruno";
+export const AUTHOR_PATH = "/about#author";
+export const author = { "@type": "Person", "@id": `${SITE}${AUTHOR_PATH}`, name: AUTHOR_NAME, url: `${SITE}${AUTHOR_PATH}` };
+
+export type QA = { q: string; a: string };
+/** FAQPage JSON-LD from the same array the page shows, so the markup never says more than the page. */
+export const faqLd = (faq: QA[]) => ({
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});
