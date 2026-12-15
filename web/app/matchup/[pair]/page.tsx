@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
+import { Byline } from "@/components/Byline";
 import { Icon } from "@/components/Icon";
 import { DEFAULT_ELO, MIN_DUEL, pairSlug, parseElo, parsePair } from "@/lib/matchups";
 import { EloFilter } from "@/components/EloFilter";
-import { JsonLd, SITE, breadcrumb } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, author } from "@/lib/seo";
 import { DuelLead, duelFaq, duelMeta, loadDuel } from "./duel";
 import { BuildBody } from "../../build/[champion]/BuildBody";
 
@@ -34,10 +35,11 @@ export default async function MatchupPage(props: Props) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-6 px-3 pb-12 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
-          { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, isPartOf: { "@id": `${SITE}/#website` } },
+          { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, author, isPartOf: { "@id": `${SITE}/#website` } },
           { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]} />
         {/* The title line sits above the face-off card (same look as the lane plan line); the card keeps its full size. */}
         <DuelLead x={x} />
+        <Byline updated={m.updated} />
         <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} team={(await props.searchParams).team} />
         <section className="max-w-3xl space-y-4">
           <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} vs {b.name}: questions</h2>

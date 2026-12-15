@@ -8,7 +8,7 @@ import { REGIONS } from "@/lib/regions";
 import { AUTHOR_NAME, JsonLd, SITE, author, breadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About thebuild.gg: Who Runs It, Data Sources & Method",
+  title: { absolute: "About thebuild.gg: Who Runs It, Data & Method" },
   description: `Who runs thebuild.gg, where its League of Legends numbers come from (${GAMES.toLocaleString("en-US")}+ high-elo ranked games via the Riot Games API) and the rules behind every page.`,
   alternates: { canonical: "/about" },
 };

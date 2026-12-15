@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd, SITE } from "@/lib/seo";
+import { JsonLd, SITE, author } from "@/lib/seo";
+import { Faq } from "@/components/Faq";
+import { GAMES } from "@/lib/brand";
+import { REGIONS } from "@/lib/regions";
 import { TierBadge } from "@/components/TierBadge";
 import { Logo, Mark } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -241,11 +244,21 @@ function PatchItems({ t, lang }: { t: Txt; lang: Lang }) {
   );
 }
 
+/** English only. What the tracker does, in the words of /faq: numbers from lib/brand and lib/regions. */
+const HOME_FAQ = [
+  { q: "What does thebuild.gg do?", a: "It reads your live League of Legends game from your Riot ID and gives you the build for that exact game: the items, in order, chosen for your champion, your lane opponent and both teams." },
+  { q: "How do I get the build for my live game?", a: "Type your Riot ID (Name#TAG) in the search bar during champ select or on the loading screen, and pick your server. Once the game has started, the site shows the ten champions and your build." },
+  { q: "Which servers does the LoL tracker work on?", a: `${REGIONS.length} servers: ${REGIONS.map((r) => r[3]).join(", ")}.` },
+  { q: "Where do the builds come from?", a: `From more than ${GAMES.toLocaleString("en-US")} ranked games played at high level (Master and above), read through the Riot Games API: what those players buy, against whom, and what wins.` },
+  { q: "Is thebuild.gg free?", a: "Yes, free and without ads. Nothing to install: it runs in your browser, on a computer or a phone." },
+];
+
 // Kayn jungle into three tanks: the comp triggers a rushed item, which is the point of the product.
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   // The home title names the searches a tracker wins (OP.GG's pattern); French keeps the slogan.
-  return { alternates: { canonical: "/" }, ...(lang === "en" && { title: { absolute: "thebuild.gg: LoL Tracker, Live Game Builds & Tier List" } }) };
+  return { alternates: { canonical: "/" }, ...(lang === "en" && { title: { absolute: "thebuild.gg: LoL Tracker, Live Game Builds & Tier List" },
+    description: `Type your Riot ID: thebuild.gg reads your live LoL game and builds for your matchup and both teams, free, from ${GAMES.toLocaleString("en-US")}+ high-elo games.` }) };
 }
 
 export default async function Home() {
@@ -277,6 +290,7 @@ export default async function Home() {
       <JsonLd data={[
         { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "thebuild.gg", publisher: { "@id": `${SITE}/#org` } },
         { "@type": "Organization", "@id": `${SITE}/#org`, name: "thebuild.gg", url: `${SITE}/`, logo: `${SITE}/apple-icon.png` },
+        { "@type": "WebPage", "@id": `${SITE}/`, url: `${SITE}/`, name: "thebuild.gg", author, isPartOf: { "@id": `${SITE}/#website` } },
       ]} />
       <HomeHeader>
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
@@ -386,6 +400,7 @@ export default async function Home() {
             <div className="mt-4">{PRO_GAMES.length > 0 ? <div className="pro-fill"><ProChamps games={PRO_GAMES} lang={lang} max={7} /><ProBuilds games={PRO_GAMES.slice(0, 6)} lang={lang} /></div> : <p className="pro-soon"><b>{lang === "fr" ? "Bientôt" : "Soon"}</b>{lang === "fr" ? "Les builds joués par les pros en partie classée arriveront ici." : "The builds pros play in ranked games will land here."}</p>}</div>
           </section>
         </div>
+        {lang === "en" && <Faq title="thebuild.gg: questions" items={HOME_FAQ} />}
       </div>
     </main>
   );

@@ -7,7 +7,9 @@ import { abilities, championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
 import { dict, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb } from "@/lib/seo";
+import { JsonLd, SITE, author, breadcrumb, type QA } from "@/lib/seo";
+import { Faq } from "@/components/Faq";
+import { Byline } from "@/components/Byline";
 import patchNotes from "@/data/patch-notes.json";
 
 // Everything the current patch changes, in one page, written from Riot's official notes: a snowy hero, Riot's own
@@ -31,9 +33,36 @@ const NOTES = patchNotes as unknown as {
   features: Block[]; modes: Block[]; fixes: Record<Lang, string[]>;
 };
 
+/** English facts of the patch, shared by the search description, the TL;DR and the FAQ. Only what the notes say. */
+const names = (k: Kind) => NOTES.champions.filter((c) => c.kind === k).map((c) => championById(c.id)?.name ?? c.en);
+const andList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] ?? "");
+const dayEn = (iso: string) => new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const plural = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
+function patchFacts() {
+  const p = NOTES.patch, buffs = names("buff"), nerfs = names("nerf"), adjusted = names("adjust");
+  const items = NOTES.items.map((i) => `${itemText(i.id, "en")?.name ?? i.en.replace(/:.*/, "")} (${i.kind === "adjust" ? "adjusted" : i.kind})`);
+  const skins = NOTES.skins.map((s) => s.en), modes = NOTES.modes.map((m) => m.en.title);
+  const tldr = [
+    NOTES.date && `Patch ${p} went live on ${dayEn(NOTES.date)}.`,
+    buffs.length && `Patch ${p} buffs ${plural(buffs.length, "champion")}: ${andList(buffs)}.`,
+    nerfs.length && `Patch ${p} nerfs ${plural(nerfs.length, "champion")}: ${andList(nerfs)}.`,
+    items.length && `Patch ${p} changes ${plural(items.length, "item")}: ${andList(items)}.`,
+    skins.length && `${plural(skins.length, "new skin")} arrive in patch ${p}: ${andList(skins)}.`,
+    modes.length && `Patch ${p} also changes ${andList(modes)}.`,
+  ].filter((x): x is string => !!x);
+  const faq: QA[] = [
+    { q: `What changed in patch ${p}?`, a: `Patch ${p} changes ${plural(NOTES.champions.length, "champion")} (${buffs.length} buffed, ${nerfs.length} nerfed, ${adjusted.length} adjusted) and ${plural(NOTES.items.length, "item")}${skins.length ? `, and adds ${plural(skins.length, "skin")}` : ""}.${modes.length ? ` It also has notes for ${andList(modes)}.` : ""}` },
+    ...(buffs.length ? [{ q: `Which champions were buffed in patch ${p}?`, a: `${andList(buffs)} ${buffs.length === 1 ? "was" : "were"} buffed in patch ${p}.` }] : []),
+    ...(nerfs.length ? [{ q: `Which champions were nerfed in patch ${p}?`, a: `${andList(nerfs)} ${nerfs.length === 1 ? "was" : "were"} nerfed in patch ${p}.` }] : []),
+    ...(skins.length ? [{ q: `What are the new skins in patch ${p}?`, a: `Patch ${p} adds ${andList(skins)}.` }] : []),
+    ...(NOTES.date ? [{ q: `When does patch ${p} come out?`, a: `Patch ${p} went live on ${dayEn(NOTES.date)}.${NOTES.previous?.date ? ` The patch before it, ${NOTES.previous.patch}, came out on ${dayEn(NOTES.previous.date)}.` : ""}` }] : []),
+  ];
+  return { tldr, faq, buffs, nerfs };
+}
+
 const T = dict({
-  metaTitle: (p: string) => `LoL patch ${p}: every change, the new skins and the winter map`,
-  metaDescription: (p: string) => `League of Legends patch ${p} in one page: every champion buff and nerf with its numbers, items, the winter map, new skins, ARAM: Mayhem and ranked.`,
+  metaTitle: (p: string) => `LoL Patch ${p} Notes: All Changes & New Skins`,
+  metaDescription: (p: string) => { const f = patchFacts(); return `LoL patch ${p} buffs ${andList(f.buffs.slice(0, 3))} and nerfs ${andList(f.nerfs.slice(0, 3))}. Every champion and item change with numbers, new skins and ranked.`; },
   kicker: "Patch notes", title: (p: string) => `Patch ${p}`, released: (d: string) => `Live since ${d}`,
   nav: ["Highlights", "Winter map", "Skins", "Champions", "Items", "Modes", "Fixes"],
   highlights: "The patch at a glance", highlightsSub: "Riot's summary, click to enlarge",
@@ -87,6 +116,7 @@ export default async function PatchPage() {
   const label = { buff: t.buff, nerf: t.nerf, adjust: t.adjust };
   const keyName = (id: string, k: string) => k === "base" ? t.base : k === "P" ? t.passive : abilities(id, lang)["QWER".indexOf(k)]?.name ?? k;
   const W = NOTES.winter;
+  const facts = patchFacts();
 
   return (
     <>
@@ -100,6 +130,7 @@ export default async function PatchPage() {
         <div className="pn-hero-body">
           <p className="pn-kicker">{t.kicker} · {t.released(day(NOTES.date))}</p>
           <h1 className="pn-title">{t.title(NOTES.patch)}</h1>
+          {!fr && <Byline updated={NOTES.date} />}
         </div>
       </section>
 
@@ -110,7 +141,9 @@ export default async function PatchPage() {
 
       <main className="pn-main mx-auto max-w-[1240px] space-y-20 px-3 pb-20 pt-10 sm:px-6">
 
-        <JsonLd data={breadcrumb([["Home", "/"], ["Patch notes", "/patch"]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Patch notes", "/patch"]]),
+          { "@type": "Article", "@id": `${SITE}/patch#article`, mainEntityOfPage: `${SITE}/patch`, headline: t.metaTitle(NOTES.patch),
+            ...(NOTES.date && { datePublished: NOTES.date, dateModified: NOTES.date }), author, publisher: { "@id": `${SITE}/#org` }, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <section>
           <H2 n="01" id="highlights" sub={t.highlightsSub}>{t.highlights}</H2>
           <a href={NOTES.highlights[lang]} target="_blank" rel="noreferrer" className="pn-frame">
@@ -269,10 +302,19 @@ export default async function PatchPage() {
           <div className="pn-glass p-6"><Points list={NOTES.fixes[lang]} /></div>
         </section>
 
+        {!fr && (
+          <section>
+            <h2 id="tldr" className="pn-h3">TL;DR: patch {NOTES.patch}</h2>
+            <ul className="pn-points">{facts.tldr.map((x) => <li key={x}>{x}</li>)}</ul>
+          </section>
+        )}
+
         <p className="text-center text-sm text-mute">
           {t.sourceNote}{" "}
           <a href={(fr && NOTES.source.urlFr) || NOTES.source.url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:text-accent-hi">{t.source} <span aria-hidden>↗</span></a>
         </p>
+
+        {!fr && <Faq title={`Patch ${NOTES.patch}: questions`} items={facts.faq} />}
       </main>
     </>
   );

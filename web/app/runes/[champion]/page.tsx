@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
+import { Byline } from "@/components/Byline";
 import { Icon } from "@/components/Icon";
 import { ChampionNav, dayLabel } from "@/components/ChampionNav";
 import { championById, loadBuild, rune, shard, spell } from "@/lib/dd";
@@ -13,7 +14,7 @@ import { TREES } from "@/lib/runeAtlas";
 import { RUNE_TREES, SHARD_ROWS } from "@/lib/runeTrees";
 import { MIN_RUNE_WR, loadRunes, matchupSwitches, type RoleRunes } from "@/lib/runes";
 import type { Role, RoleBuild } from "@/lib/recommend";
-import { JsonLd, SITE, breadcrumb, riotPatch, snippet } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumb, riotPatch, snippet, author } from "@/lib/seo";
 
 type Props = { params: Promise<{ champion: string }>; searchParams: Promise<{ role?: string; page?: string }> };
 type Page = RoleBuild["runes"][number];
@@ -67,7 +68,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: { absolute: `${x.c.name} Runes ${patch}: Best Runes & Shards (${ROLE_LABEL[x.role]})` },
     description: snippet([`Best ${x.c.name} ${ROLE_LABEL[x.role]} runes ${patch}: ${name(p.keystone)}, ${p.perks.map(name).join(", ")} + ${name(p.secondary)}.`,
-      `${pct(p.winRate)} win rate over ${n(p.games)} high-elo games.`, "Shards and summoner spells included."]),
+      `${pct(p.winRate)} win rate over ${n(p.games)} high-elo games.`, "Shards and summoner spells included."], 155),
     alternates: { canonical: `/runes/${x.c.id}` },
   };
 }
@@ -106,11 +107,12 @@ export default async function RunesPage(props: Props) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-8 px-3 pb-16 pt-6 sm:px-6">
         <JsonLd data={[breadcrumb([["Home", "/"], ["Champions", "/build"], [c.name, `/build/${c.id}`], ["Runes", `/runes/${c.id}`]]),
-          { "@type": "WebPage", "@id": `${SITE}/runes/${c.id}`, url: `${SITE}/runes/${c.id}`, name: `${c.name} runes`, ...(build.updated && { dateModified: build.updated }), isPartOf: { "@id": `${SITE}/#website` } },
+          { "@type": "WebPage", "@id": `${SITE}/runes/${c.id}`, url: `${SITE}/runes/${c.id}`, name: `${c.name} runes`, ...(build.updated && { dateModified: build.updated }), author, isPartOf: { "@id": `${SITE}/#website` } },
           ...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : [])]} />
         <ChampionNav id={c.id} name={c.name} tab="runes" title={fr ? `Runes de ${c.name}` : `${c.name} runes`}
           facts={fr ? `${ROLE_LABEL[role]} · Patch ${patch} · ${f.n(r.games)} parties high-elo${build.updated ? ` · Mis à jour le ${new Date(`${build.updated}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}` : ""}`
             : `${ROLE_LABEL[role]} · Patch ${patch} · ${n(r.games)} high-elo games${build.updated ? ` · Updated ${dayLabel(build.updated)}` : ""}`} />
+        {!fr && <Byline />}
 
         {roles.length > 1 && (
           <nav aria-label="Role" className="flex flex-wrap gap-1">

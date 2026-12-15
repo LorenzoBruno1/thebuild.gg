@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { CONTACT, GAMES } from "@/lib/brand";
 import { ddVersion } from "@/lib/dd";
 import { fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb } from "@/lib/seo";
+import { JsonLd, SITE, author, breadcrumb, faqLd } from "@/lib/seo";
+import { Byline } from "@/components/Byline";
 import { REGIONS } from "@/lib/regions";
 
 const TITLE = { en: "Frequently asked questions", fr: "Questions fréquentes" };
@@ -21,6 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type QA = { g: number; q: string; a: ReactNode };
+
+/** The visible text of an answer, for the FAQPage markup: the same words the page shows, without the tags. */
+const text = (n: ReactNode): string =>
+  typeof n === "string" || typeof n === "number" ? String(n)
+  : Array.isArray(n) ? n.map(text).join("")
+  : isValidElement(n) ? text((n.props as { children?: ReactNode }).children) : "";
 
 /** Every answer states only what the site really does: numbers come from lib/brand, lib/regions and the Data Dragon version. */
 function questions(lang: Lang): QA[] {
@@ -77,9 +84,12 @@ export default async function Faq() {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
-        <JsonLd data={breadcrumb([["Home", "/"], ["FAQ", "/faq"]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["FAQ", "/faq"]]),
+          { "@type": "WebPage", "@id": `${SITE}/faq`, url: `${SITE}/faq`, name: TITLE[lang], author, isPartOf: { "@id": `${SITE}/#website` } },
+          ...(lang === "en" ? [faqLd(all.map((x) => ({ q: x.q, a: text(x.a) })))] : [])]} />
         <h1 className="font-display text-4xl font-bold tracking-tight">{TITLE[lang]}</h1>
         <p className="mt-2 text-[15px] text-mute">{INTRO[lang]}</p>
+        {lang === "en" && <div className="mt-2"><Byline /></div>}
         {GROUPS[lang].map((title, g) => (
           <section key={title} className="faq">
             <h2>{title}</h2>

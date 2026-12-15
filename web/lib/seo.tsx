@@ -22,7 +22,7 @@ export function buildFacts(build: ChampionBuild | null) {
     patch: riotPatch(build.patch), role: ROLE_NAME[role] ?? role, games: r.games, winRate: r.winRate,
     core: core?.length ? core : null, keystone: r.runes[0] ? rune(r.runes[0].keystone)?.name ?? null : null,
     skills: r.skillOrder[0]?.priority ?? null,
-    hardest: hard ? { name: championByKey(hard[0])?.name ?? hard[0], winRate: hard[1].winRate } : null,
+    hardest: hard ? { name: championByKey(hard[0])?.name ?? hard[0], winRate: hard[1].winRate, games: hard[1].games } : null,
   };
 }
 

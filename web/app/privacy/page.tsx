@@ -5,7 +5,9 @@ import { getLang } from "@/lib/lang";
 const TITLE = { en: "Privacy policy", fr: "Politique de confidentialité" };
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: TITLE[await getLang()], alternates: { canonical: "/privacy" } };
+  const lang = await getLang();
+  // English description only: the French page keeps its title alone.
+  return { title: TITLE[lang], ...(lang === "en" && { description: "How thebuild.gg handles your data: the Riot ID you search, the account you sign in with, cookies, and how to have your data deleted." }), alternates: { canonical: "/privacy" } };
 }
 
 export default async function Privacy() {

@@ -3,12 +3,14 @@ import { TierBadge } from "@/components/TierBadge";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
-import { championById, championByKey } from "@/lib/dd";
-import { TIERS, TIER_RANKS, TIER_ROLES, partner, partnerPicks, partnerRows, rankBySlug, roleBySlug, tierlistFor, type Tier, type TierRole, type TierRow } from "@/lib/tierlist";
+import { Byline } from "@/components/Byline";
+import { Faq } from "@/components/Faq";
+import { championById, championByKey, loadBuild } from "@/lib/dd";
+import { TIERS, TIER_RANKS, TIER_ROLES, partner, partnerPicks, partnerRows, rankBySlug, roleBySlug, tierlist as master, tierlistFor, type Tier, type TierRole, type TierRow } from "@/lib/tierlist";
 import { RankSelect } from "@/components/RankSelect";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { JsonLd, breadcrumb, riotPatch } from "@/lib/seo";
+import { JsonLd, SITE, author, breadcrumb, riotPatch, type QA } from "@/lib/seo";
 
 const T = dict(
   {
@@ -58,6 +60,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title, description: t.metaDescription, alternates: { canonical: "/tier-list" } };
 }
 
+/** English questions from our own Master+ list (the one the rank filter shows as Master+): the top three of each role, then the method. */
+const FAQ_ROLE: Record<TierRole, string> = { TOP: "Top", JUNGLE: "Jungle", MIDDLE: "Mid", BOTTOM: "ADC", UTILITY: "Support" };
+function tierFaq(): QA[] {
+  const { pct, n } = fmt("en"), patch = riotPatch(master.patch);
+  const ranked = [...master.rows].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
+  const line = (r: TierRow) => `${championById(r.id)?.name} (${r.tier}, ${pct(r.wr)} win rate over ${n(r.g)} games)`;
+  return [
+    ...TIER_ROLES.flatMap(({ id }) => {
+      const top = ranked.filter((r) => r.role === id && championById(r.id)).slice(0, 3);
+      return top.length ? [{ q: `Who is the best ${FAQ_ROLE[id]} champion this patch?`, a: `In our Master+ tier list for patch ${patch}, the best ${FAQ_ROLE[id]} is ${line(top[0])}${top.length > 1 ? `, followed by ${top.slice(1).map(line).join(" and ")}` : ""}.` }] : [];
+    }),
+    { q: "How is the LoL tier list made?", a: `The default view shows ${partner.source}'s tiers for patch ${partner.patch}, used with their agreement, beside win rates from our own ${n(master.games)} high-elo games. The rank filter switches to our own list: each champion's score comes from its win rate, pulled toward 50% on small samples, ranked inside its role (top 4% S+, next 10% S, then A to D), with ${master.minGames}+ games per champion.` },
+  ];
+}
+
 type Sort = "tier" | "wr" | "pr" | "games";
 const RANK_NAMES: Record<"fr" | "en", Record<string, string>> = {
   fr: { IRON: "Fer", BRONZE: "Bronze", SILVER: "Argent", GOLD: "Or", PLATINUM: "Platine", EMERALD: "Émeraude", DIAMOND: "Diamant", MASTER: "Master+" },
@@ -79,6 +96,8 @@ export default async function TierListPage({ searchParams }: Props) {
   const asked = rankBySlug(sp.rank);
   const rank = asked ?? "MASTER";
   const tierlist = tierlistFor(rank);
+  // The tier list is built from the builds: their date is the data's date.
+  const updated = (await loadBuild(master.rows[0]?.id ?? ""))?.updated;
 
   const href = (p: { role?: string | null; sort?: Sort; tier?: Tier | null; rank?: string }) => {
     const q = new URLSearchParams();
@@ -120,11 +139,13 @@ export default async function TierListPage({ searchParams }: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-6 sm:px-6">
-        <JsonLd data={breadcrumb([["Home", "/"], ["Tier list", "/tier-list"]])} />
+        <JsonLd data={[breadcrumb([["Home", "/"], ["Tier list", "/tier-list"]]),
+          { "@type": "WebPage", "@id": `${SITE}/tier-list`, url: `${SITE}/tier-list`, name: "LoL tier list", ...(updated && { dateModified: updated }), author, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}{role ? ` · ${roleName[role.id]}` : ""}</h1>
             <p className="mt-1.5 text-sm text-mute">{sc ? tx.subPartner(partner.patch, partner.source, n(tierlist.games)) : tx.subRank(tierlist.patch, n(tierlist.games), RANK_NAMES[lang][rank], tierlist.minGames)}</p>
+            {lang === "en" && <div className="mt-1"><Byline updated={updated} /></div>}
           </div>
           <div className="flex flex-wrap gap-1" role="group" aria-label={tx.filterTier}>
             {tiers.map((t) => (
@@ -238,7 +259,7 @@ export default async function TierListPage({ searchParams }: Props) {
                     <td className="px-3 py-2">
                       <TierBadge tier={r.tier} size={33} />
                     </td>
-                    {r.bare ? <td colSpan={3} className="px-3 py-2 text-mute" title={tx.noData}>—</td> : <>
+                    {r.bare ? <td colSpan={3} className="px-3 py-2 text-mute" title={tx.noData}>–</td> : <>
                     <td className="px-3 py-2">
                       <span className={`font-semibold ${r.wr >= 0.52 ? "text-accent" : r.wr < 0.48 ? "text-enemy" : "text-ink"}`}>{pct(r.wr)}</span>
                       <span aria-hidden className="mt-1 block h-1 w-24 bg-white/[0.06]">
@@ -276,6 +297,7 @@ export default async function TierListPage({ searchParams }: Props) {
         <p className="mt-4 max-w-3xl text-xs leading-relaxed text-mute">
           {sc ? <>{tx.howPartner(partner.source)} <a href={partner.url} target="_blank" rel="noopener" className="text-label hover:underline">{tx.watch}</a></> : tx.how}
         </p>
+        {lang === "en" && <div className="mt-10"><Faq title="LoL tier list: questions" items={tierFaq()} /></div>}
       </main>
     </>
   );

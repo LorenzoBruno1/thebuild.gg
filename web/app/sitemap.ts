@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const aram = await loadAramTierList();
   const aramChamps = aram ? (await Promise.all(champs.map(loadAram))).filter((a) => a !== null) : [];
   // Pages without their own date carry the newest data date, so every URL has a lastmod.
-  const fresh = builds.reduce((d, b) => (b.updated > d ? b.updated : d), "");
+  const fresh = builds.reduce((d, b) => (b.updated && b.updated > d ? b.updated : d), "");
   return ([
     { url: `${SITE}/`, priority: 1 },
     { url: `${SITE}/tier-list`, priority: 0.9 },
