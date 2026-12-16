@@ -9,6 +9,8 @@ import { championById } from "@/lib/dd";
 import { fmt } from "@/lib/i18n";
 import { ELOS, MIN_COUNTER, MIN_DUEL, ROLE_LABEL, counterList, loadMatchups, pairSlug, parseElo, rankGames, rolesByGames, type Matchups } from "@/lib/matchups";
 import { EloFilter } from "@/components/EloFilter";
+import { CounterArena } from "@/components/CounterArena";
+import { getLang } from "@/lib/lang";
 import type { Role } from "@/lib/recommend";
 import { JsonLd, SITE, breadcrumb, riotPatch, author } from "@/lib/seo";
 
@@ -89,6 +91,9 @@ export default async function CountersPage(props: Props) {
         )}
 
         <EloFilter elo={elo} href={(e) => q(role, e)} />
+
+        {/* Every opponent at a glance: one bubble each, placed by win rate, the ones that beat this champion on the left. */}
+        <CounterArena me={{ id: c.id, name: c.name }} list={list} lang={await getLang()} href={(id) => duel(id) ?? `/counters/${id}`} />
 
         <p className="text-[15px] leading-relaxed text-ink/90">{hardText} {easyText}</p>
         <Byline updated={m.updated} />

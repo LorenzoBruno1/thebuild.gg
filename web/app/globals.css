@@ -3231,3 +3231,46 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .pf-none { padding: 1px 5px; font-size: 10.5px; color: var(--color-mute); }
 @keyframes pf-in { from { opacity: 0; transform: translateY(calc(-100% - 2px)) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .pf-tip { animation: none; } }
+
+/* Counters arena: every lane opponent as a glass bubble on one line of win rate (left: they beat this champion; right: it beats them). */
+.ca { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; padding: 18px 22px 14px;
+  background: radial-gradient(55% 90% at 0% 55%, rgb(232 135 124 / 0.14), transparent 62%), radial-gradient(55% 90% at 100% 55%, rgb(134 185 232 / 0.14), transparent 62%), rgb(12 14 17 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
+.ca-art { position: absolute; inset: 0; z-index: -1; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 22%; opacity: 0.17; filter: saturate(0.85);
+  -webkit-mask-image: radial-gradient(ellipse 58% 80% at 50% 42%, #000 25%, transparent 85%); mask-image: radial-gradient(ellipse 58% 80% at 50% 42%, #000 25%, transparent 85%); }
+.ca-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.ca-side { display: grid; gap: 1px; }
+.ca-side b { font-family: var(--font-cond); font-size: 22px; font-weight: 700; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em; }
+.ca-side span { font-size: 12px; color: var(--color-mute); }
+.ca-side.is-foe b { color: var(--color-enemy); }
+.ca-side.is-ally { text-align: right; }
+.ca-side.is-ally b { color: var(--color-ally); }
+.ca-field { position: relative; container-type: inline-size; margin-top: -44px; }
+.ca-field ol { position: absolute; inset: 0; }
+.ca-beam { position: absolute; left: 50%; top: 8%; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.3) 25%, rgb(255 255 255 / 0.3) 80%, transparent); box-shadow: 0 0 22px 3px rgb(255 255 255 / 0.07); }
+.ca-chick { position: absolute; left: 50%; z-index: 1; width: clamp(40px, 6cqw, 62px) !important; height: auto !important; translate: -50% 0; filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.5)); animation: ca-bob 5.5s ease-in-out infinite; }
+.ca-b { position: absolute; width: var(--d); height: var(--d); translate: -50% -50%; animation: ca-in 760ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 16ms + 120ms); }
+.ca-b:hover, .ca-b:focus-within { z-index: 10; }
+.ca-float { display: block; width: 100%; height: 100%; outline: none; animation: ca-drift var(--t) ease-in-out calc(var(--i) * -0.7s) infinite alternate; }
+.ca-orb { position: relative; display: block; width: 100%; height: 100%; padding: 9% !important; transition: transform 180ms var(--ease-out);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 8px 14px -8px rgb(255 255 255 / 0.4), 0 0 0 1.5px var(--ring), 0 0 calc(var(--d) * 0.42) var(--glow), 0 12px 22px -10px rgb(0 0 0 / 0.8) !important; }
+@media (hover: hover) and (pointer: fine) { .ca-b:hover .ca-orb { transform: scale(1.14); } }
+.ca-float:active .ca-orb { transform: scale(0.95); }
+.ca-float:focus-visible .ca-orb { transform: scale(1.14); }
+.ca-pct { position: absolute; left: 50%; top: 100%; z-index: 2; translate: -50% -35%; padding: 1px 6px; border-radius: 99px; font-size: 10.5px; font-weight: 800; line-height: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; background: rgb(12 14 17 / 0.92); box-shadow: inset 0 0 0 1px currentColor; }
+.ca-pct.is-foe { color: var(--color-enemy); }
+.ca-pct.is-ally { color: var(--color-ally); }
+.ca-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); display: grid; gap: 2px; min-width: 176px; padding: 9px 12px; border-radius: 12px; background: rgb(18 20 24 / 0.96); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 14px 30px rgb(0 0 0 / 0.55); font-size: 11.5px; line-height: 1.4; color: var(--color-mute); white-space: nowrap; opacity: 0; pointer-events: none; translate: -50% 4px; transition: opacity 150ms ease, translate 150ms var(--ease-out); }
+.ca-tip b { font-size: 13px; color: var(--color-ink); }
+.ca-tip i { margin-top: 3px; font-style: normal; font-weight: 700; color: var(--color-label); }
+.ca-b:hover .ca-tip, .ca-b:focus-within .ca-tip { opacity: 1; translate: -50% 0; }
+.ca-axis { position: relative; height: 32px; margin-top: 6px; }
+.ca-bar { position: absolute; left: 5.2%; right: 5.2%; top: 5px; height: 3px; border-radius: 99px; background: linear-gradient(90deg, var(--color-enemy), rgb(255 255 255 / 0.22) 50%, var(--color-ally)); opacity: 0.85; }
+.ca-tick { position: absolute; top: 15px; translate: -50% 0; font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--color-mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ca-tick::before { content: ""; position: absolute; left: 50%; top: -9px; width: 1px; height: 6px; background: rgb(255 255 255 / 0.3); }
+.ca-tick.is-mid { color: var(--color-ink); font-weight: 800; }
+@keyframes ca-in { from { opacity: 0; transform: translateX(var(--dx)) scale(0.2); } 55% { opacity: 1; } }
+@keyframes ca-drift { from { transform: translate3d(0, -2px, 0); } to { transform: translate3d(0, 3px, 0); } }
+@keyframes ca-bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .ca-b, .ca-float, .ca-chick { animation: none; } }
+@media (max-width: 700px) { .ca { padding: 14px 10px 10px; } .ca-side b { font-size: 15px; } .ca-tip { display: none; } }
