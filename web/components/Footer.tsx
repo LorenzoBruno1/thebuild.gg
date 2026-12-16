@@ -14,7 +14,7 @@ const T = {
 export function Footer({ lang }: { lang: Lang }) {
   const c = COMMON[lang], t = T[lang];
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/counters", "Counters"], ["/pro", "Pro builds"], ["/item", c.nav.items], ["/runes", "Runes"], ["/spells", lang === "fr" ? "Sorts" : "Spells"], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"], ["/about", "About"]] },
+    { title: t.explore, links: [["/tier-list", c.nav.tierList], ["/build", c.nav.champions], ["/counters", "Counters"], ["/pro", "Pro builds"], ["/item", c.nav.items], ["/runes", "Runes"], ["/spells", lang === "fr" ? "Sorts" : "Spells"], ["/patch", t.patch], ["/esport", "E-sport"], ["/faq", "FAQ"], ["/about", lang === "fr" ? "À propos" : "About"]] },
     { title: t.you, links: [["/account", t.account]] },
     { title: t.legal, links: [["/privacy", t.privacy], ["/terms", t.terms]] },
   ];
@@ -27,7 +27,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <p className="ft-proof">{c.proof(fmt(lang).n(GAMES))}</p>
         </div>
         {cols.map((col) => (
-          <nav key={col.title} className="ft-col" aria-label={col.title}>
+          <nav key={col.title} className={`ft-col ${col.links.length > 6 ? "is-two" : ""}`} aria-label={col.title}>
             <p className="ft-title">{col.title}</p>
             <ul>{col.links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
           </nav>
