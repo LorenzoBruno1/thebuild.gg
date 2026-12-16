@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LiveWatch } from "./LiveWatch";
-import { bannerSrc } from "@/lib/skins";
+import { splashSrc } from "@/lib/skins";
 
 type Props = {
   name: string; tag: string; icon?: string; profile: string; retry: string;
@@ -14,7 +14,8 @@ export function NotInGame({ name, tag, icon, profile, retry, art, labels }: Prop
   return (
     <main className="idle-stage">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden alt="" src={bannerSrc(art?.champion ?? "Lillia", art?.skin ?? 0)} className="idle-art" />
+      {/* The whole splash, not the "centered" banner crop: full screen, that crop is a blurry close-up of part of the art. */}
+      <img aria-hidden alt="" src={splashSrc(art?.champion ?? "Lillia", art?.skin ?? 0)} className="idle-art" />
       <div aria-hidden className="idle-veil" />
       <div className="idle-card rise">
         <span className="idle-avatar">
