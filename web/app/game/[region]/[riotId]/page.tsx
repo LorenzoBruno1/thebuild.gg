@@ -143,7 +143,7 @@ async function RankLine({ platform, puuid, lang }: { platform: string; puuid: st
   }
 }
 
-function slotOf(p: Participant, role: Role | undefined, platform: string, me: boolean, lang: Lang): Slot {
+function slotOf(p: Participant, role: Role | undefined, platform: string, region: string, me: boolean, lang: Lang): Slot {
   const t = T[lang];
   const c = championByKey(p.championId);
   const hidden = !p.puuid;
@@ -153,6 +153,8 @@ function slotOf(p: Participant, role: Role | undefined, platform: string, me: bo
     me,
     // Hidden (streamer mode) players: never show or look up who they are.
     riotId: p.bot ? t.bot : hidden ? t.hidden : p.riotId,
+    // Resting the pointer on a named player's name shows their last five games.
+    form: hidden || p.bot ? undefined : { region, puuid: p.puuid!, lang },
     spells: [p.spell1Id, p.spell2Id].map((s) => spell(s, lang)).filter((s) => s !== undefined),
     keystone: p.perks?.perkIds?.[0] ? { id: p.perks.perkIds[0], name: rune(p.perks.perkIds[0], lang)?.name ?? t.keystone } : undefined,
     rank: hidden || p.bot ? undefined : (
@@ -275,8 +277,8 @@ export default async function GamePage({ params, searchParams }: Props) {
   const data = rec ? (rec.picks.data as RealRole) : null;
   const players = (team: Participant[]) => team.flatMap((p) => { const champ = championByKey(p.championId); return champ ? [{ champ, role: roleMap.get(p), keystone: p.perks?.perkIds?.[0] }] : []; });
 
-  const allySlots = allies.map((p) => slotOf(p, roleMap.get(p), reg.platform, p === me, lang));
-  const enemySlots = enemies.map((p) => slotOf(p, roleMap.get(p), reg.platform, false, lang));
+  const allySlots = allies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, p === me, lang));
+  const enemySlots = enemies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, false, lang));
 
   return shell(
     <main className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-4 px-3 pb-12 pt-5 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)]">

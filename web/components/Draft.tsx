@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Role } from "@/lib/recommend";
 import { GAMES } from "@/lib/brand";
+import { PlayerForm } from "./PlayerForm";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { Mark } from "./Header";
@@ -50,6 +51,8 @@ export type Slot = {
   /** Makes the slot a link (manual comp: remove / add). */
   href?: string;
   hrefLabel?: string;
+  /** Who the player is, for the card of their last five games shown on hover (absent for hidden players and bots). */
+  form?: { region: string; puuid: string; lang: string };
 };
 
 /* ---------- Intro: full-screen face-off, enemies on top, your team below ---------- */
@@ -160,7 +163,10 @@ function Row({ s, side, t }: { s: Slot; side: "ally" | "enemy"; t: Strings }) {
               player is known, the champion's name as before. Ranks sit below in fixed columns so they line up. */}
           <p className="flex items-baseline gap-2">
             {s.riotId
-              ? <span className={`prow-name min-w-0 truncate font-display font-bold ${s.me ? "text-accent" : "text-ink"}`} title={`${s.riotId}${s.champ ? ` · ${s.champ.name}` : ""}`}>{s.riotId.split("#")[0]}</span>
+              ? <span className={`prow-name min-w-0 truncate font-display font-bold ${s.me ? "text-accent" : "text-ink"}`} title={s.form ? undefined : `${s.riotId}${s.champ ? ` · ${s.champ.name}` : ""}`}>
+                  {/* Known players: their last five games on hover, in place of the browser's own tooltip. */}
+                  {s.form ? <PlayerForm {...s.form}>{s.riotId.split("#")[0]}</PlayerForm> : s.riotId.split("#")[0]}
+                </span>
               : <span className={`prow-name shrink-0 font-display font-bold ${s.champ ? (s.me ? "text-accent" : "text-ink") : "text-mute"}`}>{s.champ?.name ?? s.hrefLabel ?? t.empty}</span>}
           </p>
           {s.rank && <p className="prow-sub pl-1.5">{s.rank}</p>}
