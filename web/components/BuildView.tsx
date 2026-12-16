@@ -1098,10 +1098,10 @@ export async function BuildView({
               </p>
             </div>
           )}
-          <div className={`kit-stack ${planInKit ? "has-plan" : ""}`}>
+          <div className="kit-stack">
           {skills && (
             <div className="kit-col">
-              <p className="kit-title">{t.maxOrder}{!planInKit && <span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span>}</p>
+              <p className="kit-title">{t.maxOrder}{<span><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</span>}</p>
               {/* Only which spell to max first, second and third: three round icons joined by a line. */}
               <div className="kit-body">
                 <ol className="sko" aria-label={`${t.maxOrder}: ${maxOrder(skills.order).join(" › ")}`}>
@@ -1113,8 +1113,6 @@ export async function BuildView({
                     </li>
                   ))}
                 </ol>
-                {/* Half a column wide here: the numbers sit under the icons instead of beside the title. */}
-                {planInKit && <p className="sko-stat"><b className={skills.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{pct(skills.winRate)}</b> {t.win} · {pct(skills.share, 0)} {t.play}</p>}
               </div>
               <p className="kit-foot">
                 {data.skillOrder.slice(1, 2).map((o, j) => (
@@ -1138,15 +1136,15 @@ export async function BuildView({
               </p>
             </div>
           )}
-          {planInKit && (
-            <div className="kit-col kit-plan">
-              {/* Its own section title, like "before the game": the plan is played during the lane, and counts for more than the two blocks above it. */}
-              <h3 className="hud"><span className="hud-n auto" />{t.lanePlan}</h3>
-              {planList}
-            </div>
-          )}
           </div>
         </div>
+        {/* The lane plan across the whole width under the runes, skill order and spells: its map and tips side by side, so neither column grows tall and leaves the other empty. */}
+        {planInKit && (
+          <div className="kit-plan">
+            <h3 className="hud"><span className="hud-n auto" />{t.lanePlan}</h3>
+            {planList}
+          </div>
+        )}
         </div>
         {/* Junglers: the Rift beside it, under its own title. */}
         {hasJungle && (

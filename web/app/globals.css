@@ -1018,17 +1018,11 @@ main { counter-reset: hud; }
 .kit-title span { font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 .kit-title b { font-family: var(--font-display); font-size: 13px; font-weight: 800; line-height: 20px; }
 .kit-body { padding: 6px 0; align-self: center; width: 100%; }
-/* With the lane plan inside: skill order and summoner spells share the top row, the plan runs under both. */
-.kit-stack.has-plan { grid-template-rows: auto; gap: 12px 24px; align-content: start; }
-.kit-plan { display: block; }
+/* The lane plan runs under the runes, skill order and spells, across the whole block: the map, then the tips two or three abreast. */
+.kit-plan { margin-top: 22px; }
 .kit-plan .lp-list { justify-content: flex-start; }
-.kit-plan .kit-body { padding: 14px 0 4px; }
-.sko-stat { margin-top: 8px; text-align: center; font-size: 11px; color: var(--color-mute); }
-@media (min-width: 700px) {
-  .kit-stack.has-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .kit-stack.has-plan > .kit-plan { grid-column: 1 / -1; }
-  .kit-stack.has-plan .spl-row { flex-direction: column; gap: 10px; text-align: center; }
-}
+.kit-plan .lp-duo { grid-template-columns: 168px minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+.kit-plan .lp-rows { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 8px; align-content: center; }
 /* An open plan tip hangs below the block: the block rises over the next section. */
 .kit:has(.lp-item:hover, .lp-item:focus-visible) { z-index: 40; }
 .kit-foot { min-height: 26px; padding-top: 4px; font-size: 11px; color: var(--color-mute); display: flex; align-items: center; }
