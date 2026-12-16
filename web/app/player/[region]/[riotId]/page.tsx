@@ -22,7 +22,7 @@ import { fullBuildScore } from "@/lib/buildReview";
 import { dict, fmt, localeOf, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { TYPICAL, gameDelta, ladder, lpSeries, readIds, readLobby, readSolo, recordLp, unladder, writeIds, writeLobby, writeSolo, type Snap, type SoloGame } from "@/lib/lp";
-import { ago, kda, lineOf, RESULT_POINTS, scoreParts, summarize, type Line, type Rated, type ScoreKey, deserved, deservedOver, rankOf, scoreGap, type Deserved } from "@/lib/profile";
+import { ago, kda, lineOf, SCORE_BASE, scoreParts, summarize, type Line, type Rated, type ScoreKey, deserved, deservedOver, rankOf, scoreGap, type Deserved } from "@/lib/profile";
 import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
 import { getSession } from "@/lib/session";
 import { BANNER_FADE, BANNER_IMG, bannerSrc, isSkin } from "@/lib/skins";
@@ -54,7 +54,7 @@ const T = dict(
     perfectBuild: "Perfect build", perfectShort: "Perfect", build: "Build",
     buildHelp: "Build score: your finished items compared with the build thebuild.gg recommends for this champion, this role and this enemy comp. 100% is a perfect build (games with fewer than 3 finished items are not rated).",
     titles: "Titles", level: (n: number) => `level ${n}`,
-    perfectBuilds: "Perfect builds", perfectShortBuilds: "Perfect", avgShort: "avg.", champRankHelp: (n: number) => `Rank on this champion among the ${n} players thebuild.gg tracks who played it at least 5 ranked solo games (by solo rank, then games played).`, avgBuild: "avg. build", avgScore: "Avg. score", bPerfect: "Perfect build", bPerfectTip: "You built exactly what thebuild.gg recommends for this champion, this role and this enemy comp.", bScore: "Build", bScoreTip: "Your finished items compared with the build recommended for this champion, this role and this enemy comp.", bWhy: "Click to see why", bYours: "Your items", bOurs: "Recommended build for this game", bClose: "Close", bVerdict: ["Recommended", "Good alternative", "Common, but not the best here", "Not suited to this game", "New item: not rated yet"] as [string, string, string, string, string], bNote: "Each finished item counts: recommended 100%, good alternative 90%, common pick 50%, anything else 0%. Unfinished items, the support item and items too new for our data are not rated.", crew: ["Very bad team", "Bad team", "Average team", "Good team", "Very good team"] as string[], crewHelp: (n: number) => `Your four teammates averaged a game score of ${n} (50 is an average game)`, notYet: "Not yet", dayLpHelp: "LP won or lost over this day's ranked solo games",
+    perfectBuilds: "Perfect builds", perfectShortBuilds: "Perfect", avgShort: "avg.", champRankHelp: (n: number) => `Rank on this champion among the ${n} players thebuild.gg tracks who played it at least 5 ranked solo games (by solo rank, then games played).`, avgBuild: "avg. build", avgScore: "Avg. score", bPerfect: "Perfect build", bPerfectTip: "You built exactly what thebuild.gg recommends for this champion, this role and this enemy comp.", bScore: "Build", bScoreTip: "Your finished items compared with the build recommended for this champion, this role and this enemy comp.", bWhy: "Click to see why", bYours: "Your items", bOurs: "Recommended build for this game", bClose: "Close", bVerdict: ["Recommended", "Good alternative", "Common, but not the best here", "Not suited to this game", "New item: not rated yet"] as [string, string, string, string, string], bNote: "Each finished item counts: recommended 100%, good alternative 90%, common pick 50%, anything else 0%. Unfinished items, the support item and items too new for our data are not rated.", crew: ["Very bad team", "Bad team", "Average team", "Good team", "Very good team"] as string[], crewHelp: (n: number) => `Your four teammates averaged a game score of ${n} (60 is an average game)`, notYet: "Not yet", dayLpHelp: "LP won or lost over this day's ranked solo games",
     roleAvg: (r: string) => `dashed: average ${r}`, roleName: { TOP: "top laner", JUNGLE: "jungler", MIDDLE: "mid laner", BOTTOM: "ADC", UTILITY: "support" } as Record<string, string>,
     ax: { combat: "Combat", presence: "Presence", vision: "Vision", survival: "Deaths", damage: "Damage", farm: "Farm" },
     axHelp: { combat: "KDA: (kills + assists) / deaths. Average is 3.", presence: "Kill participation: share of the team's kills you took part in.", vision: "Vision score per minute, against your role.", survival: "Deaths per game: fewer is better (average 5).", damage: "Share of the team's damage to champions, against your role.", farm: "CS per minute, against your role." },
@@ -101,7 +101,7 @@ const T = dict(
       perfectBuild: "Build parfait", perfectShort: "Parfait", build: "Build",
       buildHelp: "Note de build : tes objets finis comparés au build que thebuild.gg recommande pour ce champion, ce rôle et cette compo ennemie. 100 %, c'est un build parfait (les parties avec moins de 3 objets finis ne sont pas notées).",
       titles: "Titres", level: (n: number) => `niveau ${n}`,
-      perfectBuilds: "Builds parfaits", perfectShortBuilds: "Parfaits", avgShort: "moy.", champRankHelp: (n: number) => `Classement sur ce champion parmi les ${n} joueurs suivis par thebuild.gg qui l'ont joué au moins 5 fois en classé solo (par rang solo, puis nombre de parties).`, avgBuild: "build moyen", avgScore: "Score moyen", bPerfect: "Build parfait", bPerfectTip: "Tu as fait exactement le build que thebuild.gg conseille pour ce champion, ce rôle et cette compo ennemie.", bScore: "Build", bScoreTip: "Tes objets finis comparés au build conseillé pour ce champion, ce rôle et cette compo ennemie.", bWhy: "Clique pour voir pourquoi", bYours: "Tes objets", bOurs: "Build conseillé pour cette partie", bClose: "Fermer", bVerdict: ["Conseillé", "Bonne alternative", "Courant, mais pas le meilleur ici", "Pas adapté à cette partie", "Nouvel objet : pas encore noté"] as [string, string, string, string, string], bNote: "Chaque objet fini compte : conseillé 100 %, bonne alternative 90 %, choix courant 50 %, le reste 0 %. Les objets non finis, l'objet de support et les objets trop récents pour nos données ne sont pas notés.", crew: ["Très mauvaise équipe", "Mauvaise équipe", "Équipe moyenne", "Bonne équipe", "Très bonne équipe"] as string[], crewHelp: (n: number) => `Tes quatre coéquipiers ont eu un score de partie moyen de ${n} (50 : une partie moyenne)`, notYet: "Pas encore", dayLpHelp: "LP gagnés ou perdus sur les parties classées solo de cette journée",
+      perfectBuilds: "Builds parfaits", perfectShortBuilds: "Parfaits", avgShort: "moy.", champRankHelp: (n: number) => `Classement sur ce champion parmi les ${n} joueurs suivis par thebuild.gg qui l'ont joué au moins 5 fois en classé solo (par rang solo, puis nombre de parties).`, avgBuild: "build moyen", avgScore: "Score moyen", bPerfect: "Build parfait", bPerfectTip: "Tu as fait exactement le build que thebuild.gg conseille pour ce champion, ce rôle et cette compo ennemie.", bScore: "Build", bScoreTip: "Tes objets finis comparés au build conseillé pour ce champion, ce rôle et cette compo ennemie.", bWhy: "Clique pour voir pourquoi", bYours: "Tes objets", bOurs: "Build conseillé pour cette partie", bClose: "Fermer", bVerdict: ["Conseillé", "Bonne alternative", "Courant, mais pas le meilleur ici", "Pas adapté à cette partie", "Nouvel objet : pas encore noté"] as [string, string, string, string, string], bNote: "Chaque objet fini compte : conseillé 100 %, bonne alternative 90 %, choix courant 50 %, le reste 0 %. Les objets non finis, l'objet de support et les objets trop récents pour nos données ne sont pas notés.", crew: ["Très mauvaise équipe", "Mauvaise équipe", "Équipe moyenne", "Bonne équipe", "Très bonne équipe"] as string[], crewHelp: (n: number) => `Tes quatre coéquipiers ont eu un score de partie moyen de ${n} (60 : une partie moyenne)`, notYet: "Pas encore", dayLpHelp: "LP gagnés ou perdus sur les parties classées solo de cette journée",
       roleAvg: (r: string) => `pointillés : moyenne ${r}`, roleName: { TOP: "des toplaners", JUNGLE: "des junglers", MIDDLE: "des midlaners", BOTTOM: "des ADC", UTILITY: "des supports" } as Record<string, string>,
       ax: { combat: "Combat", presence: "Présence", vision: "Vision", survival: "Morts", damage: "Dégâts", farm: "Farm" },
       axHelp: { combat: "KDA : (kills + assists) / morts. La moyenne est de 3.", presence: "Participation aux kills : part des kills de l'équipe où tu étais.", vision: "Score de vision par minute, comparé à ton rôle.", survival: "Morts par partie : moins c'est mieux (moyenne 5).", damage: "Part des dégâts de l'équipe aux champions, comparée à ton rôle.", farm: "CS par minute, comparé à ton rôle." },
@@ -1018,11 +1018,11 @@ const SCORE_LABEL: Record<Lang, Record<ScoreKey, string>> = {
 /**
  * The score's breakdown, over the page: the score on its ring, then each of the five numbers with yours, the game's
  * average, how much it counts, and the points it brought, drawn as a bar from the centre (green for points won, red for
- * points lost). Then the win or loss, and the sum. Opened from the score in the game row.
+ * points lost). Then the team's kill lead, and the sum. Opened from the score in the game row.
  */
 /** `mine`: the profile owner's own score ("your numbers"); anyone else's reads "their numbers". */
 function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L; id: string; mine?: boolean; dr?: GameRank | null }) {
-  const b = scoreParts([...l.teams[0], ...l.teams[1]], me.puuid);
+  const b = scoreParts([...l.teams[0], ...l.teams[1]], me.puuid, l.minutes);
   if (!b) return null;
   const fr = L.lang === "fr", { d, f } = L;
   const c = championByKey(me.championId);
@@ -1051,7 +1051,7 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
             <span className="sb-kda">{me.kills}/{me.deaths}/{me.assists}</span>
             <span className={me.win ? "text-ally" : "text-enemy"}>{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")}</span>
           </p>
-          <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. 50, c'est une partie dans la moyenne.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. 50 is an average game.`}</p>
+          <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est une partie dans la moyenne.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is an average game.`}</p>
           {dr && <p className="sb-rank"><TierMark tier={dr.rank.tier} size={15} /><span>{drHelp(dr, L)}</span></p>}
         </div>
       </div>
@@ -1067,16 +1067,16 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
           </li>
         ))}
         <li className="is-result" style={{ "--k": b.parts.length } as React.CSSProperties}>
-          <p className="sb-name">{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")}<span>{me.win ? (fr ? "bonus fixe" : "fixed bonus") : (fr ? "malus fixe" : "fixed penalty")}</span></p>
-          <b className="sb-val" /><span className="sb-avg" />
-          <span className={`sb-bar ${b.result >= 0 ? "is-up" : "is-down"}`}><i style={{ width: `${(RESULT_POINTS / 8) * 50}%` }} /></span>
-          <b className={`sb-pts ${b.result > 0 ? "is-up" : "is-down"}`}>{pts(b.result)}</b>
+          <p className="sb-name">{fr ? "Écart de kills des équipes" : "Team kill gap"}<span>{fr ? `en ${Math.round(l.minutes)} min` : `in ${Math.round(l.minutes)} min`}</span></p>
+          <b className="sb-val">{b.lead.kills > 0 ? "+" : b.lead.kills < 0 ? "−" : ""}{Math.abs(b.lead.kills)}</b><span className="sb-avg">0</span>
+          <span className={`sb-bar ${b.lead.points >= 0 ? "is-up" : "is-down"}`}><i style={{ width: `${Math.min(50, (Math.abs(b.lead.points) / 8) * 50)}%` }} /></span>
+          <b className={`sb-pts ${b.lead.points >= 0.05 ? "is-up" : b.lead.points <= -0.05 ? "is-down" : ""}`}>{pts(b.lead.points)}</b>
         </li>
       </ol>
       <p className="sb-sum">
-        <span>{fr ? "Base" : "Base"} <b>50</b></span>
+        <span>{fr ? "Base" : "Base"} <b>{SCORE_BASE}</b></span>
         <span>{fr ? (mine ? "Tes chiffres" : "Ses chiffres") : (mine ? "Your numbers" : "Their numbers")} <b>{pts(b.parts.reduce((s, p) => s + p.points, 0))}</b></span>
-        <span>{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")} <b>{pts(b.result)}</b></span>
+        <span>{fr ? "Équipe" : "Team"} <b>{pts(b.lead.points)}</b></span>
         <span className="sb-eq">= <b>{me.score}</b></span>
       </p>
     </div>
@@ -1321,13 +1321,13 @@ function Row({ l, now, region, puuid, L, snaps, bs, dr, hint }: { /** The first 
   ) : null;
   const ratio = kda({ k: me.kills, d: me.deaths, a: me.assists });
   const diff = l.remake ? null : laneDiff(l);
-  // How the four teammates played: their average game score against 50 (an average game).
+  // How the four teammates played: their average game score against 60 (an average game).
   const mates = l.teams.flat().filter((p) => p.teamId === me.teamId && p.puuid !== me.puuid);
   const crew = l.remake || mates.length < 4 ? null : (() => {
-    // Like DPM: the teammates' scores as shown, win or loss bonus included. Bands first matched on DPM games, then
-    // narrowed with the score (December 2026: 16 points per deviation instead of 25, ±3 for the result instead of ±5).
+    // Like DPM: the teammates' scores as shown, the team's kill lead included. The score follows DPM's again
+    // (December 2026: 60 for an average game, 22 points per deviation), so the bands are back on its scale.
     const avg = mates.reduce((x, p) => x + p.score, 0) / mates.length;
-    const lvl = avg >= 59 ? 2 : avg >= 54 ? 1 : avg >= 46 ? 0 : avg >= 42 ? -1 : -2;
+    const lvl = avg >= 72 ? 2 : avg >= 65 ? 1 : avg >= 55 ? 0 : avg >= 50 ? -1 : -2;
     return { lvl, avg: Math.round(avg) };
   })();
   const tone = l.remake ? "row-card row-remake" : l.win ? "row-card row-win" : "row-card row-loss";

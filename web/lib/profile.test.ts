@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ago, deserved, deservedOver, form, kda, lineOf, rate, summarize } from "./profile.ts";
+import { ago, deserved, deservedOver, form, kda, lineOf, rate, scoreParts, summarize } from "./profile.ts";
 
 const p = (puuid: string, teamId: number, win: boolean, championId: number, k: number, d: number, a: number, pos = "MIDDLE") =>
   ({ puuid, teamId, win, championId, teamPosition: pos, kills: k, deaths: d, assists: a, totalMinionsKilled: 150, neutralMinionsKilled: 10, gameEndedInEarlySurrender: false }) as never;
@@ -32,12 +32,29 @@ test("totals skip remakes and rank champions by games", () => {
 test("the score ranks the players of a game", () => {
   const q = (win: boolean, k: number, d: number, a: number, dmg: number, pos = "MIDDLE") =>
     ({ teamId: win ? 100 : 200, win, teamPosition: pos, kills: k, deaths: d, assists: a, totalDamageDealtToChampions: dmg, goldEarned: dmg / 2, visionScore: 20 }) as never;
-  const r = rate([q(true, 15, 0, 5, 40000), q(true, 2, 5, 3, 9000), q(false, 8, 4, 2, 25000), q(false, 0, 9, 1, 5000)]);
-  assert.deepEqual(r.map((p) => p.tag), ["MVP", "3rd", "ACE", "4th"]);
+  const r = rate([q(true, 15, 0, 5, 40000), q(true, 2, 5, 3, 9000), q(false, 8, 4, 2, 25000), q(false, 0, 9, 1, 5000)], 30);
+  // the winners have 17 kills to 8: their kill lead lifts the second winner above the best loser
+  assert.deepEqual(r.map((p) => p.tag), ["MVP", "2nd", "ACE", "4th"]);
   assert.ok(r[0].score > r[2].score && r[2].score > r[3].score);
-  assert.ok(r.every((p) => p.score >= 1 && p.score <= 99));
-  // identical players: nothing to compare, only the result moves the score
-  assert.deepEqual(rate([q(true, 1, 1, 1, 100), q(false, 1, 1, 1, 100)]).map((p) => p.score), [53, 47]);
+  assert.ok(r.every((p) => p.score >= 1 && p.score <= 100));
+  // identical players, as many kills on each side: an average game for both, win or loss
+  assert.deepEqual(rate([q(true, 1, 1, 1, 100), q(false, 1, 1, 1, 100)], 30).map((p) => p.score), [60, 60]);
+  // the rank estimate keeps its own score: 50, plus 3 for the win, minus 3 for the loss
+  assert.deepEqual(rate([q(true, 1, 1, 1, 100), q(false, 1, 1, 1, 100)], 30).map((p) => p.skill), [53, 47]);
+});
+
+test("the team's kill lead lifts the whole team, the win alone does not", () => {
+  const q = (team: number, win: boolean, k: number, puuid = `${team}-${k}`) =>
+    ({ puuid, teamId: team, win, teamPosition: "MIDDLE", kills: k, deaths: 3, assists: 3, totalDamageDealtToChampions: 20000, goldEarned: 10000, visionScore: 20 }) as never;
+  // 10 kills of lead in 20 minutes: half a kill a minute, 17.5 points up for one team and down for the other.
+  const game = [q(100, true, 10, "a"), q(100, true, 10, "b"), q(200, false, 5, "c"), q(200, false, 5, "d")];
+  assert.deepEqual(scoreParts(game, "a", 20)!.lead, { points: 17.5, kills: 10 });
+  assert.deepEqual(scoreParts(game, "c", 20)!.lead, { points: -17.5, kills: -10 });
+  // A loss with more kills reads better than the win.
+  const close = rate([q(100, false, 8), q(100, false, 8), q(200, true, 5), q(200, true, 5)], 30);
+  assert.ok(close[0].score > close[2].score, `${close[0].score} / ${close[2].score}`);
+  // Capped at one kill a minute: a 40-kill stomp in 20 minutes gives the same 35 points as 20 kills.
+  assert.equal(rate([q(100, true, 25), q(200, false, 5)], 20)[0].score, rate([q(100, true, 45), q(200, false, 5)], 20)[0].score);
 });
 
 test("ago", () => {
@@ -47,8 +64,8 @@ test("ago", () => {
 });
 
 // A mid laner with the usual numbers of the rank at `tier` tiers up the ladder (0 = bottom of Iron), and a given game score.
-const mid = (score: number, csm: number, extra: object = {}) =>
-  ({ me: { teamPosition: "MIDDLE", score, totalMinionsKilled: csm * 30, neutralMinionsKilled: 0, goldEarned: 12600, totalDamageDealtToChampions: 26000, visionScore: 21, champLevel: 16, deaths: 6, ...extra }, minutes: 30, kp: 0.43 }) as never;
+const mid = (skill: number, csm: number, extra: object = {}) =>
+  ({ me: { teamPosition: "MIDDLE", skill, totalMinionsKilled: csm * 30, neutralMinionsKilled: 0, goldEarned: 12600, totalDamageDealtToChampions: 26000, visionScore: 21, champLevel: 16, deaths: 6, ...extra }, minutes: 30, kp: 0.43 }) as never;
 
 test("the deserved rank starts from the game's level and follows the score", () => {
   // Gold II is 1400 on the ladder. Same numbers, better score: 25 points are worth one tier.
@@ -84,10 +101,10 @@ test("a run of strong games lifts each of them", () => {
 test("farm, objectives and lane phase count in the score", () => {
   const q = (win: boolean, cs: number, obj: number, lane: number) =>
     ({ teamId: win ? 100 : 200, win, teamPosition: "MIDDLE", kills: 3, deaths: 3, assists: 3, totalMinionsKilled: cs, neutralMinionsKilled: 0, damageDealtToObjectives: obj, challenges: { laningPhaseGoldExpAdvantage: lane } }) as never;
-  const flat = rate([q(true, 200, 5000, 0), q(true, 200, 5000, 0), q(false, 200, 5000, 0), q(false, 200, 5000, 0)]);
-  assert.deepEqual(flat.map((p) => p.score), [53, 53, 47, 47]);
+  const flat = rate([q(true, 200, 5000, 0), q(true, 200, 5000, 0), q(false, 200, 5000, 0), q(false, 200, 5000, 0)], 30);
+  assert.deepEqual(flat.map((p) => p.score), [60, 60, 60, 60]);
   for (const better of [q(true, 320, 5000, 0), q(true, 200, 15000, 0), q(true, 200, 5000, 1)]) {
-    const r = rate([better, q(true, 200, 5000, 0), q(false, 200, 5000, 0), q(false, 200, 5000, 0)]);
-    assert.ok(r[0].score > 53 && r[0].score > r[1].score, `${r[0].score} / ${r[1].score}`);
+    const r = rate([better, q(true, 200, 5000, 0), q(false, 200, 5000, 0), q(false, 200, 5000, 0)], 30);
+    assert.ok(r[0].score > 60 && r[0].score > r[1].score, `${r[0].score} / ${r[1].score}`);
   }
 });

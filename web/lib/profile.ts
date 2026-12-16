@@ -1,7 +1,8 @@
 import type { Lang } from "./i18n";
 import type { Match, MatchPlayer } from "./riot";
 
-export type Rated = MatchPlayer & { score: number; place: number; tag: string };
+/** `score`: the game score shown, 1 to 100. `skill`: the older, tighter score the rank estimate is calibrated on. */
+export type Rated = MatchPlayer & { score: number; skill: number; place: number; tag: string };
 
 /**
  * How much each number counts in the score. Damage, gold, farm, objectives, vision and damage taken are read against what
@@ -26,14 +27,27 @@ const amount = (p: MatchPlayer, k: Shared) =>
   k === "cs" ? (p.totalMinionsKilled ?? 0) + (p.neutralMinionsKilled ?? 0)
   : Number(p[({ dmg: "totalDamageDealtToChampions", gold: "goldEarned", obj: "damageDealtToObjectives", vision: "visionScore", tank: "totalDamageTaken" } as const)[k]] ?? 0);
 const teamTotal = (ps: MatchPlayer[], p: MatchPlayer, k: Shared) => Math.max(1, ps.reduce((s, q) => s + (q.teamId === p.teamId ? amount(q, k) : 0), 0));
-/** Points per standard deviation, and the fixed bonus or penalty of the result: spread like DPM's scores (about 11 points around the mean, measured again with the nine numbers). */
-const SCALE = 17, RESULT = 3;
+/**
+ * The score shown, fitted on DPM.lol's scores of 30 players in three solo games (December 2026; mean gap 8 points, 17 before):
+ * an average game is 60, each standard deviation of the player's numbers is worth 22 points, and the whole team gets the
+ * kill lead it built: 35 points per kill of lead a minute, capped at one a minute (plus for the team ahead, minus for the
+ * team behind). The win itself adds nothing: in a close game, the losing team that had more kills scored higher on DPM.
+ */
+const BASE = 60, SCALE = 22, LEAD = 35;
+/** The rank estimate's score, as it was calibrated: 17 points per standard deviation, 3 for a win, minus 3 for a loss, around 50. */
+const SKILL_SCALE = 17, SKILL_RESULT = 3;
+const clamp = (lo: number, hi: number, x: number) => Math.min(hi, Math.max(lo, x));
+/** The player's team kill lead, in kills a minute, capped at one either way. */
+const leadOf = (ps: MatchPlayer[], p: MatchPlayer, minutes: number) => {
+  const lead = ps.reduce((s, q) => s + (q.teamId === p.teamId ? q.kills : -q.kills), 0);
+  return clamp(-1, 1, lead / Math.max(1, minutes));
+};
 const ordinal = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
 
 /**
- * Our game score, 1 to 99: each player's KDA, kill participation and lane phase, and their team share of damage, gold,
+ * Our game score, 1 to 100: each player's KDA, kill participation and lane phase, and their team share of damage, gold,
  * farm, objectives, vision and damage taken against their role's usual share, compared with the nine other players of the same game (how far above
- * or below the average), plus 3 for a win and minus 3 for a loss. 50 is an average game. The best of the winners is
+ * or below the average), plus the team's kill lead. 60 is an average game. The best of the winners is
  * tagged MVP, the best of the losers ACE.
  */
 /** Each player's numbers as the score reads them, and the game's average and spread for each: what the score compares. */
@@ -63,11 +77,14 @@ function gameStats(ps: MatchPlayer[]) {
 }
 export type ScoreKey = keyof typeof WEIGHTS;
 /** `share`: the player's share of the team total and `usual` the role's usual share, for the numbers read against the role. */
-export type ScorePart = { key: ScoreKey; value: number; mean: number; weight: number; /** Points this number adds to (or takes from) 50. */ points: number; share?: number; usual?: number };
-export const RESULT_POINTS = RESULT;
+export type ScorePart = { key: ScoreKey; value: number; mean: number; weight: number; /** Points this number adds to (or takes from) the base. */ points: number; share?: number; usual?: number };
+export const SCORE_BASE = BASE;
 
-/** How one player's score is made: 50, plus or minus each number's points, plus 3 for a win or minus 3 for a loss, kept within 1 and 99. */
-export function scoreParts(ps: MatchPlayer[], puuid: string): { parts: ScorePart[]; result: number; score: number } | null {
+/**
+ * How one player's score is made: 60, plus or minus each number's points, plus or minus the team's kill lead
+ * (`lead`: its points, and `kills`, the team's kills minus the enemy's), kept within 1 and 100.
+ */
+export function scoreParts(ps: MatchPlayer[], puuid: string, minutes: number): { parts: ScorePart[]; lead: { points: number; kills: number }; score: number } | null {
   const i = ps.findIndex((p) => p.puuid === puuid);
   if (i < 0) return null;
   const { raw, keys, stat } = gameStats(ps);
@@ -78,22 +95,28 @@ export function scoreParts(ps: MatchPlayer[], puuid: string): { parts: ScorePart
     if (k !== "kda" && k !== "kp" && k !== "lane") { part.usual = ROLE_SHARE[k][role]; part.share = amount(p, k) / teamTotal(ps, p, k); }
     return part;
   });
-  const result = p.win ? RESULT : -RESULT;
-  return { parts, result, score: Math.round(Math.min(99, Math.max(1, 50 + parts.reduce((s, x) => s + x.points, 0) + result))) };
+  const lead = LEAD * leadOf(ps, p, minutes);
+  const kills = ps.reduce((s, q) => s + (q.teamId === p.teamId ? q.kills : -q.kills), 0);
+  return { parts, lead: { points: lead, kills }, score: Math.round(clamp(1, 100, BASE + parts.reduce((s, x) => s + x.points, 0) + lead)) };
 }
 
-export function rate(ps: MatchPlayer[]): Rated[] {
+/** `minutes`: the game's length, for the team's kill lead a minute. */
+export function rate(ps: MatchPlayer[], minutes: number): Rated[] {
   const { raw, keys, stat } = gameStats(ps);
-  const scores = ps.map((p, i) => {
+  const z = ps.map((p, i) => {
     const w = p.teamPosition === "UTILITY" ? SUPPORT : WEIGHTS;
-    const z = keys.reduce((s, k) => s + (stat[k].std ? (w[k] * (raw[i][k] - stat[k].mean)) / stat[k].std : 0), 0);
-    return Math.round(Math.min(99, Math.max(1, 50 + SCALE * z + (p.win ? RESULT : -RESULT))));
+    return keys.reduce((s, k) => s + (stat[k].std ? (w[k] * (raw[i][k] - stat[k].mean)) / stat[k].std : 0), 0);
   });
-  const order = scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  // Before rounding and the 100 cap, so that two players at 100 still come out in order.
+  const value = ps.map((p, i) => BASE + SCALE * z[i] + LEAD * leadOf(ps, p, minutes));
+  const order = value.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   const best = (win: boolean) => order.find((i) => ps[i].win === win);
   return ps.map((p, i) => {
     const place = order.indexOf(i) + 1;
-    return { ...p, score: scores[i], place, tag: i === best(true) ? "MVP" : i === best(false) ? "ACE" : ordinal(place) };
+    return {
+      ...p, score: Math.round(clamp(1, 100, value[i])), skill: Math.round(clamp(1, 99, 50 + SKILL_SCALE * z[i] + (p.win ? SKILL_RESULT : -SKILL_RESULT))),
+      place, tag: i === best(true) ? "MVP" : i === best(false) ? "ACE" : ordinal(place),
+    };
   });
 }
 
@@ -108,7 +131,7 @@ export type Line = {
 
 const LANES = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"];
 export function lineOf(m: Match, puuid: string): Line | null {
-  const ps = rate(m.info.participants).sort((a, b) => LANES.indexOf(a.teamPosition) - LANES.indexOf(b.teamPosition));
+  const ps = rate(m.info.participants, m.info.gameDuration / 60).sort((a, b) => LANES.indexOf(a.teamPosition) - LANES.indexOf(b.teamPosition));
   const me = ps.find((p) => p.puuid === puuid);
   if (!me) return null;
   const mine = ps.filter((p) => p.teamId === me.teamId), theirs = ps.filter((p) => p.teamId !== me.teamId);
@@ -241,13 +264,13 @@ export const form = (others: number[]) =>
   others.length ? Math.max(0, others.reduce((a, b) => a + b, 0) / others.length) * Math.min(1, others.length / FORM_GAMES) : 0;
 
 /**
- * The game score each role averages (measured on the same games as the benchmarks): supports score higher than top
+ * The rank estimate's score (`skill`) each role averages (measured on the same games as the benchmarks): supports score higher than top
  * and mid laners on average, whatever the rank. The rank estimate reads a score against its role's average, so that
  * playing support does not read as playing above one's rank.
  */
 const ROLE_SCORE: Record<string, number> = { TOP: 47, JUNGLE: 51.5, MIDDLE: 47, BOTTOM: 50, UTILITY: 56 };
-/** How far above (or below) an average game of their role a player's game sits, in score points. */
-export const scoreGap = (p: { score: number; teamPosition: string }) => p.score - (ROLE_SCORE[p.teamPosition] ?? 50);
+/** How far above (or below) an average game of their role a player's game sits, in points of the rank estimate's own score (`skill`). */
+export const scoreGap = (p: { skill: number; teamPosition: string }) => p.skill - (ROLE_SCORE[p.teamPosition] ?? 50);
 
 /**
  * The rank a player played like in one game. Three parts, added on the ladder:
