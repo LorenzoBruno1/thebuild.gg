@@ -1085,7 +1085,7 @@ export async function BuildView({
   const planRow = (p: (typeof plan)[number], i: number) => (
     <li key={`${p.label}-${i}`} className="lp-row" style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
       <span className="lp-row-mark">
-        {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={34} className="!rounded-full" />
+        {p.champ ? <Icon kind="champion" id={p.champ} alt="" size={26} className="!rounded-full" />
           : <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{TIP_MARK[p.kind]}</svg>}
       </span>
       <span className="min-w-0">
