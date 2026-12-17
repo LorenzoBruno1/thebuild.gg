@@ -1,4 +1,5 @@
 import SCALING from "@/data/scaling.json";
+import SOUL_DATA from "@/data/souls.json";
 import { championById, sheet } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import type { RealRole } from "@/lib/plan";
@@ -15,8 +16,8 @@ const UP = "#86b9e8", DOWN = "#e8877c";
 
 /**
  * Dragon souls, in the order the game lists them, each with the colour of its icon (public/objectives/souls, from the
- * game's minimap icons). The figures come from the champion's file (`souls` in its role), once the game analysis writes them:
- * games where the champion's team took that soul, and how many of them it won. Until then the block stays hidden.
+ * game's minimap icons). The figures come from data/souls.json (souls.py, all roles together like the game length block):
+ * games where the champion's team took that soul, and the share of them it won.
  */
 const SOULS = { cloud: "#a9d4f5", mountain: "#c9a184", infernal: "#f0843c", ocean: "#72d3c2", hextech: "#74bfe6", chemtech: "#a6d14b" } as const;
 type Soul = keyof typeof SOULS;
@@ -98,7 +99,7 @@ export function ChampionStats({ championId, role, data, lang }: { championId: st
   const end = Math.max(30, Math.ceil(Math.max(...stops.map((x) => x.at), 0) / 5) * 5 + 2);
 
   // Dragon souls with enough games, best first; the block needs at least three of them.
-  const soulData = (data as RealRole & { souls?: Partial<Record<Soul, { games: number; winRate: number }>> }).souls ?? {};
+  const soulData = (SOUL_DATA as { champions: Record<string, Partial<Record<Soul, { games: number; winRate: number }>>> }).champions[championId] ?? {};
   const souls = (Object.keys(SOULS) as Soul[]).flatMap((k) => { const x = soulData[k]; return x && x.games >= SOUL_MIN ? [{ k, ...x }] : []; }).sort((a, b) => b.winRate - a.winRate);
 
   return (
