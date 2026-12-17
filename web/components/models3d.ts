@@ -14,11 +14,21 @@ export const PET_MODEL: Record<number, string> = { 1101: "/models3d/pets/1101.gl
 /**
  * How the companions and the ward are seen: three-quarter, between profile and front, turned toward the left (toward the
  * page's text). They face the camera at about +15°, so +60° is 45° off; a ±12° sway never brings them back face-on.
+ * The camera sits at 80% of the distance that would fit the whole model, so they fill their frame.
  */
-export const ITEM_VIEW = { orbit: { theta: 60, phi: 75, radius: "auto" }, sway: 12 };
+export const ITEM_VIEW = { orbit: { theta: 60, phi: 75, radius: "80%" }, sway: 12 };
 
-/** Item pages with a model: the companions and the Stealth Ward (the yellow trinket). */
-export const ITEM_MODEL: Record<number, string> = { ...PET_MODEL, 3340: "/models3d/wards/3340.glb" };
+/** The Stealth Ward (yellow trinket) as on its icon, the yellow crystal between its leaves: seen from the front, like the icon. */
+export const WARD_VIEW = { orbit: { theta: 0, phi: 78, radius: "100%" }, sway: 16 };
+
+/** Item pages with a model: the companions and the Stealth Ward, with how each is seen. */
+export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }> = {
+  ...Object.fromEntries(PETS.map((p) => [p, { src: PET_MODEL[p], view: ITEM_VIEW }])),
+  3340: { src: "/models3d/wards/3340.glb", view: WARD_VIEW },
+};
+
+/** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
+export const PORO = { src: "/models3d/poro.glb", orbit: { theta: -30, phi: 72, radius: "85%" }, sway: 14 };
 
 /** A dragon soul's drake, wings open. */
 export const soulModel = (soul: string) => `/models3d/souls/${soul}.glb`;

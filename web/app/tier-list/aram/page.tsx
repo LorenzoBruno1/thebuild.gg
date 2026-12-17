@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ModeSoon, ModeTabs } from "@/components/ModeTabs";
+import { Model3D } from "@/components/Model3D";
+import { LOCAL_3D, PORO } from "@/components/models3d";
 import { Icon } from "@/components/Icon";
 import { TierBadge } from "@/components/TierBadge";
 import { loadAramTierList } from "@/lib/aram";
@@ -56,9 +58,13 @@ export default async function AramTierListPage() {
       <main className="mx-auto max-w-[1240px] space-y-5 px-3 pb-16 pt-6 sm:px-6">
         <ModeTabs mode="aram" lang={lang} />
         <JsonLd data={breadcrumb([["Home", "/"], ["ARAM tier list", "/tier-list/aram"]])} />
-        <div>
-          <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}</h1>
-          <p className="mt-1.5 text-sm text-mute">{tx.sub(riotPatch(t.patch), n(t.games), day(t.updated, lang))}</p>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}</h1>
+            <p className="mt-1.5 text-sm text-mute">{tx.sub(riotPatch(t.patch), n(t.games), day(t.updated, lang))}</p>
+          </div>
+          {/* The poro, on the right of the title, where the 3D models are on (components/models3d.ts). */}
+          {LOCAL_3D && <Model3D src={PORO.src} orbit={PORO.orbit} sway={PORO.sway} minHeight={0} style={{ width: 150, height: 120, flex: "none" }} />}
         </div>
         <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{tx.intro(riotPatch(t.patch), best)}</p>
         <div className="overflow-x-auto bg-night ring-1 ring-line">

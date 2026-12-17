@@ -14,7 +14,7 @@ import { championsWith, itemGuide, itemInfo, itemText, type ItemInfo } from "@/l
 import { QuestKeys, SupportQuest, isQuestItem } from "./SupportQuest";
 import { JunglePets, isJunglePet } from "./JunglePets";
 import { Model3D } from "@/components/Model3D";
-import { ITEM_MODEL, ITEM_VIEW, LOCAL_3D } from "@/components/models3d";
+import { ITEM_MODEL, LOCAL_3D } from "@/components/models3d";
 import { goldValue, itemInsights, starterInfo, type Combo, type Insights } from "./insights";
 
 type Props = { params: Promise<{ id: string }> };
@@ -484,7 +484,7 @@ export default async function ItemPage({ params }: Props) {
                 // The companion or the ward in 3D, on the right above the numbers (this computer only: see components/models3d.ts).
                 return model3d ? (
                   <div className="ip-side3d">
-                    <Model3D src={model3d} orbit={ITEM_VIEW.orbit} sway={ITEM_VIEW.sway} minHeight={240} />
+                    <Model3D src={model3d.src} orbit={model3d.view.orbit} sway={model3d.view.sway} minHeight={300} />
                     {side}
                   </div>
                 ) : side;

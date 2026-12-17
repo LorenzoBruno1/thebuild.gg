@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
+import { Model3D } from "@/components/Model3D";
+import { LOCAL_3D, PORO } from "@/components/models3d";
 import { loadAramTierList } from "@/lib/aram";
 import { loadArenaTierList } from "@/lib/arena";
 import { dict, type Lang } from "@/lib/i18n";
@@ -65,7 +67,10 @@ export function ModeSoon({ mode, lang }: { mode: "arena" | "aram"; lang: Lang })
   return (
     <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-6 sm:px-6">
       <ModeTabs mode={mode} lang={lang} />
-      <StatePanel title={t.title[mode]} mascot={<Mascot pose={mode === "aram" ? "bulle" : "saute"} size={120} decorative />}>
+      {/* ARAM waits with its poro where the 3D models are on (components/models3d.ts), with the mascot everywhere else. */}
+      <StatePanel title={t.title[mode]} mascot={mode === "aram" && LOCAL_3D
+        ? <Model3D src={PORO.src} orbit={PORO.orbit} sway={PORO.sway} minHeight={0} style={{ width: 170, height: 140 }} />
+        : <Mascot pose={mode === "aram" ? "bulle" : "saute"} size={120} decorative />}>
         <p>{t.text[mode]}</p>
         <ButtonLink href={MODE_HREF.ranked} primary>{t.cta}</ButtonLink>
       </StatePanel>
