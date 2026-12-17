@@ -493,6 +493,28 @@ const COACH = dict<{ labels: CoachLabels; ord: (n: number) => string; lane: Reco
 } });
 
 /** Everything the adaptive build needs, worked out here so the browser only has to choose: the build for each lane state, and the answer to each enemy. */
+/** Trinkets and potions do not make a different start: two sets that only differ by them count as one. */
+const TRINKETS = new Set([3340, 3363, 3364]), CONSUMABLES = new Set([2003, 2010, 2031, 2033, 2055, 2138, 2139, 2140]);
+
+/**
+ * The starting sets worth showing: the most played one, and a second one when you can start either way, that is when it
+ * is played often enough (15% of starts, 100 games) and wins about as often (2 points at most below the first).
+ */
+function startOptions(list: RealRole["starter"]): { items: number[]; winRate: number }[] {
+  const groups = new Map<string, { items: number[]; top: number; games: number; wins: number }>();
+  for (const s of list) {
+    const items = s.items.filter((i) => !TRINKETS.has(i));
+    const key = items.filter((i) => !CONSUMABLES.has(i)).sort((x, y) => x - y).join(",") || "-";
+    const g = groups.get(key) ?? { items, top: 0, games: 0, wins: 0 };
+    if (s.games > g.top) { g.items = items; g.top = s.games; }
+    g.games += s.games; g.wins += s.winRate * s.games;
+    groups.set(key, g);
+  }
+  const total = list.reduce((n, s) => n + s.games, 0);
+  const [a, b] = [...groups.values()].map((g) => ({ items: g.items, games: g.games, winRate: g.wins / g.games })).sort((x, y) => y.games - x.games);
+  return !a ? [] : b && b.games / total >= 0.15 && b.games >= 100 && b.winRate >= a.winRate - 0.02 ? [a, b] : [a];
+}
+
 async function Coach({ build, data, me, enemies, start, pickFoes }: { build: Build; data: RealRole; me: string; enemies: ChampInfo[]; start?: number; pickFoes?: { added: string[]; champions: { id: string; name: string }[] } }) {
   const { lang, t, pct } = await L();
   const c = COACH[lang];
@@ -526,11 +548,13 @@ async function Coach({ build, data, me, enemies, start, pickFoes }: { build: Bui
     };
   });
   const fr = lang === "fr";
+  const starts = startOptions(data.starter ?? []);
   return <BuildCoach start={start} pace={data.pace ?? []} items={items} boots={feet} builds={builds} foes={foes} t={c.labels}
     pick={pickFoes && !start ? { ...pickFoes, labels: fr
       ? { add: "Ajouter un adversaire", hint: "Ajoute les champions d'en face", search: "Cherche un champion adverse", none: "Aucun champion ne correspond à « {q} ».", close: "Fermer", remove: "Retirer {c}" }
       : { add: "Add an enemy", hint: "Add the champions you are facing", search: "Search an enemy champion", none: "No champion matches “{q}”.", close: "Close", remove: "Remove {c}" } } : undefined}
-    starter={build.starter && { items: stack(build.starter.items), label: lang === "fr" ? "Départ" : "Start" }} />;
+    starter={starts.length ? { label: fr ? "Départ" : "Start", or: fr ? "ou" : "or", win: t.win,
+      options: starts.map((o) => ({ items: stack(o.items), winRate: pct(o.winRate), good: o.winRate >= 0.5 })) } : undefined} />;
 }
 
 /** Marks for tips that are not about one champion: a wave, a rising curve. */

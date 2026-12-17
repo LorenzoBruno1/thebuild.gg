@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { moveTo, type LaneState } from "@/lib/adapt";
 
@@ -28,8 +28,8 @@ export type CoachPick = { added: string[]; champions: { id: string; name: string
 
 export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter, pick }: {
   pick?: CoachPick;
-  /** The starting items, shown before the first slot: [item id, how many]. */
-  starter?: { items: [number, number][]; label: string };
+  /** The starting items, shown before the first slot ([item id, how many]) with their win rate; two sets when either start works. */
+  starter?: { label: string; or: string; win: string; options: { items: [number, number][]; winRate: string; good: boolean }[] };
   /** Game start (epoch ms) on a live game. */
   start?: number; pace: number[]; items: Record<number, CoachItem>; boots?: number;
   builds: Record<LaneState, { slots: number[]; notes: CoachNote[] }>; foes: CoachFoe[]; t: CoachLabels;
@@ -176,14 +176,20 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
 
       <ol className="bc-row">
         {starter && (
-          <li className="bc-item is-start">
+          <li className={`bc-item is-start ${starter.options.length > 1 ? "is-two" : ""}`}>
             <span className="bc-when">{starter.label}</span>
-            <span className="bc-ic">
-              {starter.items.map(([id, k]) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <span key={id} className="bc-start"><img src={icon("item", id)} alt={items[id]?.name ?? ""} title={items[id]?.name} width={36} height={36} />{k > 1 && <em>{k}</em>}</span>
-              ))}
-            </span>
+            {starter.options.map((o, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span className="bc-or">{starter.or}</span>}
+                <span className="bc-ic">
+                  {o.items.map(([id, k]) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <span key={id} className="bc-start"><img src={icon("item", id)} alt={items[id]?.name ?? ""} title={items[id]?.name} width={36} height={36} />{k > 1 && <em>{k}</em>}</span>
+                  ))}
+                </span>
+                <span className="bc-wr"><b className={o.good ? "text-ally" : "text-enemy"}>{o.winRate}</b> {starter.win}</span>
+              </Fragment>
+            ))}
           </li>
         )}
         {slots.map((id, i) => {

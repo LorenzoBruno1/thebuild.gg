@@ -1391,6 +1391,11 @@ main { counter-reset: hud; }
 .bc-item.is-start { flex: 0.8 1 0; display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgb(255 255 255 / 0.1); }
 .bc-item.is-start .bc-ic { display: flex; align-items: center; justify-content: center; gap: 5px; }
 .bc-start { position: relative; display: inline-flex; }
+/* Under each starting set, its win rate, on the line of the item names; two sets stack with "or" between them. */
+.bc-wr { font-size: 12px; font-weight: 500; line-height: 1.25; color: var(--color-mute); white-space: nowrap; }
+.bc-wr b { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
+.bc-item.is-start.is-two .bc-ic { height: 50px; margin-top: 6px; }
+.bc-or { margin: 5px 0 -2px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-mute); }
 .bc-item.is-start .bc-start img { width: 36px; height: 36px; border-radius: 9px; opacity: 0.75; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18); }
 .bc-start em { position: absolute; right: -4px; bottom: -4px; padding: 0 4px; border-radius: 6px; font-style: normal; font-size: 10px; font-weight: 700; line-height: 15px; background: var(--color-deep); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2); }
 .bc-item.is-boots { flex: 0.8 1 0; border-left: 1px solid rgb(255 255 255 / 0.1); }
