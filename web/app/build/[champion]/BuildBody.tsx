@@ -112,8 +112,7 @@ export async function BuildBody({ champion, vs, roleParam, record, team, lead }:
         )}
 
         {rec && build && data && (
-          <ChampionStats championId={me.id} role={rec.picks.role} data={data} lang={lang}
-            roles={Object.fromEntries(Object.entries(build.roles).map(([r, v]) => [r, { games: v.games, winRate: v.winRate }]))} />
+          <ChampionStats championId={me.id} role={rec.picks.role} data={data} lang={lang} />
         )}
 
     </>

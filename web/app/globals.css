@@ -3204,14 +3204,8 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-block { min-width: 0; padding: 26px 0 4px; }
 .cs-block h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
 .cs-block h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
-.cs-stack > .cs-block + .cs-block { margin-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.08); }
 .cs-wide { margin-top: 26px; border-top: 1px solid rgb(255 255 255 / 0.08); }
 .cs-none { font-size: 14px; color: var(--color-mute); }
-.cs-cap { margin: 0 6px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
-.cs-matches { display: grid; gap: 18px; }
-.cs-match { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.2rem; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 10px; transition: background-color 0.15s; }
-.cs-match:hover { background: rgb(255 255 255 / 0.05); }
-.cs-share { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr) 3rem 3.8rem; align-items: center; gap: 12px; padding: 5px 6px; }
 .cs-length li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 4.2rem; align-items: center; gap: 12px; padding: 7px 6px; }
 .cs-length-name { display: grid; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
 .cs-length-name small { font-size: 12px; font-weight: 400; color: var(--color-mute); }
@@ -3238,7 +3232,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-stop.is-up { top: auto; bottom: 75px; padding: 0 0 14px; }
 .cs-stop.is-up::before { top: auto; bottom: -6px; background: #e3c46a; box-shadow: 0 0 0 3px #131816, 0 0 14px -1px #e3c46a; }
 @media (max-width: 980px) { .cs-duo { grid-template-columns: minmax(0, 1fr); } .cs-duo > * + * { border-top: 1px solid rgb(255 255 255 / 0.08); margin-top: 22px; } }
-@media (max-width: 640px) { .cs-stop small { font-size: 10.5px; } .cs-stop b { font-size: 15px; } .cs-share { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 2.6rem 3.2rem; gap: 8px; } }
+@media (max-width: 640px) { .cs-stop small { font-size: 10.5px; } .cs-stop b { font-size: 15px; } }
 
 /* Mascot (components/Mascot.tsx): the chick moves as one block, from its feet. */
 .mascot { display: block; flex: none; transform-origin: 50% 94%; user-select: none; -webkit-user-drag: none; }
