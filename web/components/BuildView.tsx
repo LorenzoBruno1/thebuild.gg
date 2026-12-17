@@ -10,6 +10,8 @@ import { JungleMap, type Camp } from "./JungleMap";
 import { abilities, gankProfile, isRanged, item, itemIdByName, profiles, rune, shard, sheet, spell } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { itemText } from "@/lib/items";
+import { Model3D } from "./Model3D";
+import { LOCAL_3D, PETS, PET_MODEL } from "./models3d";
 import { getLang } from "@/lib/lang";
 import skinData from "@/data/skins.json";
 import { Icon } from "./Icon";
@@ -94,7 +96,7 @@ const T = dict({
   or: "or",
   maxOrder: "Max order",
   nth: ["1st", "2nd", "3rd"],
-  jungle: "Your jungle", jungleSub: (n: string, c: string) => `From ${n} high-elo games of ${c} in the jungle.`, firstKill: "First lane kill", median: "median time", before4: "of games with a kill before 4:00", before4Short: "with a kill before 4:00", firstKillShort: "first kill", topLane: "Most visited lane", ofKills: "of kills", firstGankIn: "First successful gank, before 10:00", startAt: "Start", winShort: "win", firstGankShort: "First gank", killsIn: "Lane kills before 10:00", ganksTip: (l: string) => `First kills mostly land ${l}: finish your first clear on that side.`, laneAt: { TOP: "top", MIDDLE: "mid", BOTTOM: "bot" }, laneShort: { TOP: "Top", MIDDLE: "Mid", BOTTOM: "Bot" }, theirJungle: (c: string) => `${c}, across`, camps: { gromp: "Gromp", blue: "Blue buff", wolves: "Wolves", raptors: "Raptors", red: "Red buff", krugs: "Krugs", scuttleTop: "Scuttle", scuttleBot: "Scuttle" }, epics: { baron: "Baron Nashor", dragon: "Dragon" },
+  jungle: "Your jungle", jungleSub: (n: string, c: string) => `From ${n} high-elo games of ${c} in the jungle.`, firstKill: "First lane kill", median: "median time", before4: "of games with a kill before 4:00", before4Short: "with a kill before 4:00", firstKillShort: "first kill", topLane: "Most visited lane", ofKills: "of kills", firstGankIn: "First successful gank, before 10:00", petTip: (pet: string, share: string) => `${pet}: the companion taken in ${share} of games`, startAt: "Start", winShort: "win", firstGankShort: "First gank", killsIn: "Lane kills before 10:00", ganksTip: (l: string) => `First kills mostly land ${l}: finish your first clear on that side.`, laneAt: { TOP: "top", MIDDLE: "mid", BOTTOM: "bot" }, laneShort: { TOP: "Top", MIDDLE: "Mid", BOTTOM: "Bot" }, theirJungle: (c: string) => `${c}, across`, camps: { gromp: "Gromp", blue: "Blue buff", wolves: "Wolves", raptors: "Raptors", red: "Red buff", krugs: "Krugs", scuttleTop: "Scuttle", scuttleBot: "Scuttle" }, epics: { baron: "Baron Nashor", dragon: "Dragon" },
   runes: "Runes",
   shard: ["Offense shard", "Flex shard", "Defense shard"],
   lanePlan: "Lane plan",
@@ -175,7 +177,7 @@ const T = dict({
     or: "ou",
     maxOrder: "Ordre de montée",
     nth: ["1er", "2e", "3e"],
-    jungle: "Ta jungle", jungleSub: (n: string, c: string) => `D’après ${n} parties de ${c} en jungle, high elo.`, firstKill: "Premier kill en lane", median: "temps médian", before4: "des parties avec un kill avant 4:00", before4Short: "avec un kill avant 4:00", firstKillShort: "premier kill", topLane: "Lane la plus visitée", ofKills: "des kills", firstGankIn: "Premier gank réussi, avant 10:00", startAt: "Départ", winShort: "victoires", firstGankShort: "1er gank", killsIn: "Kills en lane avant 10:00", ganksTip: (l: string) => `Les premiers kills tombent surtout ${l} : finis ton premier tour de camps de ce côté.`, laneAt: { TOP: "en top", MIDDLE: "au mid", BOTTOM: "en bot" }, laneShort: { TOP: "Top", MIDDLE: "Mid", BOTTOM: "Bot" }, theirJungle: (c: string) => `${c}, en face`, camps: { gromp: "Gromp", blue: "Buff bleu", wolves: "Loups", raptors: "Raptors", red: "Buff rouge", krugs: "Krugs", scuttleTop: "Crabe", scuttleBot: "Crabe" }, epics: { baron: "Baron Nashor", dragon: "Dragon" },
+    jungle: "Ta jungle", jungleSub: (n: string, c: string) => `D’après ${n} parties de ${c} en jungle, high elo.`, firstKill: "Premier kill en lane", median: "temps médian", before4: "des parties avec un kill avant 4:00", before4Short: "avec un kill avant 4:00", firstKillShort: "premier kill", topLane: "Lane la plus visitée", ofKills: "des kills", firstGankIn: "Premier gank réussi, avant 10:00", petTip: (pet: string, share: string) => `${pet} : le compagnon pris dans ${share} des parties`, startAt: "Départ", winShort: "victoires", firstGankShort: "1er gank", killsIn: "Kills en lane avant 10:00", ganksTip: (l: string) => `Les premiers kills tombent surtout ${l} : finis ton premier tour de camps de ce côté.`, laneAt: { TOP: "en top", MIDDLE: "au mid", BOTTOM: "en bot" }, laneShort: { TOP: "Top", MIDDLE: "Mid", BOTTOM: "Bot" }, theirJungle: (c: string) => `${c}, en face`, camps: { gromp: "Gromp", blue: "Buff bleu", wolves: "Loups", raptors: "Raptors", red: "Buff rouge", krugs: "Krugs", scuttleTop: "Crabe", scuttleBot: "Crabe" }, epics: { baron: "Baron Nashor", dragon: "Dragon" },
     runes: "Runes",
     shard: ["Fragment offensif", "Fragment flexible", "Fragment défensif"],
     lanePlan: "Plan de lane",
@@ -912,6 +914,15 @@ async function Hero({ me, mate, foe, foe2, role, patch, data, style, roles, role
   );
 }
 
+/** The jungle companion a champion starts with most often, and its share of the starts that take one. */
+function petOf(starts: { items: number[]; share: number }[] = []) {
+  const by = new Map<number, number>();
+  for (const s of starts) for (const p of PETS) if (s.items.includes(p)) by.set(p, (by.get(p) ?? 0) + s.share);
+  const all = [...by.values()].reduce((a, b) => a + b, 0);
+  const [id, share] = [...by].sort((a, b) => b[1] - a[1])[0] ?? [];
+  return id ? { id, share: share / all } : undefined;
+}
+
 function maxOrder(order: string) {
   const at: Record<string, number> = {};
   const count: Record<string, number> = { Q: 0, W: 0, E: 0 };
@@ -923,8 +934,8 @@ function maxOrder(order: string) {
 const mmss = (m: number) => { const s = Math.round(m * 60); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 /** Junglers only, third column of "Before the game": where and when this champion gets its first lane kills (analyze.py gank_profile), on the Rift. */
-async function JungleBlock({ championId, championName, keystone, foe }: { championId: string; championName: string; keystone?: number; foe?: { id: string; name: string } }) {
-  const { t, n, pct } = await L();
+async function JungleBlock({ championId, championName, keystone, foe, pet }: { championId: string; championName: string; keystone?: number; foe?: { id: string; name: string }; /** The companion it starts with most often (only drawn where the 3D models are on). */ pet?: { id: number; share: number } }) {
+  const { t, n, pct, lang } = await L();
   const all = gankProfile(championId);
   if (!all || all.games < 30) return null;
   const k = keystone !== undefined ? all.byKeystone?.[keystone] : undefined;
@@ -962,6 +973,15 @@ async function JungleBlock({ championId, championName, keystone, foe }: { champi
               </ul>
             </div>
           ))}
+          {/* Its usual jungle companion, small, under the table: opens the companion's item page. */}
+          {pet && LOCAL_3D && (() => {
+            const tip = t.petTip(itemText(pet.id, lang)?.name ?? "", pct(pet.share, 0));
+            return (
+              <Link href={`/item/${pet.id}`} className="jg-pet" title={tip} aria-label={tip}>
+                <Model3D src={PET_MODEL[pet.id]} turn={false} minHeight={0} orbit={{ theta: -40, phi: 72, radius: "auto" }} sway={22} period={7000} style={{ width: "100%", height: "100%" }} />
+              </Link>
+            );
+          })()}
         </div>
       )}
       <p className="kit-foot jg-line">
@@ -1237,7 +1257,7 @@ export async function BuildView({
         {hasJungle && (
           <div className="kit-side">
             <h3 className="hud"><span className="hud-n auto" />{t.jungle}</h3>
-            <JungleBlock championId={championId} championName={championName} keystone={rune0?.keystone} foe={foe?.role === "JUNGLE" ? foe.champ : undefined} />
+            <JungleBlock championId={championId} championName={championName} keystone={rune0?.keystone} foe={foe?.role === "JUNGLE" ? foe.champ : undefined} pet={petOf(data.starter)} />
           </div>
         )}
       </section>

@@ -13,6 +13,8 @@ import { JsonLd, SITE, author, breadcrumb } from "@/lib/seo";
 import { championsWith, itemGuide, itemInfo, itemText, type ItemInfo } from "@/lib/items";
 import { QuestKeys, SupportQuest, isQuestItem } from "./SupportQuest";
 import { JunglePets, isJunglePet } from "./JunglePets";
+import { Model3D } from "@/components/Model3D";
+import { ITEM_MODEL, LOCAL_3D } from "@/components/models3d";
 import { goldValue, itemInsights, starterInfo, type Combo, type Insights } from "./insights";
 
 type Props = { params: Promise<{ id: string }> };
@@ -330,6 +332,7 @@ export default async function ItemPage({ params }: Props) {
   // A starting item (Doran's, potions, jungle pets…): never in the finished-item totals, measured from the champions' starts instead.
   const ward = isWard(info);
   const starter = !measured && !ward ? await starterInfo(id) : null;
+  const model3d = LOCAL_3D ? ITEM_MODEL[id] : undefined;
   const component = !!info && !measured && !starter && info.into.length > 0;
   const ins = measured ? await itemInsights(id, info) : null;
   const value = goldValue(id);
@@ -451,26 +454,39 @@ export default async function ItemPage({ params }: Props) {
                 </div>
               )}
 
-              {upgrade && <QuestKeys id={id} lang={lang} f={f} />}
-              {starter && !upgrade && (
-                <div className="ip-keys">
-                  <dl>
-                    <div><dt>{t.startWin}</dt><dd className={starter.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{f.pct(starter.winRate)}</dd></div>
-                    <div><dt>{t.startGames}</dt><dd>{f.n(starter.games)}</dd></div>
-                    <div><dt>{t.startWho}</dt><dd>{f.n(starter.champions.length)}</dd></div>
-                  </dl>
-                </div>
-              )}
-              {measured && (
-                <div className="ip-keys">
-                  {value && <Value v={value} lang={lang} />}
-                  <dl>
-                    <div><dt>{t.winRate}</dt><dd className={(info.winRate ?? 0) >= 0.5 ? "text-ally" : "text-enemy"}>{f.pct(info.winRate ?? 0)}</dd></div>
-                    <div><dt>{t.games}</dt><dd>{f.n(info.games)}</dd></div>
-                    <div><dt>{t.builders}</dt><dd>{f.n(info.champions.length)}</dd></div>
-                  </dl>
-                </div>
-              )}
+              {(() => {
+                const side = (
+                  <>
+                    {upgrade && <QuestKeys id={id} lang={lang} f={f} />}
+                    {starter && !upgrade && (
+                      <div className="ip-keys">
+                        <dl>
+                          <div><dt>{t.startWin}</dt><dd className={starter.winRate >= 0.5 ? "text-ally" : "text-enemy"}>{f.pct(starter.winRate)}</dd></div>
+                          <div><dt>{t.startGames}</dt><dd>{f.n(starter.games)}</dd></div>
+                          <div><dt>{t.startWho}</dt><dd>{f.n(starter.champions.length)}</dd></div>
+                        </dl>
+                      </div>
+                    )}
+                    {measured && (
+                      <div className="ip-keys">
+                        {value && <Value v={value} lang={lang} />}
+                        <dl>
+                          <div><dt>{t.winRate}</dt><dd className={(info.winRate ?? 0) >= 0.5 ? "text-ally" : "text-enemy"}>{f.pct(info.winRate ?? 0)}</dd></div>
+                          <div><dt>{t.games}</dt><dd>{f.n(info.games)}</dd></div>
+                          <div><dt>{t.builders}</dt><dd>{f.n(info.champions.length)}</dd></div>
+                        </dl>
+                      </div>
+                    )}
+                  </>
+                );
+                // The companion or the ward in 3D, on the right above the numbers (this computer only: see components/models3d.ts).
+                return model3d ? (
+                  <div className="ip-side3d">
+                    <Model3D src={model3d} orbit={{ theta: -30, phi: 76, radius: "auto" }} minHeight={240} sway={18} />
+                    {side}
+                  </div>
+                ) : side;
+              })()}
             </div>
           </section>
         </div>

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Model3D } from "@/components/Model3D";
+import { LOCAL_3D, soulModel } from "@/components/models3d";
 import { SOULS, SOUL_ART, SOUL_KEYS, SOUL_T, SOUL_TABLE, bestOf, soulsOf, type Soul } from "@/components/DragonSouls";
 import { championById } from "@/lib/dd";
 import { dict, fmt, type Lang } from "@/lib/i18n";
@@ -112,8 +114,10 @@ export function SoulAtlas({ soul, lang }: { soul: Soul; lang: Lang }) {
             </dl>
             <p className="sla-rank">{t.rank(s.rank)}</p>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sla-dragon" src={`/objectives/souls/full-${soul}.webp`} alt="" />
+          {LOCAL_3D
+            ? <Model3D src={soulModel(soul)} poster={`/objectives/souls/full-${soul}.webp`} posterClass="sla-dragon" />
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img className="sla-dragon" src={`/objectives/souls/full-${soul}.webp`} alt="" />}
         </div>
 
         <section className="rn-users sla-users">
