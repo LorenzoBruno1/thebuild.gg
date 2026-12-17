@@ -1474,6 +1474,8 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
   for (const l of real) { if (l.win !== streak.win) break; streak.n++; }
   const wr = pct(all.wins, all.games), n = Math.max(1, all.games);
   const kp = Math.round((100 * played.reduce((x, l) => x + l.kp, 0)) / Math.max(1, played.length));
+  // The player's game score over these games (remakes left out), in place of the kill participation on the top panel.
+  const avgScore = Math.round(played.reduce((x, l) => x + l.me.score, 0) / Math.max(1, played.length));
   const days = new Map<string, Line[]>();
   for (const l of lines) {
     const day = new Date(l.end).toLocaleDateString(localeOf(L.lang), { month: "short", day: "2-digit", timeZone: "UTC" });
@@ -1513,7 +1515,7 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
         <div className="my-auto grid grid-cols-3 gap-6 py-2">
           {stat(t.winRate, f.pct(wr / 100, 0), <><span className="ink-win">{all.wins}{t.w}</span> - <span className="ink-loss">{all.games - all.wins}{t.l}</span></>, wrTone(wr))}
           {stat("KDA", d(kda(all), 2), <>{d(all.k / n)} / <span className="text-enemy">{d(all.d / n)}</span> / {d(all.a / n)}</>, kdaTone(kda(all)))}
-          {stat(t.kp, f.pct(kp / 100, 0), <span className={lines.filter((l) => l.me.teamPosition === "UTILITY").length * 2 > lines.length ? "" : "font-bold text-ink"}>{d(all.cs / Math.max(1, all.minutes))} CS/m</span>)}
+          {stat(t.avgScore, String(avgScore), <span className={lines.filter((l) => l.me.teamPosition === "UTILITY").length * 2 > lines.length ? "" : "font-bold text-ink"}>{d(all.cs / Math.max(1, all.minutes))} CS/m</span>, scoreTone(avgScore))}
         </div>
         {/* The games, oldest to newest: small pills tinted by the result, the champion played glowing behind. */}
         <div>
