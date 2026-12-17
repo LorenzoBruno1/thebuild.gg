@@ -835,7 +835,7 @@ main { counter-reset: hud; }
 .vs-zone { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 0; }
 .vs-zone.is-me { left: 0; }
 .vs-zone.is-foe { right: 0; }
-.vs-body { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 290px; padding: 16px 26px 16px; pointer-events: none; }
+.vs-body { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 314px; padding: 16px 26px 16px; pointer-events: none; }
 .vs-body a, .vs-body nav, .vs-body .tipx, .vs-side { pointer-events: auto; }
 .vs-sides { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 24px; }
 .vs-side.is-foe { text-align: right; }
