@@ -869,7 +869,7 @@ function laneDiff(l: Line) {
   return gaps[0] && Math.abs(gaps[0].d) >= DIFF_MIN ? { ...gaps[0], up: gaps[0].d > 0 } : null;
 }
 
-function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: string; L: L }) {
+function Detail({ l, region, puuid, L, dr }: { l: Line; region: string; puuid: string; L: L; /** The game's deserved rank for the profile's player: its level serves for the nine others too. */ dr?: GameRank | null }) {
   const { t, d } = L;
   const top = Math.max(1, ...l.teams.flat().map((p) => p.totalDamageDealtToChampions));
   const everyone = l.teams.flat().map((p) => p.puuid).filter(Boolean);
@@ -968,7 +968,7 @@ function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: strin
         );
       })}
       {/* Each player's score breakdown: opened by clicking their score, closed by clicking anywhere else. */}
-      {!l.remake && [...l.teams[0], ...l.teams[1]].map((p) => <ScoreCard key={p.puuid} l={l} me={p} L={L} id={`score-${l.id}-${p.puuid}`} mine={p.puuid === puuid} />)}
+      {!l.remake && [...l.teams[0], ...l.teams[1]].map((p) => <ScoreCard key={p.puuid} l={l} me={p} L={L} id={`score-${l.id}-${p.puuid}`} mine={p.puuid === puuid} dr={p.puuid === puuid ? dr : drOther(l, p, dr)} />)}
     </div>
   );
 }
@@ -1073,17 +1073,21 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
           <span className="sb-num sr-num">{me.score}</span>
         </div>
         <div className="min-w-0">
-          <p className="sb-cap">{fr ? "Score de partie" : "Game score"} · <span className={tag === "MVP" ? "is-mvp" : tag === "ACE" ? "is-ace" : ""}>{tag}</span></p>
-          <p className="sb-who">
+          <p className="sb-cap">{fr ? "Score de partie" : "Game score"}</p>
+          {/* The place in the game, big: MVP or ACE in their colour, else the rank among the ten. */}
+          <p className={`sb-place${tag === "MVP" ? " is-mvp" : tag === "ACE" ? " is-ace" : ""}`}>
+            <b>{tag}</b>
+            <span>{tag === "MVP" || tag === "ACE" ? `${L.t.ord(me.place)} ${fr ? "sur" : "of"} 10` : (fr ? "sur 10 joueurs" : "of 10 players")}</span>
+          </p>
+        </div>
+        <p className="sb-who">
             {c && <Icon kind="champion" id={c.id} alt="" size={22} className="rounded-full" />}
             <span>{c?.name}</span>
             <span className="sb-kda">{me.kills}/{me.deaths}/{me.assists}</span>
             <span className={me.win ? "text-ally" : "text-enemy"}>{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")}</span>
-          </p>
-        </div>
-        <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est la moyenne de la partie : mieux que les autres, on monte vers 100 ; moins bien, on descend vers 0.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is the game's average: better than the others goes up toward 100, worse goes down toward 0.`}</p>
-        {dr && <p className="sb-rank"><TierMark tier={dr.rank.tier} size={15} /><span>{drHelp(dr, L)}</span></p>}
+        </p>
       </div>
+      {dr && <DeservedBlock dr={dr} L={L} />}
       {/* The numbers one by one: on the right on a wide screen, under the head on a narrow one. */}
       <div className="sb-main">
       <div className="sb-cols" aria-hidden><span /><span>{mine ? (fr ? "Toi" : "You") : (fr ? "Joueur" : "Player")}</span><span>{fr ? "Repère" : "Mark"}</span><span className="sb-cols-pts">Points</span><span /></div>
@@ -1105,17 +1109,34 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
         </li>
       </ol>
       </div>
-      {/* The addition, line by line, like a receipt: the game's average, the player's numbers, the team, then the score. */}
-      <dl className="sb-sum">
-        <div><dt>{fr ? "Moyenne de la partie" : "Game average"}</dt><dd>{SCORE_BASE}</dd></div>
-        <div><dt>{fr ? (mine ? "Tes chiffres" : "Ses chiffres") : (mine ? "Your numbers" : "Their numbers")}</dt><dd>{pts(b.parts.reduce((s, p) => s + p.points, 0))}</dd></div>
-        <div><dt>{fr ? "Écart de kills de l'équipe" : "Team kill gap"}</dt><dd>{pts(b.lead.points)}</dd></div>
-        <div className="sb-eq">
-          <dt>{fr ? "Score" : "Score"}{Math.round(b.total) !== me.score && <span className="sb-cap-at"> · {Math.round(b.total) < 0 ? "−" : ""}{Math.abs(Math.round(b.total))}{fr ? (b.total > 100 ? ", plafonné à 100" : ", ramené à 0") : (b.total > 100 ? ", capped at 100" : ", floored at 0")}</span>}</dt>
-          <dd>{me.score}</dd>
-        </div>
-      </dl>
       <GameScale l={l} me={me} fr={fr} mine={mine} />
+    </div>
+  );
+}
+
+/** Each tier's colour, as on the LP curve. */
+const TIER_TINT: Record<string, string> = { IRON: "#8a8784", BRONZE: "#c98a5c", SILVER: "#e4e7ec", GOLD: "#f2c94c", PLATINUM: "#2fb3de", EMERALD: "#3ed083", DIAMOND: "#86b1ff", MASTER: "#cf8bff", GRANDMASTER: "#ff6b6b", CHALLENGER: "#ffd54a" };
+/**
+ * The rank the game was worth, big: the emblem, the rank in its tier's colour, and how far it sits from the game's own
+ * level. The full sentence stays in the tooltip.
+ */
+function DeservedBlock({ dr, L }: { dr: GameRank; L: L }) {
+  const fr = L.lang === "fr";
+  const apex = dr.rank.v >= 2800 || dr.base.v >= 2800;
+  const gap = Math.round((dr.rank.v - dr.base.v) / 100);
+  const n = Math.abs(gap), divs = `${gap > 0 ? "+" : "−"}${n} division${n > 1 ? "s" : ""}`;
+  // Short enough for one line beside the emblem: how far from the game's level, then that level.
+  const vs = gap === 0 ? (fr ? "Au niveau de la partie" : "At the game's level")
+    : apex ? (gap > 0 ? (fr ? "Au-dessus" : "Above") : (fr ? "En dessous" : "Below")) : divs;
+  return (
+    <div className={`sb-dr${gap > 0 ? " is-up" : ""}`} title={drHelp(dr, L)} style={{ "--tc": TIER_TINT[dr.rank.tier] ?? "#fff" } as React.CSSProperties}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/dd/rank/${dr.rank.tier.toLowerCase()}.webp`} alt="" />
+      <div className="min-w-0">
+        <p className="sb-cap">{fr ? "Rang mérité sur cette partie" : "Rank deserved on this game"}</p>
+        <p className="sb-dr-name">{rankName(dr.rank, L)}</p>
+        <p className="sb-dr-vs"><b>{vs}</b> · {fr ? "partie" : "game"} {rankName(dr.base, L)}</p>
+      </div>
     </div>
   );
 }
@@ -1123,13 +1144,9 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
 /** The ten players of the game on one line from 0 to 100, with the game's average at 60: who played above it, who below. */
 function GameScale({ l, me, fr, mine }: { l: Line; me: Rated; fr: boolean; mine: boolean }) {
   const all = [...l.teams[0], ...l.teams[1]].sort((a, b) => a.score - b.score);
-  const under = all.filter((p) => p.score < SCORE_BASE).length;
   return (
     <div className="sb-scale">
-      <p className="sb-scale-cap">
-        <span>{fr ? "Les 10 joueurs de la partie" : "The 10 players of the game"}</span>
-        <span>{fr ? `${under} sous ${SCORE_BASE}, ${all.length - under} au-dessus` : `${under} below ${SCORE_BASE}, ${all.length - under} above`}</span>
-      </p>
+      <p className="sb-scale-cap">{fr ? "Les 10 joueurs de la partie" : "The 10 players of the game"}</p>
       <div className="sb-scale-line">
         <i className="sb-scale-avg" style={{ left: `${SCORE_BASE}%` }} />
         {all.map((p) => {
@@ -1327,6 +1344,12 @@ function gameRanks(puuid: string, solo: Rank | null | undefined, lines: Line[]) 
     return { rank: deserved(l, base, played.filter((x) => x.id !== l.id).map((x) => scoreGap(x.me))), base: rankOf(base), lobby: lobby[l.id] != null };
   };
 }
+/** Another player's deserved rank on the same game, from the same game level (without their own run of games). */
+function drOther(l: Line, p: Rated, g: GameRank | null | undefined): GameRank | null {
+  if (!g) return null;
+  const kills = l.teams.find((t) => t.some((q) => q.puuid === p.puuid))?.reduce((n, q) => n + q.kills, 0) ?? 0;
+  return { ...g, rank: deserved({ me: p, minutes: l.minutes, kp: (p.kills + p.assists) / Math.max(1, kills) }, g.base.v) };
+}
 const rankName = (r: Deserved, L: L) => `${L.t.tier(r.tier)[0]}${L.t.tier(r.tier).slice(1).toLowerCase()}${r.division ? ` ${r.division}` : ""}`;
 /** The same, short enough for the score pill: long tier names are cut ("Plat. II", "Émer. IV"). */
 const rankShort = (r: Deserved, L: L) => {
@@ -1482,7 +1505,7 @@ function Row({ l, now, region, puuid, L, snaps, bs, dr, hint }: { /** The first 
       </div>
       </div>
     </summary>
-    <Detail l={l} region={region} puuid={puuid} L={L} />
+    <Detail l={l} region={region} puuid={puuid} L={L} dr={dr} />
     </details>
     {/* Outside the details: a closed details would hide it, and a click in it would fold the row. */}
     {!l.remake && <ScoreCard l={l} me={me} L={L} id={`score-${l.id}`} dr={dr} />}

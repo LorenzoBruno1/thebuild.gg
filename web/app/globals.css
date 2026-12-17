@@ -2369,17 +2369,19 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .sr-open:hover { transform: translateY(-1px); filter: brightness(1.15); }
 .sr-open:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 /* Wide, so the whole card fits one screen: the score, its explanation, the addition and the ten players on the left, the numbers one by one on the right. */
-.sb { width: min(1060px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 24px; border: 0; border-radius: 22px; color: var(--color-ink);
+.sb { width: min(900px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 24px; border: 0; border-radius: 22px; color: var(--color-ink);
   background: linear-gradient(160deg, rgb(32 40 35 / 0.94), rgb(14 18 16 / 0.96)); backdrop-filter: blur(18px);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 80px rgb(0 0 0 / 0.65); overflow: auto; }
-.sb:popover-open { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "head main" "sum main" "scale main"; column-gap: 40px; }
+.sb:popover-open { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "head main" "dr main" "scale main"; column-gap: 36px; }
 /* The head at the top and the ten players at the bottom share the right column's first and last lines; the addition sits in the middle of what is left. */
-.sb:popover-open .sb-sum { align-self: center; }
+.sb:popover-open .sb-dr { align-self: center; }
+.sb-main .sb-rows li { padding-block: 7px; }
 .sb-main { grid-area: main; display: flex; flex-direction: column; }
 .sb-main .sb-rows { flex: 1; grid-auto-rows: 1fr; }
 @media (max-width: 900px) {
   .sb { width: min(560px, calc(100vw - 24px)); }
-  .sb:popover-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "main" "sum" "scale"; }
+  .sb:popover-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "dr" "main" "scale"; }
+  .sb:popover-open .sb-dr { margin-top: 18px; }
   .sb-main { margin-top: 18px; }
   .sb-main .sb-rows { grid-auto-rows: auto; }
 }
@@ -2396,7 +2398,23 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .sb-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; color: var(--color-mute); background: rgb(255 255 255 / 0.05); transition: color 150ms, background 150ms; }
 .sb-x:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
 .sb-head { grid-area: head; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; align-items: center; padding-right: 30px; }
-.sb-head .sb-how, .sb-head .sb-rank { grid-column: 1 / -1; margin-top: 0; }
+.sb-head .sb-who { grid-column: 1 / -1; margin-top: 0; }
+/* The place in the game, big enough to be proud of: MVP in gold, ACE in lavender, else "3rd" in white. */
+.sb-place { margin-top: 2px; display: flex; align-items: baseline; gap: 8px; }
+.sb-place b { font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #fff; }
+.sb-place span { font-size: 12px; color: var(--color-mute); }
+.sb-place.is-mvp b { color: #ffd772; text-shadow: 0 0 24px rgb(255 215 114 / 0.35); }
+.sb-place.is-ace b { color: #cfc6ff; text-shadow: 0 0 24px rgb(207 198 255 / 0.3); }
+/* The rank the game was worth: the emblem, glowing in its tier's colour, and the rank written large. */
+.sb-dr { grid-area: dr; display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.sb-dr img { flex: none; height: 84px; width: auto; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--tc) 45%, transparent)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.5)); }
+.sb-dr-name { margin-top: 3px; font-family: var(--font-display); font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--tc); }
+.sb-dr-vs { margin-top: 4px; font-size: 12px; color: var(--color-mute); }
+.sb-dr-vs b { font-weight: 700; color: var(--color-ink); }
+.sb-dr.is-up .sb-dr-vs b { color: var(--color-accent-hi); }
+/* The gold ring glows as a whole: a glow on the arc alone paints a dark square around it. */
+.sb-ring.g-gold .sr-arc { filter: none; }
+.sb-ring.g-gold svg { filter: drop-shadow(0 0 6px rgb(255 215 114 / 0.45)); }
 .sb-ring { position: relative; display: grid; place-items: center; width: 92px; height: 92px; padding: 0; background: none; box-shadow: none; }
 .sb-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sb-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 99px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); }
@@ -2430,13 +2448,6 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 @media (prefers-reduced-motion: reduce) { .sb-bar i { animation: none !important; } }
 .sb-pts { text-align: right; font-family: var(--font-display); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-mute); }
 .sb-pts.is-up { color: var(--color-accent-hi); } .sb-pts.is-down { color: var(--color-enemy); }
-.sb-sum { grid-area: sum; display: grid; gap: 6px; margin-top: 20px; font-size: 12.5px; }
-.sb-sum > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.sb-sum dt { color: var(--color-mute); }
-.sb-sum dd { font-weight: 800; color: var(--color-ink); font-variant-numeric: tabular-nums; }
-.sb-sum .sb-eq { margin-top: 2px; padding-top: 8px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09); }
-.sb-sum .sb-eq dt { font-weight: 700; color: var(--color-ink); }
-.sb-sum .sb-eq dd { font-family: var(--font-display); font-size: 22px; line-height: 1; color: #fff; }
 @media (max-width: 520px) { .sb-cols, .sb-rows li { grid-template-columns: minmax(0, 1fr) 44px 44px 60px 42px; gap: 6px; } .sb-ring { width: 74px; height: 74px; } .sb-num.sr-num { font-size: 27px; } }
 
 /* ---- Last games, trial visuals (profile, ?form=lab). ---- */
@@ -3346,10 +3357,8 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 @media (max-width: 700px) { .ca { padding: 14px 10px 10px; } .ca-side b { font-size: 15px; } .ca-tip { display: none; } }
 
 /* ---- Score card: the ten players of the game on one line, 0 to 100, the game's average at 60. ---- */
-.sb-cap-at { font-size: 12px; font-weight: 500; color: var(--color-mute); }
 .sb-scale { grid-area: scale; align-self: end; margin-top: 20px; padding: 14px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
-.sb-scale-cap { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
-.sb-scale-cap span + span { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.sb-scale-cap { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 .sb-scale-line { position: relative; height: 4px; margin: 30px 0 0; border-radius: 99px;
   background: linear-gradient(90deg, rgb(232 135 124 / 0.35), rgb(255 255 255 / 0.1) 60%, rgb(124 191 110 / 0.4)); }
 .sb-scale-avg { position: absolute; top: -7px; bottom: -7px; width: 1px; background: rgb(255 255 255 / 0.4); }
