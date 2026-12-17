@@ -3223,6 +3223,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 
 /* Champion statistics (bottom of a champion page): one card, no boxes inside; blocks sit under hairlines, titles in small capitals. */
 .cs-duo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 44px; margin-top: 30px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cs-duo:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .cs-block { min-width: 0; padding: 26px 0 4px; }
 .cs-block h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
 .cs-block h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
@@ -3236,12 +3237,6 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-div::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: rgb(255 255 255 / 0.25); }
 .cs-div i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
 .cs-say { margin: 10px 6px 0; font-size: 14px; color: var(--color-ink); }
-.cs-profile li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 2.6rem; align-items: center; gap: 12px; padding: 8px 6px; font-size: 14.5px; font-weight: 600; }
-.cs-profile b { text-align: right; font-family: var(--font-cond); font-size: 18px; font-weight: 800; }
-.cs-profile b small { font-size: 12px; font-weight: 600; color: var(--color-mute); }
-.cs-pips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-.cs-pips i { height: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.07); }
-.cs-pips i.is-on { background: var(--color-accent); box-shadow: 0 0 12px -3px var(--color-accent); }
 /* Dragon souls (DragonSouls.tsx): one column per soul, best first, the dragon's portrait framed and named in its colour (--s), win rate in white. */
 .cs-souls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; padding: 4px 6px 0; }
 .cs-souls li { display: grid; justify-items: start; gap: 2px; }

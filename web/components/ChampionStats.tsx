@@ -1,12 +1,12 @@
 import SCALING from "@/data/scaling.json";
-import { championById, sheet } from "@/lib/dd";
+import { championById } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import type { Role } from "@/lib/recommend";
 
 /**
  * A champion's figures at the bottom of its page, all from our own high-elo games (the headline numbers are already at the
- * top of the page, so they are not repeated here): how it does in short and long games, its character (early game, kill threat, late game)
- * The buying pace is left out (the build at the top already gives each item's minute); dragon souls have their own section (DragonSouls.tsx).
+ * top of the page, so they are not repeated here): how it does in short and long games.
+ * The character ratings are left out (the top of the page already says early or late game). The buying pace is left out (the build at the top already gives each item's minute); dragon souls have their own section (DragonSouls.tsx).
  * Lane matchups, roles and most bought items are left out: the champion's own pages (counters, role bar) already show them.
  * No boxes inside the card: blocks sit under hairlines. Colours: above 50% blue, below 50% rose (dataviz palette, checked on
  * the dark surface), the champion's own marks in the accent green; the numbers are always written next to the marks.
@@ -22,8 +22,6 @@ const T = dict({
   late: (c: string, d: string) => `${c} wins ${d} more when the game goes long.`, early: (c: string, d: string) => `${c} wins ${d} more when the game ends early.`, flat: (c: string) => `${c} wins about as often whatever the length.`,
   noLength: "Not enough short and long games yet.",
   gamesN: (n: string) => `${n} games`,
-  profile: "Character", profileSub: "Our rating out of 5, from the champion's kit",
-  pEarly: "Early game", pKill: "Kill threat", pLate: "Late game",
 }, {
   fr: {
     title: "Statistiques", sub: (r) => `${r} · high elo`,
@@ -32,8 +30,6 @@ const T = dict({
     late: (c, d) => `${c} gagne ${d} de plus quand la partie dure.`, early: (c, d) => `${c} gagne ${d} de plus quand la partie finit tôt.`, flat: (c) => `${c} gagne à peu près autant quelle que soit la durée.`,
     noLength: "Pas encore assez de parties courtes et longues.",
     gamesN: (n) => `${n} parties`,
-    profile: "Caractère", profileSub: "Notre note sur 5, d'après le kit du champion",
-    pEarly: "Début de partie", pKill: "Potentiel de kill", pLate: "Fin de partie",
   },
 });
 
@@ -47,17 +43,6 @@ function Block({ title, sub, children, className = "" }: { title: string; sub: s
   );
 }
 
-/** A 1-to-5 rating as five pips. */
-function Pips({ label, n }: { label: string; n: number }) {
-  return (
-    <li>
-      <span>{label}</span>
-      <span className="cs-pips" role="img" aria-label={`${n} / 5`}>{[1, 2, 3, 4, 5].map((k) => <i key={k} className={k <= n ? "is-on" : ""} />)}</span>
-      <b>{n}<small>/5</small></b>
-    </li>
-  );
-}
-
 export function ChampionStats({ championId, role, lang }: { championId: string; role: Role; lang: Lang }) {
   const t = T[lang], f = fmt(lang), ROLE = COMMON[lang].roles;
   const champ = championById(championId);
@@ -67,7 +52,6 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
   const length = len && len.short != null && len.long != null && len.shortGames >= 100 && len.longGames >= 100 ? { short: len.short, long: len.long, sg: len.shortGames, lg: len.longGames } : null;
   const gap = length ? length.long - length.short : 0;
   const lenScale = length ? Math.max(0.06, Math.abs(length.short - 0.5), Math.abs(length.long - 0.5)) : 0.06;
-  const sh = sheet(championId, lang);
 
 
   return (
@@ -91,11 +75,6 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
             </>
           )}
         </Block>
-        {sh && (
-          <Block title={t.profile} sub={t.profileSub}>
-            <ul className="cs-profile"><Pips label={t.pEarly} n={sh.early} /><Pips label={t.pKill} n={sh.kill} /><Pips label={t.pLate} n={sh.scaling} /></ul>
-          </Block>
-        )}
       </div>
 
     </section>
