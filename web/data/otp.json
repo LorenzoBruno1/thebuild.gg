@@ -1,0 +1,21 @@
+{
+  "source": "dpm.lol",
+  "url": "https://dpm.lol",
+  "updated": "2026-12-17",
+  "note": "Copied by hand from DPM's OTP leaderboard (with their agreement), until we compute it from our own games.",
+  "champions": {
+    "Ahri": [
+      { "region": "EUW", "name": "TWTV Peng04", "tag": "Hanni", "tier": "challenger", "lp": 3616, "share": 0.655, "games": 603, "kda": 3.6, "winRate": 0.61 },
+      { "region": "EUW", "name": "twtv Peng04", "tag": "NMIXX", "tier": "challenger", "lp": 3181, "share": 0.656, "games": 533, "kda": 3.9, "winRate": 0.61 },
+      { "region": "EUW", "name": "TWTV Peng04", "tag": "Yuqi", "tier": "challenger", "lp": 3038, "share": 0.611, "games": 497, "kda": 3.8, "winRate": 0.60 },
+      { "region": "NA", "name": "LegitKorea", "tag": "NA1", "tier": "challenger", "lp": 2594, "share": 0.927, "games": 865, "kda": 2.8, "winRate": 0.58 },
+      { "region": "EUW", "name": "TTV ROSEHAN LOL", "tag": "AHRI", "tier": "grandmaster", "lp": 2415, "share": 0.870, "games": 1186, "kda": 3.4, "winRate": 0.56 },
+      { "region": "EUW", "name": "TWTV PENG04", "tag": "오해원", "tier": "grandmaster", "lp": 2122, "share": 0.653, "games": 169, "kda": 3.9, "winRate": 0.66 },
+      { "region": "KR", "name": "하양고예쁨", "tag": "KR1", "tier": "grandmaster", "lp": 1771, "share": 0.722, "games": 527, "kda": 3.3, "winRate": 0.55 },
+      { "region": "NA", "name": "Sofie", "tag": "rawr", "tier": "grandmaster", "lp": 1484, "share": 0.925, "games": 796, "kda": 2.9, "winRate": 0.53 },
+      { "region": "EUW", "name": "R O S E H A N A H R I", "tag": "AHRI", "tier": "master", "lp": 1658, "share": 0.882, "games": 307, "kda": 3.5, "winRate": 0.57 },
+      { "region": "EUW", "name": "Posty", "tag": "Herta", "tier": "master", "lp": 1512, "share": 0.831, "games": 2039, "kda": 2.5, "winRate": 0.53 },
+      { "region": "EUW", "name": "Phosdoq", "tag": "TUN", "tier": "master", "lp": 1504, "share": 0.911, "games": 449, "kda": 3.1, "winRate": 0.56 }
+    ]
+  }
+}
