@@ -230,7 +230,8 @@ export default async function RunesPage(props: Props) {
   );
 }
 
-const hd = (id: number) => `/dd/rune-hd/${id}.webp`;
+// The five tree emblems are 32 px pictures at Riot: drawn from the client's vector shapes instead (public/rune-trees), sharp at any size.
+const hd = (id: number) => (id >= 8000 && id <= 8400 && id % 100 === 0 ? `/rune-trees/${id}.svg` : `/dd/rune-hd/${id}.webp`);
 const treeColor = (id: number) => TREES.find((t) => t.id === id)?.color ?? "#9aa7f7";
 
 /**
@@ -304,7 +305,7 @@ function RuneSheet({ pages, at, lang, stats, href }: { pages: Page[]; at: number
           <Link href={`/rune/${p.secondary}`} className="cr-head">
             <span className="rn-medal" aria-hidden><i /><i /><i />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hd(p.secondary)} alt="" width={96} height={96} />
+              <img src={hd(p.secondary)} alt="" width={112} height={112} />
             </span>
             <span className="rn-text">
               <span className="rn-kicker">{fr ? "Arbre secondaire" : "Secondary tree"}</span>

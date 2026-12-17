@@ -6,7 +6,8 @@ import { COMMON, fmt, type Lang } from "@/lib/i18n";
 import { TREES, rowsOf, runeData, runeInfo, useOf } from "@/lib/runeAtlas";
 import { riotPatch } from "@/lib/seo";
 
-const hd = (id: number) => `/dd/rune-hd/${id}.webp`;
+// The five tree emblems are 32 px pictures at Riot: drawn from the client's vector shapes instead (public/rune-trees), sharp at any size.
+const hd = (id: number) => (id >= 8000 && id <= 8400 && id % 100 === 0 ? `/rune-trees/${id}.svg` : `/dd/rune-hd/${id}.webp`);
 /** A rune text with its figures set in bold, in the tree's colour: "3 - 12", "+2.5%", "75%", "4 sec". */
 const NUM = /(\+?\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?%?(?:\s?sec\b)?)/g;
 const figures = (text: string) => text.split(NUM).map((part, i) => (i % 2 ? <b key={i} className="rn-num">{part}</b> : part));

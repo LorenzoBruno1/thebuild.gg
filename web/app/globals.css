@@ -3015,7 +3015,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .cr-head { display: flex; align-items: center; }
 .cr-head .rn-medal { float: none; flex: none; width: var(--mw); height: var(--mw); margin: 6px 32px 6px 32px; transition: transform 0.2s ease-out; }
 .cr-head:hover .rn-medal { transform: scale(1.03); }
-.cr-side:not(.is-key) .rn-medal img { padding: 14px; }
+.cr-side:not(.is-key) .rn-medal img { padding: 12px; }
 .cr-head .rn-text { display: block; min-width: 0; }
 .cr-head .rn-text h2 { display: block; }
 .cr-head .rn-short { display: block; }
