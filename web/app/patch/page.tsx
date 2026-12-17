@@ -193,8 +193,7 @@ export default async function PatchPage() {
                       <li key={i} id={`egg-${i + 1}`} className="pn-egg">
                         <span className="pn-egg-n">{i + 1}</span>
                         <div>
-                          <b>{e[lang].title}</b>
-                          <p className="pn-egg-where">{e[lang].where}</p>
+                          <p className="pn-egg-head"><b>{e[lang].title}</b><span className="pn-egg-where">{e[lang].where}</span></p>
                           <p>{e[lang].text}{e.source && <> <a href={e.source} target="_blank" rel="noreferrer">{t.eggSource} ↗</a></>}</p>
                         </div>
                       </li>

@@ -2679,22 +2679,27 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pn-winter-text { display: grid; gap: 14px; padding: 22px 24px; font-size: 14px; }
 @media (min-width: 900px) { .pn-winter { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
-/* Easter eggs: the minimap with its numbered pins, then the entries in a grid under it. Nothing follows the scroll. */
-.pn-eggs { display: grid; gap: 18px; }
-.pn-map { position: relative; width: 100%; max-width: 880px; margin-inline: auto; border-radius: 20px; padding: 12px; background: radial-gradient(70% 80% at 50% 45%, rgba(110, 160, 230, 0.16), transparent 70%), rgba(255, 255, 255, 0.02); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-.pn-map-in { position: relative; }
-.pn-map img { display: block; width: 100%; height: auto; -webkit-mask: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%); mask: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%); }
-.pn-pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; font-size: 10px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5); transition: transform 0.2s, background 0.2s, color 0.2s; }
+/* Easter eggs: the map and its legend side by side, nothing following the scroll. The map is trimmed of its empty
+   sides; the legend is a compact numbered list under hairlines, no boxes. */
+.pn-eggs { display: grid; gap: 22px; align-items: center; }
+.pn-map { position: relative; overflow: hidden; border-radius: 18px; background: radial-gradient(70% 80% at 50% 45%, rgba(110, 160, 230, 0.14), transparent 70%), rgba(255, 255, 255, 0.02); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.pn-map-in { position: relative; width: 112%; margin-left: -5%; }
+.pn-map img { display: block; width: 100%; height: auto; -webkit-mask: radial-gradient(ellipse 72% 90% at 50% 50%, #000 70%, transparent 100%); mask: radial-gradient(ellipse 72% 90% at 50% 50%, #000 70%, transparent 100%); }
+.pn-pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 17px; height: 17px; translate: -50% -50%; border-radius: 50%; font-size: 9.5px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5); transition: transform 0.2s, background 0.2s, color 0.2s; }
 .pn-pin:hover, .pn-pin:focus-visible { background: #fff; color: #0d1a26; transform: scale(1.25); }
-.pn-egg-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-.pn-egg { display: flex; gap: 12px; padding: 11px 14px; border-radius: 14px; scroll-margin-top: 140px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: background 0.2s, box-shadow 0.2s; }
-.pn-egg:hover { background: rgba(255, 255, 255, 0.06); }
-.pn-egg:target { background: rgba(190, 225, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(190, 225, 255, 0.45); }
-.pn-egg b { font-size: 14.5px; }
-.pn-egg p { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--color-mute); }
+.pn-egg-list { display: grid; }
+.pn-egg { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 10px 0; scroll-margin-top: 140px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.pn-egg:first-child { padding-top: 0; border-top: 0; }
+.pn-egg:last-child { padding-bottom: 0; }
+.pn-egg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.pn-egg b { font-size: 14px; transition: color 0.2s; }
+.pn-egg:hover b, .pn-egg:target b { color: #bfe0ff; }
+.pn-egg p:not(.pn-egg-head) { margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--color-mute); }
 .pn-egg a { color: #bfe0ff; white-space: nowrap; }
-.pn-egg .pn-egg-where { margin-top: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fc7ee; }
-.pn-egg-n { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+.pn-egg-where { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8fb6dc; }
+.pn-egg-n { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font-size: 10px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6); transition: background 0.2s, color 0.2s; }
+.pn-egg:hover .pn-egg-n, .pn-egg:target .pn-egg-n { background: #fff; color: #0d1a26; }
+@media (min-width: 900px) { .pn-eggs { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; } }
 
 /* Skins carousel, full width, over a soft glow */
 .pn-carousel { position: relative; isolation: isolate; margin-top: -60px; }
