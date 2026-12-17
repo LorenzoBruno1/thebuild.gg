@@ -592,13 +592,13 @@ type LaneArt = {
 const LANE_ART: Record<"TOP" | "MIDDLE" | "BOTTOM", LaneArt> = {
   BOTTOM: {
     src: "/map/botlane.webp", r: [190, 118],
-    zones: { me: [335, 585, -45], mid: [512, 425, -45], them: [672, 262, -45] },
+    zones: { me: [362, 558, -45], mid: [512, 425, -45], them: [672, 262, -45] },
     ally: { at: [190, 686] }, enemy: { at: [772, 112] },
-    allyText: [240, 700, "start"], enemyText: [722, 124, "end"],
+    allyText: [236, 708, "start"], enemyText: [722, 124, "end"],
   },
   MIDDLE: {
     src: "/map/midlane.webp", r: [165, 100],
-    zones: { me: [328, 398, -29], mid: [490, 345, -29], them: [606, 246, -29] },
+    zones: { me: [328, 398, -29], mid: [490, 345, -29], them: [570, 266, -29] },
     ally: { at: [176, 482] }, enemy: { at: [722, 176] },
     allyText: [226, 578, "start"], enemyText: [722, 100, "middle"],
   },
@@ -618,12 +618,17 @@ function LaneEnd({ end, color }: { end: LaneArt["ally"]; color: string }) {
 }
 
 /**
- * A lane seen from my side (LANE_ART), with the stretch where the wave tip wants the player lit up and their champion
- * standing in it. `big`: the hover card's version, with the towers named and the zone said in words.
+ * A lane seen from my side (LANE_ART), with the stretch where the wave tip wants the player lit up. The player's champion
+ * stands in it on their own side, the lane opponent (`foe`) faces them on the other side. `big`: the hover card's version,
+ * with the towers named and the zone said in words.
  */
-function LaneMap({ lane, at, champ, fr, big }: { lane: keyof typeof LANE_ART; at: "me" | "mid" | "them"; champ: string; fr: boolean; big?: boolean }) {
+function LaneMap({ lane, at, champ, foe, fr, big }: { lane: keyof typeof LANE_ART; at: "me" | "mid" | "them"; champ: string; foe?: string; fr: boolean; big?: boolean }) {
   const art = LANE_ART[lane];
-  const [cx, cy, deg] = art.zones[at];
+  const [zx, zy, deg] = art.zones[at];
+  // Along the lane toward their tower (the zone's slope points that way): me a step back from the middle, them a step ahead.
+  const k = foe ? art.r[0] * 0.42 : 0, ux = Math.cos((deg * Math.PI) / 180), uy = Math.sin((deg * Math.PI) / 180);
+  const [cx, cy] = [Math.round(zx - k * ux), Math.round(zy - k * uy)];
+  const [fx, fy] = [Math.round(zx + k * ux), Math.round(zy + k * uy)];
   const words = fr
     ? { me: "Reste ici, près de ta tour : laisse leur vague venir à toi.", mid: "Tiens le milieu de la lane : ni sous ta tour, ni sous la leur.", them: "Avance jusqu'ici : ta vague arrive sous leur tour." }
     : { me: "Stay here, near your tower: let their wave come to you.", mid: "Hold the middle of the lane: under neither tower.", them: "Walk up to here: your wave reaches their tower." };
@@ -633,6 +638,7 @@ function LaneMap({ lane, at, champ, fr, big }: { lane: keyof typeof LANE_ART; at
       <svg viewBox="0 0 922 721" role="img" aria-label={words[at]}>
         <defs>
           <clipPath id={`${id}-c`}><circle cx={cx} cy={cy} r="50" /></clipPath>
+          {foe && <clipPath id={`${id}-f`}><circle cx={fx} cy={fy} r="50" /></clipPath>}
           <radialGradient id={`${id}-g`}><stop offset="0" stopColor="var(--c)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--c)" stopOpacity="0.2" /></radialGradient>
         </defs>
         <image href={art.src} width="922" height="721" preserveAspectRatio="xMidYMid slice" className="lm-img" />
@@ -642,9 +648,13 @@ function LaneMap({ lane, at, champ, fr, big }: { lane: keyof typeof LANE_ART; at
         {big && <text x={art.allyText[0]} y={art.allyText[1]} textAnchor={art.allyText[2]} className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>}
         {big && <text x={art.enemyText[0]} y={art.enemyText[1]} textAnchor={art.enemyText[2]} className="lm-t" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>}
         {/* The stretch to stand in, along the lane. */}
-        <ellipse cx={cx} cy={cy} rx={art.r[0]} ry={art.r[1]} transform={`rotate(${deg} ${cx} ${cy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
+        <ellipse cx={zx} cy={zy} rx={art.r[0]} ry={art.r[1]} transform={`rotate(${deg} ${zx} ${zy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
         <image href={`/dd/champion/${champ}.webp`} x={cx - 50} y={cy - 50} width="100" height="100" clipPath={`url(#${id}-c)`} />
         <circle cx={cx} cy={cy} r="50" fill="none" stroke="var(--c)" strokeWidth="7" />
+        {foe && <>
+          <image href={`/dd/champion/${foe}.webp`} x={fx - 50} y={fy - 50} width="100" height="100" clipPath={`url(#${id}-f)`} />
+          <circle cx={fx} cy={fy} r="50" fill="none" stroke="var(--color-enemy)" strokeWidth="7" />
+        </>}
       </svg>
       {big && <span>{words[at]}</span>}
     </span>
@@ -1067,7 +1077,7 @@ export async function BuildView({
       )}
       <span role="tooltip" className="lp-tip">
         <span className="lp-label">{p.label}</span>
-        {p.at && (waveAt && lane ? <LaneMap lane={lane} at={p.at} champ={championId} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
+        {p.at && (waveAt && lane ? <LaneMap lane={lane} at={p.at} champ={championId} foe={foe?.champ.id} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
         <span className="lp-text">{p.text}</span>
         {p.stats && (
           <span className="lp-stats">
@@ -1083,7 +1093,7 @@ export async function BuildView({
   const waveAt = lane && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
   const planList = plan.length > 0 && (waveAt ? (
     <div className="lp-duo">
-      <LaneMap lane={lane!} at={waveAt} champ={championId} fr={lang === "fr"} />
+      <LaneMap lane={lane!} at={waveAt} champ={championId} foe={foe?.champ.id} fr={lang === "fr"} />
       <ol className="lp-rows">{plan.map((p, i) => planItem(p, i, true))}</ol>
     </div>
   ) : <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>);
