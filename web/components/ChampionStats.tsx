@@ -12,6 +12,16 @@ import type { Role } from "@/lib/recommend";
  * the dark surface), the champion's own marks in the accent green; the numbers are always written next to the marks.
  */
 const UP = "#86b9e8", DOWN = "#e8877c";
+
+/**
+ * Dragon souls, in the order the game lists them, each with the colour of its icon (public/objectives/souls, from the
+ * game's minimap icons). The figures come from the champion's file (`souls` in its role), once the game analysis writes them:
+ * games where the champion's team took that soul, and how many of them it won. Until then the block stays hidden.
+ */
+const SOULS = { cloud: "#a9d4f5", mountain: "#c9a184", infernal: "#f0843c", ocean: "#72d3c2", hextech: "#74bfe6", chemtech: "#a6d14b" } as const;
+type Soul = keyof typeof SOULS;
+/** A soul is shown only with this many games, so its win rate means something. */
+const SOUL_MIN = 30;
 const LENGTH = SCALING as unknown as { short: number; long: number; champions: Record<string, { short: number | null; long: number | null; shortGames: number; longGames: number }> };
 
 const T = dict({
@@ -25,6 +35,9 @@ const T = dict({
   pEarly: "Early game", pKill: "Kill threat", pLate: "Late game",
   tempo: "Buying pace", tempoSub: "Average minute each purchase is finished",
   back: "First back", boots: "Boots", item: (n: number) => `Item ${n}`, min: "min",
+  souls: "Dragon souls", soulsSub: "Win rate when your team takes the soul",
+  soul: { cloud: "Cloud", mountain: "Mountain", infernal: "Infernal", ocean: "Ocean", hextech: "Hextech", chemtech: "Chemtech" } as Record<Soul, string>,
+  bestSoul: (c: string, s: string) => `${c} wins the most with the ${s} soul.`,
 }, {
   fr: {
     title: "Statistiques", sub: (r) => `${r} · high elo`,
@@ -37,6 +50,9 @@ const T = dict({
     pEarly: "Début de partie", pKill: "Potentiel de kill", pLate: "Fin de partie",
     tempo: "Rythme d'achat", tempoSub: "Minute moyenne à laquelle chaque achat est terminé",
     back: "Premier retour", boots: "Bottes", item: (n) => `Objet ${n}`, min: "min",
+    souls: "Âmes de dragon", soulsSub: "Taux de victoire quand ton équipe prend l'âme",
+    soul: { cloud: "Nuage", mountain: "Montagne", infernal: "Infernal", ocean: "Océan", hextech: "Hextech", chemtech: "Chemtech" },
+    bestSoul: (c, s) => `${c} gagne le plus avec l'âme ${s}.`,
   },
 });
 
@@ -81,6 +97,10 @@ export function ChampionStats({ championId, role, data, lang }: { championId: st
   ];
   const end = Math.max(30, Math.ceil(Math.max(...stops.map((x) => x.at), 0) / 5) * 5 + 2);
 
+  // Dragon souls with enough games, best first; the block needs at least three of them.
+  const soulData = (data as RealRole & { souls?: Partial<Record<Soul, { games: number; winRate: number }>> }).souls ?? {};
+  const souls = (Object.keys(SOULS) as Soul[]).flatMap((k) => { const x = soulData[k]; return x && x.games >= SOUL_MIN ? [{ k, ...x }] : []; }).sort((a, b) => b.winRate - a.winRate);
+
   return (
     <section id="stats" className="card cs scroll-mt-20 p-4 sm:p-6">
       <h2 className="hud"><span className="hud-n auto" />{t.title}<span className="text-xs font-normal text-mute">{t.sub(ROLE[role])}</span></h2>
@@ -120,6 +140,22 @@ export function ChampionStats({ championId, role, data, lang }: { championId: st
               </span>
             ))}
           </div>
+        </Block>
+      )}
+
+      {souls.length >= 3 && (
+        <Block title={t.souls} sub={t.soulsSub} className="cs-wide">
+          <ul className="cs-souls">
+            {souls.map((x) => (
+              <li key={x.k} style={{ "--s": SOULS[x.k] } as React.CSSProperties} title={t.gamesN(f.n(x.games))}>
+                <img src={`/objectives/souls/${x.k}.png`} alt="" width={34} height={34} />
+                <span className="cs-soul-name">{t.soul[x.k]}</span>
+                <b>{f.pct(x.winRate)}</b>
+                <small>{t.gamesN(f.n(x.games))}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="cs-say">{t.bestSoul(champ?.name ?? "", t.soul[souls[0].k])}</p>
         </Block>
       )}
 
