@@ -585,6 +585,102 @@ async function PlayedWith({ cluster, puuid, region, L }: { cluster: string; puui
  * Left column: the statistics of the solo games of the last twelve months (stored on disk as they are read):
  * averages, roles, champions, and how the win rate moves with the length of the game, the side, the start of a session.
  */
+/** Each server's usual time zone: the hours a player keeps are read there, whoever looks at the page. */
+const REGION_TZ: Record<string, string> = {
+  euw: "Europe/Paris", eune: "Europe/Warsaw", na: "America/Chicago", kr: "Asia/Seoul", br: "America/Sao_Paulo", lan: "America/Mexico_City",
+  las: "America/Santiago", oce: "Australia/Sydney", tr: "Europe/Istanbul", ru: "Europe/Moscow", jp: "Asia/Tokyo", me: "Asia/Dubai",
+  sea: "Asia/Singapore", tw: "Asia/Taipei", vn: "Asia/Ho_Chi_Minh",
+};
+const SLICE_ICON: Record<string, React.ReactNode> = {
+  morning: <><path d="M2 12.5h12" /><path d="M4.5 12.5a3.5 3.5 0 0 1 7 0" /><path d="M8 4.5v2M3.2 7.2l1.3 1.2M12.8 7.2l-1.3 1.2" /></>,
+  afternoon: <><circle cx="8" cy="8" r="2.8" /><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1" /></>,
+  evening: <path d="M12.8 10.2A5.4 5.4 0 0 1 5.8 3.2a5.4 5.4 0 1 0 7 7z" />,
+  night: <><path d="M10.6 11.4A4.2 4.2 0 0 1 5 5.8a4.2 4.2 0 1 0 5.6 5.6z" /><path d="M11.5 2.5v2.4M10.3 3.7h2.4" /></>,
+};
+
+/**
+ * When the player wins: the solo games of the last twelve months by the hour they started (in their server's time
+ * zone), and a calendar of the last 30 days, each day coloured by its balance of wins and losses.
+ */
+async function PlayTimes({ cluster, puuid, region, L }: { cluster: string; puuid: string; region: string; L: L }) {
+  const fr = L.lang === "fr";
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  const games = data.games.filter((g) => !g.remake && g.end > 0);
+  if (!games.length) return null;
+  const tz = REGION_TZ[region] ?? "UTC";
+  const hourOf = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", hourCycle: "h23" });
+  const dayOf = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+  const slices = [
+    { key: "morning", from: 6, to: 12, name: fr ? "Matin" : "Morning" },
+    { key: "afternoon", from: 12, to: 18, name: fr ? "Après-midi" : "Afternoon" },
+    { key: "evening", from: 18, to: 24, name: fr ? "Soirée" : "Evening" },
+    { key: "night", from: 0, to: 6, name: fr ? "Nuit" : "Night" },
+  ].map((x) => {
+    const mine = games.filter((g) => { const h = Number(hourOf.format(new Date(g.end - (g.dur ?? 0) * 1000))); return h >= x.from && h < x.to; });
+    return { ...x, n: mine.length, wr: mine.length ? (100 * mine.filter((g) => g.win).length) / mine.length : 0 };
+  });
+  // The best moment needs ten games behind it, and at least one other moment to beat.
+  const ranked = slices.filter((x) => x.n >= 10).sort((a, b) => b.wr - a.wr);
+  const best = ranked.length > 1 && ranked[0].wr > ranked[1].wr ? ranked[0].key : null;
+  // The last 30 days, oldest first, today last (days counted at noon so a change of hour never skips one).
+  const noon = Date.now();
+  const days = Array.from({ length: 30 }, (_, i) => dayOf.format(new Date(noon - (29 - i) * 86_400_000)));
+  const byDay = new Map<string, { w: number; l: number }>();
+  for (const g of games) {
+    const k = dayOf.format(new Date(g.end));
+    const e = byDay.get(k) ?? { w: 0, l: 0 };
+    if (g.win) e.w++; else e.l++;
+    byDay.set(k, e);
+  }
+  const month = days.reduce((a, k) => { const e = byDay.get(k); return e ? { w: a.w + e.w, l: a.l + e.l } : a; }, { w: 0, l: 0 });
+  const tied = days.some((k) => { const e = byDay.get(k); return e && e.w === e.l; });
+  const dateName = (k: string) => new Date(`${k}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  return (
+    <section className={`${PANEL} p-4`}>
+      <h2 className={HEAD}>{fr ? "Selon l'heure" : "By time of day"}</h2>
+      <p className="pt-sub">{fr ? `Classé solo, 12 derniers mois · heure de début, ${tz.split("/")[1].replace(/_/g, " ")}` : `Solo queue, last 12 months · start time, ${tz.split("/")[1].replace(/_/g, " ")}`}</p>
+      <ul className="pt-slices">
+        {slices.map((x) => (
+          <li key={x.key} className={x.key === best ? "is-best" : ""}>
+            <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{SLICE_ICON[x.key]}</svg>
+            <span className="pt-name">{x.name}{x.key === best && <em>{fr ? "Meilleur" : "Best"}</em>}</span>
+            {/* Under ten games a rate says little: shown, but greyed. */}
+            <b className={x.n >= 10 ? wrTone(x.wr) : "text-mute"}>{x.n ? L.f.pct(x.wr / 100, 0) : "–"}</b>
+            <span className="pt-n">{x.n}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="pt-month">
+        <p className="pt-month-head">
+          <span className={HEAD}>{fr ? "30 derniers jours" : "Last 30 days"}</span>
+          <span><b className="text-accent">{month.w} {fr ? "V" : "W"}</b> · <b className="text-enemy">{month.l} {fr ? "D" : "L"}</b></span>
+        </p>
+        <ol className="pt-days">
+          {days.map((k) => {
+            const e = byDay.get(k), n = e ? e.w + e.l : 0;
+            const tone = !e ? "" : e.w > e.l ? "is-win" : e.l > e.w ? "is-loss" : "is-tie";
+            // Stronger colour the more one side leads that day.
+            const lead = e ? Math.min(1, Math.abs(e.w - e.l) / 3) : 0;
+            return (
+              <li key={k} className={tone} style={{ "--a": (0.35 + 0.55 * lead).toFixed(2) } as React.CSSProperties}
+                title={e ? `${dateName(k)} : ${e.w} ${fr ? (e.w > 1 ? "victoires" : "victoire") : e.w === 1 ? "win" : "wins"}, ${e.l} ${fr ? (e.l > 1 ? "défaites" : "défaite") : e.l === 1 ? "loss" : "losses"}` : dateName(k)}
+                aria-label={e ? `${dateName(k)}, ${n}` : undefined}>
+                {Number(k.slice(8))}
+              </li>
+            );
+          })}
+        </ol>
+        <p className="pt-key">
+          <span><i className="is-win" />{fr ? "Plus de victoires" : "More wins"}</span>
+          <span><i className="is-loss" />{fr ? "Plus de défaites" : "More losses"}</span>
+          {tied && <span><i className="is-tie" />{fr ? "Autant" : "Even"}</span>}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 async function SeasonStats({ cluster, puuid, L }: { cluster: string; puuid: string; L: L }) {
   const { f, d } = L;
   const tr = (en: string, fr: string) => (L.lang === "fr" ? fr : en);
@@ -1906,6 +2002,9 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           </nav>
           <Suspense key={tab[0]} fallback={<div className="skel h-64 rounded-lg" />}>
             <Champions cluster={reg.cluster} puuid={account.puuid} queue={queue} L={L} ranks={champRanksP} solo={solo} snaps={snaps} champsHref={`${self}?view=champions`} />
+          </Suspense>
+          <Suspense fallback={<div className="skel h-72 rounded-lg" />}>
+            <PlayTimes cluster={reg.cluster} puuid={account.puuid} region={region} L={L} />
           </Suspense>
           {solo && (
             <Suspense fallback={<div className="skel h-96 rounded-lg" />}>
