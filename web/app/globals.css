@@ -3352,3 +3352,14 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .sb-scale-key span::before { content: ""; width: 8px; height: 8px; border-radius: 99px; }
 .sb-scale-key .is-ally::before { background: var(--color-accent); }
 .sb-scale-key .is-foe::before { background: var(--color-enemy); }
+
+/* ---- Game details: the objectives of both teams, once, between their two tables (counts of the team above over each glyph, of the team below under it). ---- */
+.obj-hinge { display: flex; align-items: center; justify-content: center; gap: 26px; padding: 2px 0; }
+.obj-hinge::before, .obj-hinge::after { content: ""; flex: 1; height: 1px; background: rgb(255 255 255 / 0.07); }
+.obj-col { display: grid; justify-items: center; gap: 4px; min-width: 24px; }
+.obj-col i { display: block; width: 18px; height: 18px; background: rgb(255 255 255 / 0.5);
+  -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
+.obj-col b { font-size: 13px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.obj-col b.is-win { color: var(--color-ally); }
+.obj-col b.is-loss { color: var(--color-enemy); }
+.obj-col b.is-less { opacity: 0.45; }

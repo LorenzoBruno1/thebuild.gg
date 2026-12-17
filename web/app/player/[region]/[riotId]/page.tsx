@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, cache } from "react";
+import { Fragment, Suspense, cache } from "react";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { LpChart, type LpChartDay, type LpChartPoint } from "@/components/LpChart";
@@ -831,6 +831,32 @@ function Loadout({ p, size, L }: { p: MatchPlayer; size: number; L: L }) {
 }
 
 const OBJ = ["tower", "dragon", "baron", "horde", "riftHerald"];
+/** Each objective's glyph in /objectives (white on transparent, tinted in CSS). */
+const OBJ_GLYPH: Record<string, string> = { tower: "tower", dragon: "dragon", baron: "baron", horde: "grubs", riftHerald: "herald" };
+
+/**
+ * The objectives both teams took, shown once, between their two tables rather than above each: over each glyph the
+ * count of the team above, under it the count of the team below, each in its result's colour; the smaller count fades.
+ */
+function ObjHinge({ l, L }: { l: Line; L: L }) {
+  const { t } = L, [a, b] = l.objectives;
+  const tone = (side: 0 | 1) => (l.remake ? "" : l.teams[side][0]?.win ? " is-win" : " is-loss");
+  const label = OBJ.map((k) => `${t.obj[k][1]} ${a[k] ?? 0} – ${b[k] ?? 0}`).join(", ");
+  return (
+    <div className="obj-hinge" role="img" aria-label={label}>
+      {OBJ.map((k) => {
+        const x = a[k] ?? 0, y = b[k] ?? 0;
+        return (
+          <span key={k} className="obj-col" title={`${t.obj[k][1]}${L.lang === "fr" ? " :" : ":"} ${x} – ${y}`}>
+            <b className={`${tone(0)}${x < y ? " is-less" : ""}`}>{x}</b>
+            <i style={{ "--g": `url(/objectives/${OBJ_GLYPH[k]}.png)` } as React.CSSProperties} />
+            <b className={`${tone(1)}${y < x ? " is-less" : ""}`}>{y}</b>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 /** The ten players of a game, team by team: what the row above summarises for one of them. */
 /** The score gap between two same-role players from which a lane is named ("ADC diff"): reached by about six games in ten. */
 const DIFF_MIN = 25;
@@ -860,7 +886,9 @@ function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: strin
       {l.teams.map((team, side) => {
         const win = team[0]?.win, kills = team.reduce((n, p) => n + p.kills, 0);
         return (
-          <table key={side} className="w-full min-w-[700px] table-fixed border-separate border-spacing-y-0.5 text-xs tabular-nums">
+          <Fragment key={side}>
+          {side === 1 && <ObjHinge l={l} L={L} />}
+          <table className="w-full min-w-[700px] table-fixed border-separate border-spacing-y-0.5 text-xs tabular-nums">
             <caption className="mb-1 text-left">
               {/* The champions this side banned, greyed and struck through, on the right of the team's title. */}
               {l.bans[side].length > 0 && (
@@ -877,7 +905,7 @@ function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: strin
                 </span>
               )}
               <span className={`mr-2 text-sm font-extrabold ${l.remake ? "text-mute" : win ? "text-ally" : "text-enemy"}`}>{l.remake ? t.remake : win ? t.victory : t.defeat}</span>
-              <span className="text-mute">{team[0]?.teamId === 100 ? t.blue : t.red} · {kills} {t.kills}{OBJ.map((k) => { const n = l.objectives[side][k] ?? 0; return ` · ${n} ${t.obj[k][n === 1 ? 0 : 1]}`; }).join("")}</span>
+              <span className="text-mute">{team[0]?.teamId === 100 ? t.blue : t.red} · {kills} {t.kills}</span>
             </caption>
             {/* Fixed widths, so the two teams' columns line up. */}
             <colgroup><col className="w-11" /><col /><col className="w-[178px]" /><col className="w-[78px]" /><col className="w-[80px]" /><col className="w-[104px]" /><col className="w-11" /></colgroup>
@@ -936,6 +964,7 @@ function Detail({ l, region, puuid, L }: { l: Line; region: string; puuid: strin
               })}
             </tbody>
           </table>
+          </Fragment>
         );
       })}
       {/* Each player's score breakdown: opened by clicking their score, closed by clicking anywhere else. */}
