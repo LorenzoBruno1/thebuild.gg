@@ -36,7 +36,7 @@ test("the score ranks the players of a game", () => {
   // the winners have 17 kills to 8: their kill lead lifts the second winner above the best loser
   assert.deepEqual(r.map((p) => p.tag), ["MVP", "2nd", "ACE", "4th"]);
   assert.ok(r[0].score > r[2].score && r[2].score > r[3].score);
-  assert.ok(r.every((p) => p.score >= 1 && p.score <= 100));
+  assert.ok(r.every((p) => p.score >= 0 && p.score <= 100));
   // identical players, as many kills on each side: an average game for both, win or loss
   assert.deepEqual(rate([q(true, 1, 1, 1, 100), q(false, 1, 1, 1, 100)], 30).map((p) => p.score), [60, 60]);
   // the rank estimate keeps its own score: 50, plus 3 for the win, minus 3 for the loss

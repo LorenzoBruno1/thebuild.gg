@@ -1051,7 +1051,7 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
             <span className="sb-kda">{me.kills}/{me.deaths}/{me.assists}</span>
             <span className={me.win ? "text-ally" : "text-enemy"}>{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")}</span>
           </p>
-          <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est une partie dans la moyenne.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is an average game.`}</p>
+          <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est la moyenne de la partie : mieux que les autres, on monte vers 100 ; moins bien, on descend vers 0.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is the game's average: better than the others goes up toward 100, worse goes down toward 0.`}</p>
           {dr && <p className="sb-rank"><TierMark tier={dr.rank.tier} size={15} /><span>{drHelp(dr, L)}</span></p>}
         </div>
       </div>
@@ -1074,10 +1074,46 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
         </li>
       </ol>
       <p className="sb-sum">
-        <span>{fr ? "Base" : "Base"} <b>{SCORE_BASE}</b></span>
+        <span>{fr ? "Moyenne de la partie" : "Game average"} <b>{SCORE_BASE}</b></span>
         <span>{fr ? (mine ? "Tes chiffres" : "Ses chiffres") : (mine ? "Your numbers" : "Their numbers")} <b>{pts(b.parts.reduce((s, p) => s + p.points, 0))}</b></span>
         <span>{fr ? "Équipe" : "Team"} <b>{pts(b.lead.points)}</b></span>
-        <span className="sb-eq">= <b>{me.score}</b></span>
+        <span className="sb-eq">= {Math.round(b.total) !== me.score && <span className="sb-cap-at">{Math.round(b.total) < 0 ? "−" : ""}{Math.abs(Math.round(b.total))}{fr ? (b.total > 100 ? ", plafonné à" : ", ramené à") : (b.total > 100 ? ", capped at" : ", floored at")} </span>}<b>{me.score}</b></span>
+      </p>
+      <GameScale l={l} me={me} fr={fr} mine={mine} />
+    </div>
+  );
+}
+
+/** The ten players of the game on one line from 0 to 100, with the game's average at 60: who played above it, who below. */
+function GameScale({ l, me, fr, mine }: { l: Line; me: Rated; fr: boolean; mine: boolean }) {
+  const all = [...l.teams[0], ...l.teams[1]].sort((a, b) => a.score - b.score);
+  const under = all.filter((p) => p.score < SCORE_BASE).length;
+  return (
+    <div className="sb-scale">
+      <p className="sb-scale-cap">
+        <span>{fr ? "Les 10 joueurs de la partie" : "The 10 players of the game"}</span>
+        <span>{fr ? `${under} sous ${SCORE_BASE}, ${all.length - under} au-dessus` : `${under} below ${SCORE_BASE}, ${all.length - under} above`}</span>
+      </p>
+      <div className="sb-scale-line">
+        <i className="sb-scale-avg" style={{ left: `${SCORE_BASE}%` }} />
+        {all.map((p) => {
+          const c = championByKey(p.championId);
+          const it = p.puuid === me.puuid;
+          return (
+            <span key={p.puuid} className={`sb-dot ${p.teamId === me.teamId ? "is-ally" : "is-foe"}${it ? " is-me" : ""}`} style={{ left: `${p.score}%` }} title={`${c?.name ?? ""} ${p.score}`}>
+              {it && <b>{p.score}</b>}
+            </span>
+          );
+        })}
+      </div>
+      <p className="sb-scale-axis" aria-hidden>
+        <span>0</span>
+        <span style={{ left: `${SCORE_BASE}%` }}>{fr ? `${SCORE_BASE} · moyenne` : `${SCORE_BASE} · average`}</span>
+        <span>100</span>
+      </p>
+      <p className="sb-scale-key">
+        <span className="is-ally">{mine ? (fr ? "Ton équipe" : "Your team") : (fr ? "Son équipe" : "Their team")}</span>
+        <span className="is-foe">{fr ? "Adversaires" : "Opponents"}</span>
       </p>
     </div>
   );

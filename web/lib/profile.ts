@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 import type { Match, MatchPlayer } from "./riot";
 
-/** `score`: the game score shown, 1 to 100. `skill`: the older, tighter score the rank estimate is calibrated on. */
+/** `score`: the game score shown, 0 to 100. `skill`: the older, tighter score the rank estimate is calibrated on. */
 export type Rated = MatchPlayer & { score: number; skill: number; place: number; tag: string };
 
 /**
@@ -45,7 +45,7 @@ const leadOf = (ps: MatchPlayer[], p: MatchPlayer, minutes: number) => {
 const ordinal = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
 
 /**
- * Our game score, 1 to 100: each player's KDA, kill participation and lane phase, and their team share of damage, gold,
+ * Our game score, 0 to 100: each player's KDA, kill participation and lane phase, and their team share of damage, gold,
  * farm, objectives, vision and damage taken against their role's usual share, compared with the nine other players of the same game (how far above
  * or below the average), plus the team's kill lead. 60 is an average game. The best of the winners is
  * tagged MVP, the best of the losers ACE.
@@ -82,9 +82,10 @@ export const SCORE_BASE = BASE;
 
 /**
  * How one player's score is made: 60, plus or minus each number's points, plus or minus the team's kill lead
- * (`lead`: its points, and `kills`, the team's kills minus the enemy's), kept within 1 and 100.
+ * (`lead`: its points, and `kills`, the team's kills minus the enemy's). `total` is that sum before it is kept within 0 and 100,
+ * which gives `score`.
  */
-export function scoreParts(ps: MatchPlayer[], puuid: string, minutes: number): { parts: ScorePart[]; lead: { points: number; kills: number }; score: number } | null {
+export function scoreParts(ps: MatchPlayer[], puuid: string, minutes: number): { parts: ScorePart[]; lead: { points: number; kills: number }; total: number; score: number } | null {
   const i = ps.findIndex((p) => p.puuid === puuid);
   if (i < 0) return null;
   const { raw, keys, stat } = gameStats(ps);
@@ -97,7 +98,8 @@ export function scoreParts(ps: MatchPlayer[], puuid: string, minutes: number): {
   });
   const lead = LEAD * leadOf(ps, p, minutes);
   const kills = ps.reduce((s, q) => s + (q.teamId === p.teamId ? q.kills : -q.kills), 0);
-  return { parts, lead: { points: lead, kills }, score: Math.round(clamp(1, 100, BASE + parts.reduce((s, x) => s + x.points, 0) + lead)) };
+  const total = BASE + parts.reduce((s, x) => s + x.points, 0) + lead;
+  return { parts, lead: { points: lead, kills }, total, score: Math.round(clamp(0, 100, total)) };
 }
 
 /** `minutes`: the game's length, for the team's kill lead a minute. */
@@ -114,7 +116,7 @@ export function rate(ps: MatchPlayer[], minutes: number): Rated[] {
   return ps.map((p, i) => {
     const place = order.indexOf(i) + 1;
     return {
-      ...p, score: Math.round(clamp(1, 100, value[i])), skill: Math.round(clamp(1, 99, 50 + SKILL_SCALE * z[i] + (p.win ? SKILL_RESULT : -SKILL_RESULT))),
+      ...p, score: Math.round(clamp(0, 100, value[i])), skill: Math.round(clamp(1, 99, 50 + SKILL_SCALE * z[i] + (p.win ? SKILL_RESULT : -SKILL_RESULT))),
       place, tag: i === best(true) ? "MVP" : i === best(false) ? "ACE" : ordinal(place),
     };
   });
