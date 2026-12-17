@@ -3,8 +3,8 @@
 Usage: python3 arena.py
 Writes web/data/arena/_tierlist.json: every champion with enough games, ranked S+ to D by its average placement, pulled
 toward the overall average when the sample is small. Latest 2 patches, like the ARAM list.
-Each row: games, average placement, top 4 rate, first place rate, and pick rate (share of games with this champion in them:
-a champion shows up at most once per game).
+Each row: games, average placement, top half rate (top 3 of 6 teams on patch 16.24, what Riot counts as a win), first
+place rate, and pick rate (share of games with this champion in them: a champion shows up at most once per game).
 """
 import collections, datetime, glob, gzip, json, os
 from concurrent.futures import ProcessPoolExecutor
@@ -28,6 +28,8 @@ def read(path):
         return None
     ps = [(p["championId"], p.get("placement") or p.get("subteamPlacement")) for p in info["participants"]]
     teams = len({p.get("playerSubteamId") for p in info["participants"]})
+    if teams < 2:
+        return None  # no teams recorded: a broken game
     return ".".join(info["gameVersion"].split(".")[:2]), teams, [(c, pl) for c, pl in ps if pl]
 
 
@@ -60,8 +62,8 @@ def main():
         sizes[teams] += 1
         for c, pl in players:
             if c in ids:
-                by[ids[c]].append(pl)
-    every = [pl for ps in by.values() for pl in ps]
+                by[ids[c]].append((pl, pl <= teams // 2))
+    every = [pl for ps in by.values() for pl, _ in ps]
     mean = sum(every) / len(every) if every else 0
     total = len(games)
     rows = []
@@ -69,8 +71,9 @@ def main():
         g = len(ps)
         if g < MIN_GAMES:
             continue
-        rows.append({"id": champ, "g": g, "avg": round(sum(ps) / g, 3), "top4": round(sum(p <= 4 for p in ps) / g, 4),
-                     "first": round(sum(p == 1 for p in ps) / g, 4), "pr": round(g / total, 4), "score": adj(sum(ps), g, mean)})
+        place = sum(pl for pl, _ in ps)
+        rows.append({"id": champ, "g": g, "avg": round(place / g, 3), "top": round(sum(top for _, top in ps) / g, 4),
+                     "first": round(sum(pl == 1 for pl, _ in ps) / g, 4), "pr": round(g / total, 4), "score": adj(place, g, mean)})
     rows.sort(key=lambda r: r["score"])
     for i, r in enumerate(rows):
         r["tier"] = tier_of(i, len(rows))

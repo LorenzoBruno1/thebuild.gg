@@ -2,7 +2,7 @@
 
 Usage: python3 collect_arena.py [target] [days]      e.g. python3 collect_arena.py 12000 14
 Riot moved Arena to queue 1750 in 2026 (1700, 1710 and 1740 were earlier versions); its public queue list does not
-have it yet. A game has 18 players in 9 teams of two, each player with a placement from 1 to 9.
+have it yet. On patch 16.24 a game has 18 players in 6 teams of three, placed 1 to 6; Riot counts the top 3 as a win.
 Arena has no ladder of its own, and most ranked players never play it: the first players come from the ranked ladders of
 every tier in turn, then the other players of each Arena game saved are asked for their own Arena games. Each routing
 cluster runs one thread. Saved to data/arena/<matchId>.json.gz. Resumable: what is on disk is skipped and counted.

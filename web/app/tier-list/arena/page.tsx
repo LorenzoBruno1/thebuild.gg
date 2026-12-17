@@ -12,24 +12,26 @@ import { JsonLd, breadcrumb, riotPatch } from "@/lib/seo";
 const T = dict(
   {
     metaTitle: (patch: string) => `Arena Tier List ${patch}: Best Arena Champions`,
-    metaDescription: (patch: string, games: string) => `Every League of Legends champion ranked S+ to D for Arena on patch ${patch}, from ${games} Arena games: average placement, top 4 rate and first places.`,
+    metaDescription: (patch: string, games: string) => `Every League of Legends champion ranked S+ to D for Arena on patch ${patch}, from ${games} Arena games: average placement, wins and first places.`,
     soonTitle: "Arena tier list",
     title: "Arena tier list",
     sub: (patch: string, games: string, day: string) => `Patch ${patch} · ${games} Arena games · updated ${day}`,
     intro: (patch: string, best: string, teams: number) => `The best Arena champions on patch ${patch} are ${best}. Champions are ranked by their average placement out of ${teams} teams, pulled toward the average when they have few games, so a rare pick cannot top the list.`,
-    champion: "Champion", tier: "Tier", avg: "Average place", top4: "Top 4", first: "1st place", pick: "Pick rate", games: "Games",
+    champion: "Champion", tier: "Tier", avg: "Average place", top: (half: number) => `Top ${half}`, first: "1st place", pick: "Pick rate", games: "Games",
     avgTip: "Average placement at the end of the game: 1 is first. Lower is better.",
+    topTip: (half: number) => `Games finished in the top ${half}, which the game counts as a win`,
   },
   {
     fr: {
       metaTitle: (patch: string) => `Tier list Arena ${patch} : les meilleurs champions en Arena`,
-      metaDescription: (patch: string, games: string) => `Tous les champions de League of Legends classés de S+ à D en Arena au patch ${patch}, à partir de ${games} parties Arena : place moyenne, taux de top 4 et premières places.`,
+      metaDescription: (patch: string, games: string) => `Tous les champions de League of Legends classés de S+ à D en Arena au patch ${patch}, à partir de ${games} parties Arena : place moyenne, victoires et premières places.`,
       soonTitle: "Tier list Arena",
       title: "Tier list Arena",
       sub: (patch: string, games: string, day: string) => `Patch ${patch} · ${games} parties Arena · mise à jour le ${day}`,
       intro: (patch: string, best: string, teams: number) => `Les meilleurs champions en Arena au patch ${patch} sont ${best}. Ils sont classés par leur place moyenne sur ${teams} équipes, ramenée vers la moyenne quand ils ont peu de parties : un champion rarement joué ne peut pas finir en tête.`,
-      champion: "Champion", tier: "Tier", avg: "Place moyenne", top4: "Top 4", first: "1re place", pick: "Pick rate", games: "Parties",
+      champion: "Champion", tier: "Tier", avg: "Place moyenne", top: (half: number) => `Top ${half}`, first: "1re place", pick: "Pick rate", games: "Parties",
       avgTip: "Place moyenne en fin de partie : 1, c'est premier. Plus c'est bas, mieux c'est.",
+      topTip: (half: number) => `Parties finies dans le top ${half}, que le jeu compte comme une victoire`,
     },
   },
 );
@@ -73,7 +75,7 @@ export default async function ArenaTierListPage() {
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t.champion}</th>
                 <th scope="col" className="w-20 px-3 py-2.5 font-semibold">{t.tier}</th>
                 <th scope="col" className="w-32 px-3 py-2.5 font-semibold" title={t.avgTip}>{t.avg}</th>
-                <th scope="col" className="w-24 px-3 py-2.5 font-semibold">{t.top4}</th>
+                <th scope="col" className="w-24 px-3 py-2.5 font-semibold" title={t.topTip(Math.floor(a.teams / 2))}>{t.top(Math.floor(a.teams / 2))}</th>
                 <th scope="col" className="w-24 px-3 py-2.5 font-semibold">{t.first}</th>
                 <th scope="col" className="w-24 px-3 py-2.5 font-semibold">{t.pick}</th>
                 <th scope="col" className="w-24 px-3 py-2.5 font-semibold">{t.games}</th>
@@ -94,7 +96,7 @@ export default async function ArenaTierListPage() {
                     </td>
                     <td className="px-3 py-2"><TierBadge tier={r.tier} size={30} /></td>
                     <td className={`px-3 py-2 font-semibold ${tone}`}>{place(r.avg)}</td>
-                    <td className="px-3 py-2">{pct(r.top4)}</td>
+                    <td className="px-3 py-2">{pct(r.top)}</td>
                     <td className="px-3 py-2">{pct(r.first)}</td>
                     <td className="px-3 py-2">{pct(r.pr)}</td>
                     <td className="px-3 py-2 text-mute">{n(r.g)}</td>

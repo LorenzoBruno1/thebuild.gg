@@ -42,7 +42,7 @@ const SOON = dict(
   {
     title: { arena: "Arena tier list: soon", aram: "ARAM tier list: soon" } as Record<"arena" | "aram", string>,
     text: {
-      arena: "We are building the Arena ranking from our own games: each champion's average place, how often it finishes in the top 4, and how often it wins.",
+      arena: "We are building the Arena ranking from our own games: each champion's average place, how often it finishes in the top 3, and how often it comes first.",
       aram: "We are building the ARAM ranking from our own games: each champion's win rate and how often it is played.",
     } as Record<"arena" | "aram", string>,
     cta: "See the ranked tier list",
@@ -51,7 +51,7 @@ const SOON = dict(
     fr: {
       title: { arena: "Tier list Arena : bientôt", aram: "Tier list ARAM : bientôt" },
       text: {
-        arena: "On prépare le classement des champions en Arena à partir de nos propres parties : leur place moyenne, combien de fois ils finissent dans le top 4, et combien de fois ils gagnent.",
+        arena: "On prépare le classement des champions en Arena à partir de nos propres parties : leur place moyenne, combien de fois ils finissent dans le top 3, et combien de fois ils finissent premiers.",
         aram: "On prépare le classement des champions en ARAM à partir de nos propres parties : leur taux de victoire et combien ils sont joués.",
       },
       cta: "Voir la tier list classée",
