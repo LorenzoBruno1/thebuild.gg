@@ -1080,11 +1080,13 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
             <span className="sb-kda">{me.kills}/{me.deaths}/{me.assists}</span>
             <span className={me.win ? "text-ally" : "text-enemy"}>{me.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss")}</span>
           </p>
-          <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est la moyenne de la partie : mieux que les autres, on monte vers 100 ; moins bien, on descend vers 0.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is the game's average: better than the others goes up toward 100, worse goes down toward 0.`}</p>
-          {dr && <p className="sb-rank"><TierMark tier={dr.rank.tier} size={15} /><span>{drHelp(dr, L)}</span></p>}
         </div>
+        <p className="sb-how">{fr ? `${mine ? "Tes chiffres" : "Ses chiffres"} face aux 9 autres joueurs de la partie. Dégâts, or, vision et dégâts encaissés : la part de l'équipe, face à la part habituelle du rôle. Puis l'écart de kills entre les deux équipes : plus ${mine ? "ton" : "son"} équipe a écrasé l'autre, plus la note monte. 60, c'est la moyenne de la partie : mieux que les autres, on monte vers 100 ; moins bien, on descend vers 0.` : `${mine ? "Your" : "Their"} numbers against the 9 other players of the game. Damage, gold, vision and damage taken: the share of the team's total, against the role's usual share. Then the kill gap between the two teams: the more ${mine ? "your" : "their"} team crushed the other, the higher the score. 60 is the game's average: better than the others goes up toward 100, worse goes down toward 0.`}</p>
+        {dr && <p className="sb-rank"><TierMark tier={dr.rank.tier} size={15} /><span>{drHelp(dr, L)}</span></p>}
       </div>
-      <div className="sb-cols" aria-hidden><span /><span>{mine ? (fr ? "Toi" : "You") : (fr ? "Joueur" : "Player")}</span><span>{fr ? "Repère" : "Mark"}</span><span className="sb-cols-pts">Points</span></div>
+      {/* The numbers one by one: on the right on a wide screen, under the head on a narrow one. */}
+      <div className="sb-main">
+      <div className="sb-cols" aria-hidden><span /><span>{mine ? (fr ? "Toi" : "You") : (fr ? "Joueur" : "Player")}</span><span>{fr ? "Repère" : "Mark"}</span><span className="sb-cols-pts">Points</span><span /></div>
       <ol className="sb-rows">
         {b.parts.map((p, i) => (
           <li key={p.key} style={{ "--k": i } as React.CSSProperties}>
@@ -1102,12 +1104,17 @@ function ScoreCard({ l, me, L, id, mine = true, dr }: { l: Line; me: Rated; L: L
           <b className={`sb-pts ${b.lead.points >= 0.05 ? "is-up" : b.lead.points <= -0.05 ? "is-down" : ""}`}>{pts(b.lead.points)}</b>
         </li>
       </ol>
-      <p className="sb-sum">
-        <span>{fr ? "Moyenne de la partie" : "Game average"} <b>{SCORE_BASE}</b></span>
-        <span>{fr ? (mine ? "Tes chiffres" : "Ses chiffres") : (mine ? "Your numbers" : "Their numbers")} <b>{pts(b.parts.reduce((s, p) => s + p.points, 0))}</b></span>
-        <span>{fr ? "Équipe" : "Team"} <b>{pts(b.lead.points)}</b></span>
-        <span className="sb-eq">= {Math.round(b.total) !== me.score && <span className="sb-cap-at">{Math.round(b.total) < 0 ? "−" : ""}{Math.abs(Math.round(b.total))}{fr ? (b.total > 100 ? ", plafonné à" : ", ramené à") : (b.total > 100 ? ", capped at" : ", floored at")} </span>}<b>{me.score}</b></span>
-      </p>
+      </div>
+      {/* The addition, line by line, like a receipt: the game's average, the player's numbers, the team, then the score. */}
+      <dl className="sb-sum">
+        <div><dt>{fr ? "Moyenne de la partie" : "Game average"}</dt><dd>{SCORE_BASE}</dd></div>
+        <div><dt>{fr ? (mine ? "Tes chiffres" : "Ses chiffres") : (mine ? "Your numbers" : "Their numbers")}</dt><dd>{pts(b.parts.reduce((s, p) => s + p.points, 0))}</dd></div>
+        <div><dt>{fr ? "Écart de kills de l'équipe" : "Team kill gap"}</dt><dd>{pts(b.lead.points)}</dd></div>
+        <div className="sb-eq">
+          <dt>{fr ? "Score" : "Score"}{Math.round(b.total) !== me.score && <span className="sb-cap-at"> · {Math.round(b.total) < 0 ? "−" : ""}{Math.abs(Math.round(b.total))}{fr ? (b.total > 100 ? ", plafonné à 100" : ", ramené à 0") : (b.total > 100 ? ", capped at 100" : ", floored at 0")}</span>}</dt>
+          <dd>{me.score}</dd>
+        </div>
+      </dl>
       <GameScale l={l} me={me} fr={fr} mine={mine} />
     </div>
   );

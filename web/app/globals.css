@@ -2368,9 +2368,21 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .sr-open { display: block; border-radius: 99px; cursor: pointer; transition: transform 160ms ease, filter 160ms ease; }
 .sr-open:hover { transform: translateY(-1px); filter: brightness(1.15); }
 .sr-open:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.sb { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 22px 22px 18px; border: 0; border-radius: 22px; color: var(--color-ink);
+/* Wide, so the whole card fits one screen: the score, its explanation, the addition and the ten players on the left, the numbers one by one on the right. */
+.sb { width: min(1060px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 24px; border: 0; border-radius: 22px; color: var(--color-ink);
   background: linear-gradient(160deg, rgb(32 40 35 / 0.94), rgb(14 18 16 / 0.96)); backdrop-filter: blur(18px);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 80px rgb(0 0 0 / 0.65); overflow: visible; }
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 80px rgb(0 0 0 / 0.65); overflow: auto; }
+.sb:popover-open { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "head main" "sum main" "scale main"; column-gap: 40px; }
+/* The head at the top and the ten players at the bottom share the right column's first and last lines; the addition sits in the middle of what is left. */
+.sb:popover-open .sb-sum { align-self: center; }
+.sb-main { grid-area: main; display: flex; flex-direction: column; }
+.sb-main .sb-rows { flex: 1; grid-auto-rows: 1fr; }
+@media (max-width: 900px) {
+  .sb { width: min(560px, calc(100vw - 24px)); }
+  .sb:popover-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "main" "sum" "scale"; }
+  .sb-main { margin-top: 18px; }
+  .sb-main .sb-rows { grid-auto-rows: auto; }
+}
 .sb::backdrop { background: rgb(6 9 7 / 0.6); backdrop-filter: blur(4px); }
 @media (prefers-reduced-motion: no-preference) {
   .sb:popover-open { animation: sb-in 380ms cubic-bezier(0.16, 1, 0.3, 1); }
@@ -2383,7 +2395,8 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 @keyframes sb-bar { from { width: 0; } }
 .sb-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; color: var(--color-mute); background: rgb(255 255 255 / 0.05); transition: color 150ms, background 150ms; }
 .sb-x:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
-.sb-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding-right: 30px; }
+.sb-head { grid-area: head; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; align-items: center; padding-right: 30px; }
+.sb-head .sb-how, .sb-head .sb-rank { grid-column: 1 / -1; margin-top: 0; }
 .sb-ring { position: relative; display: grid; place-items: center; width: 92px; height: 92px; padding: 0; background: none; box-shadow: none; }
 .sb-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sb-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 99px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); }
@@ -2396,9 +2409,9 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .sb-kda { color: rgb(255 255 255 / 0.7); }
 .sb-how { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: rgb(255 255 255 / 0.6); }
 .sb-cols, .sb-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 52px 52px 96px 50px; align-items: center; gap: 10px; }
-.sb-cols { margin-top: 18px; padding: 0 12px 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+.sb-cols { min-height: 30px; padding: 0 12px 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 .sb-cols span:nth-child(2), .sb-cols span:nth-child(3) { text-align: right; }
-.sb-cols .sb-cols-pts { grid-column: span 2; text-align: right; }
+.sb-cols .sb-cols-pts { text-align: center; }
 .sb-rows { display: grid; gap: 4px; }
 .sb-rows li { padding: 9px 12px; border-radius: 12px; background: rgb(255 255 255 / 0.03); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04); }
 .sb-rows li.is-result { margin-top: 4px; background: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); border-radius: 0; }
@@ -2417,9 +2430,13 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 @media (prefers-reduced-motion: reduce) { .sb-bar i { animation: none !important; } }
 .sb-pts { text-align: right; font-family: var(--font-display); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-mute); }
 .sb-pts.is-up { color: var(--color-accent-hi); } .sb-pts.is-down { color: var(--color-enemy); }
-.sb-sum { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 16px; font-size: 12px; color: var(--color-mute); }
-.sb-sum b { color: var(--color-ink); font-variant-numeric: tabular-nums; }
-.sb-eq { font-size: 14px; } .sb-eq b { font-family: var(--font-display); font-size: 20px; color: #fff; }
+.sb-sum { grid-area: sum; display: grid; gap: 6px; margin-top: 20px; font-size: 12.5px; }
+.sb-sum > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sb-sum dt { color: var(--color-mute); }
+.sb-sum dd { font-weight: 800; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.sb-sum .sb-eq { margin-top: 2px; padding-top: 8px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09); }
+.sb-sum .sb-eq dt { font-weight: 700; color: var(--color-ink); }
+.sb-sum .sb-eq dd { font-family: var(--font-display); font-size: 22px; line-height: 1; color: #fff; }
 @media (max-width: 520px) { .sb-cols, .sb-rows li { grid-template-columns: minmax(0, 1fr) 44px 44px 60px 42px; gap: 6px; } .sb-ring { width: 74px; height: 74px; } .sb-num.sr-num { font-size: 27px; } }
 
 /* ---- Last games, trial visuals (profile, ?form=lab). ---- */
@@ -3329,8 +3346,8 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 @media (max-width: 700px) { .ca { padding: 14px 10px 10px; } .ca-side b { font-size: 15px; } .ca-tip { display: none; } }
 
 /* ---- Score card: the ten players of the game on one line, 0 to 100, the game's average at 60. ---- */
-.sb-cap-at { font-size: 12px; color: var(--color-mute); }
-.sb-scale { margin-top: 16px; padding: 14px 12px 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
+.sb-cap-at { font-size: 12px; font-weight: 500; color: var(--color-mute); }
+.sb-scale { grid-area: scale; align-self: end; margin-top: 20px; padding: 14px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07); }
 .sb-scale-cap { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 .sb-scale-cap span + span { color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .sb-scale-line { position: relative; height: 4px; margin: 30px 0 0; border-radius: 99px;
