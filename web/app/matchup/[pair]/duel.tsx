@@ -88,7 +88,12 @@ export function duelMeta(x: Duel) {
   };
 }
 
-/** The pair as the title and the one-sentence answer, on one slim line: what a search engine quotes. */
-export function DuelLead({ x }: { x: Duel }) {
-  return <header className="lp mu-lead"><h1 className="lp-head">{x.a.name} vs {x.b.name}</h1><p>{duelAnswer(x)}</p></header>;
+/** The pair as the page title, centred above the face-off card: mine in the card's blue, theirs in its red. */
+export function DuelTitle({ a, b }: { a: string; b: string }) {
+  return <h1 className="mu-title"><span className="is-a">{a}</span> <span className="mu-title-vs">vs</span> <span className="is-b">{b}</span></h1>;
+}
+
+/** The one-sentence answer (what a search engine quotes), set under the face-off card, just above "before the game". */
+export function DuelAnswer({ text }: { text: string }) {
+  return <p className="mu-answer" title={text}>{text}</p>;
 }

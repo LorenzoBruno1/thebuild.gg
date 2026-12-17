@@ -10,7 +10,7 @@ import type { ChampionBuild, RoleBuild } from "@/lib/recommend";
 import { tierlist } from "@/lib/tierlist";
 import { JsonLd, SITE, author, breadcrumb, buildAnswer, buildFacts, buildSnippet, type QA } from "@/lib/seo";
 import { BuildBody, T } from "./BuildBody";
-import { DuelLead, duelMeta, loadDuel } from "../../matchup/[pair]/duel";
+import { DuelAnswer, DuelTitle, duelAnswer, duelMeta, loadDuel } from "../../matchup/[pair]/duel";
 
 /** The first enemy picked on the page. */
 const foeOf = (champion: string, vs?: string) => { const c = championById((vs ?? "").split(",")[0]?.trim() ?? ""); return c && c.id !== champion ? c : null; };
@@ -84,12 +84,12 @@ export default async function BuildPage({ params, searchParams }: Props) {
           {/* The tabs belong to the champion page alone: against an enemy the page is the duel, as on /matchup. */}
           {!foe && <ChampionTabs id={me.id} name={me.name} tab="build" />}
           {/* The quotable answer in the HTML, with its date: what search snippets and AI answers lift. */}
-          {duel ? <DuelLead x={duel} />
-            : foe ? <header className="lp mu-lead"><h1 className="lp-head">{me.name} vs {foe.name}</h1><p>Too few {me.name} games against {foe.name} this patch to say who wins the lane.</p></header>
+          {foe ? <DuelTitle a={me.name} b={foe.name} />
             : facts && <p className="max-w-3xl text-sm leading-relaxed text-mute">{buildAnswer(me.name, facts)}</p>}
           {!foe && facts && <Byline updated={build?.updated} />}
         </>}
-        <BuildBody champion={champion} vs={vs} roleParam={role} team={team} />
+        <BuildBody champion={champion} vs={vs} roleParam={role} team={team}
+          lead={me && foe ? <DuelAnswer text={duel ? duelAnswer(duel) : `Too few ${me.name} games against ${foe.name} this patch to say who wins the lane.`} /> : undefined} />
         {/* The champion's questions only: against an enemy the page is the duel, with its own. */}
         {me && build && facts && !foe && <Faq title={`${me.name} build: questions`} items={buildFaq(me.name, build, facts)} />}
       </main>

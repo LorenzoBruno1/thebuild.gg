@@ -43,7 +43,8 @@ const NEW_CHAMPIONS = new Set(["Locke"]);
 /** The champion page's content under its title: shared by /build/X and the duel page /matchup/X-vs-Y. */
 /** record: the duel page's numbers for the chosen rank, shown on the face-off card in place of the build's Master+ record. */
 /** team: other enemies added by the reader (ids, comma-separated) for "who is taking over?": they only feed the build that follows the game. */
-export async function BuildBody({ champion, vs, roleParam, record, team }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number }; team?: string }) {
+/** lead: on a duel page, the answer sentence, set under the face-off card where the matchup picker stands otherwise. */
+export async function BuildBody({ champion, vs, roleParam, record, team, lead }: { champion: string; vs?: string; roleParam?: string; record?: { games: number; winRate: number }; team?: string; lead?: React.ReactNode }) {
   const me = championById(champion);
   if (!me) notFound();
   const lang = await getLang();
@@ -96,7 +97,7 @@ export async function BuildBody({ champion, vs, roleParam, record, team }: { cha
           <BuildView championId={me.id} championName={me.name} patch={build.patch} role={rec.picks.role} data={data!} fullArt standing={standing}
             changeFoeHref={enemies.length ? href([]) : undefined} enemies={[...foes, ...extra]}
             pickFoes={{ added: extra.map((c) => c.id), champions: allChampions().filter((c) => c.id !== me.id).map((c) => ({ id: c.id, name: c.name })) }}
-            afterHero={enemies.length ? undefined :
+            afterHero={enemies.length ? lead :
               <MatchupPicker me={{ id: me.id, name: me.name }}
                 suggestions={Object.entries(data!.vs).sort((a, b) => b[1].games - a[1].games).flatMap(([key, m]) => { const c = championByKey(Number(key)); return c && c.id !== me.id ? [{ id: c.id, name: c.name, games: String(m.games) }] : []; }).slice(0, 5)} champions={allChampions().map((c) => ({ id: c.id, name: c.name }))} hrefTemplate={href([...enemyIds, "{id}"])}
                 enemies={enemies.map((c) => ({ id: c!.id, name: c!.name, removeHref: href(enemyIds.filter((x) => x !== c!.id)) }))}

@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icon";
 import { DEFAULT_ELO, MIN_DUEL, pairSlug, parseElo, parsePair } from "@/lib/matchups";
 import { EloFilter } from "@/components/EloFilter";
 import { JsonLd, SITE, breadcrumb, author } from "@/lib/seo";
-import { DuelLead, duelFaq, duelMeta, loadDuel } from "./duel";
+import { DuelAnswer, DuelTitle, duelAnswer, duelFaq, duelMeta, loadDuel } from "./duel";
 import { BuildBody } from "../../build/[champion]/BuildBody";
 
 type Props = { params: Promise<{ pair: string }>; searchParams: Promise<{ elo?: string; team?: string }> };
@@ -37,10 +37,10 @@ export default async function MatchupPage(props: Props) {
         <JsonLd data={[breadcrumb([["Home", "/"], ["Counters", "/counters"], [a.name, `/counters/${a.id}`], [`${a.name} vs ${b.name}`, `/matchup/${slug}`]]),
           { "@type": "WebPage", "@id": `${SITE}/matchup/${slug}`, url: `${SITE}/matchup/${slug}`, name: `${a.name} vs ${b.name}`, dateModified: m.updated, author, isPartOf: { "@id": `${SITE}/#website` } },
           { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]} />
-        {/* The title line sits above the face-off card (same look as the lane plan line); the card keeps its full size. */}
-        <DuelLead x={x} />
+        {/* The title sits centred above the face-off card; the answer sentence goes under the card, above "before the game". */}
+        <DuelTitle a={a.name} b={b.name} />
         <Byline updated={m.updated} />
-        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} team={(await props.searchParams).team} />
+        <BuildBody champion={a.id} vs={b.id} roleParam={role} record={d ? { games: d.g, winRate: d.w / d.g } : undefined} team={(await props.searchParams).team} lead={<DuelAnswer text={duelAnswer(x)} />} />
         <section className="max-w-3xl space-y-4">
           <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">{a.name} vs {b.name}: questions</h2>
           {faq.map((f) => (
