@@ -7,6 +7,7 @@ import { SPELL_IDS, spellSlug } from "@/lib/spellAtlas";
 import { SOUL_KEYS } from "@/components/DragonSouls";
 import { MIN_DUEL, MIN_DUEL_INDEX, duelOf, loadMatchups, pairSlug } from "@/lib/matchups";
 import { loadAram, loadAramTierList } from "@/lib/aram";
+import { loadArenaTierList } from "@/lib/arena";
 import { loadProIndex } from "@/lib/pro";
 
 // Only pages with data behind them, to keep thin pages out of the index. No fs: it must run in a Worker.
@@ -28,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))).flat();
   const pros = await loadProIndex();
   const aram = await loadAramTierList();
+  const arena = await loadArenaTierList();
   const aramChamps = aram ? (await Promise.all(champs.map(loadAram))).filter((a) => a !== null) : [];
   // Pages without their own date carry the newest data date, so every URL has a lastmod.
   const fresh = builds.reduce((d, b) => (b.updated && b.updated > d ? b.updated : d), "");
@@ -56,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/pro`, lastModified: pros.updated, priority: 0.7 },
     ...pros.pros.map((p) => ({ url: `${SITE}/pro/${p.slug}`, lastModified: pros.updated, priority: 0.5 })),
     ...(aram ? [{ url: `${SITE}/tier-list/aram`, lastModified: aram.updated, priority: 0.8 }] : []),
+    ...(arena ? [{ url: `${SITE}/tier-list/arena`, lastModified: arena.updated, priority: 0.8 }] : []),
     ...aramChamps.map((a) => ({ url: `${SITE}/aram/${a.champion}`, lastModified: a.updated, priority: 0.5 })),
   ] as MetadataRoute.Sitemap).map((e) => ({ lastModified: fresh || undefined, ...e }));
 }

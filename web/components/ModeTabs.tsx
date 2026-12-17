@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
 import { loadAramTierList } from "@/lib/aram";
+import { loadArenaTierList } from "@/lib/arena";
 import { dict, type Lang } from "@/lib/i18n";
 
 /**
@@ -19,7 +20,8 @@ const T = dict(
 
 /** Which modes have a tier list to show. Arena waits for its first data. */
 export async function modesReady(): Promise<Record<Mode, boolean>> {
-  return { ranked: true, arena: false, aram: (await loadAramTierList()) !== null };
+  const [aram, arena] = await Promise.all([loadAramTierList(), loadArenaTierList()]);
+  return { ranked: true, arena: arena !== null, aram: aram !== null };
 }
 
 export async function ModeTabs({ mode, lang }: { mode: Mode; lang: Lang }) {

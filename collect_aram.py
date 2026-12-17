@@ -1,11 +1,13 @@
 """Collect ARAM games (queue 450) for the ARAM builds and tier list (match summaries only, no timeline).
 
 Usage: python3 collect_aram.py [target] [days]      e.g. python3 collect_aram.py 60000 14
-ARAM has no ladder of its own: players are taken from the ranked ladders of every tier in turn (Iron to Diamond), so
-the sample spreads over all skill levels. Each routing cluster runs one thread. Saved to data/aram/<matchId>.json.gz.
+ARAM has no ladder of its own: the first players are taken from the ranked ladders of every tier in turn (Iron to
+Diamond), so the sample spreads over all skill levels; then the other players of each ARAM game saved are asked for their
+own ARAM games, since many ranked players hardly play it (asking only ranked players gave a few games a minute). Each
+routing cluster runs one thread. Saved to data/aram/<matchId>.json.gz.
 Resumable: what is on disk is skipped and counted.
 """
-import glob, gzip, json, os, sys, threading, time
+import collections, glob, gzip, json, os, sys, threading, time
 
 import collect
 from collect import CLUSTERS, get
@@ -16,6 +18,7 @@ collect.SPACING = 1.22  # meant to run alone: the whole dev-key budget
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "aram")
 PER_PLAYER = 5  # games taken from one player: more players, less weight on any one of them
 MIN_DURATION = 480  # ARAM is short, but under 8 minutes it is a remake or a surrender at 5
+WAITING = 5000  # players met in saved games, waiting to be asked; the oldest are dropped past this
 
 lock = threading.Lock()
 seen = set()
@@ -43,9 +46,16 @@ def players(platforms):
 
 def run(cluster, target, start):
     global count
-    for puuid in players(CLUSTERS[cluster]):
-        if count >= target:
+    seeds = players(CLUSTERS[cluster])
+    met = collections.deque(maxlen=WAITING)  # ARAM players met in this cluster's games: asked before any new seed
+    asked = set()
+    while count < target:
+        puuid = met.popleft() if met else next(seeds, None)
+        if puuid is None:
             return
+        if puuid in asked:
+            continue
+        asked.add(puuid)
         taken = 0
         for mid in get(cluster, f"/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=450&startTime={start}&count=20") or []:
             if taken >= PER_PLAYER:
@@ -59,6 +69,7 @@ def run(cluster, target, start):
                 continue
             save(mid, match)
             taken += 1
+            met.extend(p["puuid"] for p in match["info"]["participants"] if p.get("puuid") and p["puuid"] not in asked)
             with lock:
                 count += 1
                 n = count
