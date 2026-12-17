@@ -15,6 +15,7 @@
 @source "../components/home/PatchChampions.tsx";
 @source "../components/GoldIcon.tsx";
 @source "../components/ChampionStats.tsx";
+@source "../components/DragonSouls.tsx";
 @source "../app/item";
 @source "../components/LpChart.tsx";
 @source "../components/GameAnalysis.tsx";
@@ -3236,7 +3237,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-pips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .cs-pips i { height: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.07); }
 .cs-pips i.is-on { background: var(--color-accent); box-shadow: 0 0 12px -3px var(--color-accent); }
-/* Dragon souls: one column per soul, best first, the dragon's portrait framed and named in its colour (--s), win rate in white. */
+/* Dragon souls (DragonSouls.tsx): one column per soul, best first, the dragon's portrait framed and named in its colour (--s), win rate in white. */
 .cs-souls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; padding: 4px 6px 0; }
 .cs-souls li { display: grid; justify-items: start; gap: 2px; }
 .cs-souls img { width: 64px; height: 64px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 0 0 2px var(--s), 0 10px 24px -8px color-mix(in oklab, var(--s) 60%, transparent); }
@@ -3245,11 +3246,9 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-souls small { font-size: 12px; color: var(--color-mute); }
 .cs-souls li.is-best b { color: var(--s); text-shadow: 0 0 18px color-mix(in oklab, var(--s) 45%, transparent); }
 .cs-souls li.is-best img { box-shadow: 0 0 0 2px var(--s), 0 0 26px -4px color-mix(in oklab, var(--s) 80%, transparent); }
-/* A block title with its verdict at the other end of the same line. */
-.cs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 16px; }
-.cs-head h3 { margin-bottom: 0; }
-.cs-aside { font-size: 15px; font-weight: 500; color: var(--color-ink); }
-.cs-aside b { font-weight: 700; }
+/* Dragon souls section (components/DragonSouls.tsx): the verdict under the section title, smaller than it, then the souls. */
+.sl-best { margin: 18px 0 24px; font-size: 15px; font-weight: 500; color: var(--color-ink); }
+.sl-best b { font-weight: 700; }
 @media (max-width: 640px) { .cs-souls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 980px) { .cs-duo { grid-template-columns: minmax(0, 1fr); } .cs-duo > * + * { border-top: 1px solid rgb(255 255 255 / 0.08); margin-top: 22px; } }
 

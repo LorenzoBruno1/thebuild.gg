@@ -3,6 +3,7 @@ import { Teams, type Slot } from "@/components/Draft";
 import { BuildView, NoBuildData } from "@/components/BuildView";
 import { MatchupPicker } from "@/components/MatchupPicker";
 import { ChampionStats } from "@/components/ChampionStats";
+import { DragonSouls } from "@/components/DragonSouls";
 import { TIERS, tierlist } from "@/lib/tierlist";
 import { allChampions, antiHeal, championById, championByKey, loadBuild, offense, profiles, rolePriors } from "@/lib/dd";
 import { bestBuild, playstyle, type RealRole } from "@/lib/plan";
@@ -114,6 +115,8 @@ export async function BuildBody({ champion, vs, roleParam, record, team, lead }:
         {rec && build && data && (
           <ChampionStats championId={me.id} role={rec.picks.role} lang={lang} />
         )}
+
+        <DragonSouls championId={me.id} championName={me.name} lang={lang} />
 
     </>
   );
