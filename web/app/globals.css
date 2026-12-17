@@ -3278,7 +3278,7 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-src a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgb(255 255 255 / 0.3); }
 .cs-src a:hover { text-decoration-color: currentColor; }
 .cs-souls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; padding: 4px 6px 0; }
-.cs-souls li a { display: grid; justify-items: start; gap: 2px; transition: transform 0.16s ease-out; }
+.cs-souls li a { display: grid; justify-items: center; gap: 2px; text-align: center; transition: transform 0.16s ease-out; }
 .cs-souls li a:hover { transform: translateY(-3px); }
 .cs-souls li a:hover .cs-soul-name { text-decoration: underline; text-underline-offset: 3px; }
 .cs-souls img { width: 64px; height: 64px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 0 0 2px var(--s), 0 10px 24px -8px color-mix(in oklab, var(--s) 60%, transparent); }
