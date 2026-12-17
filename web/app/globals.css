@@ -1032,8 +1032,7 @@ main { counter-reset: hud; }
 /* The lane plan runs under the runes, skill order and spells, across the whole block: the map, then the tips two or three abreast. */
 .kit-plan { margin-top: 22px; }
 .kit-plan .lp-list { justify-content: flex-start; }
-.kit-plan .lp-duo { grid-template-columns: 168px minmax(0, 1fr); gap: 16px; margin-top: 12px; }
-.kit-plan .lp-rows { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 8px; align-content: center; }
+.kit-plan .lp-duo { grid-template-columns: 280px minmax(0, 1fr); gap: 28px; margin-top: 14px; }
 /* An open plan tip hangs below the block: the block rises over the next section. */
 .kit:has(.lp-item:hover, .lp-item:focus-visible) { z-index: 40; }
 .kit-foot { min-height: 26px; padding-top: 4px; font-size: 11px; color: var(--color-mute); display: flex; align-items: center; }
@@ -2856,8 +2855,9 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .kit:has(.lp-card:hover, .lp-card:focus-visible) { z-index: 40; }
 @media (max-width: 640px) { .lp-cards { grid-auto-flow: row; grid-template-columns: 1fr; } }
 
-/* Lane plan (top, mid, bot): the lane's picture on the left (the stretch to stand in lit in the wave tip's colour), the tips as rows on the right. */
-.lp-duo { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 8px; }
+/* Lane plan (top, mid, bot): the lane's picture on the left (the stretch to stand in lit in the wave tip's colour), the tips written out as rows
+   on the right, spread over the picture's height (the first level with its top, the last with its bottom), a hairline between two. No boxes. */
+.lp-duo { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 12px; align-items: stretch; margin-top: 8px; }
 .lm { --c: var(--color-accent-hi); display: block; }
 .lm svg { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 30px -18px #000; }
 .lm-img { filter: saturate(0.85) brightness(0.82) contrast(1.05); }
@@ -2865,13 +2865,16 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .lm-zone { filter: drop-shadow(0 0 14px var(--c)); }
 .lm-arrow { filter: drop-shadow(0 0 6px rgb(8 10 9 / 0.9)); }
 .lm-t { font-family: var(--font-cond); font-size: 44px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; paint-order: stroke; stroke: rgb(8 10 9 / 0.85); stroke-width: 9px; }
-.lm.is-big { margin-top: 8px; }
-.lm.is-big > span { display: block; margin: 6px 0 2px; font-size: 11.5px; line-height: 1.4; color: var(--color-ink); }
-.lp-rows { display: grid; gap: 4px; min-width: 0; }
-.lp-rows .lp-card { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 4px 10px 5px; border-radius: 9px; }
-.lp-rows .lp-card-head { align-items: center; }
-.lp-rows .lp-blurb { flex: 1 1 100%; -webkit-line-clamp: 1; font-size: 11px; }
-@media (max-width: 640px) { .lp-duo { grid-template-columns: 1fr; } .lm { max-width: 320px; } }
+.lp-duo > .lm { align-self: start; }
+.lp-rows { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.lp-sep { height: 1px; background: var(--color-line); }
+.lp-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; }
+.lp-row-mark { display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border-radius: 99px; color: var(--c); background: color-mix(in oklab, var(--c) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 34%, transparent); }
+.lp-row-mark svg { width: 17px; height: 17px; }
+.lp-row-mark:has(img) { background: none; box-shadow: 0 0 0 1.5px var(--c); }
+.lp-row .lp-title { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.25; white-space: normal; color: var(--color-ink); }
+.lp-row-text { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--color-mute); }
+@media (max-width: 640px) { .lp-duo, .kit-plan .lp-duo { grid-template-columns: 1fr; gap: 16px; } .lm { max-width: 320px; } }
 
 /* Tier list: who moved since the patch before. A small round badge on the portrait's corner, green arrow up or red arrow down. */
 .tl-face { position: relative; display: inline-flex; flex: none; }
