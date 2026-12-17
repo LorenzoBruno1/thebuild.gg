@@ -21,10 +21,14 @@ export const ITEM_VIEW = { orbit: { theta: 60, phi: 75, radius: "80%" }, sway: 1
 /** The Stealth Ward (yellow trinket) as on its icon, the yellow crystal between its leaves: seen from the front, like the icon. */
 export const WARD_VIEW = { orbit: { theta: 0, phi: 78, radius: "100%" }, sway: 16 };
 
-/** Item pages with a model: the companions and the Stealth Ward, with how each is seen. */
+/** Farsight Alteration (blue trinket), the blue crystal in its green curl: from the side where the crystal shows, like the icon. */
+export const BLUE_VIEW = { orbit: { theta: -60, phi: 78, radius: "100%" }, sway: 14 };
+
+/** Item pages with a model: the companions and the two trinket wards, with how each is seen. */
 export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }> = {
   ...Object.fromEntries(PETS.map((p) => [p, { src: PET_MODEL[p], view: ITEM_VIEW }])),
   3340: { src: "/models3d/wards/3340.glb", view: WARD_VIEW },
+  3363: { src: "/models3d/wards/3363.glb", view: BLUE_VIEW },
 };
 
 /** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
