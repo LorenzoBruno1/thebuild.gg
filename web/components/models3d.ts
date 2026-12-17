@@ -18,8 +18,11 @@ export const PET_MODEL: Record<number, string> = { 1101: "/models3d/pets/1101.gl
  */
 export const ITEM_VIEW = { orbit: { theta: 60, phi: 75, radius: "80%" }, sway: 12 };
 
-/** The Stealth Ward (yellow trinket) as on its icon, the yellow crystal between its leaves: seen from the front, like the icon. */
-export const WARD_VIEW = { orbit: { theta: 0, phi: 78, radius: "100%" }, sway: 16 };
+/**
+ * The Stealth Ward (yellow trinket), the yellow crystal between its leaves: turned 20° from the front, the pose Emma chose
+ * (the big leaf curling down on the left, both curls open on the right), with a slight sway that keeps that pose.
+ */
+export const WARD_VIEW = { orbit: { theta: 20, phi: 78, radius: "100%" }, sway: 6 };
 
 /** Farsight Alteration (blue trinket), the blue crystal in its green curl: from the side where the crystal shows, like the icon. */
 export const BLUE_VIEW = { orbit: { theta: -60, phi: 78, radius: "100%" }, sway: 14 };
