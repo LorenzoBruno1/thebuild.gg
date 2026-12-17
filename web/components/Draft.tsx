@@ -47,6 +47,8 @@ export type Slot = {
   spells?: { id: string; name: string }[];
   keystone?: { id: number; name: string };
   rank?: ReactNode;
+  /** A mark beside the name when the player queued with others in this game (streamed in). */
+  duo?: ReactNode;
   me?: boolean;
   /** Makes the slot a link (manual comp: remove / add). */
   href?: string;
@@ -168,6 +170,7 @@ function Row({ s, side, t }: { s: Slot; side: "ally" | "enemy"; t: Strings }) {
                   {s.form ? <PlayerForm {...s.form}>{s.riotId.split("#")[0]}</PlayerForm> : s.riotId.split("#")[0]}
                 </span>
               : <span className={`prow-name shrink-0 font-display font-bold ${s.champ ? (s.me ? "text-accent" : "text-ink") : "text-mute"}`}>{s.champ?.name ?? s.hrefLabel ?? t.empty}</span>}
+            {s.duo}
           </p>
           {s.rank && <p className="prow-sub pl-1.5">{s.rank}</p>}
         </div>

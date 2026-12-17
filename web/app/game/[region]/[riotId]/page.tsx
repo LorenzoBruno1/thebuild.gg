@@ -11,7 +11,7 @@ import { ButtonLink, StatePanel } from "@/components/StatePanel";
 import { Icon } from "@/components/Icon";
 import { GameClock } from "@/components/GameClock";
 import { parseRiotId, regionInfo } from "@/lib/regions";
-import { RiotError, getAccount, getActiveGame, getSoloRank, getSummoner, hasSummoner, type Participant } from "@/lib/riot";
+import { RiotError, getAccount, getActiveGame, getMatch, getMatchIds, getSoloRank, getSummoner, hasSummoner, type Participant } from "@/lib/riot";
 import { NotInGame } from "@/components/NotInGame";
 import { WinOdds } from "@/components/WinOdds";
 import { getPrefs } from "@/lib/userPrefs";
@@ -143,7 +143,70 @@ async function RankLine({ platform, puuid, lang }: { platform: string; puuid: st
   }
 }
 
-function slotOf(p: Participant, role: Role | undefined, platform: string, region: string, me: boolean, lang: Lang): Slot {
+/** One colour per group of players queued together, so the two (or more) marks of a group match. */
+const DUO_COLORS = ["#f2c94c", "#cf8bff", "#6ee7ff", "#ff9d5c"];
+type Premade = { color: string; mates: string[]; shared: number };
+
+/**
+ * Who queued together: for each named player, their last 20 games; two teammates with at least two of them in common
+ * (very unlikely by chance) are checked on one shared game, where they must have been on the same team. Linked pairs
+ * form groups (a flex team of five is one group). Up to ten calls for the lists and one per pair to check; if Riot is
+ * busy the marks are simply left out.
+ */
+async function findPremades(cluster: string, participants: Participant[]): Promise<Map<string, Premade>> {
+  const named = participants.filter((p) => p.puuid && !p.bot);
+  const ids = new Map<string, Set<string>>();
+  await Promise.all(named.map(async (p) => {
+    const list = await getMatchIds(cluster, p.puuid!).catch(() => [] as string[]);
+    ids.set(p.puuid!, new Set(list));
+  }));
+  const parent = new Map(named.map((p) => [p.puuid!, p.puuid!]));
+  const root = (x: string): string => (parent.get(x) === x ? x : root(parent.get(x)!));
+  const shared = new Map<string, number>();
+  const checks: Promise<void>[] = [];
+  for (const [i, a] of named.entries()) {
+    for (const b of named.slice(i + 1)) {
+      if (a.teamId !== b.teamId) continue;
+      const both = [...ids.get(a.puuid!)!].filter((id) => ids.get(b.puuid!)!.has(id));
+      if (both.length < 2) continue;
+      checks.push(getMatch(cluster, both[0]).then((m) => {
+        const ta = m?.info.participants.find((x) => x.puuid === a.puuid)?.teamId, tb = m?.info.participants.find((x) => x.puuid === b.puuid)?.teamId;
+        if (ta == null || ta !== tb) return;
+        parent.set(root(a.puuid!), root(b.puuid!));
+        for (const x of [a.puuid!, b.puuid!]) shared.set(x, Math.max(shared.get(x) ?? 0, both.length));
+      }).catch(() => {}));
+    }
+  }
+  await Promise.all(checks);
+  const groups = new Map<string, Participant[]>();
+  for (const p of named) if (shared.has(p.puuid!)) groups.set(root(p.puuid!), [...(groups.get(root(p.puuid!)) ?? []), p]);
+  const out = new Map<string, Premade>();
+  [...groups.values()].filter((g) => g.length > 1).forEach((g, i) => {
+    for (const p of g) {
+      out.set(p.puuid!, { color: DUO_COLORS[i % DUO_COLORS.length], mates: g.filter((x) => x !== p).map((x) => x.riotId.split("#")[0]), shared: shared.get(p.puuid!)! });
+    }
+  });
+  return out;
+}
+
+/** The small round mark beside a player queued with others: the same colour on each of them, who and how often on hover. */
+async function DuoMark({ premades, puuid, lang }: { premades: Promise<Map<string, Premade>>; puuid: string; lang: Lang }) {
+  const p = (await premades).get(puuid);
+  if (!p) return null;
+  const fr = lang === "fr";
+  const who = p.mates.join(fr ? " et " : " and ");
+  const label = p.mates.length > 1
+    ? (fr ? `Joue en groupe avec ${who}` : `Queued as a group with ${who}`)
+    : (fr ? `Joue en duo avec ${who} : ${p.shared} parties ensemble sur ses 20 dernières` : `Queued with ${who}: ${p.shared} games together in their last 20`);
+  return (
+    <span className="duo-mark" style={{ "--dc": p.color } as React.CSSProperties} title={label}>
+      <span className="sr-only">{label}</span>
+      <svg aria-hidden viewBox="0 0 16 16" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6.6 9.4l2.8-2.8" /><path d="M7.4 4.2l1.1-1.1a2.6 2.6 0 0 1 3.7 3.7l-1.1 1.1M8.6 11.8l-1.1 1.1a2.6 2.6 0 0 1-3.7-3.7l1.1-1.1" /></svg>
+    </span>
+  );
+}
+
+function slotOf(p: Participant, role: Role | undefined, platform: string, region: string, me: boolean, lang: Lang, premades?: Promise<Map<string, Premade>>): Slot {
   const t = T[lang];
   const c = championByKey(p.championId);
   const hidden = !p.puuid;
@@ -162,6 +225,7 @@ function slotOf(p: Participant, role: Role | undefined, platform: string, region
         <RankLine platform={platform} puuid={p.puuid!} lang={lang} />
       </Suspense>
     ),
+    duo: hidden || p.bot || !premades ? undefined : <Suspense fallback={null}><DuoMark premades={premades} puuid={p.puuid!} lang={lang} /></Suspense>,
   };
 }
 
@@ -277,8 +341,10 @@ export default async function GamePage({ params, searchParams }: Props) {
   const data = rec ? (rec.picks.data as RealRole) : null;
   const players = (team: Participant[]) => team.flatMap((p) => { const champ = championByKey(p.championId); return champ ? [{ champ, role: roleMap.get(p), keystone: p.perks?.perkIds?.[0] }] : []; });
 
-  const allySlots = allies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, p === me, lang));
-  const enemySlots = enemies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, false, lang));
+  // Who queued together: looked up once for the ten players, streamed in beside their names.
+  const premades = findPremades(reg.cluster, game.participants).catch(() => new Map<string, Premade>());
+  const allySlots = allies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, p === me, lang, premades));
+  const enemySlots = enemies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, false, lang, premades));
 
   return shell(
     <main className="mx-auto grid max-w-[1240px] gap-x-6 gap-y-4 px-3 pb-12 pt-5 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)]">

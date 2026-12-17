@@ -3575,3 +3575,6 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
   .ct-head, .ct-card { padding-inline: 16px; }
   .ct-more { margin-inline: 16px; }
 }
+
+/* Live game: players queued together share a small round mark of one colour, beside their names. */
+.duo-mark { flex: none; align-self: center; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; color: var(--dc); background: color-mix(in srgb, var(--dc) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--dc), 0 0 8px color-mix(in srgb, var(--dc) 40%, transparent); cursor: help; }
