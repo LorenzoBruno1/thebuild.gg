@@ -8,7 +8,7 @@ import { dict, fmt, type Lang } from "@/lib/i18n";
  * The dragon soul pages' body, in the manner of the summoner spell pages: the six souls on one line (each a link), then a
  * close-up of one: what it does (the game's own tooltip, said simply and without the numbers, which change with patches),
  * its win rate over all champions, its dragon on the right, then the champions for whom it is the best soul (the same rule
- * as the souls block of their page, so the two always agree). All from our high-elo games (data/souls.json).
+ * as the souls block of their page, so the two always agree): the fourteen who win most with it, each with a bar of its win rate. All from our high-elo games (data/souls.json).
  */
 const T = dict({
   h1: "Dragon souls",
@@ -60,6 +60,8 @@ const T = dict({
   },
 });
 export const SOUL_PAGE_T = T;
+/** How many champions the page lists: two full rows, like the rune and spell pages. */
+const USERS = 14;
 
 /** One soul over all champions: the games in which a team took it, its win rate, its rank among the six, and the champions whose best soul it is. */
 export function soulStats(k: Soul) {
@@ -118,7 +120,7 @@ export function SoulAtlas({ soul, lang }: { soul: Soul; lang: Lang }) {
           <h3>{t.users}<small>{t.usersSub(t.name[soul], 30)}</small></h3>
           {s.users.length === 0 ? <p className="rn-none">{t.none}</p> : (
             <ol>
-              {s.users.map((u) => {
+              {s.users.slice(0, USERS).map((u) => {
                 const c = championById(u.id);
                 return c && (
                   <li key={u.id}>
@@ -126,6 +128,7 @@ export function SoulAtlas({ soul, lang }: { soul: Soul; lang: Lang }) {
                       <Icon kind="champion" id={c.id} alt="" size={52} className="rounded-xl" />
                       <span className="rn-user-name"><b>{c.name}</b><span>{t.gamesN(n(u.games))}</span></span>
                       <span className="rn-user-num"><b>{pct(u.winRate)}</b><em>{t.wr}</em></span>
+                      <span className="rn-bar" aria-hidden><i style={{ width: `${u.winRate * 100}%` }} /></span>
                     </Link>
                   </li>
                 );
