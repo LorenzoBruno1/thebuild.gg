@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import SCALING from "@/data/scaling.json";
 import SOUL_DATA from "@/data/souls.json";
 import { championById, sheet } from "@/lib/dd";
@@ -38,7 +39,8 @@ const T = dict({
   pEarly: "Early game", pKill: "Kill threat", pLate: "Late game",
   souls: "Dragon souls", soulsSub: "Win rate when your team takes the soul",
   soul: { cloud: "Cloud", mountain: "Mountain", infernal: "Infernal", ocean: "Ocean", hextech: "Hextech", chemtech: "Chemtech" } as Record<Soul, string>,
-  bestSoul: (c: string, s: string) => `${c} wins the most with the ${s} soul.`,
+  bestSoul: (c: string, names: React.ReactNode, many: boolean): React.ReactNode => <>{c} wins the most with the {names} soul{many ? "s" : ""}</>,
+  and: " and ",
 }, {
   fr: {
     title: "Statistiques", sub: (r) => `${r} · high elo`,
@@ -51,15 +53,16 @@ const T = dict({
     pEarly: "Début de partie", pKill: "Potentiel de kill", pLate: "Fin de partie",
     souls: "Âmes de dragon", soulsSub: "Taux de victoire quand ton équipe prend l'âme",
     soul: { cloud: "Nuage", mountain: "Montagne", infernal: "Infernal", ocean: "Océan", hextech: "Hextech", chemtech: "Chemtech" },
-    bestSoul: (c, s) => `${c} gagne le plus avec l'âme ${s}.`,
+    bestSoul: (c, names, many) => <>{c} gagne le plus avec {many ? "les âmes" : "l'âme"} {names}</>,
+    and: " et ",
   },
 });
 
-/** One block: a small-capitals title with its explanation on the same line, then the chart. */
-function Block({ title, sub, children, className = "" }: { title: string; sub: string; children: React.ReactNode; className?: string }) {
+/** One block: a small-capitals title with its explanation on the same line (and its verdict at the end of it), then the chart. */
+function Block({ title, sub, aside, children, className = "" }: { title: string; sub: string; aside?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <div className={`cs-block ${className}`}>
-      <h3>{title}<small>{sub}</small></h3>
+      {aside ? <div className="cs-head"><h3>{title}<small>{sub}</small></h3><p className="cs-aside">{aside}</p></div> : <h3>{title}<small>{sub}</small></h3>}
       {children}
     </div>
   );
@@ -90,6 +93,8 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
   // Dragon souls with enough games, best first; the block needs at least three of them.
   const soulData = (SOUL_DATA as { champions: Record<string, Partial<Record<Soul, { games: number; winRate: number }>>> }).champions[championId] ?? {};
   const souls = (Object.keys(SOULS) as Soul[]).flatMap((k) => { const x = soulData[k]; return x && x.games >= SOUL_MIN ? [{ k, ...x }] : []; }).sort((a, b) => b.winRate - a.winRate);
+  // The best soul, or every soul tied with it once rounded to the tenth of a percent shown.
+  const best = souls.filter((x) => souls.length && Math.round(x.winRate * 1000) === Math.round(souls[0].winRate * 1000));
 
   return (
     <section id="stats" className="card cs scroll-mt-20 p-4 sm:p-6">
@@ -120,10 +125,12 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
       </div>
 
       {souls.length >= 3 && (
-        <Block title={t.souls} sub={t.soulsSub} className="cs-wide">
+        <Block title={t.souls} sub={t.soulsSub} className="cs-wide" aside={t.bestSoul(champ?.name ?? "", best.map((x, i) => (
+          <Fragment key={x.k}>{i > 0 && (i === best.length - 1 ? t.and : ", ")}<b style={{ color: SOULS[x.k] }}>{t.soul[x.k]}</b></Fragment>
+        )), best.length > 1)}>
           <ul className="cs-souls">
             {souls.map((x) => (
-              <li key={x.k} style={{ "--s": SOULS[x.k] } as React.CSSProperties} title={t.gamesN(f.n(x.games))}>
+              <li key={x.k} className={best.includes(x) ? "is-best" : undefined} style={{ "--s": SOULS[x.k] } as React.CSSProperties} title={t.gamesN(f.n(x.games))}>
                 <img src={`/objectives/souls/dragon-${x.k}.png?v=${SOUL_ART}`} alt="" width={64} height={64} />
                 <span className="cs-soul-name">{t.soul[x.k]}</span>
                 <b>{f.pct(x.winRate)}</b>
@@ -131,7 +138,6 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
               </li>
             ))}
           </ul>
-          <p className="cs-say">{t.bestSoul(champ?.name ?? "", t.soul[souls[0].k])}</p>
         </Block>
       )}
 
