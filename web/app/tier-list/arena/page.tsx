@@ -84,8 +84,10 @@ export default async function ArenaTierListPage() {
             <tbody>
               {a.rows.map((r, i) => {
                 const c = championById(r.id);
-                // Placement: a quarter of a place better than the average reads green, a quarter worse reads red.
-                const tone = r.avg <= a.avgPlace - 0.25 ? "text-accent" : r.avg >= a.avgPlace + 0.25 ? "text-enemy" : "text-ink";
+                // Placement: a quarter of a place better than the average reads green, a quarter worse reads red. Judged on
+                // the two decimals shown, so two equal numbers never get two colours.
+                const shown = Math.round(r.avg * 100) / 100;
+                const tone = shown <= a.avgPlace - 0.25 ? "text-accent" : shown >= a.avgPlace + 0.25 ? "text-enemy" : "text-ink";
                 return c && (
                   <tr key={r.id} className="border-b border-line/60 last:border-0 hover:bg-white/[0.04]">
                     <td className="px-3 py-2 text-center text-mute">{i + 1}</td>
