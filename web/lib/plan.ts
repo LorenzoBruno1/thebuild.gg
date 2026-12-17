@@ -45,20 +45,20 @@ const T = dict({
   adapted: (from: string, to: string, why?: string) => `${from} → ${to} of players against this comp${why ? ` (${why})` : ""}`,
   lead: (mine: string, lead: string, k: "ahead" | "behind", other: string) => `${mine} of players buy it here when ${lead}+ gold ${k}, ${other} when ${k === "ahead" ? "behind" : "ahead"}`,
   antiHeal: "Anti-heal does not stack: if a teammate already has it, buy this instead",
-  level2: (bot: boolean): string => (bot ? "the first wave and three melee minions of the second" : "the first wave and one melee minion of the second"),
+  level2: (bot: boolean): string => (bot ? "first wave + 3 melee minions" : "first wave + 1 melee minion"),
   wave: "Wave",
-  push: ["Push the wave", (a: string, b: string) => `${a} pokes ${b} under tower, and ${b} cannot engage through a big wave. Ward the river first.`] as readonly [string, (a: string, b: string) => string],
-  fight: ["Fight for the push", (a: string, b: string) => `Do not let ${a} shove you under tower. Hit level 2 first, then ${b} engages.`] as readonly [string, (a: string, b: string) => string],
-  hold: ["Hold the wave near your tower", (a: string) => `${a} needs you far from it to engage. Step up only when the engage is down.`] as readonly [string, (a: string) => string],
-  giveUp: ["Give up the push", "They are stronger early. Farm near your tower, no trades before your key items."] as readonly [string, string],
-  level2Push: ["Push for level 2", (l: string) => `You are stronger early. Reach level 2 first (${l}), then trade.`] as readonly [string, (l: string) => string],
-  even: ["Match their push", "Even lane. Never get stuck under tower; trade when their main spell is down."] as readonly [string, string],
+  push: ["Push the wave", (_: string, b: string) => `${b} cannot engage through your wave. Ward the river.`] as readonly [string, (a: string, b: string) => string],
+  fight: ["Fight for the push", (a: string, b: string) => `Level 2 before ${a}, then ${b} engages.`] as readonly [string, (a: string, b: string) => string],
+  hold: ["Hold the wave near your tower", (a: string) => `Step up only after ${a} engages.`] as readonly [string, (a: string) => string],
+  giveUp: ["Give up the push", "They are stronger early. Farm under tower, no trades before your items."] as readonly [string, string],
+  level2Push: ["Push for level 2", (l: string) => `You are stronger early. ${l}, then trade.`] as readonly [string, (l: string) => string],
+  even: ["Match their push", "Even lane. Trade when their big spell is down."] as readonly [string, string],
   danger: "Danger",
   with: (name?: string) => `With ${name ?? "your partner"}`,
   together: "Trade together",
   scaling: "Scaling",
-  outscale: ["You outscale", "Do not force fights early. Farm and stay alive: the game comes to you."] as readonly [string, string],
-  outscaled: ["They outscale", "Get a lead early: kills, plates, dragons. An even lane favours them."] as readonly [string, string],
+  outscale: ["You outscale", "Force nothing early: farm, the game comes to you."] as readonly [string, string],
+  outscaled: ["They outscale", "Take the lead early: kills, plates, dragons."] as readonly [string, string],
   ward: (t: string) => `Ward the river by ${t}`,
   firstKill: "first lane kill",
   before4: "kill before 4:00",
@@ -69,10 +69,10 @@ const T = dict({
   jungler: "Jungler",
   track: "Track their jungler",
   partner: {
-    engage: (n: string) => `Play around ${n}'s engage: be in range to follow up the moment it lands.`,
-    heal: (n: string) => `${n} keeps you healthy: trade often, long lanes are yours.`,
-    carry: (n: string) => `${n} is your win condition: keep them alive first, look for plays second.`,
-    trade: (n: string) => `Trade at the same time as ${n}: two spell rotations together win the lane.`,
+    engage: (n: string) => `Stay in range to follow ${n}'s engage.`,
+    heal: (n: string) => `${n} heals you: trade often.`,
+    carry: (n: string) => `Keep ${n} alive first.`,
+    trade: (n: string) => `Trade at the same time as ${n}.`,
   },
 }, {
   fr: {
@@ -80,20 +80,20 @@ const T = dict({
     adapted: (from, to, why) => `${from} → ${to} des joueurs contre cette compo${why ? ` (${why})` : ""}`,
     lead: (mine, lead, k, other) => `${mine} des joueurs l'achètent ici avec ${lead}+ golds ${k === "ahead" ? "d'avance" : "de retard"}, ${other} quand ils sont en ${k === "ahead" ? "retard" : "avance"}`,
     antiHeal: "L'anti-heal ne se cumule pas : si un allié l'a déjà, achète plutôt ceci",
-    level2: (bot) => (bot ? "la première vague et trois sbires de mêlée de la deuxième" : "la première vague et un sbire de mêlée de la deuxième"),
+    level2: (bot) => (bot ? "1re vague + 3 sbires de mêlée" : "1re vague + 1 sbire de mêlée"),
     wave: "Vague",
-    push: ["Push la vague", (a, b) => `${a} poke ${b} sous sa tour, et ${b} ne peut pas engager à travers une grosse vague. Warde la rivière d'abord.`],
-    fight: ["Bats-toi pour le push", (a, b) => `Ne laisse pas ${a} te push sous ta tour. Prends le niveau 2 en premier, puis ${b} engage.`],
-    hold: ["Garde la vague près de ta tour", (a) => `${a} a besoin que tu sois loin de ta tour pour engager. Avance seulement quand son engage est utilisé.`],
-    giveUp: ["Laisse-leur le push", "Ils sont plus forts en early. Farm près de ta tour, pas de trade avant tes objets clés."],
-    level2Push: ["Push pour le niveau 2", (l) => `Tu es plus fort en early. Prends le niveau 2 en premier (${l}), puis trade.`],
-    even: ["Suis leur push", "Lane égale. Ne reste jamais bloqué sous ta tour, trade quand leur sort principal est utilisé."],
+    push: ["Push la vague", (_, b) => `${b} ne peut pas engager à travers ta vague. Warde la rivière.`],
+    fight: ["Bats-toi pour le push", (a, b) => `Niveau 2 avant ${a}, puis ${b} engage.`],
+    hold: ["Garde la vague près de ta tour", (a) => `Avance seulement après l'engage de ${a}.`],
+    giveUp: ["Laisse-leur le push", "Ils sont plus forts en early. Farm sous ta tour, pas de trade avant tes objets."],
+    level2Push: ["Push pour le niveau 2", (l) => `Tu es plus fort en early. ${l}, puis trade.`],
+    even: ["Suis leur push", "Lane égale. Trade quand leur gros sort est utilisé."],
     danger: "Danger",
     with: (name) => `Avec ${name ?? "ton partenaire"}`,
     together: "Tradez ensemble",
     scaling: "Fin de partie",
-    outscale: ["Tu scales mieux", "Ne force pas les combats en early. Farm et reste en vie : la partie vient à toi."],
-    outscaled: ["Ils scalent mieux", "Prends l'avance tôt : kills, plates, dragons. Une lane égale les avantage."],
+    outscale: ["Tu scales mieux", "Ne force rien en early : farm, la partie vient à toi."],
+    outscaled: ["Ils scalent mieux", "Prends l'avance en early : kills, plates, dragons."],
     ward: (t) => `Warde la rivière avant ${t}`,
     firstKill: "premier kill en lane",
     before4: "kill avant 4:00",
@@ -104,10 +104,10 @@ const T = dict({
     jungler: "Jungler",
     track: "Surveille leur jungler",
     partner: {
-      engage: (n) => `Joue autour de l'engage de ${n} : sois à portée pour suivre dès qu'il touche.`,
-      heal: (n) => `${n} te garde en vie : trade souvent, les longues lanes sont pour toi.`,
-      carry: (n) => `${n} est ta win condition : garde-le en vie d'abord, cherche les actions ensuite.`,
-      trade: (n) => `Trade en même temps que ${n} : deux rotations de sorts ensemble gagnent la lane.`,
+      engage: (n) => `Sois à portée pour suivre l'engage de ${n}.`,
+      heal: (n) => `${n} te soigne : trade souvent.`,
+      carry: (n) => `Garde ${n} en vie d'abord.`,
+      trade: (n) => `Trade en même temps que ${n}.`,
     },
   },
 });
@@ -367,6 +367,29 @@ export type LaneCtx = {
   lang?: Lang;
 };
 
+/** Cuts at `pattern` when what comes before is at least `min` characters long. */
+const cutAt = (s: string, pattern: RegExp, min: number) => {
+  const i = s.search(pattern);
+  return i >= min ? s.slice(0, i) : s;
+};
+
+/**
+ * The first idea of a champion sheet note, short enough to read at a glance: its first sentence, without the
+ * reason after a colon, a "since" or a "which" ("Watch the E claw; when it travels…" → "Watch the E claw.").
+ * After a "so", the advice is what follows, kept when it still says whose spell it is.
+ */
+export function gist(note: string): string {
+  let s = note.split(/(?<=\.)\s/)[0].replace(/\.$/, "");
+  s = cutAt(s, /\s?[:;]\s/, 6);
+  const so = s.split(/,\s(?:donc|so)\s/);
+  if (so.length > 1 && so[1].length >= 12 && (/\b[QWER]\b|passi|\b(?:lui|elle|il|him|her|he|she)\b/.test(so[1]) || s.length > 115))
+    s = so[1][0].toUpperCase() + so[1].slice(1);
+  s = cutAt(s, /,\s(?:car|since|because|as|surtout|especially|même|even)\s/, 18);
+  s = cutAt(s, /,\s(?:où|where|en sachant|knowing|qu'il|qu'elle|which he|which she|qui |plutôt que|rather than|instead of|au lieu de|quand son|quand sa|when her|when his|pour qu'|so that|so he|so she|avant qu'|before )/, 25);
+  s = cutAt(s, /,\s(?:et|and|puis|then|mais|but|ou|or)\s/, 18);
+  return `${s}.`;
+}
+
 export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, ranged, partnerLine, ganks, runeName, lang = "en" }: LaneCtx): Tip[] {
   const t = T[lang], pct = pctIn(lang);
   const tips: Tip[] = [];
@@ -392,7 +415,7 @@ export function lanePlan({ me, role, mate, laners, jungler, kit, profiles, range
     else wave(...t.even, "mid");
     const threat = [...laners].sort((x, y) => (kit(y.id)?.kill ?? 0) - (kit(x.id)?.kill ?? 0))[0];
     const k = kit(threat.id);
-    if (k) tips.push({ kind: "danger", champ: threat.id, label: `${t.danger} · ${threat.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${(k.notes[1] ?? "").split(/(?<=\.)\s/)[0]}` });
+    if (k) tips.push({ kind: "danger", champ: threat.id, label: `${t.danger} · ${threat.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${gist(k.notes[1] ?? "")}` });
     // Partner lines read "<what to do>: <how>" (French: "<what to do> : <how>").
     const [head, ...rest] = (partnerLine ?? "").split(/ ?: /);
     if (partnerLine) tips.push({ kind: "team", champ: mate?.id, label: t.with(mate?.name), title: rest.length ? head : t.together, text: rest.length ? `${rest.join(": ")[0].toUpperCase()}${rest.join(": ").slice(1)}` : partnerLine });

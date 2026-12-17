@@ -178,11 +178,11 @@ test("lane plan: poke into engage pushes, engage into range fights for the push,
       ganks: (id) => (junglers as unknown as Record<string, Ganks>)[id], runeName: (id) => (dd.runes as any)[id]?.name });
   const a = plan("Jinx", "BOTTOM", "Lux", ["Caitlyn", "Leona"], "Viego");
   assert.equal(a[0].title, "Push the wave");
-  assert.match(a[0].text, /Lux pokes Leona under tower/);
+  assert.match(a[0].text, /^Leona cannot engage through your wave/);
   assert.deepEqual(a.map((t) => t.kind).filter((k) => k !== "win"), ["wave", "danger", "team", "jungle"]);
   const b = plan("Jinx", "BOTTOM", "Alistar", ["Caitlyn", "Lulu"]);
   assert.equal(b[0].title, "Fight for the push");
-  assert.match(b[0].text, /Caitlyn .*Alistar/);
+  assert.match(b[0].text, /Caitlyn.*Alistar/);
   assert.equal(plan("Jinx", "BOTTOM", "Soraka", ["Ezreal", "Leona"])[0].title, "Hold the wave near your tower");
   assert.deepEqual(plan("Viego", "JUNGLE", undefined, [], "LeeSin").map((t) => t.kind), ["jungle"]);
   for (const t of [...a, ...b]) assert.ok(t.title.length <= 34 && t.text.length > 20 && t.text.length <= 150 && !t.text.includes("undefined"), t.text);

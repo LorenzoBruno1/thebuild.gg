@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { LOW_SAMPLE, ROLES, type ChampInfo, type Role } from "@/lib/recommend";
 import { laneBuild, threatAnswers, threatTraits, type LaneState, type Why } from "@/lib/adapt";
 import { BuildCoach, type CoachFoe, type CoachItem, type CoachLabels, type CoachNote } from "./BuildCoach";
-import { buildSteps, firstBackPlan, lanePlan, type BackPlan, type Build, type Playstyle, type RealRole, type Step, type Tip as PlanTip } from "@/lib/plan";
+import { buildSteps, firstBackPlan, gist, lanePlan, type BackPlan, type Build, type Playstyle, type RealRole, type Step, type Tip as PlanTip } from "@/lib/plan";
 import { JungleMap, type Camp } from "./JungleMap";
 import { abilities, gankProfile, isRanged, item, itemIdByName, profiles, rune, shard, sheet, spell } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
@@ -993,7 +993,7 @@ export async function BuildView({
   // a carry gets the opposing carry's, even when the support hits harder. Same wording as the plan's own danger tip.
   const dangerOf = (c: { id: string; name: string }): PlanTip | undefined => {
     const k = sheet(c.id, lang);
-    return k && { kind: "danger", champ: c.id, label: `Danger · ${c.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${(k.notes[1] ?? "").split(/(?<=\.)\s/)[0]}` };
+    return k && { kind: "danger", champ: c.id, label: `Danger · ${c.name}`, title: k.danger, text: `${k.when[0].toUpperCase()}${k.when.slice(1)}. ${gist(k.notes[1] ?? "")}` };
   };
   const threats = role === "UTILITY" && foe && foe2 ? [foe, foe2] : role === "BOTTOM" && foe ? [foe] : undefined;
   const at = plan.findIndex((p) => p.kind === "danger");
