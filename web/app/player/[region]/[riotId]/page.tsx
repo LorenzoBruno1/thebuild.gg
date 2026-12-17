@@ -17,6 +17,7 @@ import { BuildCell } from "@/components/BuildCell";
 import { TIER_MARK, TierMark } from "@/components/TierMark";
 import { ChampionAnalysis, type ChampSort, type ChampStat } from "@/components/ChampionAnalysis";
 import { AccountAnalysis, type AnalysisGame } from "@/components/AccountAnalysis";
+import { TIER_ROLES, TIER_TEXT, tierlistFor, type Tier, type TierRole } from "@/lib/tierlist";
 import { CountUp } from "@/components/CountUp";
 import { type BuildScore } from "@/lib/buildScore";
 import { fullBuildScore } from "@/lib/buildReview";
@@ -1877,8 +1878,111 @@ async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; pu
     }
   }
   games.sort((a, b) => b.end - a.end);
-  return <AccountAnalysis games={games} missing={missing} tier={tier} lang={lang} />;
+  return (
+    <div className="space-y-3">
+      <AccountAnalysis games={games} missing={missing} tier={tier} lang={lang} />
+      <ChampionsToTry cluster={cluster} puuid={puuid} tier={tier} lang={lang} />
+    </div>
+  );
 }
+
+const FAMILY: Record<string, [string, string]> = {
+  Fighter: ["fighter", "combattant"], Tank: ["tank", "tank"], Mage: ["mage", "mage"], Assassin: ["assassin", "assassin"], Marksman: ["marksman", "tireur"], Support: ["support", "support"],
+};
+const RANK_NAME: Record<string, [string, string]> = {
+  IRON: ["Iron", "Fer"], BRONZE: ["Bronze", "Bronze"], SILVER: ["Silver", "Argent"], GOLD: ["Gold", "Or"], PLATINUM: ["Platinum", "Platine"],
+  EMERALD: ["Emerald", "Émeraude"], DIAMOND: ["Diamond", "Diamant"],
+};
+
+/**
+ * Champions to try: three champions strong this patch at the player's rank and main position (tier S+ to A in our
+ * tier list for that rank), of the same family as the champion they play best there (Data Dragon's classes), and that
+ * they have played fewer than five times in solo queue in twelve months. The best champion: 10 games or more at that
+ * position and the best win rate, else the most played there.
+ */
+async function ChampionsToTry({ cluster, puuid, tier, lang }: { cluster: string; puuid: string; tier: string | null; lang: Lang }) {
+  const fr = lang === "fr";
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  const games = data.games.filter((g) => !g.remake && g.role);
+  const count = <K,>(list: SoloGame[], key: (g: SoloGame) => K) => {
+    const m = new Map<K, { n: number; w: number }>();
+    for (const g of list) { const e = m.get(key(g)) ?? { n: 0, w: 0 }; e.n++; if (g.win) e.w++; m.set(key(g), e); }
+    return [...m];
+  };
+  const role = count(games, (g) => g.role!).sort((a, b) => b[1].n - a[1].n)[0]?.[0] as TierRole | undefined;
+  if (!role || !TIER_ROLES.some((r) => r.id === role)) return null;
+  const played = new Map(count(games, (g) => g.championId));
+  const there = count(games.filter((g) => g.role === role), (g) => g.championId);
+  const steady = there.filter(([, e]) => e.n >= 10).sort((a, b) => b[1].w / b[1].n - a[1].w / a[1].n);
+  const refKey = (steady[0] ?? there.sort((a, b) => b[1].n - a[1].n)[0])?.[0];
+  const ref = refKey != null ? championByKey(refKey) : null;
+  if (!ref) return null;
+  const rankKey = tier && RANK_NAME[tier] ? tier : tier ? "MASTER" : "GOLD";
+  const list = tierlistFor(rankKey === "MASTER" ? null : rankKey);
+  const order: Tier[] = ["S+", "S", "A"];
+  const picks = list.rows
+    .filter((r) => r.role === role && order.includes(r.tier) && r.g >= list.minGames)
+    .flatMap((r) => {
+      const ch = championById(r.id);
+      if (!ch || ch.id === ref.id || (played.get(Number(ch.key))?.n ?? 0) >= 5) return [];
+      // Same family: the same main class; close: a class in common.
+      const sim = ch.tags[0] === ref.tags[0] ? 2 : ch.tags.some((t) => ref.tags.includes(t)) ? 1 : 0;
+      return [{ r, ch, sim, n: played.get(Number(ch.key))?.n ?? 0 }];
+    })
+    .sort((a, b) => b.sim - a.sim || order.indexOf(a.r.tier) - order.indexOf(b.r.tier) || b.r.wr - a.r.wr)
+    .slice(0, 3);
+  if (!picks.length) return null;
+  const roleName = TIER_ROLES.find((r) => r.id === role)!.label;
+  const rankName = rankKey === "MASTER" ? "Master+" : RANK_NAME[rankKey][fr ? 1 : 0];
+  const fam = (t: string) => FAMILY[t]?.[fr ? 1 : 0] ?? t.toLowerCase();
+  const nf = (x: number) => x.toLocaleString(fr ? "fr-FR" : "en-US");
+  return (
+    <section className={`${PANEL} ct`}>
+      <header className="ct-head">
+        <h2 className="aa-title">{fr ? "Champions à essayer" : "Champions to try"}</h2>
+        <p className="aa-sub">{fr
+          ? `Forts ce patch en ${rankName} ${roleName.toLowerCase()}, de la même famille que ${ref.name}, ton meilleur champion à ce poste, et encore peu joués.`
+          : `Strong this patch in ${rankName} ${roleName.toLowerCase()}, of the same family as ${ref.name}, your best champion there, and barely played yet.`}</p>
+      </header>
+      <ul className="ct-grid">
+        {picks.map(({ r, ch, sim, n }) => {
+          // Data Dragon rates every champion from 1 to 10 (the shared type leaves it out).
+          const diff = (ch.info as { difficulty?: number }).difficulty ?? 5;
+          const why = [
+            sim === 2 ? (fr ? `Même famille que ${ref.name} : ${fam(ch.tags[0])}.` : `Same family as ${ref.name}: ${fam(ch.tags[0])}.`)
+              : sim === 1 ? (fr ? `Proche de ${ref.name} : ${fam(ch.tags.find((t) => ref.tags.includes(t))!)} aussi.` : `Close to ${ref.name}: ${fam(ch.tags.find((t) => ref.tags.includes(t))!)} too.`) : null,
+            diff <= 3 ? (fr ? "Simple à prendre en main." : "Easy to pick up.") : diff >= 8 ? (fr ? "Exigeant : à travailler en normale d'abord." : "Demanding: practise it in normals first.") : null,
+            n === 0 ? (fr ? "Jamais joué en classée cette année." : "Never played in ranked this year.") : (fr ? `Joué ${n} fois en classée cette année.` : `Played ${n} time${n > 1 ? "s" : ""} in ranked this year.`),
+          ].filter(Boolean);
+          return (
+            <li key={ch.id}>
+              <Link href={`/build/${ch.id}`} className="ct-card">
+                <span className="ct-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/dd/champion/${ch.id}.webp`} alt="" width={48} height={48} />
+                  <b className="ct-name">{ch.name}</b>
+                  <b className={`ct-tier ${TIER_TEXT[r.tier]}`}>{r.tier}</b>
+                </span>
+                <span className="ct-wr"><b>{L_pct(r.wr, fr)}</b>{fr ? `de victoires en ${rankName} ${roleName.toLowerCase()} · ${nf(r.g)} parties ce patch` : `wins in ${rankName} ${roleName.toLowerCase()} · ${nf(r.g)} games this patch`}</span>
+                <span className="ct-diff"><span>{fr ? "Difficulté" : "Difficulty"}</span><b>{diff}/10</b><i><u style={{ width: `${diff * 10}%` }} /></i></span>
+                <span className="ct-why">
+                  <em>{fr ? "Pourquoi toi" : "Why you"}</em>
+                  {why.map((w) => <span key={w}>{w}</span>)}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <Link href={`/tier-list?rank=${rankKey.toLowerCase()}&role=${TIER_ROLES.find((x) => x.id === role)!.slug}`} className="season-more ct-more">
+        <span>{fr ? "Voir la tier list" : "See the tier list"}</span>
+        <svg aria-hidden viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+      </Link>
+    </section>
+  );
+}
+const L_pct = (x: number, fr: boolean) => `${(x * 100).toLocaleString(fr ? "fr-FR" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${fr ? " %" : "%"}`;
 
 async function ChampionsTab({ cluster, puuid, snaps, ranks, lang, sort, self }: { cluster: string; puuid: string; snaps?: Snap[]; ranks: Promise<Map<number, { rank: number; total: number; games: number }>>; lang: Lang; sort: ChampSort; self: string }) {
   let data;

@@ -3548,3 +3548,30 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 .rec-who { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; color: var(--color-ink); }
 .rec-who img { flex: none; width: 16px; height: 16px; border-radius: 99px; }
 .rec-sub { flex: none; font-weight: 500; color: var(--color-mute); }
+
+/* ── Account analysis: champions to try (three columns split by hairlines, each opens the champion's build) ── */
+.ct-head { padding: 20px 24px 16px; border-bottom: 1px solid rgb(255 255 255 / 0.07); }
+.ct-head .aa-sub { max-width: 760px; line-height: 1.5; }
+.ct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-grid li + li { border-left: 1px solid rgb(255 255 255 / 0.07); }
+.ct-card { display: grid; grid-template-rows: auto auto auto 1fr; gap: 14px; height: 100%; padding: 20px 24px 22px; transition: background-color 150ms ease; }
+.ct-card:hover { background: rgb(255 255 255 / 0.03); }
+.ct-top { display: flex; align-items: center; gap: 14px; }
+.ct-top img { width: 48px; height: 48px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+.ct-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+.ct-tier { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.ct-wr { display: grid; gap: 2px; font-size: 12.5px; line-height: 1.45; color: var(--color-mute); }
+.ct-wr b { font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--color-ink); }
+.ct-diff { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 12px; color: var(--color-mute); }
+.ct-diff b { font-weight: 700; color: var(--color-ink); }
+.ct-diff i { grid-column: 1 / -1; display: block; height: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.08); }
+.ct-diff u { display: block; height: 100%; border-radius: inherit; background: var(--color-ink); }
+.ct-why { display: grid; align-content: start; gap: 6px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.07); font-size: 13.5px; line-height: 1.4; }
+.ct-why em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.ct-more { width: max-content; gap: 14px; margin: 0 24px 20px; }
+@media (max-width: 900px) {
+  .ct-grid { grid-template-columns: minmax(0, 1fr); }
+  .ct-grid li + li { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.07); }
+  .ct-head, .ct-card { padding-inline: 16px; }
+  .ct-more { margin-inline: 16px; }
+}
