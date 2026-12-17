@@ -112,8 +112,7 @@ export async function BuildBody({ champion, vs, roleParam, record, team }: { cha
 
         {rec && build && data && (
           <ChampionStats championId={me.id} role={rec.picks.role} data={data} lang={lang}
-            roles={Object.fromEntries(Object.entries(build.roles).map(([r, v]) => [r, { games: v.games, winRate: v.winRate }]))}
-            points={tierlist.rows.filter((r) => r.role === rec.picks.role).flatMap((r) => { const c = championById(r.id); return c ? [{ id: c.id, name: c.name, wr: r.wr, pr: r.pr }] : []; })} />
+            roles={Object.fromEntries(Object.entries(build.roles).map(([r, v]) => [r, { games: v.games, winRate: v.winRate }]))} />
         )}
 
     </>

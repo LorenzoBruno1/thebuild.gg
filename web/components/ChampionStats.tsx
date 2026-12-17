@@ -5,27 +5,20 @@ import { itemText } from "@/lib/items";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import type { RealRole } from "@/lib/plan";
 import type { Role } from "@/lib/recommend";
-import { tierlist } from "@/lib/tierlist";
 import { Icon } from "./Icon";
-import { TierBadge } from "./TierBadge";
 
 /**
- * A champion's figures at the bottom of its page, all from our own high-elo games, in the order other stat sites give them:
- * the headline numbers (win rate, pick rate, games, rank and tier in the role), where it sits among the role's champions,
- * how it does in short and long games, its character (early game, kill threat, late game), the minute each purchase lands,
+ * A champion's figures at the bottom of its page, all from our own high-elo games (the headline numbers are already at the
+ * top of the page, so they are not repeated here): how it does in short and long games, its character (early game, kill threat, late game), the minute each purchase lands,
  * its easiest and hardest lane opponents, the roles it is played in and the items it finishes most.
  * No boxes inside the card: blocks sit under hairlines. Colours: above 50% blue, below 50% rose (dataviz palette, checked on
  * the dark surface), the champion's own marks in the accent green; the numbers are always written next to the marks.
  */
-const UP = "#86b9e8", DOWN = "#e8877c", NEUTRAL = "rgb(255 255 255 / 0.26)", ME = "var(--color-accent)";
+const UP = "#86b9e8", DOWN = "#e8877c";
 const LENGTH = SCALING as unknown as { short: number; long: number; champions: Record<string, { short: number | null; long: number | null; shortGames: number; longGames: number }> };
 
 const T = dict({
   title: "Statistics", sub: (r: string) => `${r} · high elo`,
-  win: "Win rate", pick: "Pick rate", games: "Games", rank: "Rank in the role", tier: "Tier",
-  vs50: (d: string) => `${d} against 50%`, ofGames: (r: string) => `of ${r} games`, onPatch: "on this patch", outOf: (n: number, r: string) => `of ${n} ${r} champions`, ourList: "our list",
-  nth: (n: number) => `#${n}`,
-  place: "Place in the role", placeSub: (n: number, r: string) => `${n} ${r} champions: how often picked, how often it wins`,
   length: "By game length", lengthSub: "Win rate when the game ends early, and when it drags on",
   short: (m: number) => `Short games`, shortSub: (m: number) => `under ${m} min`, long: (m: number) => `Long games`, longSub: (m: number) => `over ${m} min`,
   late: (c: string, d: string) => `${c} wins ${d} more when the game goes long.`, early: (c: string, d: string) => `${c} wins ${d} more when the game ends early.`, flat: (c: string) => `${c} wins about as often whatever the length.`,
@@ -41,10 +34,6 @@ const T = dict({
 }, {
   fr: {
     title: "Statistiques", sub: (r) => `${r} · high elo`,
-    win: "Taux de victoire", pick: "Pick rate", games: "Parties", rank: "Rang dans le rôle", tier: "Tier",
-    vs50: (d) => `${d} par rapport à 50 %`, ofGames: (r) => `des parties en ${r}`, onPatch: "sur ce patch", outOf: (n, r) => `sur ${n} champions ${r}`, ourList: "notre classement",
-    nth: (n) => (n === 1 ? "1er" : `${n}e`),
-    place: "Place dans le rôle", placeSub: (n, r) => `${n} champions ${r} : à quel point ils sont joués, à quel point ils gagnent`,
     length: "Selon la durée de la partie", lengthSub: "Taux de victoire quand la partie finit tôt, et quand elle s'éternise",
     short: () => "Parties courtes", shortSub: (m) => `moins de ${m} min`, long: () => "Parties longues", longSub: (m) => `plus de ${m} min`,
     late: (c, d) => `${c} gagne ${d} de plus quand la partie dure.`, early: (c, d) => `${c} gagne ${d} de plus quand la partie finit tôt.`, flat: (c) => `${c} gagne à peu près autant quelle que soit la durée.`,
@@ -67,49 +56,6 @@ function Block({ title, sub, children, className = "" }: { title: string; sub: s
       <h3>{title}<small>{sub}</small></h3>
       {children}
     </div>
-  );
-}
-
-export type RolePoint = { id: string; name: string; wr: number; pr: number };
-
-/** Pick rate (x) against win rate (y) for every champion of the role; this one is the lit dot. */
-function Scatter({ points, me, lang }: { points: RolePoint[]; me: string; lang: Lang }) {
-  const t = T[lang], f = fmt(lang);
-  const W = 560, H = 300, L = 44, R = 16, TOP = 14, B = 34;
-  const maxPr = Math.max(...points.map((p) => p.pr)) * 1.08;
-  // A champion far below the pack (a handful of games) would flatten everyone else: the scale stops at 44% and such a dot sits on the floor.
-  const lo = Math.max(0.44, Math.min(0.46, ...points.map((p) => p.wr)) - 0.005), hi = Math.min(0.6, Math.max(0.54, ...points.map((p) => p.wr)) + 0.005);
-  const x = (v: number) => L + (v / maxPr) * (W - L - R), y = (v: number) => TOP + (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (H - TOP - B);
-  const yt = [0.46, 0.48, 0.5, 0.52, 0.54, 0.56, 0.58].filter((v) => v >= lo && v <= hi);
-  const xt = [0.25, 0.5, 0.75, 1].map((k) => k * maxPr / 1.08);
-  const mine = points.find((p) => p.id === me);
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={t.place}>
-      {yt.map((v) => (
-        <g key={v}>
-          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0.5 ? "rgb(255 255 255 / 0.28)" : "rgb(255 255 255 / 0.07)"} strokeDasharray={v === 0.5 ? "4 4" : undefined} />
-          <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-mute)">{f.pct(v, 0)}</text>
-        </g>
-      ))}
-      {xt.map((v) => <text key={v} x={x(v)} y={H - B + 16} textAnchor="middle" fontSize="11" fill="var(--color-mute)">{f.pct(v, 1)}</text>)}
-      <text x={W - R} y={H - 4} textAnchor="end" fontSize="11" fill="var(--color-mute)">{t.pick} →</text>
-      <text x={L} y={10} fontSize="11" fill="var(--color-mute)">↑ {t.win}</text>
-      {points.filter((p) => p.id !== me).map((p) => (
-        <circle key={p.id} cx={x(p.pr)} cy={y(p.wr)} r="4.5" fill={NEUTRAL}>
-          <title>{`${p.name} · ${f.pct(p.wr)} · ${t.pick} ${f.pct(p.pr)}`}</title>
-        </circle>
-      ))}
-      {mine && (
-        <g>
-          <circle cx={x(mine.pr)} cy={y(mine.wr)} r="15" fill={ME} opacity="0.18" />
-          <circle cx={x(mine.pr)} cy={y(mine.wr)} r="8" fill={ME} stroke="#151a17" strokeWidth="2">
-            <title>{`${mine.name} · ${f.pct(mine.wr)} · ${t.pick} ${f.pct(mine.pr)}`}</title>
-          </circle>
-          <text x={x(mine.pr) + (x(mine.pr) > W - 150 ? -20 : 20)} y={y(mine.wr) + 4} textAnchor={x(mine.pr) > W - 150 ? "end" : "start"} fontSize="13" fontWeight="700" fill="var(--color-ink)"
-            stroke="#151a17" strokeWidth="3" paintOrder="stroke">{mine.name} · {f.pct(mine.wr)}</text>
-        </g>
-      )}
-    </svg>
   );
 }
 
@@ -157,14 +103,12 @@ function Pips({ label, n }: { label: string; n: number }) {
   );
 }
 
-export function ChampionStats({ championId, role, data, roles, points, lang }: {
-  championId: string; role: Role; data: RealRole; roles: Partial<Record<Role, { games: number; winRate: number }>>; points: RolePoint[]; lang: Lang;
+export function ChampionStats({ championId, role, data, roles, lang }: {
+  championId: string; role: Role; data: RealRole; roles: Partial<Record<Role, { games: number; winRate: number }>>; lang: Lang;
 }) {
   const t = T[lang], f = fmt(lang), ROLE = COMMON[lang].roles;
   const wrTone = (wr: number) => (wr >= 0.5 ? "text-ally" : "text-enemy");
   const champ = championById(championId);
-  const mine = roles[role], row = tierlist.rows.find((r) => r.id === championId && r.role === role);
-  const pr = points.find((p) => p.id === championId)?.pr ?? data.pickRate;
 
   // Matchups: opponents met at least 30 times (20 when the champion is rare), five easiest and five hardest.
   const all = Object.entries(data.vs ?? {}).flatMap(([key, v]) => { const c = championByKey(key); return c ? [{ id: c.id, name: c.name, wr: v.winRate, games: v.games }] : []; });
@@ -194,49 +138,33 @@ export function ChampionStats({ championId, role, data, roles, points, lang }: {
     ...(data.pace ?? []).slice(0, 6).map((at, i) => ({ k: `i${i}`, label: t.item(i + 1), at, up: false })),
   ];
   const end = Math.max(30, Math.ceil(Math.max(...stops.map((x) => x.at), 0) / 5) * 5 + 2);
-  const delta = mine ? mine.winRate - 0.5 : 0;
 
   return (
     <section id="stats" className="card cs scroll-mt-20 p-4 sm:p-6">
       <h2 className="hud"><span className="hud-n auto" />{t.title}<span className="text-xs font-normal text-mute">{t.sub(ROLE[role])}</span></h2>
 
-      {mine && (
-        <dl className="cs-top">
-          <div><dt>{t.win}</dt><dd style={{ color: mine.winRate >= 0.5 ? UP : DOWN }}>{f.pct(mine.winRate)}</dd><small>{t.vs50(`${delta >= 0 ? "+" : "−"}${f.n(Math.round(Math.abs(delta) * 1000) / 10)} pt`)}</small></div>
-          <div><dt>{t.pick}</dt><dd>{f.pct(pr)}</dd><small>{t.ofGames(ROLE[role])}</small></div>
-          <div><dt>{t.games}</dt><dd>{f.n(mine.games)}</dd><small>{t.onPatch}</small></div>
-          {row && <div><dt>{t.rank}</dt><dd>{t.nth(row.rank)}</dd><small>{t.outOf(points.length, ROLE[role])}</small></div>}
-          {row && <div><dt>{t.tier}</dt><dd className="cs-tier"><TierBadge tier={row.tier} size={38} /></dd><small>{t.ourList}</small></div>}
-        </dl>
-      )}
-
       <div className="cs-duo">
-        {points.length >= 8 && (
-          <Block title={t.place} sub={t.placeSub(points.length, ROLE[role])}><Scatter points={points} me={championId} lang={lang} /></Block>
-        )}
-        <div className="cs-stack">
-          <Block title={t.length} sub={t.lengthSub}>
-            {!length ? <p className="cs-none">{t.noLength}</p> : (
-              <>
-                <ul className="cs-length">
-                  {([[t.short(0), t.shortSub(LENGTH.short), length.short, length.sg], [t.long(0), t.longSub(LENGTH.long), length.long, length.lg]] as const).map(([name, sub, wr, g]) => (
-                    <li key={name} title={t.gamesN(f.n(g))}>
-                      <span className="cs-length-name">{name}<small>{sub}</small></span>
-                      <span aria-hidden className="cs-div"><i style={wr >= 0.5 ? { left: "calc(50% + 1px)", width: `${Math.min(50, (Math.abs(wr - 0.5) / lenScale) * 50)}%`, background: UP } : { right: "calc(50% + 1px)", width: `${Math.min(50, (Math.abs(wr - 0.5) / lenScale) * 50)}%`, background: DOWN }} /></span>
-                      <b style={{ color: wr >= 0.5 ? UP : DOWN }}>{f.pct(wr)}</b>
-                    </li>
-                  ))}
-                </ul>
-                <p className="cs-say">{Math.abs(gap) < 0.01 ? t.flat(champ?.name ?? "") : gap > 0 ? t.late(champ?.name ?? "", `${f.n(Math.round(gap * 1000) / 10)} pt`) : t.early(champ?.name ?? "", `${f.n(Math.round(-gap * 1000) / 10)} pt`)}</p>
-              </>
-            )}
-          </Block>
-          {sh && (
-            <Block title={t.profile} sub={t.profileSub}>
-              <ul className="cs-profile"><Pips label={t.pEarly} n={sh.early} /><Pips label={t.pKill} n={sh.kill} /><Pips label={t.pLate} n={sh.scaling} /></ul>
-            </Block>
+        <Block title={t.length} sub={t.lengthSub}>
+          {!length ? <p className="cs-none">{t.noLength}</p> : (
+            <>
+              <ul className="cs-length">
+                {([[t.short(0), t.shortSub(LENGTH.short), length.short, length.sg], [t.long(0), t.longSub(LENGTH.long), length.long, length.lg]] as const).map(([name, sub, wr, g]) => (
+                  <li key={name} title={t.gamesN(f.n(g))}>
+                    <span className="cs-length-name">{name}<small>{sub}</small></span>
+                    <span aria-hidden className="cs-div"><i style={wr >= 0.5 ? { left: "calc(50% + 1px)", width: `${Math.min(50, (Math.abs(wr - 0.5) / lenScale) * 50)}%`, background: UP } : { right: "calc(50% + 1px)", width: `${Math.min(50, (Math.abs(wr - 0.5) / lenScale) * 50)}%`, background: DOWN }} /></span>
+                    <b style={{ color: wr >= 0.5 ? UP : DOWN }}>{f.pct(wr)}</b>
+                  </li>
+                ))}
+              </ul>
+              <p className="cs-say">{Math.abs(gap) < 0.01 ? t.flat(champ?.name ?? "") : gap > 0 ? t.late(champ?.name ?? "", `${f.n(Math.round(gap * 1000) / 10)} pt`) : t.early(champ?.name ?? "", `${f.n(Math.round(-gap * 1000) / 10)} pt`)}</p>
+            </>
           )}
-        </div>
+        </Block>
+        {sh && (
+          <Block title={t.profile} sub={t.profileSub}>
+            <ul className="cs-profile"><Pips label={t.pEarly} n={sh.early} /><Pips label={t.pKill} n={sh.kill} /><Pips label={t.pLate} n={sh.scaling} /></ul>
+          </Block>
+        )}
       </div>
 
       {stops.length >= 3 && (
