@@ -82,19 +82,26 @@
 /* The mascot in its soap bubble, adrift like the items, on the right above the end of the build. Mirrored to face the page. */
 .r-perch { position: absolute; right: 16px; bottom: calc(100% + 46px); width: 95px; height: 95px; pointer-events: none; --dx: 6px; --dy: 6px; animation: r-drift 7.5s ease-in-out -2s infinite alternate; }
 .r-perch::after { content: ""; position: absolute; inset: 8%; z-index: -1; border-radius: 50%; box-shadow: 0 0 26px rgb(127 230 208 / 0.24), 0 18px 24px -12px rgb(0 0 0 / 0.7); }
-/* Turned toward the build. When the items change it drops one off: a short lift back, a dip toward the bar with the beak down, then it floats back up. */
-.r-chick { display: block; width: 100%; height: 100%; user-select: none; animation: r-chick-idle 6s ease-in-out infinite; }
-.r-chick.is-cast { animation: r-chick-drop 900ms cubic-bezier(0.3, 0, 0.2, 1) both; }
-@keyframes r-chick-idle { 0%, 100% { transform: scaleX(-1) rotate(22deg); } 50% { transform: scaleX(-1) rotate(30deg); } }
-@keyframes r-chick-drop {
-  0% { transform: translate(0, 0) scaleX(-1) rotate(22deg); }
-  16% { transform: translate(4px, -7px) scaleX(-1) rotate(14deg); }
-  44% { transform: translate(-10px, 13px) scaleX(-1) rotate(52deg) scale(1.05, 0.96); }
-  58% { transform: translate(-10px, 12px) scaleX(-1) rotate(50deg); }
-  82% { transform: translate(1px, -3px) scaleX(-1) rotate(18deg); }
-  100% { transform: translate(0, 0) scaleX(-1) rotate(22deg); }
+/* Turned toward the build. The bubble stays still; when the items change, the chick inside drops one off: a short lift
+   back, a dip toward the bar with the beak down, pressing against the bubble's wall, then it settles back. */
+.r-chick { position: relative; display: block; width: 100%; aspect-ratio: 1; user-select: none; }
+.r-chick img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; }
+/* The bubble twice: its film behind the chick, its rim in front, so the chick reads inside it even against the wall. */
+.r-bubble { transform: scaleX(-1) rotate(22deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 82%, transparent 88%); mask-image: radial-gradient(circle closest-side, #000 82%, transparent 88%); }
+.r-bubble.is-rim { -webkit-mask-image: radial-gradient(circle closest-side, transparent 82%, #000 88%); mask-image: radial-gradient(circle closest-side, transparent 82%, #000 88%); }
+.r-bird-in { position: absolute; inset: 0; clip-path: circle(44% at 50% 50%); }
+.r-bird { transform: scaleX(-1) rotate(22deg); animation: r-bird-idle 6s ease-in-out infinite; }
+.r-chick.is-cast .r-bird { animation: r-bird-drop 900ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes r-bird-idle { 0%, 100% { transform: scaleX(-1) rotate(20deg); } 50% { transform: translate(0, 1px) scaleX(-1) rotate(28deg); } }
+@keyframes r-bird-drop {
+  0% { transform: translate(0, 0) scaleX(-1) rotate(20deg); }
+  16% { transform: translate(3px, -4px) scaleX(-1) rotate(12deg); }
+  44% { transform: translate(-6px, 7px) scaleX(-1) rotate(50deg) scale(1.04, 0.96); }
+  58% { transform: translate(-6px, 6px) scaleX(-1) rotate(48deg); }
+  82% { transform: translate(1px, -2px) scaleX(-1) rotate(16deg); }
+  100% { transform: translate(0, 0) scaleX(-1) rotate(20deg); }
 }
-@media (prefers-reduced-motion: reduce) { .r-chick, .r-chick.is-cast { animation: none; transform: scaleX(-1) rotate(26deg); } }
+@media (prefers-reduced-motion: reduce) { .r-bird, .r-chick.is-cast .r-bird { animation: none; transform: scaleX(-1) rotate(24deg); } }
 @media (max-width: 900px) { .r-perch { right: 0; bottom: calc(100% + 6px); width: 74px; } .r-perch-m { width: 74px; margin-bottom: -11px; } .r-glass { width: 54px; height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .r-perch, .r-glass, .sg-body, .sg-tail, .sg-ear, .sg-sprout, .sg-cast .sg-head, .sg-cast .sg-sprout, .sg-spark .sg-glint { animation: none; } }
 

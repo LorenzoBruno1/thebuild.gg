@@ -82,10 +82,20 @@ export function AdaptDock({ draft, fr, floating = [] }: { draft: Draft; fr: bool
   }, [n]);
   return (
     <div className="r-dock" onPointerEnter={() => (held.current = true)} onPointerLeave={() => (held.current = false)}>
-      {/* The mascot in its soap bubble, three-quarter view, above the end of the build: it dips toward the build at the very moment the items change, as if dropping one off. */}
+      {/* The mascot in its soap bubble, three-quarter view, above the end of the build. The bubble stays put; the chick
+          inside dips toward the build at the very moment the items change, as if dropping one off. Three layers: the
+          bubble's film behind, the chick (kept inside the bubble), and the bubble's rim again in front of it. */}
       <div className="r-perch" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={`r-chick${cast > 0 ? " is-cast" : ""}`} src="/mascot/poussin-bulle-256.webp" alt="" width={95} height={95} draggable={false} />
+        <div className={`r-chick${cast > 0 ? " is-cast" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="r-bubble" src="/mascot/poussin-bulle-vide-256.webp" alt="" width={95} height={95} draggable={false} />
+          <span className="r-bird-in">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="r-bird" src="/mascot/poussin-bulle-seul-256.webp" alt="" width={95} height={95} draggable={false} />
+          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="r-bubble is-rim" src="/mascot/poussin-bulle-vide-256.webp" alt="" width={95} height={95} draggable={false} />
+        </div>
       </div>
       <div className="r-who">
         {/* eslint-disable-next-line @next/next/no-img-element */}
