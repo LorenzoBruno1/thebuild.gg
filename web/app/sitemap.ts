@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...duels,
     { url: `${SITE}/pro`, lastModified: pros.updated, priority: 0.7 },
     ...pros.pros.map((p) => ({ url: `${SITE}/pro/${p.slug}`, lastModified: pros.updated, priority: 0.5 })),
-    ...(aram ? [{ url: `${SITE}/aram`, lastModified: aram.updated, priority: 0.8 }] : []),
+    ...(aram ? [{ url: `${SITE}/tier-list/aram`, lastModified: aram.updated, priority: 0.8 }] : []),
     ...aramChamps.map((a) => ({ url: `${SITE}/aram/${a.champion}`, lastModified: a.updated, priority: 0.5 })),
   ] as MetadataRoute.Sitemap).map((e) => ({ lastModified: fresh || undefined, ...e }));
 }

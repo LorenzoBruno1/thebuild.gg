@@ -40,7 +40,7 @@ export default async function AramChampionPage(props: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-8 px-3 pb-16 pt-6 sm:px-6">
-        <JsonLd data={[breadcrumb([["Home", "/"], ["ARAM tier list", "/aram"], [c.name, `/aram/${c.id}`]]),
+        <JsonLd data={[breadcrumb([["Home", "/"], ["ARAM tier list", "/tier-list/aram"], [c.name, `/aram/${c.id}`]]),
           { "@type": "WebPage", "@id": `${SITE}/aram/${c.id}`, url: `${SITE}/aram/${c.id}`, name: `${c.name} ARAM build`, dateModified: a.updated, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <ChampionNav id={c.id} name={c.name} tab="aram" title={`${c.name} ARAM build`}
           facts={`Patch ${patch} · ${n(a.games)} ARAM games · ${pct(a.winRate)} win rate · Updated ${dayLabel(a.updated)}`} />

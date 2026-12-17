@@ -22,6 +22,7 @@
 @source "../components/GameAnalysis.tsx";
 @source "../app/player";
 @source "../lib/coach.ts";
+@source "../components/ModeTabs.tsx";
 
 @theme {
   /* Neon glass: near-black page lit by colour halos, translucent cards, a Summoner's Rift green brand gradient (forest to fresh leaf). */
@@ -3641,3 +3642,13 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 
 /* Live game: players queued together share a small round mark of one colour, beside their names. */
 .duo-mark { flex: none; align-self: center; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; color: var(--dc); background: color-mix(in srgb, var(--dc) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--dc), 0 0 8px color-mix(in srgb, var(--dc) 40%, transparent); cursor: help; }
+
+/* Tier list game modes (Ranked · Arena · ARAM): one row of underlined tabs above the title, larger than the role tabs
+   and in the condensed face. No side padding, so the first tab starts on the title's left edge. A mode without data yet
+   keeps its tab, with a small “soon” after the name. */
+.mode-tabs { display: flex; gap: 30px; margin-bottom: 22px; border-bottom: 1px solid var(--color-line); overflow-x: auto; scrollbar-width: none; }
+.mode-tabs a { display: flex; align-items: baseline; gap: 7px; margin-bottom: -1px; padding: 8px 0 10px; border-bottom: 2px solid transparent; white-space: nowrap; font-family: var(--font-cond); font-size: 19px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-mute); transition: color 150ms ease, border-color 150ms ease; }
+.mode-tabs a:hover { color: var(--color-ink); }
+.mode-tabs a[aria-current="page"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.mode-tabs small { font-family: var(--font-inter), system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-mute); opacity: 0.75; }
+@media (max-width: 639px) { .mode-tabs { gap: 22px; margin-bottom: 18px; } .mode-tabs a { font-size: 17px; } }

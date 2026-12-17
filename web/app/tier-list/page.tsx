@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { championById, championByKey, loadBuild } from "@/lib/dd";
 import { TIERS, TIER_RANKS, TIER_ROLES, partner, partnerPicks, partnerRows, rankBySlug, roleBySlug, tierlist as master, tierlistFor, type Tier, type TierRole, type TierRow } from "@/lib/tierlist";
 import { RankSelect } from "@/components/RankSelect";
+import { ModeTabs } from "@/components/ModeTabs";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { JsonLd, SITE, author, breadcrumb, riotPatch, type QA } from "@/lib/seo";
@@ -139,6 +140,7 @@ export default async function TierListPage({ searchParams }: Props) {
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-3 pb-16 pt-6 sm:px-6">
+        <ModeTabs mode="ranked" lang={lang} />
         <JsonLd data={[breadcrumb([["Home", "/"], ["Tier list", "/tier-list"]]),
           { "@type": "WebPage", "@id": `${SITE}/tier-list`, url: `${SITE}/tier-list`, name: "LoL tier list", ...(updated && { dateModified: updated }), author, isPartOf: { "@id": `${SITE}/#website` } }]} />
         <div className="flex flex-wrap items-end justify-between gap-4">
