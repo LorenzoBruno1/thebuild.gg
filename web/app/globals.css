@@ -16,6 +16,7 @@
 @source "../components/GoldIcon.tsx";
 @source "../components/ChampionStats.tsx";
 @source "../components/DragonSouls.tsx";
+@source "../components/SoulAtlas.tsx";
 @source "../app/item";
 @source "../components/LpChart.tsx";
 @source "../components/GameAnalysis.tsx";
@@ -2996,8 +2997,8 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .rn-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); }
 .rn-stats dd { margin-top: 2px; font-family: var(--font-cond); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .rn-stats small { font-size: 12px; color: var(--color-mute); }
-.rn-focus h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
-.rn-focus h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
+.rn-focus h3, .sla-focus h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.rn-focus h3 small, .sla-focus h3 small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-mute); }
 .rn-bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .rn-bar i { display: block; height: 100%; border-radius: 2px; background: var(--rn); }
 /* The row's choices share the height left down to the rule above "used by", so both columns end on it. */
@@ -3221,6 +3222,30 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 @media (max-width: 980px) { .sp-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .sp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spl .rn-mates li a.sp-mate { grid-template-columns: 36px minmax(0, 1fr) 52px; } }
 
+/* Dragon soul pages (/dragon-soul/[soul]): the spell pages' line of six, then the soul's words on the left and its dragon on
+   the right, lit from behind in the soul's colour (--rn), then the champions for whom it is the best soul. */
+.sla-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sla-row img { border-radius: 12px; }
+.sla-focus { display: grid; }
+.sla-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 0 40px; min-height: 420px; padding: 40px 0 44px; }
+.sla-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 46% 62% at 74% 52%, color-mix(in srgb, var(--rn) 22%, transparent) 0, color-mix(in srgb, var(--rn) 9%, transparent) 45%, transparent 100%); }
+.sla-text h2 { margin-top: 6px; font-family: var(--font-cond); font-size: clamp(34px, 4vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; color: var(--rn); text-shadow: 0 0 34px color-mix(in srgb, var(--rn) 35%, transparent); }
+.sla-does { max-width: 34em; margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--color-ink); }
+.sla-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 34px; border-top: 1px solid var(--color-line); }
+.sla-stats > div { padding: 18px 0 0 20px; border-left: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.sla-stats > div:first-child { padding-left: 0; border-left: 0; }
+.sla-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.sla-stats dd { margin-top: 2px; font-family: var(--font-cond); font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.sla-stats div:first-child dd { color: var(--rn); }
+.sla-stats small { font-size: 12.5px; color: var(--color-mute); }
+.sla-rank { margin-top: 18px; font-size: 15px; color: var(--color-ink); }
+.sla-dragon { justify-self: center; width: 100%; max-width: 560px; max-height: 380px; object-fit: contain; filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.55)) drop-shadow(0 0 46px color-mix(in srgb, var(--rn) 30%, transparent)); }
+.sla-users { padding-top: 42px; border-top: 1px solid var(--color-line); }
+.sla-users .rn-user-num b { color: var(--rn); }
+@media (max-width: 900px) { .sla-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 28px; } .sla-dragon { grid-row: 1; max-height: 260px; margin-bottom: 20px; } .sla-hero::before { background: radial-gradient(ellipse 70% 40% at 50% 22%, color-mix(in srgb, var(--rn) 22%, transparent), transparent 100%); } }
+@media (max-width: 640px) { .sla-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sla-stats dd { font-size: 26px; } }
+
 /* Champion statistics (bottom of a champion page): one card, no boxes inside; blocks sit under hairlines, titles in small capitals. */
 .cs-duo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 44px; margin-top: 30px; border-top: 1px solid rgb(255 255 255 / 0.08); }
 .cs-duo:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
@@ -3253,7 +3278,9 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-src a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgb(255 255 255 / 0.3); }
 .cs-src a:hover { text-decoration-color: currentColor; }
 .cs-souls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; padding: 4px 6px 0; }
-.cs-souls li { display: grid; justify-items: start; gap: 2px; }
+.cs-souls li a { display: grid; justify-items: start; gap: 2px; transition: transform 0.16s ease-out; }
+.cs-souls li a:hover { transform: translateY(-3px); }
+.cs-souls li a:hover .cs-soul-name { text-decoration: underline; text-underline-offset: 3px; }
 .cs-souls img { width: 64px; height: 64px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 0 0 2px var(--s), 0 10px 24px -8px color-mix(in oklab, var(--s) 60%, transparent); }
 .cs-soul-name { font-size: 14.5px; font-weight: 700; color: var(--s); }
 .cs-souls b { font-family: var(--font-cond); font-size: 22px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--color-ink); }
