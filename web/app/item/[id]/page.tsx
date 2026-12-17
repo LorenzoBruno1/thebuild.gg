@@ -14,7 +14,7 @@ import { championsWith, itemGuide, itemInfo, itemText, type ItemInfo } from "@/l
 import { QuestKeys, SupportQuest, isQuestItem } from "./SupportQuest";
 import { JunglePets, isJunglePet } from "./JunglePets";
 import { Model3D } from "@/components/Model3D";
-import { ITEM_MODEL, LOCAL_3D } from "@/components/models3d";
+import { ITEM_MODEL, ITEM_VIEW, LOCAL_3D } from "@/components/models3d";
 import { goldValue, itemInsights, starterInfo, type Combo, type Insights } from "./insights";
 
 type Props = { params: Promise<{ id: string }> };
@@ -375,7 +375,9 @@ export default async function ItemPage({ params }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img aria-hidden src={`/items-hd/${id}.webp`} alt="" className="pointer-events-none absolute -left-24 -top-32 size-[28rem] opacity-20 blur-3xl" />
             <div className={`relative grid gap-6 p-5 sm:p-7 lg:gap-10 ${component ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]" : "lg:grid-cols-[minmax(0,1fr)_22rem]"}`}>
-              <div className="min-w-0">
+              {/* With a 3D model on the right, that column is the taller one: the name and the text, kept together, sit in the
+                  middle of the block's height instead of at its top with a hole under them. */}
+              <div className={`min-w-0 ${model3d ? "lg:flex lg:flex-col lg:justify-center" : ""}`}>
                 <div className="flex items-center gap-4">
                   {/* The 256px art from /items-hd: big enough to show at 108px on a retina screen. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -482,7 +484,7 @@ export default async function ItemPage({ params }: Props) {
                 // The companion or the ward in 3D, on the right above the numbers (this computer only: see components/models3d.ts).
                 return model3d ? (
                   <div className="ip-side3d">
-                    <Model3D src={model3d} orbit={{ theta: -30, phi: 76, radius: "auto" }} minHeight={240} sway={18} />
+                    <Model3D src={model3d} orbit={ITEM_VIEW.orbit} sway={ITEM_VIEW.sway} minHeight={240} />
                     {side}
                   </div>
                 ) : side;

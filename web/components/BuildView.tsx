@@ -11,7 +11,7 @@ import { abilities, gankProfile, isRanged, item, itemIdByName, profiles, rune, s
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { itemText } from "@/lib/items";
 import { Model3D } from "./Model3D";
-import { LOCAL_3D, PETS, PET_MODEL } from "./models3d";
+import { ITEM_VIEW, LOCAL_3D, PETS, PET_MODEL } from "./models3d";
 import { getLang } from "@/lib/lang";
 import skinData from "@/data/skins.json";
 import { Icon } from "./Icon";
@@ -978,7 +978,7 @@ async function JungleBlock({ championId, championName, keystone, foe, pet }: { c
             const tip = t.petTip(itemText(pet.id, lang)?.name ?? "", pct(pet.share, 0));
             return (
               <Link href={`/item/${pet.id}`} className="jg-pet" title={tip} aria-label={tip}>
-                <Model3D src={PET_MODEL[pet.id]} turn={false} minHeight={0} orbit={{ theta: -40, phi: 72, radius: "auto" }} sway={22} period={7000} style={{ width: "100%", height: "100%" }} />
+                <Model3D src={PET_MODEL[pet.id]} turn={false} minHeight={0} orbit={ITEM_VIEW.orbit} sway={ITEM_VIEW.sway} period={7000} style={{ width: "100%", height: "100%" }} />
               </Link>
             );
           })()}
