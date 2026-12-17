@@ -681,6 +681,76 @@ async function PlayTimes({ cluster, puuid, region, L }: { cluster: string; puuid
   );
 }
 
+const RECORD_ICON: Record<string, React.ReactNode> = {
+  kda: <><circle cx="8" cy="8" r="5.6" /><circle cx="8" cy="8" r="2.8" /><circle cx="8" cy="8" r="0.6" fill="currentColor" /></>,
+  kills: <><circle cx="8" cy="8" r="5" /><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3" /></>,
+  assists: <><circle cx="5.6" cy="5.4" r="2.2" /><circle cx="11" cy="6.4" r="1.8" /><path d="M1.8 13.5a3.8 3.8 0 0 1 7.6 0M9.4 10.4a3.2 3.2 0 0 1 4.8 3.1" /></>,
+  fastest: <><circle cx="8" cy="9" r="5" /><path d="M8 6.4V9l1.8 1.2M6.4 2h3.2" /></>,
+  streak: <path d="M8.4 1.8c.4 2.2-1.6 3.2-1.6 5.2 0 .9.5 1.6 1.2 1.9-.2-1.3.6-2.1 1.3-2.7.2 1.6 2.2 2.4 2.2 4.6a3.5 3.5 0 0 1-7 0c0-3.6 3.9-5 3.9-9z" />,
+  longest: <><path d="M4 2h8M4 14h8" /><path d="M5 2c0 3 3 3.6 3 6S5 11 5 14M11 2c0 3-3 3.6-3 6s3 3 3 6" /></>,
+};
+
+/**
+ * Personal records: the best single games of the last twelve months of solo queue (what loadSolo keeps for each game:
+ * champion, kills, deaths, assists, length, result), and the longest run of wins. Each game record opens its game.
+ * A tie goes to the most recent game.
+ */
+async function PersonalRecords({ cluster, puuid, self, L }: { cluster: string; puuid: string; self: string; L: L }) {
+  const fr = L.lang === "fr";
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  const games = data.games.filter((g) => !g.remake && g.dur != null && g.k != null).sort((a, b) => b.end - a.end);
+  if (games.length < 5) return null;
+  const top = (score: (g: SoloGame) => number, from = games) => from.reduce((b, g) => (score(g) > score(b) ? g : b), from[0]);
+  const ratio = (g: SoloGame) => ((g.k ?? 0) + (g.a ?? 0)) / Math.max(1, g.d ?? 0);
+  const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+  const line = (g: SoloGame) => `${g.k}/${g.d}/${g.a}`;
+  const wins = games.filter((g) => g.win);
+  // The longest run of wins, oldest game first.
+  let run = 0, best = { n: 0, last: 0 };
+  for (const g of [...games].reverse()) { run = g.win ? run + 1 : 0; if (run >= best.n && run > 0) best = { n: run, last: g.end }; }
+  const date = (t: number) => new Date(t).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long" });
+  const kda = top(ratio), kills = top((g) => g.k ?? 0), assists = top((g) => g.a ?? 0);
+  // A win before 15 minutes is a game someone left (the earliest surrender vote is at 15): not a record.
+  const fair = wins.filter((g) => (g.dur ?? 0) >= 15 * 60);
+  const fastest = fair.length ? top((g) => -(g.dur ?? 0), fair) : null, longest = top((g) => g.dur ?? 0);
+  const records: { key: string; label: string; value: string; game?: SoloGame; sub: string }[] = [
+    { key: "kda", label: fr ? "Meilleur KDA" : "Best KDA", value: (kda.d ?? 0) === 0 ? (fr ? "Parfait" : "Perfect") : L.d(ratio(kda)), game: kda, sub: line(kda) },
+    { key: "kills", label: fr ? "Plus de kills" : "Most kills", value: String(kills.k), game: kills, sub: line(kills) },
+    { key: "assists", label: fr ? "Plus d'assistances" : "Most assists", value: String(assists.a), game: assists, sub: line(assists) },
+    ...(fastest ? [{ key: "fastest", label: fr ? "Victoire rapide" : "Fastest win", value: clock(fastest.dur ?? 0), game: fastest, sub: line(fastest) }] : []),
+    { key: "streak", label: fr ? "Série de victoires" : "Win streak", value: String(best.n), sub: best.n ? (fr ? `jusqu'au ${date(best.last)}` : `until ${date(best.last)}`) : "" },
+    { key: "longest", label: fr ? "Plus longue partie" : "Longest game", value: clock(longest.dur ?? 0), game: longest, sub: longest.win ? (fr ? "Victoire" : "Win") : (fr ? "Défaite" : "Loss") },
+  ];
+  return (
+    <section className={`${PANEL} p-4`}>
+      <h2 className={HEAD}>{fr ? "Records personnels" : "Personal records"}</h2>
+      <p className="pt-sub">{fr ? `Classé solo, 12 derniers mois · ${games.length} parties` : `Solo queue, last 12 months · ${games.length} games`}</p>
+      <ul className="rec-grid">
+        {records.map((r) => {
+          const ch = r.game && championByKey(r.game.championId);
+          const body = (
+            <>
+              <span className="rec-label">
+                <svg aria-hidden viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{RECORD_ICON[r.key]}</svg>
+                {r.label}
+              </span>
+              <b className="rec-value">{r.value}</b>
+              <span className="rec-who">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {ch && <img src={`/dd/champion/${ch.id}.webp`} alt="" width={16} height={16} />}
+                {ch && <span className="truncate">{ch.name}</span>}
+                <span className="rec-sub">{r.sub}</span>
+              </span>
+            </>
+          );
+          return <li key={r.key}>{r.game ? <Link href={`${self}/match/${r.game.id}`} className="rec-cell">{body}</Link> : <div className="rec-cell">{body}</div>}</li>;
+        })}
+      </ul>
+    </section>
+  );
+}
+
 async function SeasonStats({ cluster, puuid, L }: { cluster: string; puuid: string; L: L }) {
   const { f, d } = L;
   const tr = (en: string, fr: string) => (L.lang === "fr" ? fr : en);
@@ -2005,6 +2075,9 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           </Suspense>
           <Suspense fallback={<div className="skel h-72 rounded-lg" />}>
             <PlayTimes cluster={reg.cluster} puuid={account.puuid} region={region} L={L} />
+          </Suspense>
+          <Suspense fallback={<div className="skel h-64 rounded-lg" />}>
+            <PersonalRecords cluster={reg.cluster} puuid={account.puuid} self={self} L={L} />
           </Suspense>
           {solo && (
             <Suspense fallback={<div className="skel h-96 rounded-lg" />}>

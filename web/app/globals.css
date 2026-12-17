@@ -3536,3 +3536,15 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .pt-key .is-win { background: rgb(124 191 110 / 0.8); }
 .pt-key .is-loss { background: rgb(232 135 124 / 0.8); }
 .pt-key .is-tie { background: rgb(255 255 255 / 0.2); }
+/* Personal records: two columns split by hairlines, no boxes; each game record opens its game. */
+.rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px -16px -16px; }
+.rec-grid li { min-width: 0; border-top: 1px solid rgb(255 255 255 / 0.06); }
+.rec-grid li:nth-child(odd) { border-right: 1px solid rgb(255 255 255 / 0.06); }
+.rec-cell { display: grid; gap: 3px; height: 100%; padding: 12px 16px 13px; transition: background-color 150ms ease; }
+a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
+.rec-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--color-mute); }
+.rec-label svg { flex: none; color: var(--color-label); }
+.rec-value { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+.rec-who { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; color: var(--color-ink); }
+.rec-who img { flex: none; width: 16px; height: 16px; border-radius: 99px; }
+.rec-sub { flex: none; font-weight: 500; color: var(--color-mute); }
