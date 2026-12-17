@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { Carousel, type Slide } from "@/components/patch/Carousel";
-import { abilities, championById } from "@/lib/dd";
+import { abilities, allChampions, championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
 import { dict, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -17,7 +17,11 @@ import patchNotes from "@/data/patch-notes.json";
 // item change with its exact numbers, the modes, ranked and the bug fixes.
 type Kind = "buff" | "nerf" | "adjust";
 type Text = { en: string; fr: string };
-type Block = { key: string; en: { title: string; points: string[] }; fr: { title: string; points: string[] } };
+type Block = {
+  key: string; en: { title: string; points: string[] }; fr: { title: string; points: string[] };
+  /** A feature's picture, and its key figures (the figure, then what it means). */
+  img?: string; facts?: ({ v: string | Text } & Text)[];
+};
 type Skin = Text & { id: string; num: number; img: string; tag?: Text; patch?: string; pos?: string };
 const NOTES = patchNotes as unknown as {
   patch: string; date: string; source: { url: string; urlFr?: string }; summary: Record<Lang, string>; highlights: Record<Lang, string>;
@@ -69,7 +73,7 @@ const T = dict({
   winter: "The winter map", winterSub: "Summoner's Rift under the snow, until early January", eggs: "Easter eggs", eggsSub: "What hides where on the snowy Rift", eggSource: "Source",
   skins: "New skins", skinsSub: (d: string) => `In the shop since ${d}`, recent: (p: string) => `Patch ${p}`,
   champions: "Champions", all: "All", buff: "Buff", nerf: "Nerf", adjust: "Adjusted", base: "Base stats", passive: "Passive",
-  items: "Items", modes: "Modes, ranked and system", fixes: "Bug fixes", still: "Still new from patch",
+  items: "Items", modes: "Modes, ranked and system", fixes: "Bug fixes", still: "Still new from patch", changes: (n: number) => `${n} change${n > 1 ? "s" : ""}`,
   source: "Read Riot's official patch notes", sourceNote: "Written by thebuild.gg from Riot's official notes. Images: Riot Games.", build: "See the build",
 }, {
   fr: {
@@ -81,7 +85,7 @@ const T = dict({
     winter: "La carte d'hiver", winterSub: "la Faille sous la neige, jusqu'à début janvier", eggs: "Les easter eggs", eggsSub: "ce qui se cache où sur la Faille enneigée", eggSource: "Source",
     skins: "Nouveaux skins", skinsSub: (d) => `En boutique depuis le ${d}`, recent: (p) => `Patch ${p}`,
     champions: "Champions", all: "Tous", buff: "Buff", nerf: "Nerf", adjust: "Ajusté", base: "Stats de base", passive: "Passif",
-    items: "Objets", modes: "Modes, classé et système", fixes: "Corrections de bugs", still: "Toujours nouveau depuis le patch",
+    items: "Objets", modes: "Modes, classé et système", fixes: "Corrections de bugs", still: "Toujours nouveau depuis le patch", changes: (n) => `${n} changement${n > 1 ? "s" : ""}`,
     source: "Lire les notes officielles de Riot", sourceNote: "Écrit par thebuild.gg d'après les notes officielles de Riot. Images : Riot Games.", build: "Voir le build",
   },
 });
@@ -102,6 +106,80 @@ const H2 = ({ n, id, children, sub }: { n: string; id: string; children: React.R
 const Points = ({ list }: { list: string[] }) => (
   <ul className="pn-points">{list.map((x) => <li key={x}>{x}</li>)}</ul>
 );
+
+/* A patch line made readable: the numbers stand out, a change reads old (dim) → new (bright), the name before the colon leads. */
+const MONTHS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|January|February|March|April|May|June|July|August|September|October|November|December";
+// A full date (6 janvier 2027 à 23 h 59) as one figure, else a number with its range, decimals and percent sign.
+const FIGURE = new RegExp(`(\\d{1,2} (?:${MONTHS}) \\d{4}(?: à \\d{1,2} h \\d{2})?|(?:${MONTHS}) \\d{1,2}, \\d{4}(?: at \\d{1,2}:\\d{2})?|[+−]?\\d+(?:[.,]\\d+)?(?:[-–/]\\d+(?:[.,]\\d+)?)*(?:\\s?%)?)`, "g");
+const Nums = ({ s }: { s: string }) => <>{s.split(FIGURE).map((p, i) => (i % 2 ? <b key={i} className="pn-num">{p}</b> : p))}</>;
+/** "a ⇒ b, c ⇒ d": each value a change starts from is dimmed, each value it becomes is bright, the arrow sits between. */
+function Delta({ s }: { s: string }) {
+  const seg = s.split(/\s*⇒\s*/);
+  if (seg.length < 2) return <Nums s={s} />;
+  const out: React.ReactNode[] = [];
+  seg.forEach((x, i) => {
+    let body = x;
+    if (i > 0) {
+      const k = body.indexOf(", ");
+      out.push(<span key={`n${i}`} className="pn-new"><Nums s={k < 0 ? body : body.slice(0, k)} /></span>);
+      body = k < 0 ? "" : body.slice(k);
+    }
+    if (i < seg.length - 1) {
+      const k = body.lastIndexOf(", ");
+      if (k >= 0) out.push(<Nums key={`b${i}`} s={body.slice(0, k + 2)} />);
+      out.push(<span key={`o${i}`} className="pn-old"><Nums s={k < 0 ? body : body.slice(k + 2)} /></span>, <span key={`a${i}`} className="pn-arrow" aria-label="→">→</span>);
+    } else if (body) out.push(<Nums key={`r${i}`} s={body} />);
+  });
+  return <>{out}</>;
+}
+/** Splits "Name : what changed" (French puts a space before the colon). */
+const named = (s: string) => { const m = s.match(/^([^:]{2,60}?)\s?:\s(.+)$/); return m ? { name: m[1], rest: m[2] } : { name: null, rest: s }; };
+function Change({ s }: { s: string }) {
+  const { name, rest } = named(s);
+  return (
+    <li className={name ? "" : "is-wide"}>
+      {name && <span className="pn-spec-name">{name}</span>}
+      <span className="pn-spec-what"><Delta s={rest} /></span>
+    </li>
+  );
+}
+
+/** The first champion named in a line (as a whole word), for its icon. */
+const CHAMPS = allChampions().map((c) => ({ id: c.id, name: c.name, re: new RegExp(`(^|[^\\p{L}])${c.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u") }));
+const champIn = (s: string) => {
+  let best: { id: string; at: number } | null = null;
+  for (const c of CHAMPS) { const at = s.search(c.re); if (at >= 0 && (!best || at < best.at)) best = { id: c.id, at }; }
+  return best?.id ?? null;
+};
+function FixRow({ s }: { s: string }) {
+  const { name, rest } = named(s), champ = champIn(s);
+  return (
+    <li>
+      {champ ? <Icon kind="champion" id={champ} alt="" size={34} className="rounded-xl ring-1 ring-white/15" /> : (
+        <span className="pn-fix-ico" aria-hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M10.5 2.5a3 3 0 0 0-3.6 3.9L2.5 10.8a1.3 1.3 0 0 0 1.8 1.8l4.4-4.4a3 3 0 0 0 3.9-3.6l-1.9 1.9-1.6-.4-.4-1.6z" /></svg>
+        </span>
+      )}
+      <span className="min-w-0">
+        {name && <span className="pn-fix-tag">{name}</span>}
+        <span className="pn-fix-text"><Nums s={rest} /></span>
+      </span>
+    </li>
+  );
+}
+
+/** Team voice chat, drawn: a microphone with its sound rings, and the push-to-talk key. */
+const VoiceArt = () => (
+  <div className="pn-voice" aria-hidden>
+    <span className="pn-voice-mic">
+      <i /><i /><i />
+      <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#e6f2ff" strokeWidth="3.2" strokeLinecap="round"><rect x="17" y="6" width="14" height="24" rx="7" fill="#e6f2ff" stroke="none" /><path d="M11 23a13 13 0 0 0 26 0M24 36v6M18 42h12" /></svg>
+    </span>
+    <kbd className="pn-key">C</kbd>
+  </div>
+);
+/** DJ Sona's music, drawn: equaliser bars over her splash. */
+const Eq = () => <span className="pn-eq" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}</span>;
 
 export default async function PatchPage() {
   const lang = await getLang();
@@ -276,22 +354,37 @@ export default async function PatchPage() {
 
         <section>
           <H2 n="06" id="modes">{t.modes}</H2>
-          <div className="pn-modes">
+          {/* One sheet: a block per mode, the mode on the left, each change on its own row (name, then old → new). */}
+          <div className="pn-glass pn-specs">
             {NOTES.modes.map((m) => (
-              <article key={m.key} className={`pn-glass pn-mode is-${m.key}`}>
-                <h3>{m[lang].title}</h3>
-                <Points list={m[lang].points} />
-              </article>
+              <div key={m.key} className={`pn-spec is-${m.key}`}>
+                <div className="pn-spec-head">
+                  <h3>{m[lang].title}</h3>
+                  <span>{t.changes(m[lang].points.length)}</span>
+                </div>
+                <ul className="pn-spec-rows">{m[lang].points.map((x) => <Change key={x} s={x} />)}</ul>
+              </div>
             ))}
           </div>
           {NOTES.features.length > 0 && (
             <>
-              <h3 className="pn-h3 mt-10">{t.still} {NOTES.previous.patch}</h3>
-              <div className="pn-modes">
+              <h3 className="pn-h3 mt-12">{t.still} {NOTES.previous.patch}</h3>
+              {/* Each feature: a picture band with its name, three key figures, then the details. Same rows in both cards. */}
+              <div className="pn-feats">
                 {NOTES.features.map((f) => (
-                  <article key={f.key} className="pn-glass pn-mode">
-                    <h3>{f[lang].title}</h3>
-                    <Points list={f[lang].points} />
+                  <article key={f.key} className={`pn-glass pn-feat is-${f.key}`}>
+                    <div className="pn-feat-art">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {f.img ? <img src={f.img} alt="" loading="lazy" /> : <VoiceArt />}
+                      {f.key === "sona" && <Eq />}
+                      <h4>{f[lang].title}</h4>
+                    </div>
+                    {f.facts ? (
+                      <div className="pn-feat-facts">
+                        {f.facts.map((x, i) => <p key={i}><b>{typeof x.v === "string" ? x.v : x.v[lang]}</b><span>{x[lang]}</span></p>)}
+                      </div>
+                    ) : <div />}
+                    <div className="pn-feat-body"><Points list={f[lang].points} /></div>
                   </article>
                 ))}
               </div>
@@ -300,8 +393,9 @@ export default async function PatchPage() {
         </section>
 
         <section>
-          <H2 n="07" id="fixes">{t.fixes}</H2>
-          <div className="pn-glass p-6"><Points list={NOTES.fixes[lang]} /></div>
+          <H2 n="07" id="fixes" sub={String(NOTES.fixes[lang].length)}>{t.fixes}</H2>
+          {/* Two columns of rows: the champion's icon when one is named (a tool otherwise), the mode or champion in small capitals, the fix. */}
+          <ul className="pn-glass pn-fixes">{NOTES.fixes[lang].map((x) => <FixRow key={x} s={x} />)}</ul>
         </section>
 
         {!fr && (

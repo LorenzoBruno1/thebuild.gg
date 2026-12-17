@@ -860,6 +860,11 @@
   "features": [
     {
       "key": "voice",
+      "facts": [
+        { "v": "C", "en": "the push-to-talk key", "fr": "la touche pour parler" },
+        { "v": "NA · OCE", "en": "the only regions testing it", "fr": "les seules régions en test" },
+        { "v": "3", "en": "Honor level needed to speak", "fr": "niveau d'Honneur pour parler" }
+      ],
       "en": {
         "title": "Team voice chat",
         "points": [
@@ -883,6 +888,12 @@
     },
     {
       "key": "sona",
+      "img": "/patch/dj-sona-remix.webp",
+      "facts": [
+        { "v": "2015", "en": "her original music is back", "fr": "sa musique d'origine revient" },
+        { "v": "6 · 11 · 16", "en": "levels where R steps the playlist up", "fr": "niveaux où le R relance la playlist" },
+        { "v": { "en": "1 spell", "fr": "1 sort" }, "en": "one more music layer", "fr": "une couche de musique en plus" }
+      ],
       "en": {
         "title": "DJ Sona interactive music",
         "points": [

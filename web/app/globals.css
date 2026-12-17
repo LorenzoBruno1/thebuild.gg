@@ -2735,9 +2735,63 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pn-key { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-weight: 800; color: var(--color-label); background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
 .pn-item { display: flex; gap: 16px; padding: 20px; transition: transform 0.3s; }
 .pn-item:hover { transform: translateY(-3px); }
-.pn-modes { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
-.pn-mode { padding: 22px 24px; }
-.pn-mode h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
+/* Modes, ranked and system: one sheet, a block per mode, each change on its row, the name then old → new. */
+.pn-specs { padding: 4px 28px; }
+.pn-spec { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 32px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.pn-spec:first-child { border-top: 0; }
+.pn-spec-head h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.pn-spec-head span { display: block; margin-top: 3px; font-size: 12px; color: var(--color-mute); }
+.pn-spec-rows { display: grid; }
+.pn-spec-rows li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 2px 24px; padding: 8px 0; font-size: 14px; line-height: 1.5; color: rgba(242, 245, 241, 0.74); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.pn-spec-rows li:first-child { padding-top: 2px; border-top: 0; }
+.pn-spec-rows li:last-child { padding-bottom: 0; }
+.pn-spec-rows li.is-wide .pn-spec-what { grid-column: 1 / -1; }
+.pn-spec-name { font-weight: 700; color: var(--color-ink); }
+.pn-num { font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pn-old { color: rgba(242, 245, 241, 0.45); }
+.pn-old .pn-num { font-weight: 700; color: rgba(242, 245, 241, 0.6); }
+.pn-new { color: var(--color-ink); }
+.pn-new .pn-num { color: var(--color-accent-hi); }
+.pn-arrow { margin: 0 7px; font-weight: 700; color: var(--color-accent); }
+@media (max-width: 760px) { .pn-specs { padding: 4px 18px; } .pn-spec { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pn-spec-rows li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Still new: each feature card is a picture band with its name, three key figures, then the details. The two cards share
+   their rows (subgrid), so bands, figures and lists start on the same lines. */
+.pn-feats { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+.pn-feat { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; overflow: hidden; }
+.pn-feat-art { position: relative; height: 170px; overflow: hidden; }
+.pn-feat-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.pn-feat-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 14, 12, 0.92), rgba(10, 14, 12, 0.1) 65%); }
+.pn-feat-art h4 { position: absolute; z-index: 2; left: 24px; bottom: 16px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+.pn-feat-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.pn-feat-facts p { padding: 16px 20px; border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.pn-feat-facts p:first-child { padding-left: 24px; border-left: 0; }
+.pn-feat-facts b { display: block; font-family: var(--font-cond); font-size: 26px; font-weight: 800; line-height: 1.1; color: #fff; }
+.pn-feat-facts span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--color-mute); }
+.pn-feat-body { padding: 18px 24px 22px; }
+.pn-feat-body .pn-points { gap: 8px; font-size: 13.5px; }
+/* The voice band: a deep blue field, a microphone with its sound rings, and the push-to-talk key. */
+.pn-voice { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 34px; padding-bottom: 26px; background: radial-gradient(60% 90% at 50% 40%, rgba(90, 150, 240, 0.35), transparent 70%), linear-gradient(160deg, #18263a, #0f1720); }
+.pn-voice-mic { position: relative; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: rgba(120, 175, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(200, 225, 255, 0.35); }
+.pn-voice-mic i { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(170, 210, 255, 0.5); animation: pn-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; animation-delay: calc(var(--n, 0) * 0.8s); }
+.pn-voice-mic i:nth-child(2) { --n: 1; } .pn-voice-mic i:nth-child(3) { --n: 2; }
+@keyframes pn-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+.pn-key { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; font-family: var(--font-display); font-size: 24px; font-weight: 800; color: #0e1722; background: linear-gradient(180deg, #f2f7ff, #c9d9ee); box-shadow: 0 5px 0 #8ea3bf, 0 12px 22px -8px rgba(0, 0, 0, 0.7); }
+/* The music band: equaliser bars bouncing over DJ Sona's splash. */
+.pn-eq { position: absolute; z-index: 2; right: 24px; bottom: 18px; display: flex; align-items: flex-end; gap: 4px; height: 38px; }
+.pn-eq i { width: 5px; height: 100%; border-radius: 3px; background: linear-gradient(0deg, #8de0ff, #e4a3ff); transform-origin: bottom; animation: pn-eq 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.17s); }
+@keyframes pn-eq { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .pn-voice-mic i, .pn-eq i { animation: none; } .pn-voice-mic i { opacity: 0; } .pn-eq i { transform: scaleY(calc(0.3 + 0.05 * var(--i))); } }
+@media (max-width: 760px) { .pn-feats { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .pn-feat { grid-row: auto; grid-template-rows: auto; } }
+
+/* Bug fixes: two columns of rows under hairlines, the champion's icon (a tool otherwise), the mode in small capitals. */
+.pn-fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 6px 28px; }
+.pn-fixes li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.pn-fixes li:nth-child(-n + 2) { border-top: 0; }
+.pn-fix-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; color: var(--color-mute); background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.pn-fix-tag { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fc7ee; }
+.pn-fix-text { display: block; font-size: 13.5px; line-height: 1.5; color: rgba(242, 245, 241, 0.82); }
+@media (max-width: 760px) { .pn-fixes { grid-template-columns: minmax(0, 1fr); padding: 6px 18px; } .pn-fixes li:nth-child(2) { border-top: 1px solid rgba(255, 255, 255, 0.06); } }
 
 
 /* "Before the game" titles (runes, skill order, spells): a size up, they name what matters. */
