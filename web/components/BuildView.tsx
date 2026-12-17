@@ -578,9 +578,6 @@ type LaneArt = {
   /** A tower in the picture (circled), or, when the picture stops before it, the edge the lane leaves by (an arrow). */
   ally: { at: Spot } | { edge: Spot; deg: number };
   enemy: { at: Spot } | { edge: Spot; deg: number };
-  /** Where "your tower" and "their tower" are written. */
-  allyText: [x: number, y: number, anchor: "start" | "end" | "middle"];
-  enemyText: [x: number, y: number, anchor: "start" | "end" | "middle"];
   /** The stretch to stand in: half length and half width. */
   r: [number, number];
 };
@@ -594,19 +591,16 @@ const LANE_ART: Record<"TOP" | "MIDDLE" | "BOTTOM", LaneArt> = {
     src: "/map/botlane.webp", r: [190, 118],
     zones: { me: [362, 558, -45], mid: [512, 425, -45], them: [672, 262, -45] },
     ally: { at: [190, 686] }, enemy: { at: [772, 112] },
-    allyText: [254, 708, "start"], enemyText: [722, 124, "end"],
   },
   MIDDLE: {
     src: "/map/midlane.webp", r: [165, 100],
     zones: { me: [328, 398, -29], mid: [490, 345, -29], them: [570, 266, -29] },
     ally: { at: [176, 482] }, enemy: { at: [722, 176] },
-    allyText: [226, 578, "start"], enemyText: [722, 100, "middle"],
   },
   TOP: {
     src: "/map/toplane.webp", r: [140, 92],
     zones: { me: [440, 590, -75], mid: [545, 430, -32], them: [735, 245, -12] },
     ally: { edge: [600, 690], deg: 90 }, enemy: { edge: [906, 190], deg: -8 },
-    allyText: [644, 704, "start"], enemyText: [900, 112, "end"],
   },
 };
 
@@ -619,7 +613,7 @@ function LaneEnd({ end, color }: { end: LaneArt["ally"]; color: string }) {
 
 /**
  * A lane seen from my side (LANE_ART), with the stretch where the wave tip wants the player lit up. The player's champion
- * stands in it on their own side, the lane opponent (`foe`) faces them on the other side, and the two towers are named.
+ * stands in it on their own side, the lane opponent (`foe`) faces them on the other side. The towers are rings in each side's colour.
  */
 function LaneMap({ lane, at, champ, foe, fr }: { lane: keyof typeof LANE_ART; at: "me" | "mid" | "them"; champ: string; foe?: string; fr: boolean }) {
   const art = LANE_ART[lane];
@@ -644,8 +638,6 @@ function LaneMap({ lane, at, champ, foe, fr }: { lane: keyof typeof LANE_ART; at
         <rect width="922" height="721" className="lm-veil" />
         {/* The towers, so the picture has a "mine" and a "theirs". */}
         <LaneEnd end={art.ally} color="var(--color-ally)" /><LaneEnd end={art.enemy} color="var(--color-enemy)" />
-        <text x={art.allyText[0]} y={art.allyText[1]} textAnchor={art.allyText[2]} className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>
-        <text x={art.enemyText[0]} y={art.enemyText[1]} textAnchor={art.enemyText[2]} className="lm-t" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>
         {/* The stretch to stand in, along the lane. */}
         <ellipse cx={zx} cy={zy} rx={art.r[0]} ry={art.r[1]} transform={`rotate(${deg} ${zx} ${zy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
         <image href={`/dd/champion/${champ}.webp`} x={cx - 50} y={cy - 50} width="100" height="100" clipPath={`url(#${id}-c)`} />
@@ -1089,7 +1081,7 @@ export async function BuildView({
   // Top, mid and bot: the lane's own picture stands beside the tips, with the stretch to stand in lit up (junglers keep the chips).
   const lane = role === "TOP" ? "TOP" : role === "MIDDLE" ? "MIDDLE" : role === "BOTTOM" || role === "UTILITY" ? "BOTTOM" : undefined;
   const waveAt = lane && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
-  // Beside the lane's picture the tips are short enough to be written out in full: one row each, no hover card.
+  // Beside the lane's picture the tips are short enough to be written out in full, each on its own note: no hover card.
   const planRow = (p: (typeof plan)[number], i: number) => (
     <li key={`${p.label}-${i}`} className="lp-row" style={{ "--c": TIP[p.kind] } as React.CSSProperties}>
       <span className="lp-row-mark">
@@ -1107,7 +1099,7 @@ export async function BuildView({
   const planList = plan.length > 0 && (waveAt ? (
     <div className="lp-duo">
       <LaneMap lane={lane!} at={waveAt} champ={championId} foe={foe?.champ.id} fr={lang === "fr"} />
-      <ol className="lp-rows">{plan.flatMap((p, i) => [...(i ? [<li key={`sep-${i}`} aria-hidden className="lp-sep" />] : []), planRow(p, i)])}</ol>
+      <ol className="lp-rows">{plan.map(planRow)}</ol>
     </div>
   ) : <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>);
   const planInKit = !!planList && !hasJungle;
