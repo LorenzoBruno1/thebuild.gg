@@ -128,22 +128,22 @@ a { text-underline-offset: 3px; }
 /* Face-off banner: each splash fades toward the middle. */
 .hero-l { -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent); mask-image: linear-gradient(90deg, #000 42%, transparent); }
 .hero-r { -webkit-mask-image: linear-gradient(270deg, #000 42%, transparent); mask-image: linear-gradient(270deg, #000 42%, transparent); }
-/* Champion page banner: the whole splash art, melting on its left into a blurred copy of itself (long eased fade, no hard edge). */
+/* Champion page banner: the whole splash art at full strength, with only a short eased fade on its left edge (a quarter
+   of the art), melting into a blurred copy of itself rather than into black. */
 .splash-full { position: relative; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 20%; aspect-ratio: 1215 / 717;
-  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 10.0%, rgb(0 0 0 / 0.034) 15.8%, rgb(0 0 0 / 0.126) 21.6%, rgb(0 0 0 / 0.259) 27.3%, rgb(0 0 0 / 0.417) 33.1%, rgb(0 0 0 / 0.583) 38.9%, rgb(0 0 0 / 0.741) 44.7%, rgb(0 0 0 / 0.874) 50.4%, rgb(0 0 0 / 0.966) 56.2%, rgb(0 0 0 / 1.000) 62.0%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 10.0%, rgb(0 0 0 / 0.034) 15.8%, rgb(0 0 0 / 0.126) 21.6%, rgb(0 0 0 / 0.259) 27.3%, rgb(0 0 0 / 0.417) 33.1%, rgb(0 0 0 / 0.583) 38.9%, rgb(0 0 0 / 0.741) 44.7%, rgb(0 0 0 / 0.874) 50.4%, rgb(0 0 0 / 0.966) 56.2%, rgb(0 0 0 / 1.000) 62.0%); }
-/* Two blurred copies under the sharp art, same place and crop, fading in from the left edge of the art cell: the strong
-   blur first, then the light one, then the sharp art, each over a longer eased fade (no band). */
-.splash-mid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: blur(7px); transform: scale(1.02);
-  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 2.0%, rgb(0 0 0 / 0.034) 6.7%, rgb(0 0 0 / 0.126) 11.3%, rgb(0 0 0 / 0.259) 16.0%, rgb(0 0 0 / 0.417) 20.7%, rgb(0 0 0 / 0.583) 25.3%, rgb(0 0 0 / 0.741) 30.0%, rgb(0 0 0 / 0.874) 34.7%, rgb(0 0 0 / 0.966) 39.3%, rgb(0 0 0 / 1.000) 44.0%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 2.0%, rgb(0 0 0 / 0.034) 6.7%, rgb(0 0 0 / 0.126) 11.3%, rgb(0 0 0 / 0.259) 16.0%, rgb(0 0 0 / 0.417) 20.7%, rgb(0 0 0 / 0.583) 25.3%, rgb(0 0 0 / 0.741) 30.0%, rgb(0 0 0 / 0.874) 34.7%, rgb(0 0 0 / 0.966) 39.3%, rgb(0 0 0 / 1.000) 44.0%); }
-.splash-mid.is-far { filter: blur(26px) saturate(1.1); transform: scale(1.08);
-  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.034) 3.1%, rgb(0 0 0 / 0.126) 6.2%, rgb(0 0 0 / 0.259) 9.3%, rgb(0 0 0 / 0.417) 12.4%, rgb(0 0 0 / 0.583) 15.6%, rgb(0 0 0 / 0.741) 18.7%, rgb(0 0 0 / 0.874) 21.8%, rgb(0 0 0 / 0.966) 24.9%, rgb(0 0 0 / 1.000) 28.0%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.034) 3.1%, rgb(0 0 0 / 0.126) 6.2%, rgb(0 0 0 / 0.259) 9.3%, rgb(0 0 0 / 0.417) 12.4%, rgb(0 0 0 / 0.583) 15.6%, rgb(0 0 0 / 0.741) 18.7%, rgb(0 0 0 / 0.874) 21.8%, rgb(0 0 0 / 0.966) 24.9%, rgb(0 0 0 / 1.000) 28.0%); }
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.009) 2.4%, rgb(0 0 0 / 0.058) 4.8%, rgb(0 0 0 / 0.163) 7.2%, rgb(0 0 0 / 0.317) 9.6%, rgb(0 0 0 / 0.500) 12.0%, rgb(0 0 0 / 0.683) 14.4%, rgb(0 0 0 / 0.837) 16.8%, rgb(0 0 0 / 0.942) 19.2%, rgb(0 0 0 / 0.991) 21.6%, rgb(0 0 0 / 1.000) 24.0%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.009) 2.4%, rgb(0 0 0 / 0.058) 4.8%, rgb(0 0 0 / 0.163) 7.2%, rgb(0 0 0 / 0.317) 9.6%, rgb(0 0 0 / 0.500) 12.0%, rgb(0 0 0 / 0.683) 14.4%, rgb(0 0 0 / 0.837) 16.8%, rgb(0 0 0 / 0.942) 19.2%, rgb(0 0 0 / 0.991) 21.6%, rgb(0 0 0 / 1.000) 24.0%); }
+/* Under the fade: the same art strongly blurred, same place and crop, full brightness so the edge passes through the
+   art's own colours. Only this one blurred layer (the light one is gone): fewer layers, fewer lines in Safari. */
+.splash-mid { display: none; }
+.splash-mid.is-far { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: blur(28px) saturate(1.15); transform: scale(1.08);
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.009) 1.0%, rgb(0 0 0 / 0.058) 2.0%, rgb(0 0 0 / 0.163) 3.0%, rgb(0 0 0 / 0.317) 4.0%, rgb(0 0 0 / 0.500) 5.0%, rgb(0 0 0 / 0.683) 6.0%, rgb(0 0 0 / 0.837) 7.0%, rgb(0 0 0 / 0.942) 8.0%, rgb(0 0 0 / 0.991) 9.0%, rgb(0 0 0 / 1.000) 10.0%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.009) 1.0%, rgb(0 0 0 / 0.058) 2.0%, rgb(0 0 0 / 0.163) 3.0%, rgb(0 0 0 / 0.317) 4.0%, rgb(0 0 0 / 0.500) 5.0%, rgb(0 0 0 / 0.683) 6.0%, rgb(0 0 0 / 0.837) 7.0%, rgb(0 0 0 / 0.942) 8.0%, rgb(0 0 0 / 0.991) 9.0%, rgb(0 0 0 / 1.000) 10.0%); }
 /* The blurred copy sits in the art cell but spans the whole card (the cell is the right 60% on wide screens). */
 .splash-back-wrap { position: absolute; top: 0; bottom: 0; right: 0; width: 100%; z-index: -1; overflow: hidden; }
 @media (min-width: 64rem) { .splash-back-wrap { width: 172.414%; } }
-.splash-back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.3); filter: blur(70px) saturate(1.15) brightness(0.6); opacity: 0.45; }
+.splash-back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.3); filter: blur(70px) saturate(1.2) brightness(0.75); opacity: 0.7; }
 @keyframes splash-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) { .splash-in, .splash-back { animation: splash-in 450ms ease-out; } }
-@media (max-width: 63.99rem) { .splash-mid { display: none; } }
+@media (max-width: 63.99rem) { .splash-mid, .splash-mid.is-far { display: none; } }
 /* Keeps the art layers on the graphics card in Safari once their fade-in ends: redrawn otherwise, the blurs and masks show thin vertical lines. */
 .splash-back, .splash-mid, .splash-full { will-change: transform, opacity; }
 /* A skin dark on its fading side (SkinArt measures it): no glow of its colours, it sinks straight into black. */
@@ -202,7 +202,7 @@ a { text-underline-offset: 3px; }
 .skin-thumb:hover { opacity: 1; }
 .skin-thumb.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--color-accent-hi), 0 0 14px -2px var(--color-accent); }
 /* Darkens the faint glow under the text, then lets it show softly behind the art. */
-.splash-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 11 / 0.92), rgb(10 13 11 / 0.8) 24%, rgb(10 13 11 / 0.5) 44%, rgb(10 13 11 / 0.2) 62%, transparent 80%); }
+.splash-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 11 / 0.93), rgb(10 13 11 / 0.86) 22%, rgb(10 13 11 / 0.62) 32%, rgb(10 13 11 / 0.3) 39%, rgb(10 13 11 / 0.08) 44%, transparent 50%); }
 @media (max-width: 63.99rem) {
   .splash-full { height: auto; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
   .splash-shade { background: linear-gradient(0deg, rgb(10 13 11 / 0.9) 35%, rgb(10 13 11 / 0.3)); }
