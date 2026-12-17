@@ -155,20 +155,23 @@ export default async function PatchPage() {
         {W && (
           <section>
             <H2 n="02" id="winter" sub={t.winterSub}>{t.winter}</H2>
+            {/* The picture at its own shape, with the intro and the trailer under it; the list of changes beside them. */}
             <div className="pn-winter">
-              <div className="pn-winter-gallery">
-                {W.images.map((im, i) => (
-                  <figure key={im.src} className={i === 0 ? "is-big" : ""}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={im.src} alt={im[lang]} loading="lazy" />
-                    <figcaption>{im[lang]}</figcaption>
-                  </figure>
-                ))}
+              <div className="pn-winter-side">
+                <div className="pn-winter-gallery">
+                  {W.images.map((im, i) => (
+                    <figure key={im.src} className={i === 0 ? "is-big" : ""}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={im.src} alt={im[lang]} loading="lazy" />
+                      <figcaption>{im[lang]}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <p className="text-[15px] leading-[1.6] text-ink/90">{W.intro[lang]}</p>
+                {W.video && <a className="pn-watch" href={W.video.url} target="_blank" rel="noreferrer"><span aria-hidden>▶</span>{W.video[lang]}</a>}
               </div>
               <div className="pn-glass pn-winter-text">
-                <p className="text-[15px] leading-[1.6] text-ink/90">{W.intro[lang]}</p>
                 <Points list={W.changes.map((c) => c[lang])} />
-                {W.video && <a className="pn-watch" href={W.video.url} target="_blank" rel="noreferrer"><span aria-hidden>▶</span>{W.video[lang]}</a>}
               </div>
             </div>
 

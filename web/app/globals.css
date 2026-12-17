@@ -2599,10 +2599,11 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 @media (prefers-reduced-motion: reduce) { .es-orbs i { animation: none; } }
 
 /* ───── Patch page (app/patch): snowy hero, chapter bar, splash carousel, winter map, easter eggs ───── */
-.pc { position: relative; }
-.pc-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16%; padding: 8px 16% 26px; scrollbar-width: none; outline: none; }
+/* Sizes in container widths: the side padding is exactly what centres a slide, so the first one can sit in the middle on arrival. */
+.pc { position: relative; container-type: inline-size; }
+.pc-track { position: relative; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 27cqw 26px; scrollbar-width: none; outline: none; }
 .pc-track::-webkit-scrollbar { display: none; }
-.pc-slide { position: relative; flex: 0 0 68%; aspect-ratio: 16 / 8.6; margin: 0; overflow: hidden; border-radius: 22px; scroll-snap-align: center; transform: scale(0.92); opacity: 0.45; filter: saturate(0.6); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), opacity 0.6s, filter 0.6s, box-shadow 0.6s; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.pc-slide { position: relative; flex: 0 0 46cqw; aspect-ratio: 16 / 8.6; margin: 0; overflow: hidden; border-radius: 22px; scroll-snap-align: center; transform: scale(0.92); opacity: 0.45; filter: saturate(0.6); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), opacity 0.6s, filter 0.6s, box-shadow 0.6s; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .pc-slide.is-on { transform: none; opacity: 1; filter: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 120px -40px var(--pc-glow, rgba(157, 209, 140, 0.45)); }
 .pc-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 6s ease-out; }
 .pc-slide.is-on img { transform: scale(1); }
@@ -2618,7 +2619,7 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pc-dots { display: flex; justify-content: center; gap: 7px; }
 .pc-dots button { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); transition: width 0.35s, background 0.35s; }
 .pc-dots button.is-on { width: 26px; background: var(--color-accent-hi); }
-@media (max-width: 640px) { .pc-slide { flex-basis: 90%; aspect-ratio: 4 / 3; } .pc-arrow { display: none; } }
+@media (max-width: 640px) { .pc-track { padding-inline: 5cqw; } .pc-slide { flex-basis: 90cqw; aspect-ratio: 4 / 3; } .pc-arrow { display: none; } }
 
 /* Snow: three layers of flakes drawn with radial gradients, falling at different speeds. */
 .snow, .snow::before, .snow::after { position: absolute; inset: -10% 0 0; pointer-events: none; background-repeat: repeat; }
@@ -2667,24 +2668,25 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 /* Winter map */
 .pn-winter { display: grid; gap: 18px; }
 .pn-winter-gallery { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-.pn-winter-gallery figure { position: relative; overflow: hidden; margin: 0; border-radius: 18px; aspect-ratio: 16 / 10; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px -40px rgba(120, 180, 255, 0.35); }
-.pn-winter-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.pn-winter-side { display: grid; gap: 16px; align-content: start; }
+.pn-winter-gallery figure { position: relative; overflow: hidden; margin: 0; border-radius: 18px; aspect-ratio: 716 / 362; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px -40px rgba(120, 180, 255, 0.35); }
+.pn-winter-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 .pn-winter-gallery figure:hover img { transform: scale(1.04); }
 .pn-winter-gallery figcaption { position: absolute; inset: auto 0 0; padding: 40px 16px 12px; font-size: 13px; font-weight: 600; background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent); }
 .pn-watch { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 9px 16px 9px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); transition: background 0.2s; }
 .pn-watch:hover { background: rgba(255, 255, 255, 0.13); }
 .pn-watch span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 10px; color: #0d1a26; background: #dceeff; }
 .pn-winter-text { display: grid; gap: 14px; padding: 22px 24px; font-size: 14px; }
-@media (min-width: 900px) { .pn-winter { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .pn-winter-gallery figure { aspect-ratio: auto; height: 100%; min-height: 340px; } }
+@media (min-width: 900px) { .pn-winter { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
-/* Easter eggs: the minimap with pulsing numbered pins, and the list beside it. */
-.pn-eggs { display: grid; gap: 22px; align-items: start; }
-.pn-map { position: relative; border-radius: 20px; padding: 12px; background: radial-gradient(70% 80% at 50% 45%, rgba(110, 160, 230, 0.16), transparent 70%), rgba(255, 255, 255, 0.02); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+/* Easter eggs: the minimap with its numbered pins, then the entries in a grid under it. Nothing follows the scroll. */
+.pn-eggs { display: grid; gap: 18px; }
+.pn-map { position: relative; width: 100%; max-width: 880px; margin-inline: auto; border-radius: 20px; padding: 12px; background: radial-gradient(70% 80% at 50% 45%, rgba(110, 160, 230, 0.16), transparent 70%), rgba(255, 255, 255, 0.02); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
 .pn-map-in { position: relative; }
 .pn-map img { display: block; width: 100%; height: auto; -webkit-mask: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%); mask: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%); }
 .pn-pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; font-size: 10px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5); transition: transform 0.2s, background 0.2s, color 0.2s; }
 .pn-pin:hover, .pn-pin:focus-visible { background: #fff; color: #0d1a26; transform: scale(1.25); }
-.pn-egg-list { display: grid; gap: 8px; }
+.pn-egg-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .pn-egg { display: flex; gap: 12px; padding: 11px 14px; border-radius: 14px; scroll-margin-top: 140px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: background 0.2s, box-shadow 0.2s; }
 .pn-egg:hover { background: rgba(255, 255, 255, 0.06); }
 .pn-egg:target { background: rgba(190, 225, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(190, 225, 255, 0.45); }
@@ -2693,7 +2695,6 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .pn-egg a { color: #bfe0ff; white-space: nowrap; }
 .pn-egg .pn-egg-where { margin-top: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fc7ee; }
 .pn-egg-n { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #fff; background: rgba(10, 20, 32, 0.72); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
-@media (min-width: 900px) { .pn-eggs { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); } .pn-map { position: sticky; top: 130px; } }
 
 /* Skins carousel, full width, over a soft glow */
 .pn-carousel { position: relative; isolation: isolate; margin-top: -60px; }

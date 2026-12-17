@@ -12,15 +12,27 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
   const track = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
 
+  // The slide on: the one whose middle is closest to the track's middle (several are more than half visible at once,
+  // so "visible" alone picked the second slide on arrival).
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const items = [...el.children] as HTMLElement[];
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) setAt(items.indexOf(e.target as HTMLElement));
-    }, { root: el, threshold: 0.6 });
-    items.forEach((x) => io.observe(x));
-    return () => io.disconnect();
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      let best = 0, gap = Infinity;
+      ([...el.children] as HTMLElement[]).forEach((c, i) => {
+        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+        if (d < gap) { gap = d; best = i; }
+      });
+      setAt(best);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    el.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    pick();
+    return () => { el.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, []);
 
   const go = (i: number) => {
