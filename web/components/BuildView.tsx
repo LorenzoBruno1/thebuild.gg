@@ -570,17 +570,64 @@ function LaneSketch({ at, fr, caption }: { at: "me" | "mid" | "them"; fr: boolea
   );
 }
 
+type Spot = [x: number, y: number];
+type LaneArt = {
+  src: string;
+  /** Where the tip wants the player: centre and the lane's slope there, in degrees. */
+  zones: Record<"me" | "mid" | "them", [x: number, y: number, deg: number]>;
+  /** A tower in the picture (circled), or, when the picture stops before it, the edge the lane leaves by (an arrow). */
+  ally: { at: Spot } | { edge: Spot; deg: number };
+  enemy: { at: Spot } | { edge: Spot; deg: number };
+  /** Where "your tower" and "their tower" are written on the hover card's version. */
+  allyText: [x: number, y: number, anchor: "start" | "end" | "middle"];
+  enemyText: [x: number, y: number, anchor: "start" | "end" | "middle"];
+  /** The stretch to stand in: half length and half width. */
+  r: [number, number];
+};
 /**
- * The bot lane seen from above (public/map/botlane.webp: my tower bottom left, theirs top right, the lane on the diagonal),
- * with the stretch where the wave tip wants the player lit up and their champion standing in it. `big`: the hover card's
- * version, with the towers named and the zone said in words.
+ * The three lanes seen from my side, all on a 922 x 721 picture (public/map). Bot and mid are top-down, my tower bottom left
+ * and theirs top right. Top is a close, tilted view of the corner with no tower in it: the lane comes up from my tower at the
+ * bottom and leaves to the right toward theirs, so arrows on those edges stand for the towers.
  */
-function LaneMap({ at, champ, fr, big }: { at: "me" | "mid" | "them"; champ: string; fr: boolean; big?: boolean }) {
-  const [cx, cy] = at === "me" ? [335, 585] : at === "them" ? [672, 262] : [512, 425];
+const LANE_ART: Record<"TOP" | "MIDDLE" | "BOTTOM", LaneArt> = {
+  BOTTOM: {
+    src: "/map/botlane.webp", r: [190, 118],
+    zones: { me: [335, 585, -45], mid: [512, 425, -45], them: [672, 262, -45] },
+    ally: { at: [190, 686] }, enemy: { at: [772, 112] },
+    allyText: [240, 700, "start"], enemyText: [722, 124, "end"],
+  },
+  MIDDLE: {
+    src: "/map/midlane.webp", r: [165, 100],
+    zones: { me: [328, 398, -29], mid: [490, 345, -29], them: [606, 246, -29] },
+    ally: { at: [176, 482] }, enemy: { at: [722, 176] },
+    allyText: [226, 578, "start"], enemyText: [722, 100, "middle"],
+  },
+  TOP: {
+    src: "/map/toplane.webp", r: [140, 92],
+    zones: { me: [440, 590, -75], mid: [545, 430, -32], them: [735, 245, -12] },
+    ally: { edge: [600, 690], deg: 90 }, enemy: { edge: [906, 190], deg: -8 },
+    allyText: [644, 704, "start"], enemyText: [900, 112, "end"],
+  },
+};
+
+/** A tower: circled when the picture shows it, else an arrow on the edge the lane leaves by. */
+function LaneEnd({ end, color }: { end: LaneArt["ally"]; color: string }) {
+  if ("at" in end) return <circle cx={end.at[0]} cy={end.at[1]} r="34" fill="none" stroke={color} strokeWidth="7" />;
+  const [x, y] = end.edge;
+  return <path d="M-34 -30 0 0-34 30" transform={`translate(${x} ${y}) rotate(${end.deg})`} fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" className="lm-arrow" />;
+}
+
+/**
+ * A lane seen from my side (LANE_ART), with the stretch where the wave tip wants the player lit up and their champion
+ * standing in it. `big`: the hover card's version, with the towers named and the zone said in words.
+ */
+function LaneMap({ lane, at, champ, fr, big }: { lane: keyof typeof LANE_ART; at: "me" | "mid" | "them"; champ: string; fr: boolean; big?: boolean }) {
+  const art = LANE_ART[lane];
+  const [cx, cy, deg] = art.zones[at];
   const words = fr
     ? { me: "Reste ici, près de ta tour : laisse leur vague venir à toi.", mid: "Tiens le milieu de la lane : ni sous ta tour, ni sous la leur.", them: "Avance jusqu'ici : ta vague arrive sous leur tour." }
     : { me: "Stay here, near your tower: let their wave come to you.", mid: "Hold the middle of the lane: under neither tower.", them: "Walk up to here: your wave reaches their tower." };
-  const id = `lm-${at}-${big ? "b" : "s"}`;
+  const id = `lm-${lane}-${at}-${big ? "b" : "s"}`;
   return (
     <span className={`lm ${big ? "is-big" : ""}`}>
       <svg viewBox="0 0 922 721" role="img" aria-label={words[at]}>
@@ -588,14 +635,14 @@ function LaneMap({ at, champ, fr, big }: { at: "me" | "mid" | "them"; champ: str
           <clipPath id={`${id}-c`}><circle cx={cx} cy={cy} r="50" /></clipPath>
           <radialGradient id={`${id}-g`}><stop offset="0" stopColor="var(--c)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--c)" stopOpacity="0.2" /></radialGradient>
         </defs>
-        <image href="/map/botlane.webp" width="922" height="721" preserveAspectRatio="xMidYMid slice" className="lm-img" />
+        <image href={art.src} width="922" height="721" preserveAspectRatio="xMidYMid slice" className="lm-img" />
         <rect width="922" height="721" className="lm-veil" />
         {/* The towers, so the picture has a "mine" and a "theirs". */}
-        <circle cx="190" cy="686" r="34" fill="none" stroke="var(--color-ally)" strokeWidth="7" /><circle cx="772" cy="112" r="34" fill="none" stroke="var(--color-enemy)" strokeWidth="7" />
-        {big && <text x="240" y="700" className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>}
-        {big && <text x="722" y="124" className="lm-t" textAnchor="end" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>}
-        {/* The stretch to stand in, along the lane's diagonal. */}
-        <ellipse cx={cx} cy={cy} rx="190" ry="118" transform={`rotate(-45 ${cx} ${cy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
+        <LaneEnd end={art.ally} color="var(--color-ally)" /><LaneEnd end={art.enemy} color="var(--color-enemy)" />
+        {big && <text x={art.allyText[0]} y={art.allyText[1]} textAnchor={art.allyText[2]} className="lm-t" fill="var(--color-ally)">{fr ? "Ta tour" : "Your tower"}</text>}
+        {big && <text x={art.enemyText[0]} y={art.enemyText[1]} textAnchor={art.enemyText[2]} className="lm-t" fill="var(--color-enemy)">{fr ? "Leur tour" : "Their tower"}</text>}
+        {/* The stretch to stand in, along the lane. */}
+        <ellipse cx={cx} cy={cy} rx={art.r[0]} ry={art.r[1]} transform={`rotate(${deg} ${cx} ${cy})`} fill={`url(#${id}-g)`} stroke="var(--c)" strokeWidth="6" strokeDasharray="20 14" strokeLinecap="round" className="lm-zone" />
         <image href={`/dd/champion/${champ}.webp`} x={cx - 50} y={cy - 50} width="100" height="100" clipPath={`url(#${id}-c)`} />
         <circle cx={cx} cy={cy} r="50" fill="none" stroke="var(--c)" strokeWidth="7" />
       </svg>
@@ -1020,7 +1067,7 @@ export async function BuildView({
       )}
       <span role="tooltip" className="lp-tip">
         <span className="lp-label">{p.label}</span>
-        {p.at && (waveAt ? <LaneMap at={p.at} champ={championId} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
+        {p.at && (waveAt && lane ? <LaneMap lane={lane} at={p.at} champ={championId} fr={lang === "fr"} big /> : <LaneSketch at={p.at} fr={lang === "fr"} caption />)}
         <span className="lp-text">{p.text}</span>
         {p.stats && (
           <span className="lp-stats">
@@ -1031,11 +1078,12 @@ export async function BuildView({
     </li>
   );
   // The lane plan's tips. As chips (junglers): the short order, the why opens on hover or focus. As cards (inside "before the game"): the why is written out.
-  // Bot lane: the lane's own picture stands beside the tips, with the stretch to stand in lit up (the other lanes have no picture yet and keep the cards).
-  const waveAt = (role === "BOTTOM" || role === "UTILITY") && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
+  // Top, mid and bot: the lane's own picture stands beside the tips, with the stretch to stand in lit up (junglers keep the chips).
+  const lane = role === "TOP" ? "TOP" : role === "MIDDLE" ? "MIDDLE" : role === "BOTTOM" || role === "UTILITY" ? "BOTTOM" : undefined;
+  const waveAt = lane && !hasJungle ? plan.find((p) => p.at)?.at : undefined;
   const planList = plan.length > 0 && (waveAt ? (
     <div className="lp-duo">
-      <LaneMap at={waveAt} champ={championId} fr={lang === "fr"} />
+      <LaneMap lane={lane!} at={waveAt} champ={championId} fr={lang === "fr"} />
       <ol className="lp-rows">{plan.map((p, i) => planItem(p, i, true))}</ol>
     </div>
   ) : <ol className={hasJungle ? "lp-list" : "lp-cards"}>{plan.map((p, i) => planItem(p, i, !hasJungle))}</ol>);
