@@ -33,8 +33,8 @@ test("the score ranks the players of a game", () => {
   const q = (win: boolean, k: number, d: number, a: number, dmg: number, pos = "MIDDLE") =>
     ({ teamId: win ? 100 : 200, win, teamPosition: pos, kills: k, deaths: d, assists: a, totalDamageDealtToChampions: dmg, goldEarned: dmg / 2, visionScore: 20 }) as never;
   const r = rate([q(true, 15, 0, 5, 40000), q(true, 2, 5, 3, 9000), q(false, 8, 4, 2, 25000), q(false, 0, 9, 1, 5000)], 30);
-  // the winners have 17 kills to 8: their kill lead lifts the second winner above the best loser
-  assert.deepEqual(r.map((p) => p.tag), ["MVP", "2nd", "ACE", "4th"]);
+  // the winners have 17 kills to 8 in 30 minutes, but the best loser's numbers (8/4/2, 25k damage) still outweigh the second winner's (2/5/3, 9k)
+  assert.deepEqual(r.map((p) => p.tag), ["MVP", "3rd", "ACE", "4th"]);
   assert.ok(r[0].score > r[2].score && r[2].score > r[3].score);
   assert.ok(r.every((p) => p.score >= 0 && p.score <= 100));
   // identical players, as many kills on each side: an average game for both, win or loss
@@ -46,14 +46,14 @@ test("the score ranks the players of a game", () => {
 test("the team's kill lead lifts the whole team, the win alone does not", () => {
   const q = (team: number, win: boolean, k: number, puuid = `${team}-${k}`) =>
     ({ puuid, teamId: team, win, teamPosition: "MIDDLE", kills: k, deaths: 3, assists: 3, totalDamageDealtToChampions: 20000, goldEarned: 10000, visionScore: 20 }) as never;
-  // 10 kills of lead in 20 minutes: half a kill a minute, 17.5 points up for one team and down for the other.
+  // 10 kills of lead in 20 minutes: half a kill a minute, 18 points up for one team and down for the other.
   const game = [q(100, true, 10, "a"), q(100, true, 10, "b"), q(200, false, 5, "c"), q(200, false, 5, "d")];
-  assert.deepEqual(scoreParts(game, "a", 20)!.lead, { points: 17.5, kills: 10 });
-  assert.deepEqual(scoreParts(game, "c", 20)!.lead, { points: -17.5, kills: -10 });
+  assert.deepEqual(scoreParts(game, "a", 20)!.lead, { points: 18, kills: 10 });
+  assert.deepEqual(scoreParts(game, "c", 20)!.lead, { points: -18, kills: -10 });
   // A loss with more kills reads better than the win.
   const close = rate([q(100, false, 8), q(100, false, 8), q(200, true, 5), q(200, true, 5)], 30);
   assert.ok(close[0].score > close[2].score, `${close[0].score} / ${close[2].score}`);
-  // Capped at one kill a minute: a 40-kill stomp in 20 minutes gives the same 35 points as 20 kills.
+  // Capped at one kill a minute: a 40-kill stomp in 20 minutes gives the same 36 points as 20 kills.
   assert.equal(rate([q(100, true, 25), q(200, false, 5)], 20)[0].score, rate([q(100, true, 45), q(200, false, 5)], 20)[0].score);
 });
 
