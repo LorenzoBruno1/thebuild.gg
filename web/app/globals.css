@@ -933,15 +933,11 @@ main { counter-reset: hud; }
 .lp { display: flex; align-items: center; gap: 14px; padding: 2px 6px; }
 .lp-head { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
 /* The duel page's title above the face-off card: "vs" sits on the card's middle line whatever the names' lengths, mine in the card's blue
-   to its left, theirs in its red to its right, a hairline running out of each side. */
-.mu-title { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; margin: -8px 0 10px; font-family: var(--font-cond); font-size: 22px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }
-.mu-title .is-a, .mu-title .is-b { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.mu-title .is-a { justify-content: flex-end; color: var(--color-ally); }
+   to its left, theirs in its red to its right. Plain case, no rules: the card under it already shouts the names. */
+.mu-title { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; gap: 14px; margin: -8px 0 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.1; }
+.mu-title .is-a { justify-self: end; color: var(--color-ally); }
 .mu-title .is-b { color: var(--color-enemy); }
-.mu-title .is-a::before, .mu-title .is-b::after { content: ""; flex: 0 1 160px; height: 1px; }
-.mu-title .is-a::before { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-ally) 60%, transparent)); }
-.mu-title .is-b::after { background: linear-gradient(270deg, transparent, color-mix(in oklab, var(--color-enemy) 60%, transparent)); }
-.mu-title-vs { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--color-mute); }
+.mu-title-vs { font-size: 12px; font-weight: 500; color: var(--color-mute); }
 /* Its answer sentence, under the card and just above "before the game", lined up with that title's dot. Always one line: past the width it
    ends in "…" (the whole sentence shows on hover). On a phone it wraps, or almost nothing would be read. */
 .mu-answer { overflow: hidden; padding: 0 20px; margin-bottom: -6px; font-size: 12.5px; line-height: 1.4; color: var(--color-mute); white-space: nowrap; text-overflow: ellipsis; }
