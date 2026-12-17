@@ -15,8 +15,8 @@ import type { Role } from "@/lib/recommend";
 const UP = "#86b9e8", DOWN = "#e8877c";
 
 /**
- * Dragon souls, in the order the game lists them, each with the colour of its icon (public/objectives/souls, from the
- * game's minimap icons). The figures come from data/souls.json (souls.py, all roles together like the game length block):
+ * Dragon souls, in the order the game lists them, each with its dragon's colour and portrait (public/objectives/souls,
+ * the game's 128 px HUD portraits). The figures come from data/souls.json (souls.py, all roles together like the game length block):
  * games where the champion's team took that soul, and the share of them it won.
  */
 const SOULS = { cloud: "#a9d4f5", mountain: "#c9a184", infernal: "#f0843c", ocean: "#72d3c2", hextech: "#74bfe6", chemtech: "#a6d14b" } as const;
@@ -122,7 +122,7 @@ export function ChampionStats({ championId, role, lang }: { championId: string; 
           <ul className="cs-souls">
             {souls.map((x) => (
               <li key={x.k} style={{ "--s": SOULS[x.k] } as React.CSSProperties} title={t.gamesN(f.n(x.games))}>
-                <img src={`/objectives/souls/${x.k}.png`} alt="" width={34} height={34} />
+                <img src={`/objectives/souls/${x.k}.png`} alt="" width={64} height={64} />
                 <span className="cs-soul-name">{t.soul[x.k]}</span>
                 <b>{f.pct(x.winRate)}</b>
                 <small>{t.gamesN(f.n(x.games))}</small>

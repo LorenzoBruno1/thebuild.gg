@@ -3236,10 +3236,10 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-pips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .cs-pips i { height: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.07); }
 .cs-pips i.is-on { background: var(--color-accent); box-shadow: 0 0 12px -3px var(--color-accent); }
-/* Dragon souls: one column per soul, best first, icon and name in the soul's colour (--s), win rate in white. */
+/* Dragon souls: one column per soul, best first, the dragon's portrait framed and named in its colour (--s), win rate in white. */
 .cs-souls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; padding: 4px 6px 0; }
 .cs-souls li { display: grid; justify-items: start; gap: 2px; }
-.cs-souls img { width: 34px; height: 34px; margin-bottom: 6px; filter: drop-shadow(0 4px 10px color-mix(in oklab, var(--s) 35%, transparent)); }
+.cs-souls img { width: 64px; height: 64px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 0 0 2px var(--s), 0 10px 24px -8px color-mix(in oklab, var(--s) 60%, transparent); }
 .cs-soul-name { font-size: 14.5px; font-weight: 700; color: var(--s); }
 .cs-souls b { font-family: var(--font-cond); font-size: 22px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--color-ink); }
 .cs-souls small { font-size: 12px; color: var(--color-mute); }
