@@ -16,6 +16,7 @@ import { NewGames } from "@/components/NewGames";
 import { BuildCell } from "@/components/BuildCell";
 import { TIER_MARK, TierMark } from "@/components/TierMark";
 import { ChampionAnalysis, type ChampSort, type ChampStat } from "@/components/ChampionAnalysis";
+import { AccountAnalysis, type AnalysisGame } from "@/components/AccountAnalysis";
 import { CountUp } from "@/components/CountUp";
 import { type BuildScore } from "@/lib/buildScore";
 import { fullBuildScore } from "@/lib/buildReview";
@@ -69,7 +70,7 @@ const T = dict(
     retry: "Try again",
     notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
     update: "Update", inGame: "In game: see the live build", notInGame: "Not in a game right now",
-    profileNav: "Profile", champsTab: "Champion pool", overview: "Overview", live: "Live",
+    profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live",
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
     lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
     mmrEst: "Estimated MMR", lpMmr: (r: string) => `Estimated MMR: ${r}`, lpMmrHelp: "Riot does not publish MMR. This is the average solo rank of the other players in your last five solo games.",
@@ -116,7 +117,7 @@ const T = dict(
       retry: "Réessayer",
       notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
       update: "Mettre à jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
-      profileNav: "Profil", champsTab: "Pool de champions", overview: "Vue d'ensemble", live: "En direct",
+      profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct",
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
       lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
       mmrEst: "MMR estimé", lpMmr: (r: string) => `MMR estimé : ${r}`, lpMmrHelp: "Riot ne publie pas le MMR. C'est le rang solo moyen des autres joueurs de tes cinq dernières parties solo.",
@@ -1686,6 +1687,33 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
  * The Champions tab: every champion of the ranked solo games of the last twelve months (what loadSolo keeps),
  * enriched with what only the 20 most recent full games know (score, CS, KP, build) and our own ladder.
  */
+/**
+ * The account analysis: the last 50 ranked solo games (the 20 newest are already cached by the profile), read
+ * against the players of each rank. Ten games at a time, as the development key allows; a game Riot refuses is left out.
+ * Remakes and games under 15 minutes are left out too: their per-minute numbers say nothing.
+ */
+async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; puuid: string; tier: string | null; lang: Lang }) {
+  const ids = await getMatchIds(cluster, puuid, 420, 50).catch(() => [] as string[]);
+  const games: AnalysisGame[] = [];
+  let missing = 0;
+  for (let i = 0; i < ids.length; i += 10) {
+    for (const r of await Promise.allSettled(ids.slice(i, i + 10).map((id) => getMatch(cluster, id)))) {
+      if (r.status === "rejected") { missing++; continue; }
+      const l = r.value ? lineOf(r.value, puuid) : null;
+      if (!l || l.remake || l.minutes < 15 || !l.me.teamPosition) continue;
+      const p = l.me;
+      games.push({
+        id: l.id, end: l.end, win: l.win, role: p.teamPosition, minutes: l.minutes, k: p.kills, d: p.deaths, a: p.assists, score: p.score,
+        dmg: p.totalDamageDealtToChampions, gold: p.goldEarned, cs: l.cs, vision: p.visionScore, kp: l.kp,
+        wards: p.wardsPlaced ?? 0, control: p.visionWardsBoughtInGame ?? 0, towers: p.damageDealtToTurrets ?? 0,
+        heal: (p.totalHealsOnTeammates ?? 0) + (p.totalDamageShieldedOnTeammates ?? 0), cc: p.timeCCingOthers ?? 0,
+      });
+    }
+  }
+  games.sort((a, b) => b.end - a.end);
+  return <AccountAnalysis games={games} missing={missing} tier={tier} lang={lang} />;
+}
+
 async function ChampionsTab({ cluster, puuid, snaps, ranks, lang, sort, self }: { cluster: string; puuid: string; snaps?: Snap[]; ranks: Promise<Map<number, { rank: number; total: number; games: number }>>; lang: Lang; sort: ChampSort; self: string }) {
   let data;
   try { data = await loadSolo(cluster, puuid); } catch { data = null; }
@@ -1727,7 +1755,7 @@ async function ChampionsTab({ cluster, puuid, snaps, ranks, lang, sort, self }: 
 export default async function PlayerPage({ params, searchParams }: Props) {
   const { region, riotId } = await params;
   const { q, view, sort, form } = await searchParams;
-  const champView = view === "champions";
+  const champView = view === "champions", analysisView = view === "analyse";
   const L = speak(await getLang());
   const { t } = L;
   const reg = regionInfo(region);
@@ -1818,16 +1846,21 @@ export default async function PlayerPage({ params, searchParams }: Props) {
         </div>
         {/* The divider fades out before the splash art, so no line runs across it. */}
         <nav aria-label={t.profileNav} className="flex gap-1 px-4" style={{ position: "relative", borderTop: "1px solid transparent", borderImage: "linear-gradient(90deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.08) 34%, transparent 52%) 1" }}>
-          {champView ? <Link href={self} className={tabCls(false)}>{t.overview}</Link> : <span aria-current="page" className={tabCls(true)}>{t.overview}</span>}
+          {champView || analysisView ? <Link href={self} className={tabCls(false)}>{t.overview}</Link> : <span aria-current="page" className={tabCls(true)}>{t.overview}</span>}
           {/* In a game right now: the Live tab turns green with a pulsing dot (no other notice needed). */}
           <Link href={`${gameHref}?from=profile`} title={live ? t.inGame : undefined} className={`${tabCls(false)} ${live ? "gap-2 !text-accent" : ""}`}>
             {live && <span aria-hidden className="size-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)] motion-safe:animate-pulse" />}{t.live}
           </Link>
           {champView ? <span aria-current="page" className={tabCls(true)}>{t.champsTab}</span> : <Link href={`${self}?view=champions`} className={tabCls(false)}>{t.champsTab}</Link>}
+          {analysisView ? <span aria-current="page" className={tabCls(true)}>{t.analysisTab}</span> : <Link href={`${self}?view=analyse`} className={tabCls(false)}>{t.analysisTab}</Link>}
         </nav>
       </section>
 
-      {champView ? (
+      {analysisView ? (
+        <Suspense fallback={<div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div>}>
+          <AnalysisTab cluster={reg.cluster} puuid={account.puuid} tier={solo?.tier ?? null} lang={L.lang} />
+        </Suspense>
+      ) : champView ? (
         <Suspense fallback={<div className="space-y-1.5"><div className="skel h-32 rounded-lg" />{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-24 rounded-2xl" />)}</div>}>
           <ChampionsTab cluster={reg.cluster} puuid={account.puuid} snaps={snaps} ranks={champRanksP} lang={L.lang}
             sort={(["games", "wr", "kda", "lp"] as const).find((x) => x === sort) ?? "games"} self={self} />
