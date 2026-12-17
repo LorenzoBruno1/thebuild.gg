@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
-import { championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
 import { fmt, type Lang } from "@/lib/i18n";
 import { starterInfo } from "./insights";
@@ -28,11 +26,11 @@ const PET: Record<number, { k: string; fr: [string, string, string]; en: [string
 
 const T = {
   fr: {
-    pick: "Lequel choisir", pickSub: "les trois compagnons de jungle", you: "Cet objet", win: "de victoires", takenBy: "Surtout pris par",
+    pick: "Lequel choisir", pickSub: "les trois compagnons de jungle", you: "Cet objet", win: "de victoires",
     same: "Les trois coûtent le même prix, renforcent ton Châtiment et grandissent quand tu tues des monstres. Seul change le bonus que tu gagnes une fois le compagnon adulte.",
   },
   en: {
-    pick: "Which one to pick", pickSub: "the three jungle companions", you: "This item", win: "win rate", takenBy: "Mostly taken by",
+    pick: "Which one to pick", pickSub: "the three jungle companions", you: "This item", win: "win rate",
     same: "All three cost the same, empower your Smite and grow as you kill monsters. Only the bonus you get once the companion is fully grown changes.",
   },
 };
@@ -46,11 +44,6 @@ export async function JunglePets({ id, lang, Bar }: { id: number; lang: Lang; Ba
       <ul className="sq-picks jp-picks mt-4">
         {PETS.map((p, i) => {
           const pet = PET[p], [kind, what, why] = pet[lang], d = data[i];
-          // The champions for whom this companion is the usual one, most played first. When hardly any champion takes it
-          // more than half the time, fall back to those who take it the most often.
-          const known = (d?.champions ?? []).filter((c) => championById(c.id));
-          const usual = known.filter((c) => c.share >= 0.5).sort((a, b) => b.games - a.games);
-          const fans = (usual.length >= 3 ? usual : [...known].filter((c) => c.games >= 50).sort((a, b) => b.share - a.share)).slice(0, 6);
           return (
             <li key={p} style={{ "--k": pet.k } as React.CSSProperties} className={p === id ? "is-self" : ""}>
               <Link href={`/item/${p}`} className="sq-card">
@@ -65,14 +58,6 @@ export async function JunglePets({ id, lang, Bar }: { id: number; lang: Lang; Ba
                 </span>
                 <b className="jp-why">{why}</b>
                 <p className="sq-what">{what}</p>
-                {fans.length > 0 && (
-                  <span className="jp-fans">
-                    <small>{t.takenBy}</small>
-                    <span className="sq-champs" aria-label={fans.map((c) => championById(c.id)?.name).join(", ")}>
-                      {fans.map((c) => { const ch = championById(c.id)!; return <Icon key={`${c.id}-${c.role}`} kind="champion" id={ch.id} alt={ch.name} size={30} />; })}
-                    </span>
-                  </span>
-                )}
               </Link>
             </li>
           );
