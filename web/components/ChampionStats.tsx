@@ -2,12 +2,12 @@ import SCALING from "@/data/scaling.json";
 import SOUL_DATA from "@/data/souls.json";
 import { championById, sheet } from "@/lib/dd";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
-import type { RealRole } from "@/lib/plan";
 import type { Role } from "@/lib/recommend";
 
 /**
  * A champion's figures at the bottom of its page, all from our own high-elo games (the headline numbers are already at the
- * top of the page, so they are not repeated here): how it does in short and long games, its character (early game, kill threat, late game) and the minute each purchase lands.
+ * top of the page, so they are not repeated here): how it does in short and long games, its character (early game, kill threat, late game)
+ * and the dragon soul it wins the most with. The buying pace is left out: the build at the top already gives each item's minute.
  * Lane matchups, roles and most bought items are left out: the champion's own pages (counters, role bar) already show them.
  * No boxes inside the card: blocks sit under hairlines. Colours: above 50% blue, below 50% rose (dataviz palette, checked on
  * the dark surface), the champion's own marks in the accent green; the numbers are always written next to the marks.
@@ -34,8 +34,6 @@ const T = dict({
   gamesN: (n: string) => `${n} games`,
   profile: "Character", profileSub: "Our rating out of 5, from the champion's kit",
   pEarly: "Early game", pKill: "Kill threat", pLate: "Late game",
-  tempo: "Buying pace", tempoSub: "Average minute each purchase is finished",
-  back: "First back", boots: "Boots", item: (n: number) => `Item ${n}`, min: "min",
   souls: "Dragon souls", soulsSub: "Win rate when your team takes the soul",
   soul: { cloud: "Cloud", mountain: "Mountain", infernal: "Infernal", ocean: "Ocean", hextech: "Hextech", chemtech: "Chemtech" } as Record<Soul, string>,
   bestSoul: (c: string, s: string) => `${c} wins the most with the ${s} soul.`,
@@ -49,8 +47,6 @@ const T = dict({
     gamesN: (n) => `${n} parties`,
     profile: "Caractère", profileSub: "Notre note sur 5, d'après le kit du champion",
     pEarly: "Début de partie", pKill: "Potentiel de kill", pLate: "Fin de partie",
-    tempo: "Rythme d'achat", tempoSub: "Minute moyenne à laquelle chaque achat est terminé",
-    back: "Premier retour", boots: "Bottes", item: (n) => `Objet ${n}`, min: "min",
     souls: "Âmes de dragon", soulsSub: "Taux de victoire quand ton équipe prend l'âme",
     soul: { cloud: "Nuage", mountain: "Montagne", infernal: "Infernal", ocean: "Océan", hextech: "Hextech", chemtech: "Chemtech" },
     bestSoul: (c, s) => `${c} gagne le plus avec l'âme ${s}.`,
@@ -78,7 +74,7 @@ function Pips({ label, n }: { label: string; n: number }) {
   );
 }
 
-export function ChampionStats({ championId, role, data, lang }: { championId: string; role: Role; data: RealRole; lang: Lang }) {
+export function ChampionStats({ championId, role, lang }: { championId: string; role: Role; lang: Lang }) {
   const t = T[lang], f = fmt(lang), ROLE = COMMON[lang].roles;
   const champ = championById(championId);
 
@@ -88,15 +84,6 @@ export function ChampionStats({ championId, role, data, lang }: { championId: st
   const gap = length ? length.long - length.short : 0;
   const lenScale = length ? Math.max(0.06, Math.abs(length.short - 0.5), Math.abs(length.long - 0.5)) : 0.06;
   const sh = sheet(championId, lang);
-
-  // The minute each purchase lands: first back, boots, then each finished item.
-  const back = data.firstBack?.even?.minute;
-  const stops = [
-    ...(back ? [{ k: "back", label: t.back, at: back, up: true }] : []),
-    ...(data.bootsAt ? [{ k: "boots", label: t.boots, at: data.bootsAt, up: true }] : []),
-    ...(data.pace ?? []).slice(0, 6).map((at, i) => ({ k: `i${i}`, label: t.item(i + 1), at, up: false })),
-  ];
-  const end = Math.max(30, Math.ceil(Math.max(...stops.map((x) => x.at), 0) / 5) * 5 + 2);
 
   // Dragon souls with enough games, best first; the block needs at least three of them.
   const soulData = (SOUL_DATA as { champions: Record<string, Partial<Record<Soul, { games: number; winRate: number }>>> }).champions[championId] ?? {};
@@ -129,20 +116,6 @@ export function ChampionStats({ championId, role, data, lang }: { championId: st
           </Block>
         )}
       </div>
-
-      {stops.length >= 3 && (
-        <Block title={t.tempo} sub={t.tempoSub} className="cs-wide">
-          <div className="cs-tempo" role="img" aria-label={stops.map((x) => `${x.label} ${f.n(x.at)} ${t.min}`).join(", ")}>
-            <span className="cs-tempo-line" />
-            {[0, 10, 20, 30, 40].filter((m) => m <= end).map((m) => <span key={m} className="cs-tempo-tick" style={{ left: `${(m / end) * 100}%` }}>{m} {t.min}</span>)}
-            {stops.map((x) => (
-              <span key={x.k} className={`cs-stop ${x.up ? "is-up" : ""}`} style={{ left: `${(x.at / end) * 100}%` }}>
-                <b>{f.n(Math.round(x.at * 10) / 10)}</b><small>{x.label}</small>
-              </span>
-            ))}
-          </div>
-        </Block>
-      )}
 
       {souls.length >= 3 && (
         <Block title={t.souls} sub={t.soulsSub} className="cs-wide">

@@ -112,7 +112,7 @@ export async function BuildBody({ champion, vs, roleParam, record, team, lead }:
         )}
 
         {rec && build && data && (
-          <ChampionStats championId={me.id} role={rec.picks.role} data={data} lang={lang} />
+          <ChampionStats championId={me.id} role={rec.picks.role} lang={lang} />
         )}
 
     </>
