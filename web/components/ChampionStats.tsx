@@ -22,7 +22,7 @@ const UP = "#86b9e8", DOWN = "#e8877c";
 const SOULS = { cloud: "#a9d4f5", mountain: "#c9a184", infernal: "#f0843c", ocean: "#72d3c2", hextech: "#74bfe6", chemtech: "#a6d14b" } as const;
 type Soul = keyof typeof SOULS;
 /** Bump when a portrait changes, so browsers drop the old picture. */
-const SOUL_ART = 2;
+const SOUL_ART = 3;
 /** A soul is shown only with this many games, so its win rate means something. */
 const SOUL_MIN = 30;
 const LENGTH = SCALING as unknown as { short: number; long: number; champions: Record<string, { short: number | null; long: number | null; shortGames: number; longGames: number }> };
