@@ -795,7 +795,9 @@ async function SeasonStats({ cluster, puuid, L }: { cluster: string; puuid: stri
     cut(tr("Blue side", "Côté bleu"), games.filter((g) => g.side === 100)),
     cut(tr("Red side", "Côté rouge"), games.filter((g) => g.side === 200)),
   ].filter((h) => h.n >= 5);
-  const pts = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${d(Math.abs(x) * 100)} pts`;
+  // The gap to the player's average in whole percents, the same rounding as the two numbers shown (54 % against an average
+  // of 50 % reads +4 %), rather than in decimal "points", which nobody reads.
+  const gap = (x: number) => Math.round(x * 100) - Math.round(wr * 100);
   // Same size, weight and spacing as every panel title (HEAD), so all titles of the profile read alike.
   const sub: React.CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-label)" };
   const rule: React.CSSProperties = { marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.07)" };
@@ -846,16 +848,16 @@ async function SeasonStats({ cluster, puuid, L }: { cluster: string; puuid: stri
       {habits.length > 0 && (
         <div style={rule}>
           <p style={sub}>{tr("Habits", "Données comportementales")}</p>
-          <p style={{ marginTop: 3, fontSize: 10.5, lineHeight: 1.4, color: "var(--color-mute)" }}>{tr(`Win rate in each case; the mark is your overall ${f.pct(wr, 0)}.`, `Taux de victoire dans chaque cas ; le repère est ta moyenne de ${f.pct(wr, 0)}.`)}</p>
+          <p style={{ marginTop: 3, fontSize: 10.5, lineHeight: 1.4, color: "var(--color-mute)" }}>{tr(`Your win rate in each case, and how far it is from your average of ${f.pct(wr, 0)} (the white mark).`, `Ton taux de victoire dans chaque cas, et son écart avec ta moyenne de ${f.pct(wr, 0)} (le trait blanc).`)}</p>
           {/* One glass line per case: the case and its games, the win rate with how far it is from the average in a
               coloured chip, then a thin bar with a white tick at the average. */}
           <ul className="hb">
             {habits.map((h) => {
-              const up = h.wr >= wr;
+              const g = gap(h.wr);
               return (
-                <li key={h.label} className={up ? "is-up" : "is-down"} title={`${h.n} ${tr("games", "parties")}`}>
+                <li key={h.label} className={g > 0 ? "is-up" : g < 0 ? "is-down" : "is-even"} title={`${h.n} ${tr("games", "parties")}`}>
                   <span className="hb-txt"><b>{h.label}</b><small>{h.n} {tr("games", "parties")}</small></span>
-                  <span className="hb-num"><b>{f.pct(h.wr, 0)}</b><i>{pts(h.wr - wr)}</i></span>
+                  <span className="hb-num"><b>{f.pct(h.wr, 0)}</b><i>{g === 0 ? tr("average", "moyenne") : `${g > 0 ? "+" : "−"}${Math.abs(g)} %`}</i></span>
                   <span className="hb-bar" style={{ "--w": `${Math.max(2, h.wr * 100)}%`, "--avg": `${wr * 100}%` } as React.CSSProperties} />
                 </li>
               );

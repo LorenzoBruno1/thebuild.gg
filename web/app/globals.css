@@ -2253,6 +2253,7 @@ body:has(.an-load) .ft { display: none; }
 .hb li { --c: var(--color-ally); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 9px 11px 10px; border-radius: 11px;
   background: linear-gradient(100deg, color-mix(in srgb, var(--c) 9%, transparent), rgb(255 255 255 / 0.02) 60%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.05); }
 .hb li.is-down { --c: var(--color-enemy); }
+.hb li.is-even { --c: rgb(255 255 255 / 0.62); }
 .hb-txt { min-width: 0; display: flex; flex-direction: column; }
 .hb-txt b { font-size: 12px; font-weight: 700; line-height: 1.25; }
 .hb-txt small { font-size: 10.5px; color: var(--color-mute); }
