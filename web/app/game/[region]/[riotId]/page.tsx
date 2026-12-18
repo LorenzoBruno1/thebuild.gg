@@ -372,7 +372,8 @@ export default async function GamePage({ params, searchParams }: Props) {
           </span>
           <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-mute ring-1 ring-white/10">{t.queues[game.gameQueueConfigId] ?? game.gameMode}</span>
           <Link href={`/player/${region}/${riotId}`} className="rounded-full bg-white/[0.06] px-2.5 py-1 font-semibold text-ink ring-1 ring-white/10 hover:bg-white/[0.12]">{t.profile}</Link>
-          {classic && <span className="ml-auto text-mute underline decoration-dotted underline-offset-2" title={t.rolesGuessedTip}>{t.rolesGuessed}</span>}
+          {/* With the lane front line, the note moves there (the lanes rest on the guessed roles) and frees this line. */}
+          {classic && lanes.length !== 5 && <span className="ml-auto text-mute underline decoration-dotted underline-offset-2" title={t.rolesGuessedTip}>{t.rolesGuessed}</span>}
         </div>
         {/* Ranks and mastery are looked up for ten players: streamed in, so nothing waits for them. */}
         {classic && allies.length === 5 && enemies.length === 5 && (
@@ -380,7 +381,7 @@ export default async function GamePage({ params, searchParams }: Props) {
             <WinOdds allies={allies} enemies={enemies} roles={allies.map((p) => roleMap.get(p))} platform={reg.platform} blueSide={me.teamId === 100} lang={lang} />
           </Suspense>
         )}
-        <Teams allies={allySlots} enemies={enemySlots} between={lanes.length === 5 ? <LaneFront lanes={lanes} lang={lang} /> : undefined} />
+        <Teams allies={allySlots} enemies={enemySlots} between={lanes.length === 5 ? <LaneFront lanes={lanes} lang={lang} note={{ text: t.rolesGuessed, tip: t.rolesGuessedTip }} /> : undefined} />
         {game.bannedChampions.some((b) => b.championId > 0) && (
           <div className="flex shrink-0 flex-wrap items-center gap-1 text-xs text-mute">
             <span className="cap mr-1">{t.bans}</span>

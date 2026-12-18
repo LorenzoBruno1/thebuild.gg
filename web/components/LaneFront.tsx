@@ -7,30 +7,28 @@ import { RoleIcon } from "./Draft";
 
 /**
  * The front line of the live-game page, between the enemy team (above) and yours (below): for each lane, who should
- * win the start of the game and who the end. Your colour rises from below, theirs comes down from above: the higher
- * the blue, the more your side should push. A wide bar for the start, a thin one for late game.
+ * win it. Your colour rises from below, theirs comes down from above: the higher the blue, the more your side should
+ * push. One line only, so the players' rows keep their height; the guessed-roles note sits here, since the lanes rest on it.
  *
- * Measured on the two champions, not on this duel: their sheets (data/sheets.json, start and late ratings out of 5)
- * and how often each wins short games (under 25 minutes) and long ones (over 32), from data/scaling.json.
+ * Measured on the two champions, not on this duel: their start-of-game rating (data/sheets.json, out of 5) and how
+ * often each wins short games, under 25 minutes (data/scaling.json).
  */
 
 const T = {
   en: {
-    title: "Who wins their lane", early: "start", late: "late game",
-    wins: (name: string, phase: "early" | "late") => `${name} wins the ${phase === "early" ? "start" : "late game"}`,
-    even: (phase: "early" | "late") => (phase === "early" ? "even start" : "even late game"),
-    how: "From both champions: their strength at the start and late, and how often they win short and long games. Not measured on this duel.",
+    title: "Who wins their lane",
+    wins: (name: string) => `${name} wins the lane`, even: "even lane",
+    how: "From both champions: their strength at the start of the game and how often they win short games. Not measured on this duel.",
   },
   fr: {
-    title: "Qui gagne sa lane", early: "début", late: "fin",
-    wins: (name: string, phase: "early" | "late") => `${name} gagne ${phase === "early" ? "le début" : "la fin"}`,
-    even: (phase: "early" | "late") => (phase === "early" ? "début égal" : "fin égale"),
-    how: "D'après les deux champions : leur force en début et en fin de partie, et leurs victoires dans les parties courtes et longues. Pas mesuré sur ce duel précis.",
+    title: "Qui gagne sa lane",
+    wins: (name: string) => `${name} gagne la lane`, even: "lane égale",
+    how: "D'après les deux champions : leur force en début de partie et leurs victoires dans les parties courtes. Pas mesuré sur ce duel précis.",
   },
 };
 
-const LENGTH = SCALING.champions as Record<string, { short: number | null; long: number | null; shortGames: number; longGames: number }>;
-/** Below this many short (or long) games, a champion's win rate there says too little. */
+const SHORT = SCALING.champions as Record<string, { short: number | null; shortGames: number }>;
+/** Below this many short games, a champion's win rate there says too little. */
 const MIN_GAMES = 100;
 /** A gap this small reads as even. */
 const EVEN = 0.15;
@@ -38,42 +36,39 @@ const EVEN = 0.15;
 const clamp = (x: number) => Math.max(-1, Math.min(1, x));
 
 /**
- * From the ally's side, -1 to 1: who is stronger at that time of the game. The sheets' rating gap (3 points is a big
- * one) weighs 60 %, the win-rate gap in games of that length (6 points is a big one) 40 %; either alone when the other is missing.
+ * From the ally's side, -1 to 1: who is stronger at the start of the game. The sheets' rating gap (3 points is a big
+ * one) weighs 60 %, the win-rate gap in short games (6 points is a big one) 40 %; either alone when the other is missing.
  */
-export function edge(ally: Champion, foe: Champion, phase: "early" | "late"): number {
-  const field = phase === "early" ? "early" : "scaling", time = phase === "early" ? "short" : "long";
+export function laneEdge(ally: Champion, foe: Champion): number {
   const sa = sheet(ally.id), sb = sheet(foe.id);
-  const rated = sa && sb ? clamp((sa[field] - sb[field]) / 3) : null;
-  const la = LENGTH[ally.key], lb = LENGTH[foe.key];
-  const ok = (c: typeof la) => c && c[time] != null && c[`${time}Games`] >= MIN_GAMES;
-  const played = ok(la) && ok(lb) ? clamp((la[time]! - lb[time]!) / 0.06) : null;
+  const rated = sa && sb ? clamp((sa.early - sb.early) / 3) : null;
+  const la = SHORT[ally.key], lb = SHORT[foe.key];
+  const ok = (c: typeof la) => c && c.short != null && c.shortGames >= MIN_GAMES;
+  const played = ok(la) && ok(lb) ? clamp((la.short! - lb.short!) / 0.06) : null;
   if (rated !== null && played !== null) return 0.6 * rated + 0.4 * played;
   return rated ?? played ?? 0;
 }
 
 export type Lane = { role: Role; ally: Champion; foe: Champion };
 
-/** Both teams in the same role order: lane i is ally i against enemy i. */
-export function LaneFront({ lanes, lang }: { lanes: Lane[]; lang: Lang }) {
+/** Both teams in the same role order: lane i is ally i against enemy i. `note`: the guessed-roles mention and its tooltip. */
+export function LaneFront({ lanes, lang, note }: { lanes: Lane[]; lang: Lang; note?: { text: string; tip: string } }) {
   const t = T[lang];
-  const say = (l: Lane, phase: "early" | "late", e: number) => (Math.abs(e) < EVEN ? t.even(phase) : t.wins((e > 0 ? l.ally : l.foe).name, phase));
   return (
     <section className="lf" aria-label={t.title}>
-      <p className="lf-head" title={t.how}>
-        <span>{t.title}</span>
-        <span className="lf-key"><i className="is-early" />{t.early}<i className="is-late" />{t.late}</span>
+      <p className="lf-head">
+        <span className="lf-title" title={t.how}>{t.title}</span>
+        {note && <span className="lf-note" title={note.tip}>{note.text}</span>}
       </p>
       <ul className="lf-cols">
         {lanes.map((l) => {
-          const early = edge(l.ally, l.foe, "early"), late = edge(l.ally, l.foe, "late");
-          const text = `${ROLE_LABEL[l.role]} : ${say(l, "early", early)}, ${say(l, "late", late)}.`;
+          const e = laneEdge(l.ally, l.foe);
+          const text = `${ROLE_LABEL[l.role]} : ${Math.abs(e) < EVEN ? t.even : t.wins((e > 0 ? l.ally : l.foe).name)}.`;
           // Blue fills from the bottom: 50 % is even, the most a lane can show is 92 % or 8 %.
-          const fill = (e: number) => ({ "--p": `${50 + 42 * e}%` }) as React.CSSProperties;
           return (
             <li key={l.role} title={text}>
-              <span className="lf-bars" aria-hidden><i className="is-early" style={fill(early)} /><i className="is-late" style={fill(late)} /></span>
-              <span className="lf-role" aria-hidden><RoleIcon role={l.role} className="size-[11px]" />{ROLE_LABEL[l.role]}</span>
+              <i className="lf-bar" aria-hidden style={{ "--p": `${50 + 42 * e}%` } as React.CSSProperties} />
+              <RoleIcon role={l.role} className="lf-role" />
               <span className="sr-only">{text}</span>
             </li>
           );
