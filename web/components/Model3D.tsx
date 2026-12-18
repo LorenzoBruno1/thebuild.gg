@@ -13,7 +13,7 @@ const VIEWER = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-v
 
 export type Orbit = { theta: number; phi: number; radius: string };
 
-export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 74, radius: "68%" }, target, animation, still = 0, sway = 14, period = 9000, turn = true, minHeight = 380, fov = 30, style }: {
+export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 74, radius: "68%" }, target, animation, still = 0, sway = 14, period = 9000, turn = true, minHeight = 380, fov = 30, exposure = 1, style }: {
   src: string;
   /** The picture shown until the model is ready, and kept for anyone without WebGL. */
   poster?: string; posterClass?: string;
@@ -27,7 +27,10 @@ export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 7
   sway?: number; period?: number;
   /** The visitor can turn the model with the mouse or a finger. Off when the model sits inside a link. */
   turn?: boolean;
-  minHeight?: number; fov?: number; style?: CSSProperties;
+  minHeight?: number; fov?: number;
+  /** Brighter than 1 for a model whose paint is dark. */
+  exposure?: number;
+  style?: CSSProperties;
 }) {
   const [viewer, setViewer] = useState(false);
   const [ready, setReady] = useState(false);
@@ -104,6 +107,7 @@ export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 7
         // A distance in metres may be farther than the viewer's own fit, which it would otherwise cap.
         ...(orbit.radius.endsWith("m") ? { "max-camera-orbit": `auto auto ${orbit.radius}` } : {}),
         ...(animation ? { "animation-name": animation } : {}),
+        ...(exposure !== 1 ? { exposure: String(exposure) } : {}),
       })}
     </div>
   );

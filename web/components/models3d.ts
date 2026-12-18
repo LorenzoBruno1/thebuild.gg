@@ -34,7 +34,6 @@ export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }>
   3363: { src: "/models3d/wards/3363.glb", view: BLUE_VIEW },
 };
 
-/** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
 /** The Christmas poro (Santa hat, reindeer antlers): its 9-second idle in a loop, looking about, then the tongue out. */
 export const PORO = { src: "/models3d/poro.glb", animation: "Idle1", still: 4.5, target: "-0.096m 0.973m -0.052m", orbit: { theta: -30, phi: 72, radius: "5.2m" }, sway: 10 };
 /** A baby poro, tongue out (its idle; "poro_baby_fidget.anm" turns it round and licks). Not placed yet. */
@@ -42,6 +41,9 @@ export const PORO_SMALL = { src: "/models3d/poro-small.glb", animation: "Idle_Ba
 /** The mascot duck brandishing its knife, its taunt in a loop, beside the Arena tier list's title. Built from Ahri's orb in
  * Spirit Blossom Springs (her duck), standing in place: the knife is rebuilt from its paint, which the model carries. */
 export const DUCK_ARENA = { src: "/models3d/mascot/duck.glb", animation: "Taunt", still: 0.2, target: "-0.197m 0.077m 0.105m", orbit: { theta: 15, phi: 80, radius: "2.05m" }, sway: 8 };
+/** Teemo's training dummy, standing beside the coach review of a game: what the player trains on. It has no animation of its
+ * own and stays still, seen three-quarter; its paint is dark, hence the brighter light. */
+export const TARGET_DUMMY = { src: "/models3d/target-dummy.glb", target: "0.038m 0.691m 0.029m", orbit: { theta: 22, phi: 80, radius: "3m" }, exposure: 1.5, sway: 0 };
 
 /** A dragon soul's drake, wings open. */
 export const soulModel = (soul: string) => `/models3d/souls/${soul}.glb`;

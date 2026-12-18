@@ -7,6 +7,8 @@ import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { ButtonLink, StatePanel } from "@/components/StatePanel";
 import { Mascot } from "@/components/Mascot";
+import { Model3D } from "@/components/Model3D";
+import { LOCAL_3D, TARGET_DUMMY } from "@/components/models3d";
 import { AnalysisGate } from "@/components/AnalysisLoader";
 import { analyze, clock, zoneName, type Badge, type Insight } from "@/lib/coach";
 import { championByKey, ddVersion } from "@/lib/dd";
@@ -30,12 +32,26 @@ const HEAD: React.CSSProperties = { fontSize: 11, fontWeight: 800, letterSpacing
 const ALLY = "#86b9e8", ENEMY = "#e8877c", GOOD = "#8fd07f";
 const TONE: Record<Badge["tone"], [string, string]> = { gold: ["rgba(233,196,106,0.16)", "#e9c46a"], good: ["rgba(143,208,127,0.16)", GOOD], info: ["rgba(134,185,232,0.16)", ALLY], bad: ["rgba(232,135,124,0.16)", ENEMY] };
 
-function Card({ title, sub, children, style, big, lead }: { title: string; sub?: string; children: React.ReactNode; style?: React.CSSProperties; big?: boolean; /** Shown before the title (the mascot, on the coach review). */ lead?: React.ReactNode }) {
-  return (
-    <section className={PANEL} style={{ padding: 20, ...style }}>
+function Card({ title, sub, children, style, big, lead, aside }: {
+  title: string; sub?: string; children: React.ReactNode; style?: React.CSSProperties; big?: boolean;
+  /** Shown before the title (the mascot, on the coach review). */ lead?: React.ReactNode;
+  /** A column on the right, from the title's top to the content's bottom (the training dummy, on the coach review). */ aside?: React.ReactNode;
+}) {
+  const body = (
+    <>
       <h2 style={{ ...(big ? { ...HEAD, fontSize: 18, letterSpacing: "0.06em" } : HEAD), ...(lead ? { display: "flex", alignItems: "center", gap: 10 } : null) }}>{lead}{title}</h2>
       {sub && <p style={{ marginTop: 4, fontSize: 12.5, lineHeight: 1.5, color: "var(--color-mute)", maxWidth: "62rem" }}>{sub}</p>}
       <div style={{ marginTop: 14 }}>{children}</div>
+    </>
+  );
+  return (
+    <section className={PANEL} style={{ padding: 20, ...style }}>
+      {aside ? (
+        <div className="grid items-stretch gap-7 md:grid-cols-[minmax(0,1fr)_170px]">
+          <div className="min-w-0">{body}</div>
+          <div className="hidden md:block" aria-hidden="true">{aside}</div>
+        </div>
+      ) : body}
     </section>
   );
 }
@@ -282,7 +298,9 @@ export default async function MatchPage({ params }: Props) {
         <span>{t("The coach's read", "L'avis du coach")}</span>{a.verdict}
       </GameSummary>
 
-      <Card big title={t("Coach review", "Bilan du coach")} lead={<Mascot pose={me.win ? "saute" : "brosse"} size={46} motion="breathe" decorative />}>
+      <Card big title={t("Coach review", "Bilan du coach")}
+        lead={LOCAL_3D ? undefined : <Mascot pose={me.win ? "saute" : "brosse"} size={46} motion="breathe" decorative />}
+        aside={LOCAL_3D ? <Model3D src={TARGET_DUMMY.src} target={TARGET_DUMMY.target} orbit={TARGET_DUMMY.orbit} exposure={TARGET_DUMMY.exposure} sway={TARGET_DUMMY.sway} turn={false} minHeight={0} style={{ height: "100%" }} /> : undefined}>
         <div className="cb">
           <Advice kind="bad" list={bad} title={t("To work on", "À travailler")} empty={t("Nothing stands out: a clean game.", "Rien ne ressort : une partie propre.")} />
           <Advice kind="good" list={good} title={t("Done well", "Bien joué")} empty={t("No clear strength in this game's numbers.", "Aucun point fort net dans les chiffres de cette partie.")} />
