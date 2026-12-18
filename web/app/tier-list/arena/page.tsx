@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { Model3D } from "@/components/Model3D";
+import { DUCK_ARENA, LOCAL_3D } from "@/components/models3d";
 import { Icon } from "@/components/Icon";
 import { ModeSoon, ModeTabs } from "@/components/ModeTabs";
 import { TierBadge } from "@/components/TierBadge";
@@ -62,11 +64,23 @@ export default async function ArenaTierListPage() {
       <main className="mx-auto max-w-[1240px] space-y-5 px-3 pb-16 pt-6 sm:px-6">
         <ModeTabs mode="arena" lang={lang} />
         <JsonLd data={breadcrumb([["Home", "/"], ["Arena tier list", "/tier-list/arena"]])} />
-        <div>
-          <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{t.title}</h1>
-          <p className="mt-1.5 text-sm text-mute">{t.sub(riotPatch(a.patch), n(a.games), day(a.updated, lang))}</p>
+        <div className="flex items-stretch justify-between gap-6">
+          <div className="space-y-5">
+            <div>
+              <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{t.title}</h1>
+              <p className="mt-1.5 text-sm text-mute">{t.sub(riotPatch(a.patch), n(a.games), day(a.updated, lang))}</p>
+            </div>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{t.intro(riotPatch(a.patch), best, a.teams)}</p>
+          </div>
+          {/* The duck with its knife, as tall as the title and its text, its right edge on the table's, where the 3D models
+              are on (components/models3d.ts). */}
+          {LOCAL_3D && (
+            <div className="hidden w-[220px] flex-none sm:block" aria-hidden="true">
+              <Model3D src={DUCK_ARENA.src} animation={DUCK_ARENA.animation} still={DUCK_ARENA.still} target={DUCK_ARENA.target}
+                orbit={DUCK_ARENA.orbit} sway={DUCK_ARENA.sway} turn={false} minHeight={0} style={{ height: "100%" }} />
+            </div>
+          )}
         </div>
-        <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{t.intro(riotPatch(a.patch), best, a.teams)}</p>
         <div className="overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[680px] border-collapse text-sm">
             <thead className="text-left text-xs text-mute">

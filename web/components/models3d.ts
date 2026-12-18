@@ -36,6 +36,9 @@ export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }>
 
 /** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
 export const PORO = { src: "/models3d/poro.glb", orbit: { theta: -30, phi: 72, radius: "85%" }, sway: 14 };
+/** The mascot duck brandishing its knife, its taunt in a loop, beside the Arena tier list's title. Built from Ahri's orb in
+ * Spirit Blossom Springs (her duck), standing in place: the knife is rebuilt from its paint, which the model carries. */
+export const DUCK_ARENA = { src: "/models3d/mascot/duck.glb", animation: "Taunt", still: 0.2, target: "-0.197m 0.077m 0.105m", orbit: { theta: 15, phi: 80, radius: "2.05m" }, sway: 8 };
 
 /** A dragon soul's drake, wings open. */
 export const soulModel = (soul: string) => `/models3d/souls/${soul}.glb`;

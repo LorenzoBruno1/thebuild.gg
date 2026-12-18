@@ -2,7 +2,8 @@
 import { createElement, useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
- * A League model in 3D (a dragon, a jungle companion, a ward), frozen in one pose, swaying slowly from side to side.
+ * A League model in 3D (a dragon, a jungle companion, a ward), frozen in one pose or playing one of its animations in a
+ * loop, swaying slowly from side to side.
  * Shown only where LOCAL_3D is on (components/models3d.ts): the models come from modelviewer.lol, whose terms keep them
  * inside their own embed, so they stay on the computer that tests them until modelviewer.lol agrees.
  * The picture, when given, shows first; the 3D viewer loads after the page, once the frame is near the screen, and takes
@@ -12,12 +13,16 @@ const VIEWER = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-v
 
 export type Orbit = { theta: number; phi: number; radius: string };
 
-export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 74, radius: "68%" }, sway = 14, period = 9000, turn = true, minHeight = 380, fov = 30, style }: {
+export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 74, radius: "68%" }, target, animation, still = 0, sway = 14, period = 9000, turn = true, minHeight = 380, fov = 30, style }: {
   src: string;
   /** The picture shown until the model is ready, and kept for anyone without WebGL. */
   poster?: string; posterClass?: string;
-  /** Where the camera starts: angle around, angle from above, distance. */
+  /** Where the camera starts: angle around, angle from above, distance (a share of the model's size, or metres). */
   orbit?: Orbit;
+  /** The point the camera looks at, in metres, when the model's own centre is not the right one (a model that moves). */
+  target?: string;
+  /** An animation of the model played in a loop; for people who ask for reduced motion, its pose at `still` seconds. */
+  animation?: string; still?: number;
   /** The sway: this many degrees to each side, over this many milliseconds for a full swing there and back. */
   sway?: number; period?: number;
   /** The visitor can turn the model with the mouse or a finger. Off when the model sits inside a link. */
@@ -52,12 +57,17 @@ export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 7
 
   useEffect(() => {
     setReady(false);
-    const mv = box.current?.querySelector("model-viewer");
+    const mv = box.current?.querySelector("model-viewer") as (HTMLElement & { play(): void; pause(): void; currentTime: number }) | null;
     if (!mv) return;
-    const done = () => setReady(true);
+    const done = () => {
+      if (animation) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { mv.currentTime = still; mv.pause(); } else mv.play();
+      }
+      setReady(true);
+    };
     mv.addEventListener("load", done);
     return () => mv.removeEventListener("load", done);
-  }, [src, viewer]);
+  }, [src, viewer, animation, still]);
 
   // A slow sway once the model shows: it turns a little to one side, then the other, so it reads as 3D without a hand on it.
   // It stops for good as soon as the visitor turns it, never runs off screen or in a hidden tab, and stays still for people
@@ -90,6 +100,10 @@ export function Model3D({ src, poster, posterClass, orbit = { theta: -28, phi: 7
         ...(turn ? { "camera-controls": "", "touch-action": "pan-y" } : {}),
         "disable-zoom": "", "disable-pan": "", "interaction-prompt": "none",
         "shadow-intensity": "0", "camera-orbit": `${orbit.theta}deg ${orbit.phi}deg ${orbit.radius}`, "field-of-view": `${fov}deg`,
+        ...(target ? { "camera-target": target } : {}),
+        // A distance in metres may be farther than the viewer's own fit, which it would otherwise cap.
+        ...(orbit.radius.endsWith("m") ? { "max-camera-orbit": `auto auto ${orbit.radius}` } : {}),
+        ...(animation ? { "animation-name": animation } : {}),
       })}
     </div>
   );
