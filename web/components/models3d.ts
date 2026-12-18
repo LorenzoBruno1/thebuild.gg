@@ -36,7 +36,7 @@ export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }>
 
 /** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
 /** The Christmas poro (Santa hat, reindeer antlers): its 9-second idle in a loop, looking about, then the tongue out. */
-export const PORO = { src: "/models3d/poro.glb", animation: "Idle1", still: 4.5, orbit: { theta: -30, phi: 72, radius: "85%" }, sway: 14 };
+export const PORO = { src: "/models3d/poro.glb", animation: "Idle1", still: 4.5, target: "-0.096m 0.973m -0.052m", orbit: { theta: -30, phi: 72, radius: "5.2m" }, sway: 10 };
 /** A baby poro, tongue out (its idle; "poro_baby_fidget.anm" turns it round and licks). Not placed yet. */
 export const PORO_SMALL = { src: "/models3d/poro-small.glb", animation: "Idle_Basic", still: 1, orbit: { theta: -30, phi: 75, radius: "90%" }, sway: 10 };
 /** The mascot duck brandishing its knife, its taunt in a loop, beside the Arena tier list's title. Built from Ahri's orb in

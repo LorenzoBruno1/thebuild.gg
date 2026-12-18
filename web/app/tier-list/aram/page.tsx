@@ -58,15 +58,23 @@ export default async function AramTierListPage() {
       <main className="mx-auto max-w-[1240px] space-y-5 px-3 pb-16 pt-6 sm:px-6">
         <ModeTabs mode="aram" lang={lang} />
         <JsonLd data={breadcrumb([["Home", "/"], ["ARAM tier list", "/tier-list/aram"]])} />
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}</h1>
-            <p className="mt-1.5 text-sm text-mute">{tx.sub(riotPatch(t.patch), n(t.games), day(t.updated, lang))}</p>
+        <div className="flex items-stretch justify-between gap-6">
+          <div className="space-y-5">
+            <div>
+              <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">{tx.title}</h1>
+              <p className="mt-1.5 text-sm text-mute">{tx.sub(riotPatch(t.patch), n(t.games), day(t.updated, lang))}</p>
+            </div>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{tx.intro(riotPatch(t.patch), best)}</p>
           </div>
-          {/* The poro, on the right of the title, where the 3D models are on (components/models3d.ts). */}
-          {LOCAL_3D && <Model3D src={PORO.src} animation={PORO.animation} still={PORO.still} orbit={PORO.orbit} sway={PORO.sway} minHeight={0} style={{ width: 150, height: 120, flex: "none" }} />}
+          {/* The poro, as tall as the title and its text, its right edge on the table's, where the 3D models are on
+              (components/models3d.ts). */}
+          {LOCAL_3D && (
+            <div className="hidden w-[220px] flex-none sm:block" aria-hidden="true">
+              <Model3D src={PORO.src} animation={PORO.animation} still={PORO.still} target={PORO.target} orbit={PORO.orbit} sway={PORO.sway}
+                turn={false} minHeight={0} style={{ height: "100%" }} />
+            </div>
+          )}
         </div>
-        <p className="max-w-3xl text-[15px] leading-relaxed text-ink/90">{tx.intro(riotPatch(t.patch), best)}</p>
         <div className="overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead className="text-left text-xs text-mute">
