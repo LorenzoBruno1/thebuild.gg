@@ -69,7 +69,7 @@ export function ModeSoon({ mode, lang }: { mode: "arena" | "aram"; lang: Lang })
       <ModeTabs mode={mode} lang={lang} />
       {/* ARAM waits with its poro where the 3D models are on (components/models3d.ts), with the mascot everywhere else. */}
       <StatePanel title={t.title[mode]} mascot={mode === "aram" && LOCAL_3D
-        ? <Model3D src={PORO.src} orbit={PORO.orbit} sway={PORO.sway} minHeight={0} style={{ width: 170, height: 140 }} />
+        ? <Model3D src={PORO.src} animation={PORO.animation} still={PORO.still} orbit={PORO.orbit} sway={PORO.sway} minHeight={0} style={{ width: 170, height: 140 }} />
         : <Mascot pose={mode === "aram" ? "bulle" : "saute"} size={120} decorative />}>
         <p>{t.text[mode]}</p>
         <ButtonLink href={MODE_HREF.ranked} primary>{t.cta}</ButtonLink>

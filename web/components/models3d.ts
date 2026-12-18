@@ -35,7 +35,10 @@ export const ITEM_MODEL: Record<number, { src: string; view: typeof ITEM_VIEW }>
 };
 
 /** The poro of the ARAM tier list, seen three-quarter from the left, a little from above. */
-export const PORO = { src: "/models3d/poro.glb", orbit: { theta: -30, phi: 72, radius: "85%" }, sway: 14 };
+/** The Christmas poro (Santa hat, reindeer antlers): its 9-second idle in a loop, looking about, then the tongue out. */
+export const PORO = { src: "/models3d/poro.glb", animation: "Idle1", still: 4.5, orbit: { theta: -30, phi: 72, radius: "85%" }, sway: 14 };
+/** A baby poro, tongue out (its idle; "poro_baby_fidget.anm" turns it round and licks). Not placed yet. */
+export const PORO_SMALL = { src: "/models3d/poro-small.glb", animation: "Idle_Basic", still: 1, orbit: { theta: -30, phi: 75, radius: "90%" }, sway: 10 };
 /** The mascot duck brandishing its knife, its taunt in a loop, beside the Arena tier list's title. Built from Ahri's orb in
  * Spirit Blossom Springs (her duck), standing in place: the knife is rebuilt from its paint, which the model carries. */
 export const DUCK_ARENA = { src: "/models3d/mascot/duck.glb", animation: "Taunt", still: 0.2, target: "-0.197m 0.077m 0.105m", orbit: { theta: 15, phi: 80, radius: "2.05m" }, sway: 8 };
