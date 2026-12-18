@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DiffChart, KillMap, PlayerBars, type BarPlayer, type MapPoint, type Marker } from "@/components/GameAnalysis";
+import { DiffChart, PlayerBars, type BarPlayer, type Marker } from "@/components/GameAnalysis";
 import { GameSummary } from "@/components/GameSummary";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -11,13 +12,14 @@ import { Model3D } from "@/components/Model3D";
 import { LOCAL_3D, TARGET_DUMMY } from "@/components/models3d";
 import { AnalysisGate } from "@/components/AnalysisLoader";
 import { analyze, clock, zoneName, type Badge, type Insight } from "@/lib/coach";
-import { championByKey, ddVersion } from "@/lib/dd";
+import { championByKey } from "@/lib/dd";
 import { fmt, localeOf } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
 import { RiotError, getAccount, getMatch, getTimeline, getSoloRank } from "@/lib/riot";
 import { winChances } from "@/lib/winChance";
 import { WinChart } from "@/components/WinChart";
+import { RiftReplay, type ReplayPlayer } from "@/components/RiftReplay";
 import { buildReview, type BuildReview } from "@/lib/buildReview";
 import { itemText } from "@/lib/items";
 
@@ -265,11 +267,16 @@ export default async function MatchPage({ params }: Props) {
     ...a.kills.map((x): Marker => ({ t: x.t, kind: "kill", mine: true, label: t(`You got a kill in ${zoneName(x.zone, lang)}`, `Tu fais un kill dans ${zoneName(x.zone, lang)}`) })),
     ...a.deaths.map((x): Marker => ({ t: x.t, kind: "death", mine: false, label: t(`You died in ${zoneName(x.zone, lang)}`, `Tu meurs dans ${zoneName(x.zone, lang)}`) })),
   ];
-  const points: MapPoint[] = [
-    ...a.assists.map((x): MapPoint => ({ ...x, kind: "assist", text: t("Assist", "Assistance") })),
-    ...a.kills.map((x): MapPoint => ({ t: x.t, x: x.x, y: x.y, kind: "kill", text: t(`Kill in ${zoneName(x.zone, lang)}`, `Kill dans ${zoneName(x.zone, lang)}`) })),
-    ...a.deaths.map((x, i): MapPoint => ({ t: x.t, x: x.x, y: x.y, kind: "death", n: i + 1, text: t(`Death in ${zoneName(x.zone, lang)}`, `Mort dans ${zoneName(x.zone, lang)}`) })),
-  ];
+  // The real Rift: the ten players in the timeline's order (by participant id), and what went wrong at each death.
+  const replayPlayers: ReplayPlayer[] = [...m.info.participants].sort((x, y) => (x.participantId ?? 0) - (y.participantId ?? 0)).map((p) => {
+    const c = championByKey(p.championId);
+    return { champ: c?.id ?? "", name: c?.name ?? "", ally: p.teamId === me.teamId, me: p.puuid === me.puuid };
+  });
+  const faultsOf = (d: (typeof a.deaths)[number]) => [
+    d.foes >= 2 ? t(`against ${d.foes}`, `face à ${d.foes}`) : "",
+    d.near === 0 || (d.near == null && d.alone) ? t("no ally in reach", "aucun allié à portée") : "",
+    d.zone === "enemyJungle" || d.zone === "enemyBase" ? t("too deep", "trop avancé") : "",
+  ].filter(Boolean);
   const ORDER = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"];
   const players: BarPlayer[] = [...m.info.participants].sort((x, y) => ORDER.indexOf(x.teamPosition) - ORDER.indexOf(y.teamPosition)).map((p) => {
     const c = championByKey(p.championId);
@@ -376,43 +383,29 @@ export default async function MatchPage({ params }: Props) {
         </Card>
       )}
 
-      {rift && points.length > 0 && (
-        <Card title={t("Where your fights happened", "Où se sont passés tes combats")} sub={t("Each death is numbered on the map and explained beside it: where, with whom, and how the game stood.", "Chaque mort est numérotée sur la carte et détaillée à côté : où, avec qui, et où en était la partie.")}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
-            <div style={{ flex: "0 1 340px", minWidth: 240 }}>
-              <KillMap src={`https://ddragon.leagueoflegends.com/cdn/${ddVersion}/img/map/map11.png`} points={points} />
-              <ul style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: 11.5, color: "var(--color-mute)" }}>
-                <li style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 12, borderRadius: 12, background: ENEMY }} />{t("Death", "Mort")} ({a.deaths.length})</li>
-                <li style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 10, background: ALLY }} />Kill ({a.kills.length})</li>
-                <li style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 8, height: 8, borderRadius: 8, border: `2px solid ${ALLY}` }} />{t("Assist", "Assistance")} ({a.assists.length})</li>
-              </ul>
+      {rift && (a.deaths.length + a.kills.length + a.assists.length > 0 || !!tl?.frames.some((f) => f.pos?.length)) && (
+        <Card title={t("Where your fights happened", "Où se sont passés tes combats")} sub={t("Everyone's spot on the Rift, minute by minute. Your deaths are numbered on the map and explained beside it: click one to see who was where just before.", "La place de chacun sur la Faille, minute par minute. Tes morts sont numérotées sur la carte et détaillées à côté : clique sur l'une d'elles pour voir qui était où juste avant.")}>
+          <RiftReplay fr={fr} players={replayPlayers} frames={tl ? tl.frames.map((f) => f.pos ?? []) : []}
+            deaths={a.deaths.map((d) => ({ t: d.t, x: d.x, y: d.y, faults: faultsOf(d) }))}
+            marks={[...a.kills.map((k) => ({ t: k.t, x: k.x, y: k.y, kind: "kill" as const })), ...a.assists.map((k) => ({ t: k.t, x: k.x, y: k.y, kind: "assist" as const }))]}
+            rows={a.deaths.map((d, i) => (
+              <Fragment key={i}>
+                <span style={{ display: "grid", placeItems: "center", width: 20, height: 20, borderRadius: 20, background: ENEMY, color: "#0e1210", fontSize: 10.5, fontWeight: 800 }}>{i + 1}</span>
+                <span style={{ fontWeight: 800, fontVariantNumeric: "tabular-nums", width: 40 }}>{clock(d.t)}</span>
+                <span style={{ flex: "1 1 130px" }}>{t("in", "dans")} {zoneName(d.zone, lang)}</span>
+                {d.foes >= 2 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`against ${d.foes}`, `face à ${d.foes}`)}</span>}
+                {(d.near === 0 || (d.near == null && d.alone)) && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("no ally in reach", "aucun allié à portée")}</span>}
+                {d.near != null && d.near > 0 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`${d.near} ${d.near > 1 ? "allies" : "ally"} in reach`, `${d.near} allié${d.near > 1 ? "s" : ""} à portée`)}</span>}
+                {(d.zone === "enemyJungle" || d.zone === "enemyBase") && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("too deep", "trop avancé")}</span>}
+                <span style={{ fontSize: 11.5, color: "var(--color-mute)", fontVariantNumeric: "tabular-nums" }}>{t("team", "équipe")} {sg(d.lead)}</span>
+              </Fragment>
+            ))}>
+            <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))" }}>
+              <Tile label={t("Wards placed", "Balises posées")} value={String(a.vision.placed)} />
+              <Tile label={t("Wards removed", "Balises détruites")} value={String(a.vision.killed)} />
+              <Tile label={t("Control wards", "Balises de contrôle")} value={String(a.vision.control)} tone={a.vision.control === 0 && a.minutes > 20 ? "bad" : undefined} />
             </div>
-            <div style={{ flex: "1 1 380px", minWidth: 0 }}>
-              {a.deaths.length === 0 ? (
-                <p style={{ fontSize: 14, fontWeight: 700 }}>{t("No death in this game.", "Aucune mort dans cette partie.")}</p>
-              ) : (
-                <ol style={{ display: "grid", gap: 6 }}>
-                  {a.deaths.map((d, i) => (
-                    <li key={i} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 10px", padding: "8px 12px", borderRadius: 9, background: "rgba(255,255,255,0.035)", fontSize: 13 }}>
-                      <span style={{ display: "grid", placeItems: "center", width: 20, height: 20, borderRadius: 20, background: ENEMY, color: "#0e1210", fontSize: 10.5, fontWeight: 800 }}>{i + 1}</span>
-                      <span style={{ fontWeight: 800, fontVariantNumeric: "tabular-nums", width: 40 }}>{clock(d.t)}</span>
-                      <span style={{ flex: "1 1 130px" }}>{t("in", "dans")} {zoneName(d.zone, lang)}</span>
-                      {d.foes >= 2 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`against ${d.foes}`, `face à ${d.foes}`)}</span>}
-                      {(d.near === 0 || (d.near == null && d.alone)) && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("no ally in reach", "aucun allié à portée")}</span>}
-                      {d.near != null && d.near > 0 && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(255,255,255,0.07)", fontSize: 11, fontWeight: 700 }}>{t(`${d.near} ${d.near > 1 ? "allies" : "ally"} in reach`, `${d.near} allié${d.near > 1 ? "s" : ""} à portée`)}</span>}
-                      {(d.zone === "enemyJungle" || d.zone === "enemyBase") && <span style={{ padding: "1px 8px", borderRadius: 99, background: "rgba(232,135,124,0.16)", fontSize: 11, fontWeight: 700 }}>{t("too deep", "trop avancé")}</span>}
-                      <span style={{ fontSize: 11.5, color: "var(--color-mute)", fontVariantNumeric: "tabular-nums" }}>{t("team", "équipe")} {sg(d.lead)}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-              <div style={{ marginTop: 14, display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))" }}>
-                <Tile label={t("Wards placed", "Balises posées")} value={String(a.vision.placed)} />
-                <Tile label={t("Wards removed", "Balises détruites")} value={String(a.vision.killed)} />
-                <Tile label={t("Control wards", "Balises de contrôle")} value={String(a.vision.control)} tone={a.vision.control === 0 && a.minutes > 20 ? "bad" : undefined} />
-              </div>
-            </div>
-          </div>
+          </RiftReplay>
         </Card>
       )}
 

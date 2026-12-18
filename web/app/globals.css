@@ -3671,3 +3671,48 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 .jg-pet:hover { transform: translateY(-3px); }
 .jg-pet:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .jg-pet, .jg-pet:hover, .jg-pet:active { transition: none; transform: none; } }
+
+/* Match page, where the fights happened: the real Rift (Spirit Blossom) with the ten players minute by minute, the
+   player's deaths numbered on it and in the list beside it; a slider and a play button walk through the game. */
+.rr { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.rr-left { flex: 0 1 540px; min-width: 260px; }
+.rr-right { flex: 1 1 380px; min-width: 0; align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.rr-foot { margin-top: auto; }
+.rr-map { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #0b0d14; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 36px -24px #000; }
+.rr-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.1) saturate(1.05); }
+.rr-p { position: absolute; z-index: 2; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 99px; box-shadow: 0 0 0 2px var(--ring), 0 4px 10px rgb(0 0 0 / 0.65); }
+.rr-p.is-me { z-index: 3; width: 36px; height: 36px; box-shadow: 0 0 0 2.5px var(--ring), 0 0 16px -2px var(--ring), 0 4px 10px rgb(0 0 0 / 0.65); }
+.rr-death { position: absolute; z-index: 4; transform: translate(-50%, -50%); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 99px; background: var(--color-enemy); color: #0e1210; font-size: 11px; font-weight: 800; box-shadow: 0 0 0 2px #0b0d14; opacity: 0.8; cursor: pointer; transition: opacity 0.15s; }
+.rr-death:hover, .rr-death.is-on { opacity: 1; }
+.rr-death.is-on { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 0 0 2px #0b0d14, 0 0 0 7px color-mix(in oklab, var(--color-enemy) 35%, transparent); }
+.rr-mark { position: absolute; z-index: 1; width: 12px; height: 12px; transform: translate(-50%, -50%); border-radius: 99px; }
+.rr-mark.is-kill { background: #86b9e8; box-shadow: 0 0 0 2px #0b0d14; }
+.rr-mark.is-assist { box-shadow: inset 0 0 0 2px #86b9e8, 0 0 0 1.5px #0b0d14; }
+/* What went wrong, beside the death: above it and to its right, or to its left near the right edge, below it near the top. */
+.rr-call { position: absolute; z-index: 6; transform: translate(18px, calc(-100% - 8px)); display: grid; gap: 2px; padding: 7px 11px; border-radius: 10px; white-space: nowrap; pointer-events: none;
+  background: rgb(14 18 16 / 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 10px 24px -10px #000; }
+.rr-call.is-left { transform: translate(calc(-100% - 18px), calc(-100% - 8px)); }
+.rr-call.is-down { transform: translate(18px, 12px); }
+.rr-call.is-left.is-down { transform: translate(calc(-100% - 18px), 12px); }
+.rr-call b { font-size: 12.5px; font-weight: 800; color: var(--color-ink); }
+.rr-call span { font-size: 12px; font-weight: 700; color: #f2b0a7; }
+.rr-bar { margin-top: 12px; display: flex; align-items: flex-end; gap: 14px; }
+.rr-play { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; color: #0e1210; background: var(--color-accent-hi); cursor: pointer; transition: transform 0.15s var(--ease-out); }
+.rr-play:active { transform: scale(0.94); }
+.rr-play svg { width: 15px; height: 15px; }
+.rr-track { position: relative; flex: 1; min-width: 0; padding-top: 22px; }
+.rr-track input { display: block; width: 100%; height: 6px; margin: 0 0 17px; border-radius: 6px; -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: linear-gradient(90deg, var(--color-accent-hi) var(--p), rgb(255 255 255 / 0.1) var(--p)); }
+.rr-track input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 4px rgb(181 214 167 / 0.35); }
+.rr-track input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 0 0 4px rgb(181 214 167 / 0.35); }
+.rr-tick { position: absolute; top: 0; transform: translateX(-50%); display: grid; place-items: center; width: 18px; height: 18px; border-radius: 99px; background: var(--color-enemy); color: #0e1210; font-size: 10px; font-weight: 800; cursor: pointer; }
+.rr-now { flex: none; min-width: 54px; margin-bottom: 10px; text-align: right; font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.rr-legend { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--color-mute); }
+.rr-legend li { display: flex; align-items: center; gap: 6px; }
+.rr-legend i { width: 11px; height: 11px; border-radius: 99px; box-shadow: 0 0 0 2px var(--ring); }
+.rr-legend b { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; background: var(--color-enemy); color: #0e1210; font-size: 9.5px; font-weight: 800; }
+.rr-list { display: grid; gap: 6px; }
+.rr-list button { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 9px; background: rgb(255 255 255 / 0.035); font-size: 13px; text-align: left; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s; }
+.rr-list button:hover { background: rgb(255 255 255 / 0.06); }
+.rr-list button.is-on { background: color-mix(in oklab, var(--color-enemy) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-enemy) 42%, transparent); }
+@media (max-width: 640px) { .rr-left { flex-basis: 100%; } }

@@ -183,34 +183,3 @@ export function PlayerBars({ players, metrics, teams, fr }: { players: BarPlayer
     </div>
   );
 }
-
-export type MapPoint = { t: number; x: number; y: number; kind: "kill" | "death" | "assist"; text: string; n?: number };
-
-/** Where the player's kills, assists and deaths happened, on the minimap. Deaths are numbered like the list beside it. */
-export function KillMap({ src, points, size = 340 }: { src: string; points: MapPoint[]; size?: number }) {
-  const [hover, setHover] = useState<number | null>(null);
-  const MAP = 14870;
-  const pos = (p: MapPoint) => ({ left: `${Math.max(2, Math.min(98, (p.x / MAP) * 100))}%`, top: `${Math.max(2, Math.min(98, 100 - (p.y / MAP) * 100))}%` });
-  const order = { assist: 0, kill: 1, death: 2 };
-  const sorted = points.map((p, i) => ({ p, i })).sort((a, b) => order[a.p.kind] - order[b.p.kind]);
-  return (
-    <div style={{ position: "relative", width: "100%", maxWidth: size, aspectRatio: "1 / 1", borderRadius: 12, overflow: "hidden", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.1)", background: "#0b0d14" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.55, filter: "saturate(0.6)" }} />
-      {sorted.map(({ p, i }) => {
-        const death = p.kind === "death", kill = p.kind === "kill", s = death ? 20 : kill ? 13 : 9;
-        return (
-          <span key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
-            style={{ position: "absolute", ...pos(p), width: s + 8, height: s + 8, transform: "translate(-50%, -50%)", display: "grid", placeItems: "center", zIndex: hover === i ? 4 : death ? 3 : 2 }}>
-            <span style={{ width: s, height: s, borderRadius: 99, display: "grid", placeItems: "center", background: death ? ENEMY : kill ? ALLY : "transparent", border: `2px solid ${death || kill ? "#0b0d14" : ALLY}`, color: "#0e1210", fontSize: 10, fontWeight: 800, lineHeight: 1 }}>{death ? p.n : ""}</span>
-          </span>
-        );
-      })}
-      {hover != null && (
-        <div style={{ position: "absolute", ...pos(points[hover]), transform: `translate(${points[hover].x > MAP * 0.6 ? "-105%" : "14px"}, ${points[hover].y > MAP * 0.75 ? "10px" : "-110%"})`, pointerEvents: "none", background: "rgb(16 20 18 / 0.94)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, padding: "5px 9px", fontSize: 11.5, color: INK, whiteSpace: "nowrap", zIndex: 6, boxShadow: "0 8px 24px rgba(0,0,0,0.5)" }}>
-          <span style={{ color: MUTE, fontVariantNumeric: "tabular-nums" }}>{clock(points[hover].t)}</span> · {points[hover].text}
-        </div>
-      )}
-    </div>
-  );
-}
