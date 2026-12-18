@@ -1706,6 +1706,9 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
   const kp = Math.round((100 * played.reduce((x, l) => x + l.kp, 0)) / Math.max(1, played.length));
   // The player's game score over these games (remakes left out), in place of the kill participation on the top panel.
   const avgScore = Math.round(played.reduce((x, l) => x + l.me.score, 0) / Math.max(1, played.length));
+  // MVP (best score of the winners) and ACE (best of the losers): how many times, and on which games.
+  const star = (l: Line) => (!l.remake && (l.me.tag === "MVP" || l.me.tag === "ACE") ? l.me.tag : null);
+  const mvps = lines.filter((l) => star(l) === "MVP").length, aces = lines.filter((l) => star(l) === "ACE").length;
   const days = new Map<string, Line[]>();
   for (const l of lines) {
     const day = new Date(l.end).toLocaleDateString(localeOf(L.lang), { month: "short", day: "2-digit", timeZone: "UTC" });
@@ -1745,7 +1748,13 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
         <div className="my-auto grid grid-cols-3 gap-6 py-2">
           {stat(t.winRate, f.pct(wr / 100, 0), <><span className="ink-win">{all.wins}{t.w}</span> - <span className="ink-loss">{all.games - all.wins}{t.l}</span></>, wrTone(wr))}
           {stat("KDA", d(kda(all), 2), <>{d(all.k / n)} / <span className="text-enemy">{d(all.d / n)}</span> / {d(all.a / n)}</>, kdaTone(kda(all)))}
-          {stat(t.avgScore, String(avgScore), <span className={lines.filter((l) => l.me.teamPosition === "UTILITY").length * 2 > lines.length ? "" : "font-bold text-ink"}>{d(all.cs / Math.max(1, all.minutes))} CS/m</span>, scoreTone(avgScore))}
+          {stat(t.avgScore, mvps + aces > 0 ? (
+            <span className="flex items-center gap-3">
+              <span>{avgScore}</span>
+              {/* Small, beside the score that makes them: the same dots as under the games. */}
+              <span className="mvp-ace"><span className="is-mvp">{mvps} MVP</span><span className="is-ace">{aces} ACE</span></span>
+            </span>
+          ) : String(avgScore), <span className={lines.filter((l) => l.me.teamPosition === "UTILITY").length * 2 > lines.length ? "" : "font-bold text-ink"}>{d(all.cs / Math.max(1, all.minutes))} CS/m</span>, scoreTone(avgScore))}
         </div>
         {/* The games, oldest to newest: small pills tinted by the result, the champion played glowing behind. */}
         <div>
@@ -1753,10 +1762,14 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
             {[...lines].reverse().map((l) => {
               const c = championByKey(l.me.championId);
               return <span key={l.id} className={`pill ${l.remake ? "is-r" : l.win ? "is-w" : "is-l"}`} style={c ? ({ "--img": `url(/dd/champion/${c.id}.webp)` } as React.CSSProperties) : undefined}
-                title={`${c?.name ?? ""} · ${l.remake ? t.remake : l.win ? t.victory : t.defeat} · ${l.me.kills}/${l.me.deaths}/${l.me.assists}`} />;
+                title={`${c?.name ?? ""} · ${l.remake ? t.remake : l.win ? t.victory : t.defeat} · ${l.me.kills}/${l.me.deaths}/${l.me.assists}${star(l) ? ` · ${star(l)}` : ""}`} />;
             })}
           </div>
-          <p className="top-foot flex justify-between text-[10px] text-mute" style={{ marginTop: 3 }}><span>{t.older}</span><span>{t.newer}</span></p>
+          {/* Under each game where the player was MVP (gold) or ACE (lilac), a small dot: the row has the pills' own widths. */}
+          <div className="pill-dots" aria-hidden>
+            {[...lines].reverse().map((l) => <i key={l.id} className={star(l) === "MVP" ? "is-mvp" : star(l) === "ACE" ? "is-ace" : ""} />)}
+          </div>
+          <p className="top-foot flex justify-between text-[10px] text-mute" style={{ marginTop: 0 }}><span>{t.older}</span><span>{t.newer}</span></p>
         </div>
         {form === "lab" && <FormLab lines={lines} L={L} kp={kp} />}
       </div>
