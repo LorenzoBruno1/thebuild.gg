@@ -1443,6 +1443,21 @@ main { counter-reset: hud; }
 .wo-dots i { display: grid; place-items: center; height: 14px; }
 .wo-dots i::before { content: ""; width: var(--s); height: var(--s); border-radius: 99px; background: var(--c); }
 .wo-dots li.is-ally span:first-of-type, .wo-dots li.is-enemy span:first-of-type { color: rgb(255 255 255 / 0.82); }
+/* The lane front line, between the two teams of the live game: per lane, a wide bar for the start and a thin one for late
+   game. Your colour rises from below (your team is listed below), theirs comes down from above; a faint line marks even. */
+.lf { flex: none; padding: 0 4px 2px; }
+.lf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-label); cursor: help; }
+.lf-key { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--color-mute); }
+.lf-key i { height: 10px; border-radius: 9px; background: linear-gradient(var(--color-enemy) 50%, var(--color-ally) 50%); }
+.lf-key i.is-early { width: 6px; } .lf-key i.is-late { width: 3px; margin-left: 6px; }
+.lf-cols { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; }
+.lf-cols::before { content: ""; position: absolute; left: 6%; right: 6%; top: 19px; border-top: 1px dashed rgb(255 255 255 / 0.14); }
+.lf-cols li { display: grid; justify-items: center; gap: 5px; cursor: help; }
+.lf-bars { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 38px; }
+.lf-bars i { position: relative; height: 100%; overflow: hidden; border-radius: 9px; background: var(--color-enemy); }
+.lf-bars i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--p); background: var(--color-ally); box-shadow: 0 -2px 0 var(--color-deep); }
+.lf-bars i.is-early { width: 9px; } .lf-bars i.is-late { width: 4px; }
+.lf-role { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; color: var(--color-mute); }
 /* The shop block takes the full width, the parts side by side; the explanations follow underneath, in columns. */
 @media (min-width: 761px) {
   .bc-foot.is-solo { grid-template-columns: minmax(0, 1fr); }

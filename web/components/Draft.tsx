@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { Role } from "@/lib/recommend";
 import { GAMES } from "@/lib/brand";
 import { PlayerForm } from "./PlayerForm";
@@ -187,24 +187,28 @@ function Row({ s, side, t }: { s: Slot; side: "ally" | "enemy"; t: Strings }) {
 
 type Group = [team: Slot[], label: string, text: string, border: string, side: "ally" | "enemy"];
 
-function Lists({ groups, t }: { groups: Group[]; t: Strings }) {
+function Lists({ groups, t, between }: { groups: Group[]; t: Strings; between?: ReactNode }) {
   return (
     <div className="card flex min-h-0 flex-col gap-3 p-3">
-      {groups.map(([team, label, text, , side]) => (
-        <section key={label} className="flex min-h-0 flex-col" style={{ flex: `0 ${team.length} auto` }}>
+      {groups.map(([team, label, text, , side], g) => (
+        <Fragment key={label}>
+        {g === 1 && between}
+        <section className="flex min-h-0 flex-col" style={{ flex: `0 ${team.length} auto` }}>
           <h2 className={`mb-2 flex shrink-0 items-center gap-2 font-display text-sm font-bold ${text}`}>
             <span aria-hidden className={`size-2 rounded-full ${side === "ally" ? "bg-ally shadow-[0_0_10px_var(--color-ally)]" : "bg-enemy shadow-[0_0_10px_var(--color-enemy)]"}`} />{label}
             <span aria-hidden className={`h-px flex-1 bg-gradient-to-r to-transparent ${side === "ally" ? "from-ally/50" : "from-enemy/50"}`} />
           </h2>
           <ul className="stagger grid min-h-0 auto-rows-[minmax(0,3.75rem)] grid-cols-[minmax(0,1fr)] gap-1.5" style={{ height: `${team.length * 4.125}rem` }}>{team.map((s, i) => <Row key={i} s={s} side={side} t={t} />)}</ul>
         </section>
+        </Fragment>
       ))}
     </div>
   );
 }
 
-/** Enemies first, then your team. Desktop: full rows. Phone: two icon strips, rows behind a disclosure. */
-export async function Teams({ allies, enemies, allyLabel, enemyLabel }: { allies: Slot[]; enemies: Slot[]; allyLabel?: string; enemyLabel?: string }) {
+/** Enemies first, then your team. Desktop: full rows. Phone: two icon strips, rows behind a disclosure.
+ * `between` sits between the two teams on desktop (the live game's lane front line), under both strips on a phone. */
+export async function Teams({ allies, enemies, allyLabel, enemyLabel, between }: { allies: Slot[]; enemies: Slot[]; allyLabel?: string; enemyLabel?: string; between?: ReactNode }) {
   const t = T[await getLang()];
   allyLabel ??= t.yourTeam;
   enemyLabel ??= t.opponents;
@@ -215,7 +219,7 @@ export async function Teams({ allies, enemies, allyLabel, enemyLabel }: { allies
   const detailed = [...allies, ...enemies].some((s) => s.riotId !== undefined);
   return (
     <div className="lg:flex lg:min-h-0 lg:flex-col">
-      <div className="hidden lg:flex lg:min-h-0 lg:flex-col"><Lists groups={groups} t={t} /></div>
+      <div className="hidden lg:flex lg:min-h-0 lg:flex-col"><Lists groups={groups} t={t} between={between} /></div>
       <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:hidden">
         {groups.map(([team, label, text, border]) => (
           <section key={label}>
@@ -236,6 +240,7 @@ export async function Teams({ allies, enemies, allyLabel, enemyLabel }: { allies
             </ul>
           </section>
         ))}
+        {between && <div className="sm:col-span-2">{between}</div>}
         {detailed && (
           <details className="group sm:col-span-2">
             <summary className="card cap flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-bold text-mute">

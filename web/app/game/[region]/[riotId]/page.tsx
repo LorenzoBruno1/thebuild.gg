@@ -14,6 +14,7 @@ import { parseRiotId, regionInfo } from "@/lib/regions";
 import { RiotError, getAccount, getActiveGame, getMatch, getMatchIds, getSoloRank, getSummoner, hasSummoner, type Participant } from "@/lib/riot";
 import { NotInGame } from "@/components/NotInGame";
 import { WinOdds } from "@/components/WinOdds";
+import { LaneFront, type Lane } from "@/components/LaneFront";
 import { getPrefs } from "@/lib/userPrefs";
 import { isSkin } from "@/lib/skins";
 import { allChampions, antiHeal, championById, championByKey, ddVersion, compModel, loadBuild, offense, profiles, rolePriors, rune, spell } from "@/lib/dd";
@@ -343,6 +344,11 @@ export default async function GamePage({ params, searchParams }: Props) {
 
   // Who queued together: looked up once for the ten players, streamed in beside their names.
   const premades = findPremades(reg.cluster, game.participants).catch(() => new Map<string, Premade>());
+  // The lanes face to face (same role order on both sides), for the front line between the two teams.
+  const lanes: Lane[] = classic && allies.length === 5 && enemies.length === 5 ? allies.flatMap((p, i) => {
+    const role = roleMap.get(p), ally = championByKey(p.championId), foe = championByKey(enemies[i].championId);
+    return role && ally && foe ? [{ role, ally, foe }] : [];
+  }) : [];
   const allySlots = allies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, p === me, lang, premades));
   const enemySlots = enemies.map((p) => slotOf(p, roleMap.get(p), reg.platform, region, false, lang, premades));
 
@@ -374,7 +380,7 @@ export default async function GamePage({ params, searchParams }: Props) {
             <WinOdds allies={allies} enemies={enemies} roles={allies.map((p) => roleMap.get(p))} platform={reg.platform} blueSide={me.teamId === 100} lang={lang} />
           </Suspense>
         )}
-        <Teams allies={allySlots} enemies={enemySlots} />
+        <Teams allies={allySlots} enemies={enemySlots} between={lanes.length === 5 ? <LaneFront lanes={lanes} lang={lang} /> : undefined} />
         {game.bannedChampions.some((b) => b.championId > 0) && (
           <div className="flex shrink-0 flex-wrap items-center gap-1 text-xs text-mute">
             <span className="cap mr-1">{t.bans}</span>
