@@ -1875,10 +1875,11 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
  * Remakes and games under 15 minutes are left out too: their per-minute numbers say nothing.
  */
 async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; puuid: string; tier: string | null; lang: Lang }) {
-  const ids = await getMatchIds(cluster, puuid, 420, 50).catch(() => [] as string[]);
+  // A refused list (key expired, rate limit) is not "no game": the analysis says Riot is not answering.
+  const ids = await getMatchIds(cluster, puuid, 420, 50).catch(() => null);
   const games: AnalysisGame[] = [];
   let missing = 0;
-  for (let i = 0; i < ids.length; i += 10) {
+  for (let i = 0; ids && i < ids.length; i += 10) {
     for (const r of await Promise.allSettled(ids.slice(i, i + 10).map((id) => getMatch(cluster, id)))) {
       if (r.status === "rejected") { missing++; continue; }
       const l = r.value ? lineOf(r.value, puuid) : null;
@@ -1895,7 +1896,7 @@ async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; pu
   games.sort((a, b) => b.end - a.end);
   return (
     <div className="space-y-3">
-      <AccountAnalysis games={games} missing={missing} tier={tier} lang={lang} />
+      <AccountAnalysis games={games} missing={missing} down={!ids} tier={tier} lang={lang} />
       <ChampionsToTry cluster={cluster} puuid={puuid} tier={tier} lang={lang} />
     </div>
   );

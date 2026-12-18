@@ -53,7 +53,7 @@ const TXT = {
     overall: "Overall", looksLike: "Your numbers look like a", recentVsOld: (n: number) => `Your last ${n} games against the ${n} before`,
     before: "Before", now: "Now", strong: "Strength", work: "To work on", you: "You", usual: (tier: string) => `${tier}, usual`,
     beats: (n: number, tier: string) => `On average better than ${n}% of ${tier} players at the same position`,
-    perMin: "/min", perGame: "per game", sec: "s", none: "No ranked solo game to read yet.",
+    perMin: "/min", perGame: "per game", sec: "s", none: "No ranked solo game to read yet.", down: "Riot is not answering right now, so your games cannot be read. Reload in a minute.",
     missing: (n: number) => `${n} more games could not be read yet: Riot limits how fast we read. Reload in a minute to add them.`,
     fam: { fight: "Fighting", survive: "Survival", farm: "Farm and gold", vision: "Vision", objectives: "Objectives", support: "Support" } as Record<string, string>,
     stat: { dmg: "Damage to champions", kp: "Kill participation", cc: "Crowd control", deaths: "Deaths", cs: "Farm", gold: "Gold", vision: "Vision score", wards: "Wards placed", control: "Control wards", towers: "Damage to towers", heal: "Heals and shields" } as Record<Key, string>,
@@ -67,7 +67,7 @@ const TXT = {
     overall: "Note globale", looksLike: "Tes chiffres ressemblent à ceux d'un joueur", recentVsOld: (n: number) => `Tes ${n} dernières parties face aux ${n} d'avant`,
     before: "Avant", now: "Maintenant", strong: "Point fort", work: "À travailler", you: "Toi", usual: (tier: string) => `${tier}, en général`,
     beats: (n: number, tier: string) => `En moyenne, mieux que ${n} % des joueurs ${tier} au même poste`,
-    perMin: "/min", perGame: "par partie", sec: "s", none: "Pas encore de partie classée solo à lire.",
+    perMin: "/min", perGame: "par partie", sec: "s", none: "Pas encore de partie classée solo à lire.", down: "Riot ne répond pas pour l'instant : tes parties ne peuvent pas être lues. Recharge dans une minute.",
     missing: (n: number) => `${n} parties n'ont pas encore pu être lues : Riot limite la vitesse de lecture. Recharge dans une minute pour les ajouter.`,
     fam: { fight: "Combat", survive: "Survie", farm: "Farm et or", vision: "Vision", objectives: "Objectifs", support: "Soutien" } as Record<string, string>,
     stat: { dmg: "Dégâts aux champions", kp: "Participation aux kills", cc: "Contrôle des ennemis", deaths: "Morts", cs: "Farm", gold: "Or", vision: "Score de vision", wards: "Balises posées", control: "Balises de contrôle", towers: "Dégâts aux tours", heal: "Soins et boucliers" } as Record<Key, string>,
@@ -171,7 +171,8 @@ function looksLike(games: AnalysisGame[], all: AnalysisGame[]): { tier: Tier; di
 
 const tone = (s: number) => (s >= 60 ? "is-good" : s < 40 ? "is-low" : "");
 
-export function AccountAnalysis({ games, missing = 0, tier, lang }: { games: AnalysisGame[]; /** Games Riot refused this time (rate limit): read on the next visit. */ missing?: number; /** The player's solo tier, for the default comparison. */ tier: string | null; lang: Lang }) {
+export function AccountAnalysis({ games, missing = 0, down = false, tier, lang }: { games: AnalysisGame[]; /** Games Riot refused this time (rate limit): read on the next visit. */ missing?: number;
+  /** Riot refused even the list of games (key expired, rate limit): say so, not "no game". */ down?: boolean; /** The player's solo tier, for the default comparison. */ tier: string | null; lang: Lang }) {
   const t = TXT[lang === "fr" ? "fr" : "en"];
   const fr = lang === "fr";
   const [count, setCount] = useState(Math.min(50, games.length) > 20 ? 50 : 20);
@@ -188,7 +189,7 @@ export function AccountAnalysis({ games, missing = 0, tier, lang }: { games: Ana
   const read = readAt(list, vs, keys, withSupport), readNew = readAt(recent, vs, keys, withSupport), readOld = readAt(older, vs, keys, withSupport);
   const like = looksLike(list, list), likeNew = looksLike(recent, list), likeOld = looksLike(older, list);
 
-  if (!games.length) return <section className="aa glass rounded-lg ring-1 ring-white/[0.08]"><p className="aa-empty">{t.none}</p></section>;
+  if (!games.length) return <section className="aa glass rounded-lg ring-1 ring-white/[0.08]"><p className="aa-empty">{down || missing > 0 ? t.down : t.none}</p></section>;
 
   const nf = (x: number, digits = 0) => x.toLocaleString(fr ? "fr-FR" : "en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const fmt = (k: Key, v: number) => {
