@@ -2892,6 +2892,17 @@ a.pro-who:hover b { color: var(--color-accent-hi); text-decoration: underline; t
 .lp-row-mark:has(img) { box-shadow: 0 0 0 2px var(--c); }
 .lp-row .lp-title { display: block; margin-top: 3px; font-size: 16px; line-height: 1.2; white-space: normal; color: var(--color-ink); }
 .lp-row-text { display: block; margin-top: 5px; font-size: 13px; line-height: 1.45; color: rgb(255 255 255 / 0.86); }
+/* Not room for every note side by side beside the map (a narrow window, or the five notes of a bot lane in a live game):
+   below 140px a note fell to a word per line. Then they go on rows of equal notes instead, never one alone under a full
+   row: five as three and two, four as two and two. The widths are the block's: the map and its gap take 320px, the notes'
+   own padding 12px, and n notes 140px each with 22px between (five on three columns down to 130px each). */
+.kit-plan { container: lp / inline-size; }
+@media (min-width: 641px) {
+  @container lp (max-width: 1119.98px) { .lp-rows:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } }
+  @container lp (max-width: 957.98px) { .lp-rows:has(> :nth-child(4):last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
+  @container lp (max-width: 795.98px) { .lp-rows:has(> :nth-child(3):last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
+  @container lp (max-width: 765.98px) { .lp-rows:has(> :nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}
 @media (max-width: 640px) {
   .lp-rows { flex-direction: column; align-items: stretch; gap: 26px; padding: 12px 4px 4px; }
   .lp-row { max-width: none; }
