@@ -52,7 +52,7 @@ function questions(lang: Lang): QA[] {
     { g: 3, q: "Sur quels serveurs le site fonctionne-t-il ?", a: <p>{servers}.</p> },
     { g: 3, q: "Le site est-il à jour avec le dernier patch ?", a: <p>Les objets, leurs prix et leurs effets viennent des données officielles de Riot, actuellement celles du patch {patch}. Les changements récents sont résumés dans les <Link href="/patch">notes de patch</Link>.</p> },
     { g: 3, q: "Mon pseudo est-il enregistré quand je fais une recherche ?", a: <p>Pas dans une base de données. Il sert à demander ta partie à Riot, et seul ton navigateur garde tes dernières recherches pour te les reproposer. Le détail est dans la <Link href="/privacy">politique de confidentialité</Link>.</p> },
-    { g: 3, q: "J'ai trouvé une erreur ou j'ai une idée. À qui écrire ?", a: <p>Écris-nous à {mail}.</p> },
+    { g: 3, q: "J'ai trouvé une erreur ou j'ai une idée. À qui écrire ?", a: <p>Écris-la dans la boîte à idées, en bas de chaque page : on lit tout. Tu peux aussi nous écrire à {mail}.</p> },
   ];
   return [
     { g: 0, q: "What is thebuild.gg?", a: <p>A site that gives you the build to play in your League of Legends game: the items, in order, chosen for your champion and for the enemy team.</p> },
@@ -73,7 +73,7 @@ function questions(lang: Lang): QA[] {
     { g: 3, q: "Which servers does the site work on?", a: <p>{servers}.</p> },
     { g: 3, q: "Is the site up to date with the latest patch?", a: <p>Items, prices and effects come from Riot&apos;s official data, currently patch {patch}. Recent changes are summed up in the <Link href="/patch">patch notes</Link>.</p> },
     { g: 3, q: "Is my name stored when I search?", a: <p>Not in a database. It is used to ask Riot for your game, and only your browser keeps your last searches to offer them again. The details are in the <Link href="/privacy">privacy policy</Link>.</p> },
-    { g: 3, q: "I found a mistake or I have an idea. Who do I write to?", a: <p>Write to us at {mail}.</p> },
+    { g: 3, q: "I found a mistake or I have an idea. Who do I write to?", a: <p>Put it in the idea box at the bottom of every page: we read everything. You can also write to us at {mail}.</p> },
   ];
 }
 

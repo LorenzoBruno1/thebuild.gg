@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GAMES } from "@/lib/brand";
 import { COMMON, fmt, type Lang } from "@/lib/i18n";
 import { Mark } from "./Header";
+import { IdeaBox } from "./IdeaBox";
 import { LangSwitch } from "./LangSwitch";
 import { SOCIAL } from "./social";
 
@@ -10,7 +11,7 @@ const T = {
   en: { explore: "Explore", patch: "Patch notes", you: "Your account", account: "Account settings", signIn: "Sign in", legal: "Legal", privacy: "Privacy policy", terms: "Terms of service", community: "Community", soon: "Soon", rights: "All rights reserved." },
 } as const;
 
-/** The site map at the bottom of every page: the brand on the left, then a column per kind of link, then the Riot notice. Only pages that exist are linked. */
+/** The site map at the bottom of every page, under the idea box: the brand on the left, then a column per kind of link, then the Riot notice. Only pages that exist are linked. */
 export function Footer({ lang }: { lang: Lang }) {
   const c = COMMON[lang], t = T[lang];
   const cols: { title: string; links: [string, string][] }[] = [
@@ -20,6 +21,7 @@ export function Footer({ lang }: { lang: Lang }) {
   ];
   return (
     <footer className="ft">
+      <IdeaBox lang={lang} />
       <div className="ft-top">
         <div className="ft-brand">
           <Link href="/" className="ft-logo"><Mark className="size-7" /><span>thebuild.gg</span></Link>

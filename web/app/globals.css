@@ -2394,6 +2394,36 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 @media (min-width: 640px) { .ft-bottom { padding-left: 24px; padding-right: 24px; } }
 .ft-bottom p:first-child { color: rgb(255 255 255 / 0.55); }
 @media (max-width: 900px) { .ft-top { grid-template-columns: repeat(2, 1fr); } .ft-brand { grid-column: 1 / -1; } }
+/* The idea box at the top of the footer, on every page. It sits on the footer's own grid, so its title starts on the
+   brand's line, the field runs from Explore to Legal and the mascot stands in the Community column. */
+.ft-idea { max-width: 1240px; margin: 0 auto; padding: 36px 12px 34px; display: grid; grid-template-columns: 1.3fr 1.6fr repeat(3, 1fr); gap: 32px; align-items: start; border-bottom: 1px solid rgb(255 255 255 / 0.06); }
+@media (min-width: 640px) { .ft-idea { padding-left: 24px; padding-right: 24px; } }
+.ft-idea-head h2 { display: grid; font-family: var(--font-display); font-size: 19px; font-weight: 800; line-height: 1.3; color: var(--color-ink); }
+.ft-idea-head p { margin-top: 8px; max-width: 30ch; font-size: 13px; line-height: 1.5; color: rgb(255 255 255 / 0.62); }
+.ft-idea-form { grid-column: 2 / 5; min-width: 0; }
+.ft-idea-field { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 18px; border-radius: 999px; background: rgb(0 0 0 / 0.28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); transition: box-shadow 150ms; }
+.ft-idea-field:focus-within { box-shadow: inset 0 0 0 1px rgb(157 209 140 / 0.6); }
+.ft-idea-field input { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; background: none; outline: none; font-size: 14.5px; color: var(--color-ink); }
+.ft-idea-field input::placeholder { color: rgb(255 255 255 / 0.36); }
+.ft-idea-field .ft-idea-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ft-idea-send { flex: none; padding: 9px 20px; border-radius: 999px; font-size: 14px; font-weight: 800; transition: filter 150ms, transform 150ms var(--ease-out), opacity 150ms; }
+.ft-idea-send:active:not(:disabled) { transform: scale(0.97); }
+.ft-idea-send:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
+.ft-idea-kinds { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 12px 0 0; padding: 0 0 0 18px; border: 0; }
+.ft-idea-kinds label { cursor: pointer; }
+.ft-idea-kinds span { display: block; padding-bottom: 5px; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 700; color: var(--color-mute); transition: color 150ms, border-color 150ms; }
+.ft-idea-kinds input:checked + span { color: var(--color-ink); border-color: var(--color-accent-hi); }
+.ft-idea-kinds input:focus-visible + span { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .ft-idea-kinds label:hover input:not(:checked) + span { color: rgb(255 255 255 / 0.85); } }
+.ft-idea-done { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 48px; padding-left: 18px; font-size: 15px; font-weight: 700; color: var(--color-ink); animation: ft-idea-in 220ms var(--ease-out); }
+.ft-idea-done button { font-size: 13px; font-weight: 700; color: var(--color-label); text-decoration: underline; text-underline-offset: 3px; }
+.ft-idea-error { margin-top: 10px; padding-left: 18px; font-size: 13px; color: var(--color-enemy); animation: ft-idea-in 220ms var(--ease-out); }
+.ft-idea-error a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+@keyframes ft-idea-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .ft-idea-done, .ft-idea-error { animation: none; } }
+/* Phones and tablets: the title beside the mascot, the field on its own row under them. iOS zooms into any field under 16 px. */
+@media (max-width: 900px) { .ft-idea { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; } .ft-idea-form { grid-column: 1 / -1; grid-row: 2; } .ft-idea-pic { grid-column: 2; grid-row: 1; } }
+@media (max-width: 640px) { .ft-idea-field input { font-size: 16px; } }
 /* Names always on one line: each one's size follows its own length and the room its column really has
    (narrower on the live game page, beside the side column). --len is the number of letters; 0.56 em is about one letter of the display font. */
 .vs-side, .vs-duo-one { container-type: inline-size; min-width: 0; }
