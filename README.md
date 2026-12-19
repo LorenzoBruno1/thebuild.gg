@@ -147,6 +147,8 @@ Seuls les fichiers résumés vont dans le dépôt (quelques Ko à quelques Mo, d
 - **Comment ça marche** :
   1. Remplir `web/data/pros.json` avec les comptes suivis, un par ligne : `{ "name": "Pseudo", "team": "Équipe", "region": "EUW", "riotId": "Nom#TAG" }`. N'ajouter que des comptes vérifiés.
   2. Lancer `node scripts/probuilds.mjs` depuis `web/`, avec une clé Riot valide (`RIOT_API_KEY`). Il charge la dernière partie classée de chaque compte et écrit `web/data/probuilds.json`.
+     - En local, c'est automatique : `npm run dev` le lance en arrière-plan à chaque démarrage, comme la mise à jour du patch et des objets, sauf si le fichier a moins de 15 minutes. Le site n'attend pas : l'accueil se met à jour tout seul quand le fichier est écrit. Journal : `web/.data/probuilds.log`.
+     - Il ne redemande à Riot que les parties nouvelles et garde les identifiants des comptes dans `web/.data/pro-puuids.json` (non versionné) : environ 15 secondes au lieu de 30.
   3. En production : le relancer toutes les 10 minutes (tâche planifiée, domaine de Lorenzo) et élargir la liste.
 - **Format écrit** dans `web/data/probuilds.json` (les plus récentes d'abord, 6 affichées) :
   - `{ "patch": "16.23", "updated": "...", "games": [{ "player": "Pseudo", "team": "Équipe", "region": "EUW", "at": "2026-12-07T08:00:00Z", "champion": "Ahri", "vs": "Syndra", "win": true, "kda": [7, 2, 9], "keystone": 8112, "items": [6655, 3020, 4645] }] }`
