@@ -17,6 +17,7 @@ import { BuildCell } from "@/components/BuildCell";
 import { TIER_MARK, TierMark } from "@/components/TierMark";
 import { ChampionAnalysis, type ChampSort, type ChampStat } from "@/components/ChampionAnalysis";
 import { AccountAnalysis, type AnalysisGame } from "@/components/AccountAnalysis";
+import { BanAdvice, laneFoes, type BanGame } from "@/components/BanAdvice";
 import { TIER_ROLES, TIER_TEXT, tierlistFor, type Tier, type TierRole } from "@/lib/tierlist";
 import { CountUp } from "@/components/CountUp";
 import { type BuildScore } from "@/lib/buildScore";
@@ -1878,6 +1879,7 @@ async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; pu
   // A refused list (key expired, rate limit) is not "no game": the analysis says Riot is not answering.
   const ids = await getMatchIds(cluster, puuid, 420, 50).catch(() => null);
   const games: AnalysisGame[] = [];
+  const bans: BanGame[] = [];
   let missing = 0;
   for (let i = 0; ids && i < ids.length; i += 10) {
     for (const r of await Promise.allSettled(ids.slice(i, i + 10).map((id) => getMatch(cluster, id)))) {
@@ -1891,12 +1893,14 @@ async function AnalysisTab({ cluster, puuid, tier, lang }: { cluster: string; pu
         wards: p.wardsPlaced ?? 0, control: p.visionWardsBoughtInGame ?? 0, towers: p.damageDealtToTurrets ?? 0,
         heal: (p.totalHealsOnTeammates ?? 0) + (p.totalDamageShieldedOnTeammates ?? 0), cc: p.timeCCingOthers ?? 0,
       });
+      bans.push({ end: l.end, win: l.win, champ: p.championId, role: p.teamPosition, foes: laneFoes(p.teamPosition, l.teams[1]) });
     }
   }
   games.sort((a, b) => b.end - a.end);
   return (
     <div className="space-y-3">
       <AccountAnalysis games={games} missing={missing} down={!ids} tier={tier} lang={lang} />
+      <BanAdvice games={bans} tier={tier} lang={lang} />
       <ChampionsToTry cluster={cluster} puuid={puuid} tier={tier} lang={lang} />
     </div>
   );

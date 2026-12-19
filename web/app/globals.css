@@ -3695,6 +3695,26 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 .ct-why { display: grid; align-content: start; gap: 6px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.07); font-size: 13.5px; line-height: 1.4; }
 .ct-why em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
 .ct-more { width: max-content; gap: 14px; margin: 0 24px 20px; }
+/* What to ban, just before "Champions to try" and on its grid: three ban picks, then every lane opponent met twice or more. */
+.bn-card { display: grid; grid-template-rows: auto auto auto 1fr; gap: 14px; padding: 20px 24px 22px; }
+.bn-pos { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
+.bn-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.bn-dots i { width: 8px; height: 8px; border-radius: 9px; background: var(--loss-ink); opacity: 0.85; }
+.bn-dots i.is-w { background: var(--win-ink); }
+.bn-none { padding: 20px 24px; font-size: 14px; color: var(--color-mute); }
+.bn-all { padding: 18px 24px 20px; border-top: 1px solid rgb(255 255 255 / 0.07); }
+.bn-all-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+.bn-all-title span { font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--color-mute); }
+.bn-all ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
+.bn-all li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; font-size: 13.5px; }
+.bn-all img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.bn-all-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bn-all .bn-dots { flex-wrap: nowrap; gap: 3px; }
+.bn-all .bn-dots i { width: 6px; height: 6px; }
+.bn-all b { min-width: 2.4em; text-align: right; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-mute); }
+.bn-note { margin-top: 16px; max-width: 760px; font-size: 12px; line-height: 1.5; color: var(--color-mute); }
+@media (max-width: 1000px) { .bn-all ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bn-all ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
   .ct-grid { grid-template-columns: minmax(0, 1fr); }
   .ct-grid li + li { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.07); }
