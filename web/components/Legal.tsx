@@ -10,11 +10,11 @@ const T = dict(
 );
 
 /** Shared frame of the privacy policy and the terms: plain text, readable line length. */
-export async function Legal({ title, children }: { title: string; children: ReactNode }) {
+export async function Legal({ title, children, updated: when = LEGAL_UPDATED }: { title: string; children: ReactNode; /** "20 December 2026": a page changed on its own. */ updated?: string }) {
   const lang = await getLang();
   const t = T[lang];
-  const date = new Date(`${LEGAL_UPDATED} UTC`);
-  const updated = Number.isNaN(date.getTime()) ? LEGAL_UPDATED : date.toLocaleDateString(localeOf(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const date = new Date(`${when} UTC`);
+  const updated = Number.isNaN(date.getTime()) ? when : date.toLocaleDateString(localeOf(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <>
       <Header />
