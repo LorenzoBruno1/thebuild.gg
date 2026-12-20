@@ -92,22 +92,23 @@ body::after {
 @starting-style { .pop { opacity: 0; transform: translateY(-4px) scale(0.97); } }
 .pop[data-instant] { transition-duration: 0ms; }
 @media (prefers-reduced-motion: reduce) { .pop { transition-property: opacity; } }
-/* Menus that come out of their button: the panel grows from the corner it hangs from, then its rows arrive one after
-   the other, 25ms apart (--i, capped at 5 in the markup so the last row starts by 125ms). Under 300ms in all. */
-@keyframes menu-out { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
-@keyframes menu-row { from { opacity: 0; transform: translateY(-5px); } }
+/* Menus that come out of their button, drawn after the "menu that knows where it comes from": the panel grows from the
+   corner it hangs from, starting at 60% of its size, empty; then its rows arrive one after the other, 40ms apart
+   (--i, capped at 5 in the markup). About 0.45s in all: longer than our usual 300ms, because a quicker one went unnoticed. */
+@keyframes menu-out { from { opacity: 0; transform: translateY(-4px) scale(0.6); } }
+@keyframes menu-row { from { opacity: 0; transform: translateY(-8px); } }
 @keyframes menu-fade { from { opacity: 0; } }
-.menu-out { transform-origin: top right; animation: menu-out 170ms var(--ease-out) both; }
-.menu-out .menu-row { animation: menu-row 160ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 25ms); }
+.menu-out { transform-origin: top right; animation: menu-out 220ms var(--ease-out) both; }
+.menu-out .menu-row { animation: menu-row 200ms var(--ease-out) both; animation-delay: calc(70ms + var(--i, 0) * 40ms); }
 @media (prefers-reduced-motion: reduce) { .menu-out, .menu-out .menu-row { animation-name: menu-fade; } }
-/* The footer's language menu opens upwards from the left of its button: it grows from that bottom corner and the row nearest the button comes first
-   (--n is the number of rows, set on the list). */
-@keyframes menu-up { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
-@keyframes menu-row-up { from { opacity: 0; transform: translateY(5px); } }
+/* The footer's language menu opens upwards from the left of its button: it grows from that bottom corner and the row
+   nearest the button comes first (--n is the number of rows, set on the list). */
+@keyframes menu-up { from { opacity: 0; transform: translateY(4px) scale(0.6); } }
+@keyframes menu-row-up { from { opacity: 0; transform: translateY(8px); } }
 .ft-lang .menu-out { transform-origin: bottom left; }
 @media (prefers-reduced-motion: no-preference) {
   .ft-lang .menu-out { animation-name: menu-up; }
-  .ft-lang .menu-out .menu-row { animation-name: menu-row-up; animation-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 25ms); }
+  .ft-lang .menu-out .menu-row { animation-name: menu-row-up; animation-delay: calc(70ms + (var(--n, 1) - 1 - var(--i, 0)) * 40ms); }
 }
 /* Hidden hover cards near the right edge must never give the page a sideways scroll. */
 html { overflow-x: hidden; } /* hidden, not clip: Safari does not apply clip to the page itself, and a wide glow then let the page scroll sideways */
