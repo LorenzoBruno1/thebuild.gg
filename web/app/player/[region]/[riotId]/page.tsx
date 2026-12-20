@@ -30,9 +30,9 @@ import { getLang } from "@/lib/lang";
 import { TYPICAL, gameDelta, ladder, lpSeries, readIds, readLobby, readSolo, recordLp, unladder, writeIds, writeLobby, writeSolo, type Snap, type SoloGame } from "@/lib/lp";
 import { ago, kda, lineOf, SCORE_BASE, scoreParts, summarize, type Line, type Rated, type ScoreKey, deserved, deservedOver, rankOf, scoreGap, type Deserved } from "@/lib/profile";
 import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
-import { getSession } from "@/lib/session";
+import { getSession, type Session } from "@/lib/session";
 import { BANNER_FADE, BANNER_IMG, bannerSrc, isSkin } from "@/lib/skins";
-import { getPrefs } from "@/lib/userPrefs";
+import { getPrefs, type Prefs } from "@/lib/userPrefs";
 import { RiotError, getAccount, getActiveGame, getMatch, getMatchIds, getMatchRaw, getRanks, getSoloRank, getSummoner, type MatchPlayer, type Rank } from "@/lib/riot";
 
 type Props = { params: Promise<{ region: string; riotId: string }>; searchParams: Promise<{ q?: string; view?: string; sort?: string; form?: string }> };
@@ -73,7 +73,7 @@ const T = dict(
     rateTitle: "Riot's servers are busy", downTitle: "Profiles are unavailable",
     rateText: "Too many lookups at once. Try again in a few seconds.", downText: "We can't reach Riot right now. Try again in a moment.",
     retry: "Try again",
-    notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
+    hiddenTitle: "Hidden profile", hiddenText: "This player chose to hide their thebuild.gg profile.", hiddenSelf: "Hidden: only you can see this profile.", notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
     update: "Update", updated: "Up to date", inGame: "In game: see the live build", notInGame: "Not in a game right now",
     profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live",
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
@@ -120,7 +120,7 @@ const T = dict(
       rateTitle: "Les serveurs de Riot sont surchargés", downTitle: "Les profils sont indisponibles",
       rateText: "Trop de recherches en même temps. Réessaie dans quelques secondes.", downText: "Impossible de joindre Riot pour le moment. Réessaie dans un instant.",
       retry: "Réessayer",
-      notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
+      hiddenTitle: "Profil masqué", hiddenText: "Ce joueur a choisi de masquer son profil thebuild.gg.", hiddenSelf: "Masqué : toi seul vois ce profil.", notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
       update: "Mettre à jour", updated: "À jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
       profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct",
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
@@ -2049,12 +2049,16 @@ export default async function PlayerPage({ params, searchParams }: Props) {
     return shell(<StatePanel title={t.notId} tone="error"><p>{t.notIdText[0]}<span className="text-ink">Faker#KR1</span>{t.notIdText[1]}</p></StatePanel>);
   }
 
-  let account, summoner, ranks, live;
+  let account, summoner, ranks, live, prefs: Prefs | null = null, viewer: Session | null = null;
   try {
     account = await getAccount(reg.cluster, id.name, id.tag);
     if (!account) {
       return shell(<StatePanel title={t.notFound} tone="error"><p>{t.notFoundText[0]}<span className="text-ink">{id.name}#{id.tag}</span>{t.notFoundText[1]}</p></StatePanel>);
     }
+    // What the player set on /account (banner art, note, hidden), and whether the reader is that player. A hidden
+    // profile shows only that to others, before anything is asked of Riot or recorded about the player.
+    [prefs, viewer] = await Promise.all([getPrefs(account.puuid), getSession()]);
+    if (prefs?.hidden && viewer?.puuid !== account.puuid) return shell(<StatePanel title={t.hiddenTitle}><p>{t.hiddenText}</p></StatePanel>);
     [summoner, ranks, live] = await Promise.all([
       getSummoner(reg.platform, account.puuid),
       getRanks(reg.platform, account.puuid),
@@ -2080,8 +2084,6 @@ export default async function PlayerPage({ params, searchParams }: Props) {
   const queue = tab[1];
   const gameHref = `/game/${region}/${riotId}`;
   const tabCls = (on: boolean) => `-mb-px inline-flex h-11 items-center border-b-2 px-3 text-sm font-semibold ${on ? "ui-tab-on border-label text-ink" : "border-transparent text-mute hover:text-ink"}`;
-  // What the player set on /account (banner art, note), and whether the reader is that player.
-  const [prefs, viewer] = await Promise.all([getPrefs(account.puuid), getSession()]);
   const owner = viewer?.puuid === account.puuid;
   // Our champion ladder: recorded from this player's solo games, read by the header badge and the champion list.
   const champRanksP = loadChampRanks(reg.cluster, account.puuid, { name: account.gameName, tag: account.tagLine, region }, solo);
@@ -2117,6 +2119,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
             </h1>
             {/* The player's own words: plain text (React escapes it), never HTML. */}
             {prefs?.note && <p className="mt-1 max-w-[36rem] break-words text-sm italic text-mute">“{prefs.note}”</p>}
+            {prefs?.hidden && owner && <p className="pf-hidden">{t.hiddenSelf}</p>}
             <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
               <Suspense fallback={null}><ChampBadge ranks={champRanksP} L={L} /></Suspense>
               <Suspense fallback={null}><Level cluster={reg.cluster} puuid={account.puuid} solo={solo} L={L} /></Suspense>

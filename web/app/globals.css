@@ -3911,3 +3911,7 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 .rr-list button:hover { background: rgb(255 255 255 / 0.06); }
 .rr-list button.is-on { background: color-mix(in oklab, var(--color-enemy) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-enemy) 42%, transparent); }
 @media (max-width: 640px) { .rr-left { flex-basis: 100%; } }
+
+/* The profile's own player, when it is hidden: one small line under the note. */
+.pf-hidden { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-label); }
+

@@ -2,6 +2,7 @@ import { getAccount, getActiveGame, getMatch, getMatchIds, getRanks, getSoloRank
 import { ddVersion } from "@/lib/dd";
 import { norm, suggest } from "@/lib/players";
 import { parseRiotId, regionInfo } from "@/lib/regions";
+import { hiddenAmong } from "@/lib/userPrefs";
 
 /**
  * GET /api/players?q=fak&region=euw → up to 6 Riot IDs this server has seen, best match first.
@@ -47,14 +48,17 @@ export async function GET(req: Request) {
   if (id && !exact) {
     try {
       const a = await getAccount(reg.cluster, id.name, id.tag);
-      if (a) hits.unshift({ name: a.gameName, tag: a.tagLine, region: undefined, seen: Date.now() });
+      if (a) hits.unshift({ name: a.gameName, tag: a.tagLine, region: undefined, puuid: a.puuid, seen: Date.now() });
     } catch {
       // quota or Riot down: the seen players are still useful
     }
   }
 
+  // Players who hid their profile (/account) are not suggested. Only those whose puuid we know can be checked.
+  const top = hits.slice(0, 12);
+  const hidden = await hiddenAmong(top.flatMap((h) => (h.puuid ? [h.puuid] : [])));
   return Response.json(
-    hits.slice(0, 6).map(({ name, tag, region, tier, division, lp, icon }) => ({ name, tag, region, tier, division, lp, icon: iconUrl(icon) })),
+    top.filter((h) => !h.puuid || !hidden.has(h.puuid)).slice(0, 6).map(({ name, tag, region, tier, division, lp, icon }) => ({ name, tag, region, tier, division, lp, icon: iconUrl(icon) })),
     { headers: { "Cache-Control": "private, max-age=10" } },
   );
 }
