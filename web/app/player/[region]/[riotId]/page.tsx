@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, Suspense, cache } from "react";
 import { Header } from "@/components/Header";
+import { RelayIn, RelayOut } from "@/components/Relay";
 import { Icon } from "@/components/Icon";
 import { LpChart, type LpChartDay, type LpChartPoint } from "@/components/LpChart";
 import { PlayerRank } from "@/components/PlayerRank";
@@ -2085,6 +2086,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
   // Our champion ladder: recorded from this player's solo games, read by the header badge and the champion list.
   const champRanksP = loadChampRanks(reg.cluster, account.puuid, { name: account.gameName, tag: account.tagLine, region }, solo);
   return shell(
+    <RelayIn>
     <main className="pf mx-auto max-w-[1240px] space-y-3 px-3 pb-12 pt-5 sm:px-6">
       <div className="pf-backdrop" aria-hidden />
       <section className={`${PANEL} rise`} style={{ position: "relative", zIndex: 20 }}>
@@ -2134,13 +2136,13 @@ export default async function PlayerPage({ params, searchParams }: Props) {
       </section>
 
       {analysisView ? (
-        <Suspense fallback={<div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div>}>
-          <AnalysisTab cluster={reg.cluster} puuid={account.puuid} tier={solo?.tier ?? null} lang={L.lang} />
+        <Suspense fallback={<RelayOut><div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div></RelayOut>}>
+          <RelayIn><AnalysisTab cluster={reg.cluster} puuid={account.puuid} tier={solo?.tier ?? null} lang={L.lang} /></RelayIn>
         </Suspense>
       ) : champView ? (
-        <Suspense fallback={<div className="space-y-1.5"><div className="skel h-32 rounded-lg" />{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-24 rounded-2xl" />)}</div>}>
-          <ChampionsTab cluster={reg.cluster} puuid={account.puuid} snaps={snaps} ranks={champRanksP} lang={L.lang}
-            sort={(["games", "wr", "kda", "lp"] as const).find((x) => x === sort) ?? "games"} self={self} />
+        <Suspense fallback={<RelayOut><div className="space-y-1.5"><div className="skel h-32 rounded-lg" />{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-24 rounded-2xl" />)}</div></RelayOut>}>
+          <RelayIn><ChampionsTab cluster={reg.cluster} puuid={account.puuid} snaps={snaps} ranks={champRanksP} lang={L.lang}
+            sort={(["games", "wr", "kda", "lp"] as const).find((x) => x === sort) ?? "games"} self={self} /></RelayIn>
         </Suspense>
       ) : (<>
       {/* Rank and LP history in one panel: they tell the same story. */}
@@ -2159,15 +2161,15 @@ export default async function PlayerPage({ params, searchParams }: Props) {
         </div>
         <div className="flex min-w-0 flex-col">
           {solo && snaps && (
-            <Suspense fallback={<div className="skel m-4 h-40 rounded-lg" />}>
-              <Elo bare cluster={reg.cluster} platform={reg.platform} puuid={account.puuid} solo={solo} snaps={snaps} L={L} />
+            <Suspense fallback={<RelayOut><div className="skel m-4 h-40 rounded-lg" /></RelayOut>}>
+              <RelayIn><Elo bare cluster={reg.cluster} platform={reg.platform} puuid={account.puuid} solo={solo} snaps={snaps} L={L} /></RelayIn>
             </Suspense>
           )}
         </div>
         {/* The last 20 games (follow the queue filter), beside the curve. */}
         <div className="flex min-w-0 flex-col border-white/[0.07] max-lg:border-t lg:border-l">
-          <Suspense key={`t-${tab[0]}`} fallback={<div className="skel m-4 h-32 rounded-lg" />}>
-            <History part="top" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} form={form} />
+          <Suspense key={`t-${tab[0]}`} fallback={<RelayOut><div className="skel m-4 h-32 rounded-lg" /></RelayOut>}>
+            <RelayIn><History part="top" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} form={form} /></RelayIn>
           </Suspense>
         </div>
       </section>
@@ -2181,18 +2183,18 @@ export default async function PlayerPage({ params, searchParams }: Props) {
                 className={`inline-flex h-8 items-center justify-center rounded text-sm font-semibold ${slug === tab[0] ? "ui-pill-on bg-white/[0.12] text-ink ring-1 ring-white/15" : "text-mute hover:bg-white/[0.06] hover:text-ink"}`}>{t.tabs[slug]}</Link>
             ))}
           </nav>
-          <Suspense key={tab[0]} fallback={<div className="skel h-64 rounded-lg" />}>
-            <Champions cluster={reg.cluster} puuid={account.puuid} queue={queue} L={L} ranks={champRanksP} solo={solo} snaps={snaps} champsHref={`${self}?view=champions`} />
+          <Suspense key={tab[0]} fallback={<RelayOut><div className="skel h-64 rounded-lg" /></RelayOut>}>
+            <RelayIn><Champions cluster={reg.cluster} puuid={account.puuid} queue={queue} L={L} ranks={champRanksP} solo={solo} snaps={snaps} champsHref={`${self}?view=champions`} /></RelayIn>
           </Suspense>
-          <Suspense fallback={<div className="skel h-72 rounded-lg" />}>
-            <PlayTimes cluster={reg.cluster} puuid={account.puuid} region={region} L={L} />
+          <Suspense fallback={<RelayOut><div className="skel h-72 rounded-lg" /></RelayOut>}>
+            <RelayIn><PlayTimes cluster={reg.cluster} puuid={account.puuid} region={region} L={L} /></RelayIn>
           </Suspense>
-          <Suspense fallback={<div className="skel h-64 rounded-lg" />}>
-            <PersonalRecords cluster={reg.cluster} puuid={account.puuid} self={self} L={L} />
+          <Suspense fallback={<RelayOut><div className="skel h-64 rounded-lg" /></RelayOut>}>
+            <RelayIn><PersonalRecords cluster={reg.cluster} puuid={account.puuid} self={self} L={L} /></RelayIn>
           </Suspense>
           {solo && (
-            <Suspense fallback={<div className="skel h-96 rounded-lg" />}>
-              <SeasonStats cluster={reg.cluster} puuid={account.puuid} L={L} />
+            <Suspense fallback={<RelayOut><div className="skel h-96 rounded-lg" /></RelayOut>}>
+              <RelayIn><SeasonStats cluster={reg.cluster} puuid={account.puuid} L={L} /></RelayIn>
             </Suspense>
           )}
           <Suspense fallback={null}>
@@ -2203,12 +2205,13 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           </Suspense>
         </aside>
         <div className="min-w-0 space-y-3">
-          <Suspense key={tab[0]} fallback={<div className="space-y-1.5">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-16 rounded-md" />)}</div>}>
-            <History part="list" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} snaps={snaps} solo={solo} />
+          <Suspense key={tab[0]} fallback={<RelayOut><div className="space-y-1.5">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-16 rounded-md" />)}</div></RelayOut>}>
+            <RelayIn><History part="list" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} snaps={snaps} solo={solo} /></RelayIn>
           </Suspense>
         </div>
       </div>
       </>)}
-    </main>,
+    </main>
+    </RelayIn>,
   );
 }
