@@ -3647,21 +3647,59 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .pt-slices .is-best { margin-inline: -16px; padding-inline: 16px; background: linear-gradient(90deg, rgb(124 191 110 / 0.12), rgb(124 191 110 / 0.03)); box-shadow: inset 2px 0 0 var(--color-accent); }
 .pt-slices .is-best svg { color: var(--color-accent); opacity: 1; }
 .pt-slices .is-best + li { border-top-color: transparent; }
-.pt-month { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.07); }
-.pt-month-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: var(--color-mute); }
+.pt-hours { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.07); }
+.pt-month-head { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--color-mute); }
 .pt-month-head b { font-weight: 700; }
-.pt-days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; margin-top: 10px; }
-.pt-days li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 4px; background: rgb(255 255 255 / 0.035); font-size: 10px; font-weight: 600; color: rgb(152 163 155 / 0.55); }
-.pt-days .is-win { background: rgb(124 191 110 / var(--a)); color: #fff; }
-.pt-days .is-loss { background: rgb(232 135 124 / var(--a)); color: #fff; }
-.pt-days .is-tie { background: rgb(255 255 255 / 0.2); color: #fff; }
-.pt-days li:last-child { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
-.pt-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 11px; color: var(--color-mute); }
-.pt-key span { display: inline-flex; align-items: center; gap: 6px; }
-.pt-key i { width: 9px; height: 9px; border-radius: 2px; }
-.pt-key .is-win { background: rgb(124 191 110 / 0.8); }
-.pt-key .is-loss { background: rgb(232 135 124 / 0.8); }
-.pt-key .is-tie { background: rgb(255 255 255 / 0.2); }
+/* The win calendar, drawn like GitHub's contributions: one column per week, Monday on top (components/WinCalendar.tsx). */
+.wc-total { margin-left: auto; color: var(--color-mute); font-variant-numeric: tabular-nums; }
+.wc-total b { font-weight: 700; }
+.wc-open, .wc-close { display: grid; place-items: center; border-radius: 6px; color: var(--color-mute); cursor: pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), transform 120ms var(--ease-out); }
+.wc-open { width: 22px; height: 22px; margin: -4px -5px -4px -4px; }
+.wc-close { width: 30px; height: 30px; border-radius: 8px; }
+.wc-open:active, .wc-close:active { transform: scale(0.97); }
+.wc-zoom { cursor: zoom-in; }
+.wc-grid { --gap: 3px; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 4px; row-gap: 5px; margin-top: 10px; }
+.wc-months, .wc-days { grid-column: 2; display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); column-gap: var(--gap); }
+.wc-months { grid-row: 1; height: 12px; font-size: 10px; line-height: 12px; color: var(--color-mute); }
+.wc-months li { white-space: nowrap; }
+.wc-names { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); row-gap: var(--gap); font-size: 9.5px; color: var(--color-mute); }
+.wc-names li { display: flex; align-items: center; line-height: 1; }
+.wc-days { grid-row: 2; grid-template-rows: repeat(7, auto); grid-auto-flow: column; row-gap: var(--gap); }
+.wc-days li { aspect-ratio: 1; border-radius: 3px; background: rgb(255 255 255 / 0.05); }
+.wc-days .is-out { visibility: hidden; }
+.wc-days .is-unread { background: rgb(255 255 255 / 0.018); }
+.wc-days .is-today { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+/* Three strengths each way: a lead of one game, two, three or more. */
+:is(.wc-days, .wc-key) .is-win[data-lead="1"] { background: rgb(124 191 110 / 0.36); }
+:is(.wc-days, .wc-key) .is-win[data-lead="2"] { background: rgb(124 191 110 / 0.62); }
+:is(.wc-days, .wc-key) .is-win[data-lead="3"] { background: rgb(124 191 110 / 0.92); }
+:is(.wc-days, .wc-key) .is-loss[data-lead="1"] { background: rgb(232 135 124 / 0.36); }
+:is(.wc-days, .wc-key) .is-loss[data-lead="2"] { background: rgb(232 135 124 / 0.62); }
+:is(.wc-days, .wc-key) .is-loss[data-lead="3"] { background: rgb(232 135 124 / 0.92); }
+:is(.wc-days, .wc-key) .is-tie { background: rgb(255 255 255 / 0.22); }
+.wc-key { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 10px; font-size: 11px; color: var(--color-mute); }
+.wc-key i { width: 10px; height: 10px; border-radius: 2px; }
+.wc-key span:first-child { margin-right: 5px; }
+.wc-key span:last-child { margin-left: 5px; }
+@media (hover: hover) and (pointer: fine) {
+  .wc-open:hover, .wc-close:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.06); }
+  .wc-days li:not(.is-out):hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); }
+}
+/* The whole year, in a window: larger squares; on a narrow screen it scrolls sideways and opens on the latest weeks. */
+.wc-dlg { width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: rgb(20 25 23 / 0.92); backdrop-filter: blur(18px); color: inherit; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 40px 80px -20px rgb(0 0 0 / 0.9); overflow: auto; opacity: 0; transform: translateY(10px) scale(0.97); transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); }
+.wc-dlg.is-in { opacity: 1; transform: none; }
+.wc-dlg::backdrop { background: rgb(6 9 8 / 0); transition: background-color 200ms ease-out; }
+.wc-dlg.is-in::backdrop { background: rgb(6 9 8 / 0.66); }
+.wc-dlg-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 24px; border-bottom: 1px solid rgb(255 255 255 / 0.07); font-size: 13px; }
+.wc-dlg-head .wc-total { font-size: 14px; }
+.wc-scroll { overflow-x: auto; padding: 18px 24px 4px; }
+.wc-grid.is-big { --gap: 4px; min-width: 760px; grid-template-columns: 26px minmax(0, 1fr); margin-top: 0; }
+.wc-grid.is-big .wc-months { height: 14px; font-size: 11px; line-height: 14px; }
+.wc-grid.is-big .wc-names { font-size: 10.5px; }
+.wc-dlg-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 6px 24px 18px; }
+.wc-dlg-foot .wc-key { order: 2; margin-left: auto; margin-top: 0; }
+.wc-pending { font-size: 11.5px; color: var(--color-mute); }
+@media (prefers-reduced-motion: reduce) { .wc-dlg, .wc-dlg::backdrop { transition: none; } .wc-dlg { transform: none; } }
 /* Personal records: two columns split by hairlines, no boxes; each game record opens its game. */
 .rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px -16px -16px; }
 .rec-grid li { min-width: 0; border-top: 1px solid rgb(255 255 255 / 0.06); }

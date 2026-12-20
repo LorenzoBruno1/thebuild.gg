@@ -20,6 +20,7 @@ import { AccountAnalysis, type AnalysisGame } from "@/components/AccountAnalysis
 import { BanAdvice, laneFoes, type BanGame } from "@/components/BanAdvice";
 import { TIER_ROLES, TIER_TEXT, tierlistFor, type Tier, type TierRole } from "@/lib/tierlist";
 import { CountUp } from "@/components/CountUp";
+import { WinCalendar, type CalDay } from "@/components/WinCalendar";
 import { type BuildScore } from "@/lib/buildScore";
 import { fullBuildScore } from "@/lib/buildReview";
 import { dict, fmt, localeOf, type Lang } from "@/lib/i18n";
@@ -601,8 +602,9 @@ const SLICE_ICON: Record<string, React.ReactNode> = {
 };
 
 /**
- * When the player wins: the solo games of the last twelve months by the hour they started (in their server's time
- * zone), and a calendar of the last 30 days, each day coloured by its balance of wins and losses.
+ * When the player wins: a calendar of the twelve months drawn like GitHub's contributions (the last four in the column,
+ * the year in a larger window), each day coloured by its balance of wins and losses; under it, the solo games of the
+ * last twelve months by the hour they started (in their server's time zone).
  */
 async function PlayTimes({ cluster, puuid, region, L }: { cluster: string; puuid: string; region: string; L: L }) {
   const fr = L.lang === "fr";
@@ -625,9 +627,8 @@ async function PlayTimes({ cluster, puuid, region, L }: { cluster: string; puuid
   // The best moment needs ten games behind it, and at least one other moment to beat.
   const ranked = slices.filter((x) => x.n >= 10).sort((a, b) => b.wr - a.wr);
   const best = ranked.length > 1 && ranked[0].wr > ranked[1].wr ? ranked[0].key : null;
-  // The last 30 days, oldest first, today last (days counted at noon so a change of hour never skips one).
-  const noon = Date.now();
-  const days = Array.from({ length: 30 }, (_, i) => dayOf.format(new Date(noon - (29 - i) * 86_400_000)));
+  // The calendar: every day of the twelve months, in columns of weeks from Monday to Sunday, the last one ending today
+  // (days counted at noon UTC from today's date in the player's time zone, so a change of hour never skips one).
   const byDay = new Map<string, { w: number; l: number }>();
   for (const g of games) {
     const k = dayOf.format(new Date(g.end));
@@ -635,49 +636,37 @@ async function PlayTimes({ cluster, puuid, region, L }: { cluster: string; puuid
     if (g.win) e.w++; else e.l++;
     byDay.set(k, e);
   }
-  const month = days.reduce((a, k) => { const e = byDay.get(k); return e ? { w: a.w + e.w, l: a.l + e.l } : a; }, { w: 0, l: 0 });
-  const tied = days.some((k) => { const e = byDay.get(k); return e && e.w === e.l; });
-  const dateName = (k: string) => new Date(`${k}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  const today = Date.parse(`${dayOf.format(new Date())}T12:00:00Z`);
+  const count = 52 * 7 + ((new Date(today).getUTCDay() + 6) % 7) + 1;
+  const cal: CalDay[] = Array.from({ length: count }, (_, i) => {
+    const k = new Date(today - (count - 1 - i) * 86_400_000).toISOString().slice(0, 10);
+    return { k, w: byDay.get(k)?.w ?? 0, l: byDay.get(k)?.l ?? 0 };
+  });
+  // Days older than twelve months were never read; while the oldest games are still coming, days before them are unknown.
+  const from = dayOf.format(new Date(Date.now() - 365 * 86_400_000));
+  const known = data.complete ? from : dayOf.format(new Date(Math.min(...games.map((g) => g.end))));
   return (
     <section className={`${PANEL} p-4`}>
-      <h2 className={HEAD}>{fr ? "Selon l'heure" : "By time of day"}</h2>
-      <p className="pt-sub">{fr ? `Classé solo, 12 derniers mois · heure de début, ${tz.split("/")[1].replace(/_/g, " ")}` : `Solo queue, last 12 months · start time, ${tz.split("/")[1].replace(/_/g, " ")}`}</p>
-      <ul className="pt-slices">
-        {slices.map((x) => (
-          <li key={x.key} className={x.key === best ? "is-best" : ""}>
-            <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{SLICE_ICON[x.key]}</svg>
-            <span className="pt-name">{x.name}{x.key === best && <em>{fr ? "Meilleur" : "Best"}</em>}</span>
-            {/* Under ten games a rate says little: shown, but greyed. */}
-            <b className={x.n >= 10 ? wrTone(x.wr) : "text-mute"}>{x.n ? L.f.pct(x.wr / 100, 0) : "–"}</b>
-            <span className="pt-n">{x.n}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="pt-month">
-        <p className="pt-month-head">
-          <span className={HEAD}>{fr ? "30 derniers jours" : "Last 30 days"}</span>
-          <span><b className="text-accent">{month.w} {fr ? "V" : "W"}</b> · <b className="text-enemy">{month.l} {fr ? "D" : "L"}</b></span>
-        </p>
-        <ol className="pt-days">
-          {days.map((k) => {
-            const e = byDay.get(k), n = e ? e.w + e.l : 0;
-            const tone = !e ? "" : e.w > e.l ? "is-win" : e.l > e.w ? "is-loss" : "is-tie";
-            // Stronger colour the more one side leads that day.
-            const lead = e ? Math.min(1, Math.abs(e.w - e.l) / 3) : 0;
-            return (
-              <li key={k} className={tone} style={{ "--a": (0.35 + 0.55 * lead).toFixed(2) } as React.CSSProperties}
-                title={e ? `${dateName(k)} : ${e.w} ${fr ? (e.w > 1 ? "victoires" : "victoire") : e.w === 1 ? "win" : "wins"}, ${e.l} ${fr ? (e.l > 1 ? "défaites" : "défaite") : e.l === 1 ? "loss" : "losses"}` : dateName(k)}
-                aria-label={e ? `${dateName(k)}, ${n}` : undefined}>
-                {Number(k.slice(8))}
-              </li>
-            );
-          })}
-        </ol>
-        <p className="pt-key">
-          <span><i className="is-win" />{fr ? "Plus de victoires" : "More wins"}</span>
-          <span><i className="is-loss" />{fr ? "Plus de défaites" : "More losses"}</span>
-          {tied && <span><i className="is-tie" />{fr ? "Autant" : "Even"}</span>}
-        </p>
+      <WinCalendar days={cal} from={from} known={known} labels={{
+        lang: L.lang, short: fr ? "4 derniers mois" : "Last 4 months", long: fr ? "12 derniers mois" : "Last 12 months",
+        open: fr ? "Voir toute l'année" : "See the whole year", close: fr ? "Fermer" : "Close",
+        wins: fr ? "Victoires" : "Wins", losses: fr ? "Défaites" : "Losses",
+        pending: known > from ? (fr ? "Les parties plus anciennes sont encore en cours de lecture : recharge dans une minute." : "Older games are still being read: reload in a minute.") : "",
+      }} />
+      <div className="pt-hours">
+        <h2 className={HEAD}>{fr ? "Selon l'heure" : "By time of day"}</h2>
+        <p className="pt-sub">{fr ? `Classé solo, 12 derniers mois · heure de début, ${tz.split("/")[1].replace(/_/g, " ")}` : `Solo queue, last 12 months · start time, ${tz.split("/")[1].replace(/_/g, " ")}`}</p>
+        <ul className="pt-slices">
+          {slices.map((x) => (
+            <li key={x.key} className={x.key === best ? "is-best" : ""}>
+              <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{SLICE_ICON[x.key]}</svg>
+              <span className="pt-name">{x.name}{x.key === best && <em>{fr ? "Meilleur" : "Best"}</em>}</span>
+              {/* Under ten games a rate says little: shown, but greyed. */}
+              <b className={x.n >= 10 ? wrTone(x.wr) : "text-mute"}>{x.n ? L.f.pct(x.wr / 100, 0) : "–"}</b>
+              <span className="pt-n">{x.n}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
