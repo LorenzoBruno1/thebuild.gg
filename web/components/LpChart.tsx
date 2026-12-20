@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { TIER_MARK, TierMark } from "./TierMark";
 import { CountUp } from "./CountUp";
+import { SWING_TRANSITION, useSwing } from "./useSwing";
 
 /** One solo game on the chart. Every text is formatted on the server for the reader's language. */
 export type LpChartPoint = {
@@ -55,6 +56,7 @@ const arrow = (sign: number) => (sign > 0 ? "▲" : sign < 0 ? "▼" : "•");
 function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: { start: number; points: LpChartPoint[]; ticks: Tick[]; labels: LpChartLabels; width: number; height: number; big?: boolean; wide?: boolean; dpm?: boolean }) {
   const float = big || wide;
   const [at, setAt] = useState<number | null>(null);
+  const [tip, swing] = useSwing<HTMLDivElement>();
   const gid = useId();
   const padL = big ? 34 : dpm ? 32 : 26, padR = big ? 20 : dpm ? 1 : 10, padT = big ? 18 : dpm ? 8 : 10, padB = big ? 30 : dpm ? 8 : 20;
   const raw = [start, ...points.map((p) => p.v)];
@@ -123,6 +125,7 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
         const x = ((e.clientX - r.left) / r.width) * width;
         const i = Math.round(((x - padL) / (width - padL - padR)) * (vs.length - 1));
         setAt(Math.max(0, Math.min(points.length - 1, i - 1)));
+        if (float) swing(e); // the floating bubble follows the pointer: it leans with its speed
       }}
       onPointerLeave={() => setAt(null)}>
       <svg viewBox={`0 0 ${width} ${height}`} width="100%" role="img" aria-label={`${labels.title}: ${labels.total}, ${labels.period}`} style={{ display: "block", overflow: "visible" }}>
@@ -178,7 +181,7 @@ function Plot({ start, points, ticks, labels, width, height, big, wide, dpm }: {
         )}
       </svg>
       {p && at != null && (
-        <div role="status" style={{ position: "absolute", ...(float ? { top: 0, left: `${(X(at + 1) / width) * 100}%`, transform: `translate(${at > points.length / 2 ? "calc(-100% - 12px)" : "12px"}, 0)` } : { top: "calc(100% + 6px)", left: 0, right: 0 }), pointerEvents: "none", zIndex: 5, minWidth: 150, padding: "8px 10px", borderRadius: 10, background: "rgb(16 20 18 / 0.94)", backdropFilter: "blur(12px)", boxShadow: "0 0 0 1px rgb(255 255 255 / 0.14), 0 12px 30px -10px rgb(0 0 0 / 0.9)", fontSize: 12, lineHeight: 1.35, whiteSpace: "nowrap" }}>
+        <div ref={tip} role="status" style={{ position: "absolute", ...(float ? { top: 0, left: `${(X(at + 1) / width) * 100}%`, transform: `translate(${at > points.length / 2 ? "calc(-100% - 12px)" : "12px"}, 0)`, transformOrigin: at > points.length / 2 ? "100% 0" : "0 0", transition: SWING_TRANSITION } : { top: "calc(100% + 6px)", left: 0, right: 0 }), pointerEvents: "none", zIndex: 5, minWidth: 150, padding: "8px 10px", borderRadius: 10, background: "rgb(16 20 18 / 0.94)", backdropFilter: "blur(12px)", boxShadow: "0 0 0 1px rgb(255 255 255 / 0.14), 0 12px 30px -10px rgb(0 0 0 / 0.9)", fontSize: 12, lineHeight: 1.35, whiteSpace: "nowrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/dd/champion/${p.champId}.webp`} alt="" width={26} height={26} style={{ borderRadius: 6 }} />

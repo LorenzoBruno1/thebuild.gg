@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { SWING_TRANSITION, useSwing } from "./useSwing";
 
 // Charts of the game analysis page. One measure and one axis per chart; identity is never colour alone
 // (legend + labels); numbers wear the text colours, the marks carry the colour.
@@ -39,6 +40,7 @@ export function DiffChart({ values, height = 220, unit, fr, up, down, markers, b
 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
+  const [tip, swing] = useSwing<HTMLDivElement>();
   const n = values.length - 1;
   const padL = markers ? 66 : 46, padR = 24, padT = 10, rowH = 20, axisH = 20;
   const extra = markers ? rowH * 2 + 6 : 0;
@@ -70,6 +72,7 @@ export function DiffChart({ values, height = 220, unit, fr, up, down, markers, b
           onMouseMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             setHover(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left - padL) / plotW) * n))));
+            swing(e); // the bubble follows the pointer: it leans with its speed
           }}
           onMouseLeave={() => setHover(null)}>
           <defs>
@@ -119,7 +122,7 @@ export function DiffChart({ values, height = 220, unit, fr, up, down, markers, b
         </svg>
       )}
       {hover != null && W > 0 && (
-        <div style={{ position: "absolute", left: tipLeft, top: 0, transform: "translate(-50%, -6px)", pointerEvents: "none", background: "rgb(16 20 18 / 0.94)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, padding: "6px 10px", fontSize: 12, lineHeight: 1.45, whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(0,0,0,0.45)", zIndex: 5 }}>
+        <div ref={tip} style={{ position: "absolute", left: tipLeft, top: 0, transform: "translate(-50%, -6px)", transformOrigin: "50% 0", transition: SWING_TRANSITION, pointerEvents: "none", background: "rgb(16 20 18 / 0.94)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, padding: "6px 10px", fontSize: 12, lineHeight: 1.45, whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(0,0,0,0.45)", zIndex: 5 }}>
           <div style={{ color: MUTE, fontSize: 11 }}>{hover} min</div>
           <div style={{ color: INK, fontWeight: 800, display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: 2, background: values[hover] >= 0 ? ALLY : ENEMY }} />
