@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { SlidePill } from "@/components/SlidePill";
 import { TierMark, TIER_MARK } from "@/components/TierMark";
 import type { Lang } from "@/lib/i18n";
 import IRON from "@/data/benchmarks/IRON.json";
@@ -223,10 +224,12 @@ export function AccountAnalysis({ games, missing = 0, down = false, tier, lang }
             {[20, 50].map((n) => (
               <button key={n} type="button" aria-pressed={count === n} disabled={n > 20 && games.length <= 20} onClick={() => setCount(n)}>{t.games(Math.min(n, games.length))}</button>
             ))}
+            <SlidePill kind="fill" />
           </div>
           <div className="aa-seg" role="group">
             <button type="button" aria-pressed={mode === "rank"} onClick={() => setMode("rank")}>{t.vsRank}</button>
             <button type="button" aria-pressed={mode === "progress"} onClick={() => setMode("progress")}>{t.progress}</button>
+            <SlidePill kind="fill" />
           </div>
         </div>
       </header>

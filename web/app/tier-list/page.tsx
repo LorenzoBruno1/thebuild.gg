@@ -9,6 +9,7 @@ import { championById, championByKey, loadBuild } from "@/lib/dd";
 import { TIERS, TIER_RANKS, TIER_ROLES, partner, partnerPicks, partnerRows, rankBySlug, roleBySlug, tierlist as master, tierlistFor, type Tier, type TierRole, type TierRow } from "@/lib/tierlist";
 import { RankSelect } from "@/components/RankSelect";
 import { ModeTabs } from "@/components/ModeTabs";
+import { SlidePill } from "@/components/SlidePill";
 import { COMMON, dict, fmt } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { JsonLd, SITE, author, breadcrumb, riotPatch, type QA } from "@/lib/seo";
@@ -198,7 +199,7 @@ export default async function TierListPage({ searchParams }: Props) {
         })()}
 
         <div className="mt-5 flex items-end border-b border-line">
-        <nav aria-label={tx.role} className="no-bar flex min-w-0 flex-1 gap-1 overflow-x-auto overflow-y-hidden">
+        <nav aria-label={tx.role} className="no-bar relative flex min-w-0 flex-1 gap-1 overflow-x-auto overflow-y-hidden">
           {[{ slug: null, label: tx.allRoles, id: null }, ...TIER_ROLES.map((r) => ({ ...r, label: roleName[r.id] }))].map((r) => {
             const on = (role?.slug ?? null) === r.slug;
             return (
@@ -210,6 +211,7 @@ export default async function TierListPage({ searchParams }: Props) {
               </Link>
             );
           })}
+          <SlidePill kind="line" memo="tier-roles" />
         </nav>
           <span className="flex shrink-0 items-center pb-1.5 pl-3">
             <RankSelect value={sc ? "PARTNER" : rank} label={tx.source} options={[

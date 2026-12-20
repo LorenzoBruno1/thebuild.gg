@@ -3805,6 +3805,15 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 .mode-tabs a[aria-current="page"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
 .mode-tabs small { font-family: var(--font-inter), system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-mute); opacity: 0.75; }
 @media (max-width: 639px) { .mode-tabs { gap: 22px; margin-bottom: 18px; } .mode-tabs a { font-size: 17px; } }
+/* The sliding tab marker (components/SlidePill.tsx): it draws the active tab's underline or background itself and slides
+   it to the next tab, front edge first. The row gets has-pill once it is mounted, and only then gives up its own mark. */
+.mode-tabs, .aa-seg { position: relative; }
+.slide-pill { position: absolute; left: 0; right: 100%; z-index: 0; pointer-events: none; opacity: 0; }
+.slide-pill.is-line { background: var(--color-accent); border-radius: 2px; }
+.slide-pill.is-fill { background: rgb(255 255 255 / 0.12); border-radius: 6px; }
+.has-pill > :not(.slide-pill) { position: relative; z-index: 1; }
+.has-pill > a[aria-current][aria-current] { border-bottom-color: transparent; }
+.has-pill > button[aria-pressed="true"][aria-pressed] { background: transparent; }
 
 /* 3D models (this computer only, see components/models3d.ts). Item page: the model above the numbers on the right of
    the top block. Jungler build: the champion's usual jungle companion, small, under the start and first-gank table

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { SlidePill } from "@/components/SlidePill";
 import { loadAram } from "@/lib/aram";
 
 export type ChampTab = "build" | "runes" | "counters" | "aram";
@@ -34,13 +35,14 @@ export function ChampionNav({ id, name, tab, title, facts }: {
 export async function ChampionTabs({ id, name, tab }: { id: string; name: string; tab: ChampTab }) {
   const tabs: ChampTab[] = ["build", "runes", "counters", ...((await loadAram(id)) ? ["aram" as const] : [])];
   return (
-    <nav aria-label={`${name} pages`} className="no-bar flex gap-1 overflow-x-auto border-b border-line">
+    <nav aria-label={`${name} pages`} className="no-bar relative flex gap-1 overflow-x-auto border-b border-line">
       {TABS.filter((t) => tabs.includes(t.id)).map((t) => (
         <Link key={t.id} href={t.href(id)} aria-current={t.id === tab ? "page" : undefined}
           className={`-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-sm font-semibold transition ${t.id === tab ? "border-accent text-ink" : "border-transparent text-mute hover:text-ink"}`}>
           {name} {t.label}
         </Link>
       ))}
+      <SlidePill kind="line" memo="champion-tabs" />
     </nav>
   );
 }

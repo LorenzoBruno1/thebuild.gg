@@ -6,6 +6,7 @@ import { LOCAL_3D, PORO } from "@/components/models3d";
 import { loadAramTierList } from "@/lib/aram";
 import { loadArenaTierList } from "@/lib/arena";
 import { dict, type Lang } from "@/lib/i18n";
+import { SlidePill } from "./SlidePill";
 
 /**
  * The game modes of the tier list, on one line at the top of each tier list page: Ranked (solo/duo), Arena, ARAM.
@@ -36,6 +37,7 @@ export async function ModeTabs({ mode, lang }: { mode: Mode; lang: Lang }) {
           {!ready[m] && <small>{t.soon}</small>}
         </Link>
       ))}
+      <SlidePill kind="line" memo="mode-tabs" />
     </nav>
   );
 }
