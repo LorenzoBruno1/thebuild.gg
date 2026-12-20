@@ -39,6 +39,11 @@ const d1Store = (db: D1): AccountStore => ({
   async attach(p, s, id) {
     await db.prepare("INSERT INTO identities (provider, subject, user_id, created_at) VALUES (?, ?, ?, ?)").bind(p, s, id, Date.now()).run();
   },
+  async deleteUser(id) {
+    // The identities first: the foreign key cascades too, but this does not rely on it being switched on.
+    await db.prepare("DELETE FROM identities WHERE user_id = ?").bind(id).run();
+    await db.prepare("DELETE FROM users WHERE id = ?").bind(id).run();
+  },
 });
 
 const FILE = path.join(process.cwd(), ".data", "accounts.json");
@@ -52,6 +57,7 @@ async function fileStore(): Promise<AccountStore> {
     async createUser(u) { await mem.createUser(u); await save(); },
     async setRiot(id, r) { await mem.setRiot(id, r); await save(); },
     async attach(p, s, id) { await mem.attach(p, s, id); await save(); },
+    async deleteUser(id) { await mem.deleteUser(id); await save(); },
   };
 }
 

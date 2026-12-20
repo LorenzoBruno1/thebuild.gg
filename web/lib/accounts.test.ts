@@ -36,3 +36,19 @@ test("a session pointing at a missing user starts a fresh one", async () => {
   const r = await signIn(s, "google", "g9", "ghost");
   assert.ok("user" in r && r.user.id !== "ghost");
 });
+
+test("deleting a user removes its sign-in methods; the same login then starts a new account", async () => {
+  const s = memoryStore();
+  const g = await signIn(s, "google", "g1", null);
+  assert.ok("user" in g);
+  await signIn(s, "riot", "P1", g.user.id, riot);
+  const other = await signIn(s, "apple", "a2", null);
+  assert.ok("user" in other);
+  await s.deleteUser(g.user.id);
+  assert.equal(await s.user(g.user.id), null);
+  assert.equal(await s.owner("google", "g1"), null);
+  assert.equal(await s.owner("riot", "P1"), null);
+  assert.equal(await s.owner("apple", "a2"), other.user.id); // someone else's account is untouched
+  const back = await signIn(s, "google", "g1", g.user.id); // a stale session cookie of the deleted user
+  assert.ok("user" in back && back.user.id !== g.user.id && !back.user.riot);
+});

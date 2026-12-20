@@ -15,6 +15,8 @@ export interface AccountStore {
   createUser(u: User): Promise<void>;
   setRiot(userId: string, riot: Riot): Promise<void>;
   attach(provider: Provider, subject: string, userId: string): Promise<void>;
+  /** Deletes the user and every sign-in method attached to it. */
+  deleteUser(userId: string): Promise<void>;
 }
 
 export type SignInResult = { user: User } | { error: "taken" };
@@ -49,5 +51,9 @@ export function memoryStore(data: { users: Record<string, User>; identities: Rec
     async createUser(u) { data.users[u.id] = u; },
     async setRiot(id, riot) { data.users[id] = { ...data.users[id], riot }; },
     async attach(p, s, id) { data.identities[k(p, s)] = id; },
+    async deleteUser(id) {
+      delete data.users[id];
+      for (const [key, u] of Object.entries(data.identities)) if (u === id) delete data.identities[key];
+    },
   };
 }
