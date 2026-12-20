@@ -139,10 +139,11 @@ function RegionSelect({ value, onChange, hero, label }: { value: string; onChang
         {current}
         <svg aria-hidden viewBox="0 0 10 6" width="9" height="6" className="text-mute" style={{ transition: "transform 160ms var(--ease-out)", transform: open ? "rotate(180deg)" : "none" }}><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
       </button>
-      <ul id={menuId} role="listbox" aria-label={label} hidden={!open} className="pop origin-top-right rounded-xl bg-night ring-1 ring-white/12"
+      <ul id={menuId} role="listbox" aria-label={label} hidden={!open} className="menu-out rounded-xl bg-night ring-1 ring-white/12"
         style={{ position: "absolute", right: 0, top: "calc(100% + 10px)", zIndex: 80, display: open ? "grid" : "none", gridTemplateColumns: "repeat(3, 1fr)", gap: 4, padding: 6, width: 204, boxShadow: "0 18px 40px -12px rgb(0 0 0 / 0.8)" }}>
-        {REGIONS.map(([slug, , , name]) => (
-          <li key={slug} role="option" aria-selected={slug === value}>
+        {REGIONS.map(([slug, , , name], i) => (
+          // The regions arrive row by row, three to a row.
+          <li key={slug} role="option" aria-selected={slug === value} className="menu-row" style={{ "--i": Math.min(Math.floor(i / 3), 5) } as React.CSSProperties}>
             <button type="button" onClick={() => { onChange(slug); setOpen(false); }}
               className={`w-full cursor-pointer rounded-md font-bold uppercase transition-colors ${slug === value ? "bg-accent text-night" : "text-ink hover:bg-white/[0.08] hover:text-accent-hi"}`}
               style={{ padding: "8px 0", fontSize: 12, letterSpacing: "0.06em", lineHeight: 1, textAlign: "center" }}>

@@ -34,11 +34,11 @@ export function RankSelect({ value, options, label }: { value: string; options: 
         <svg aria-hidden viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: open ? "rotate(180deg)" : undefined, transition: "transform 0.15s" }}><path d="m4 6 4 4 4-4" /></svg>
       </button>
       {open && (
-        <div className="rk-menu" role="menu" aria-label={label}>
-          {options.map((o) => (
+        <div className="rk-menu menu-out" role="menu" aria-label={label}>
+          {options.map((o, i) => (
             <Fragment key={o.id}>
-              {o.group && <p className="rk-cap">{o.group}</p>}
-              <Link href={o.href} scroll={false} role="menuitem" aria-current={o.id === value ? "true" : undefined} className={o.id === value ? "is-on" : ""} onClick={() => setOpen(false)}>
+              {o.group && <p className="rk-cap menu-row" style={{ "--i": Math.min(i, 5) } as React.CSSProperties}>{o.group}</p>}
+              <Link href={o.href} scroll={false} role="menuitem" aria-current={o.id === value ? "true" : undefined} className={`menu-row ${o.id === value ? "is-on" : ""}`} style={{ "--i": Math.min(i, 5) } as React.CSSProperties} onClick={() => setOpen(false)}>
                 <Mark id={o.id} star={o.star} />
                 {o.label}
               </Link>

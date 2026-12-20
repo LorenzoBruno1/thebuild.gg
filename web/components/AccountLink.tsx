@@ -83,8 +83,8 @@ export function AccountLink() {
         <svg aria-hidden viewBox="0 0 12 12" className={`size-3 text-mute transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m3 4.5 3 3 3-3" /></svg>
       </button>
       {open && (
-        <div role="menu" className="acc-menu">
-          <Link href={me?.profile ?? "/account"} role="menuitem" className="acc-head">
+        <div role="menu" className="acc-menu menu-out">
+          <Link href={me?.profile ?? "/account"} role="menuitem" className="acc-head menu-row">
             {face}
             <span className="min-w-0">
               <b className="block truncate">{name} {tag && <span className="font-semibold text-mute">#{tag}</span>}</b>
@@ -92,7 +92,7 @@ export function AccountLink() {
             </span>
           </Link>
           <div className="acc-group">
-            <div className="acc-item is-lang">
+            <div className="acc-item is-lang menu-row" style={{ "--i": 1 } as React.CSSProperties}>
               <span>{t.lang}</span>
               <span className="acc-flags">
                 {LANGS.map((l) => (
@@ -102,10 +102,10 @@ export function AccountLink() {
                 ))}
               </span>
             </div>
-            <Link href="/account" role="menuitem" className="acc-item">{t.settings}</Link>
-            <form action="/api/auth/logout" method="post"><button type="submit" role="menuitem" className="acc-item is-out">{t.signOut}</button></form>
+            <Link href="/account" role="menuitem" className="acc-item menu-row" style={{ "--i": 2 } as React.CSSProperties}>{t.settings}</Link>
+            <form action="/api/auth/logout" method="post" className="menu-row" style={{ "--i": 3 } as React.CSSProperties}><button type="submit" role="menuitem" className="acc-item is-out">{t.signOut}</button></form>
           </div>
-          <div className="acc-foot">
+          <div className="acc-foot menu-row" style={{ "--i": 4 } as React.CSSProperties}>
             {/* Our networks are not open yet: the icons are there, greyed, with a "coming soon" hint. */}
             <span className="acc-social">
               {SOCIAL.map(([n, d]) => <span key={n} title={`${n} · ${t.soon}`} aria-label={`${n} · ${t.soon}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden><path d={d} /></svg></span>)}

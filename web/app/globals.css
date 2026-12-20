@@ -92,6 +92,14 @@ body::after {
 @starting-style { .pop { opacity: 0; transform: translateY(-4px) scale(0.97); } }
 .pop[data-instant] { transition-duration: 0ms; }
 @media (prefers-reduced-motion: reduce) { .pop { transition-property: opacity; } }
+/* Menus that come out of their button: the panel grows from the corner it hangs from, then its rows arrive one after
+   the other, 25ms apart (--i, capped at 5 in the markup so the last row starts by 125ms). Under 300ms in all. */
+@keyframes menu-out { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
+@keyframes menu-row { from { opacity: 0; transform: translateY(-5px); } }
+@keyframes menu-fade { from { opacity: 0; } }
+.menu-out { transform-origin: top right; animation: menu-out 170ms var(--ease-out) both; }
+.menu-out .menu-row { animation: menu-row 160ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 25ms); }
+@media (prefers-reduced-motion: reduce) { .menu-out, .menu-out .menu-row { animation-name: menu-fade; } }
 /* Hidden hover cards near the right edge must never give the page a sideways scroll. */
 html { overflow-x: hidden; } /* hidden, not clip: Safari does not apply clip to the page itself, and a wide glow then let the page scroll sideways */
 /* Fingers need bigger targets than a mouse. */
@@ -1896,14 +1904,13 @@ main { counter-reset: hud; }
 .rk-btn:hover, .rk-btn[aria-expanded="true"] { background: rgb(255 255 255 / 0.1); }
 .rk-btn img, .rk-menu img { width: 20px; height: 16px; object-fit: contain; }
 .rk-btn svg { color: var(--color-mute); }
-.rk-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 180px; display: grid; gap: 2px; padding: 6px; border-radius: 14px; background: rgb(18 24 21 / 0.92); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 40px -12px rgb(0 0 0 / 0.85); animation: rk-in 0.14s ease-out; }
+.rk-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 180px; display: grid; gap: 2px; padding: 6px; border-radius: 14px; background: rgb(18 24 21 / 0.92); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 40px -12px rgb(0 0 0 / 0.85); }
 .rk-menu a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--color-mute); transition: background-color 0.12s, color 0.12s; }
 .rk-menu a:hover { background: rgb(255 255 255 / 0.07); color: var(--color-ink); }
 .rk-menu a.is-on { color: var(--color-ink); background: rgb(255 255 255 / 0.09); }
 .rk-menu a.is-on::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-hi); }
 .rk-star { flex: none; width: 20px; height: 16px; color: #e9c152; }
 .rk-cap { white-space: nowrap; margin: 6px 0 2px; padding: 8px 10px 0; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
-@keyframes rk-in { from { opacity: 0; transform: translateY(-4px); } }
 /* A strip that may scroll sideways on a narrow screen, without showing a scrollbar. */
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
@@ -2332,8 +2339,7 @@ body:has(.an-load) .ft { display: none; }
   background: linear-gradient(135deg, var(--color-accent-hi), var(--color-accent)); }
 .acc-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; width: 236px; overflow: hidden; border-radius: 13px;
   background: rgb(22 25 24 / 0.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 24px 50px -16px rgb(0 0 0 / 0.85); animation: acc-in 0.16s ease-out both; }
-@keyframes acc-in { from { opacity: 0; transform: translateY(-4px); } }
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 24px 50px -16px rgb(0 0 0 / 0.85); }
 .acc-head { display: flex; align-items: center; gap: 10px; padding: 11px 13px; transition: background 0.15s; }
 .acc-head:hover { background: rgb(255 255 255 / 0.04); }
 .acc-head .acc-face { width: 34px; height: 34px; border-radius: 9px; font-size: 16px; }
