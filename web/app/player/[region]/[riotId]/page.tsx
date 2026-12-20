@@ -917,8 +917,8 @@ async function Champions({ cluster, puuid, queue, L, ranks, solo, snaps, champsH
   const games = (n: number) => `${n} ${fr ? (n > 1 ? "parties" : "partie") : n > 1 ? "games" : "game"}`;
   const kdaTone = (r: number) => (r >= 4 ? "is-great" : r >= 3 ? "is-good" : "");
   const lpTone = (lp: number) => (lp > 0 ? "is-up" : lp < 0 ? "is-down" : "");
-  // The three most played only: the full list is one click away (Stats par champion).
-  const top = rows.slice(0, 3).flatMap((c) => { const ch = championByKey(c.championId); return ch ? [{ ...c, ch, wr: pct(c.wins, c.games), ratio: kda(c) }] : []; });
+  // The five most played only: the full list is one click away (Stats par champion).
+  const top = rows.slice(0, 5).flatMap((c) => { const ch = championByKey(c.championId); return ch ? [{ ...c, ch, wr: pct(c.wins, c.games), ratio: kda(c) }] : []; });
   return (
     <section className={`${PANEL} p-4`}>
       <h2 className={HEAD}>{t.champPerf}</h2>
