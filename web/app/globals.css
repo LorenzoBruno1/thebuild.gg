@@ -2481,6 +2481,22 @@ header:has(.acc-btn) .hdr-lang { display: none; }
 .ft-idea-error a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
 @keyframes ft-idea-in { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .ft-idea-done, .ft-idea-error { animation: none; } }
+/* "Send" turning into a progress bar (components/IdeaBox.tsx): it flattens and stretches over the field while the
+   message travels, fills up, then rounds back into a green "Sent" pill. A failed send flashes the bar red. */
+.ft-idea-send { display: inline-flex; align-items: center; justify-content: center; }
+.ft-idea-send > span { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity 120ms var(--ease-out); }
+.ft-idea-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--color-accent); transform-origin: left; transform: scaleX(var(--p, 0)); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ft-idea-send { transition: filter 150ms, transform 150ms var(--ease-out), opacity 150ms, width 280ms var(--ease-out), height 240ms var(--ease-out), padding 240ms var(--ease-out); }
+  .ft-idea-fill { transition: transform 300ms var(--ease-out), opacity 160ms var(--ease-out), background-color 160ms; }
+}
+.ft-idea-send:not([data-phase="idle"]) { opacity: 1; animation: none; }
+.ft-idea-send:not([data-phase="idle"])::after { display: none; }
+.ft-idea-send:is([data-phase="bar"], [data-phase="fill"], [data-phase="fail"]) { padding: 0; background: rgb(255 255 255 / 0.14); box-shadow: none; }
+.ft-idea-send:is([data-phase="bar"], [data-phase="fill"], [data-phase="fail"]) > span { opacity: 0; }
+.ft-idea-send:is([data-phase="bar"], [data-phase="fill"], [data-phase="fail"]) .ft-idea-fill { opacity: 1; }
+.ft-idea-send[data-phase="fail"] .ft-idea-fill { background: var(--color-enemy); }
+.ft-idea-send[data-phase="done"] { background: var(--color-accent); color: var(--color-night); box-shadow: none; }
 /* Phones and tablets: the title beside the mascot, the field on its own row under them. iOS zooms into any field under 16 px. */
 @media (max-width: 900px) { .ft-idea { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; } .ft-idea-form { grid-column: 1 / -1; grid-row: 2; } .ft-idea-pic { grid-column: 2; grid-row: 1; } }
 @media (max-width: 640px) { .ft-idea-field input { font-size: 16px; } }

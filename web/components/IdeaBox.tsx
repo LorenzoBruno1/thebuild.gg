@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/brand";
 import { dict, type Lang } from "@/lib/i18n";
 import { Mascot } from "./Mascot";
@@ -18,6 +18,7 @@ const T = dict(
     ph: { idea: "E.g. a recap of my year", annoy: "E.g. a page that is too slow", bug: "E.g. a wrong number" },
     send: "Send",
     sending: "Sending…",
+    sent: "Sent",
     thanks: "Thanks, it's noted.",
     again: "Send another",
     failed: "It did not go through.",
@@ -33,6 +34,7 @@ const T = dict(
       ph: { idea: "Ex. : le récap de mon année", annoy: "Ex. : une page trop lente", bug: "Ex. : un chiffre faux" },
       send: "Envoyer",
       sending: "Envoi…",
+      sent: "Envoyé",
       thanks: "Merci, c'est noté.",
       again: "En envoyer une autre",
       failed: "Ça n'est pas parti.",
@@ -56,11 +58,36 @@ export function IdeaBox({ lang }: { lang: Lang }) {
   const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const ready = text.trim().length >= 3 && status !== "sending";
+  // "Send" turns into a progress bar while the message travels, then comes back as a green "Sent" pill
+  // (the same gesture as the profile's Update). phase drives the CSS; size pins the button so it can be animated.
+  const btn = useRef<HTMLButtonElement>(null);
+  const pill = useRef({ w: 0, h: 0 });
+  const [phase, setPhase] = useState<"idle" | "bar" | "fill" | "done" | "fail">("idle");
+  const [p, setP] = useState(0);
+  const [size, setSize] = useState<{ width?: number; height?: number }>({});
+
+  useEffect(() => {
+    if (phase !== "bar") return;
+    const t0 = performance.now();
+    const id = window.setInterval(() => setP(0.9 * (1 - Math.exp(-(performance.now() - t0) / 900))), 100);
+    return () => window.clearInterval(id);
+  }, [phase]);
 
   async function send(e: FormEvent) {
     e.preventDefault();
     if (!ready) return;
     setStatus("sending");
+    const b = btn.current;
+    if (b) {
+      pill.current = { w: b.offsetWidth, h: b.offsetHeight };
+      b.style.width = `${b.offsetWidth}px`; // from "auto" nothing animates: pin the size first, then stretch it
+      b.style.height = `${b.offsetHeight}px`;
+      void b.offsetWidth;
+    }
+    setSize({ width: Math.round(pill.current.w * 1.7), height: 6 });
+    setP(0.04);
+    setPhase("bar");
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     try {
       const r = await fetch("/api/ideas", {
         method: "POST",
@@ -68,11 +95,24 @@ export function IdeaBox({ lang }: { lang: Lang }) {
         body: JSON.stringify({ kind, text: text.trim(), page: pageOf(location.pathname), lang, website: trap }),
       });
       if (!r.ok) throw new Error(String(r.status));
+      setP(1);
+      setPhase("fill");
+      await wait(340);
+      setPhase("done");
+      setSize({ width: pill.current.w, height: pill.current.h });
+      await wait(1100);
       setStatus("sent");
       setText("");
     } catch {
+      setPhase("fail");
+      await wait(380);
+      setSize({ width: pill.current.w, height: pill.current.h });
       setStatus("error");
     }
+    setPhase("idle");
+    setP(0);
+    await wait(300);
+    setSize({});
   }
 
   const mailto = `mailto:${CONTACT}?subject=${encodeURIComponent(`thebuild · ${t.kinds[kind]}`)}&body=${encodeURIComponent(text)}`;
@@ -93,7 +133,14 @@ export function IdeaBox({ lang }: { lang: Lang }) {
             <div className="ft-idea-field">
               <input name="text" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder={t.ph[kind]} aria-label={t.label} autoComplete="off" />
               <input name="website" value={trap} onChange={(e) => setTrap(e.target.value)} className="ft-idea-trap" tabIndex={-1} autoComplete="off" aria-hidden />
-              <button type="submit" className="ft-idea-send btn-grad" disabled={!ready}>{status === "sending" ? t.sending : t.send}</button>
+              <button ref={btn} type="submit" className="ft-idea-send btn-grad" disabled={!ready} data-phase={phase} aria-busy={phase === "bar" || undefined}
+                aria-label={phase === "bar" || phase === "fill" ? t.sending : undefined} style={{ ...size, "--p": p } as React.CSSProperties}>
+                <span>
+                  {phase === "done" && <svg aria-hidden viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3 3 7-7" /></svg>}
+                  {phase === "done" ? t.sent : t.send}
+                </span>
+                <i className="ft-idea-fill" aria-hidden />
+              </button>
             </div>
             <fieldset className="ft-idea-kinds">
               <legend className="sr-only">{t.kind}</legend>
