@@ -23,7 +23,7 @@ export function HomeHeader({ children }: { children: React.ReactNode }) {
         <div inert={!docked} aria-hidden={!docked}
           className={`min-w-0 flex-1 transition-[opacity,transform] duration-200 ease-(--ease-out) lg:mx-auto lg:max-w-[30rem] ${docked ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
           {/* No shared morph name: the hero search keeps it (two at once is not allowed). */}
-          <SearchForm variant="compact" morph={false} />
+          <SearchForm variant="compact" morph={false} fold />
         </div>
         {children}
       </div>

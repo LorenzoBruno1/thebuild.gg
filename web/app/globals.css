@@ -2362,6 +2362,23 @@ body:has(.an-load) .ft { display: none; }
 .acc-privacy:hover { color: var(--color-ink); }
 /* Signed in, the language is chosen in the account menu: the header's own switch steps aside. */
 header:has(.acc-btn) .hdr-lang { display: none; }
+/* The header search on a phone (SearchForm fold): a round magnifier beside the account button; tapped, the rest of the
+   header makes way and the bar unrolls out of the magnifier, as a circle opening into the field (260ms). --sf-r: how far
+   the magnifier's right edge was from the bar's, set when it opens. */
+.sf-fold-btn, .sf-fold-close { display: none; place-items: center; flex: none; color: var(--color-mute); cursor: pointer; transition: color 150ms var(--ease-out), transform 120ms var(--ease-out); }
+.sf-fold-btn:active, .sf-fold-close:active { transform: scale(0.97); }
+@keyframes sf-unroll { from { clip-path: inset(0 var(--sf-r, 0px) 0 calc(100% - 44px - var(--sf-r, 0px)) round 22px); } to { clip-path: inset(0 0 0 0 round 22px); } }
+@media (max-width: 639.98px) {
+  .sf-fold:not(.is-unrolled) { display: flex; justify-content: flex-end; }
+  .sf-fold:not(.is-unrolled) .sf-bar { display: none; }
+  .sf-fold:not(.is-unrolled) .sf-fold-btn { display: grid; width: 44px; height: 44px; border-radius: 999px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+  .sf-fold.is-unrolled .sf-bar { animation: sf-unroll 260ms var(--ease-out) both; }
+  .sf-fold.is-unrolled .sf-fold-close { display: grid; width: 30px; margin-left: -2px; border-radius: 999px; }
+  header:has(.sf-fold.is-unrolled) > div > :not(:has(.sf-fold)) { display: none; }
+  /* Under 16px an iPhone zooms the whole page in when the field takes the focus. */
+  .sf-fold .sf-bar input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sf-fold.is-unrolled .sf-bar { animation: none; } }
 
 /* ---- Support facing a full bot lane: the right half holds both enemies, each on a slice of its own, split by a slanted hairline. ---- */
 .vs.is-duo .vs-img.is-foe { right: 23%; width: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent); }

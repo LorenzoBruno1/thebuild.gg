@@ -46,7 +46,7 @@ export function Header({ riotId, region }: { riotId?: string; region?: string })
       <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-3 sm:gap-5 sm:px-6">
         <Logo />
         <div className="min-w-0 flex-1 lg:mx-auto lg:max-w-[30rem]">
-          <SearchForm variant="compact" defaultValue={riotId} defaultRegion={region} />
+          <SearchForm variant="compact" defaultValue={riotId} defaultRegion={region} fold />
         </div>
         <nav className="hidden items-center gap-1 font-cond text-sm font-bold uppercase tracking-[0.08em] lg:flex">
           <NavPill href="/tier-list">{t.tierList}</NavPill>

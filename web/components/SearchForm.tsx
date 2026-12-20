@@ -1,5 +1,6 @@
 "use client";
 import { ViewTransition, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { REGIONS, parseRiotId, riotIdSlug } from "@/lib/regions";
 import { dict } from "@/lib/i18n";
@@ -8,12 +9,14 @@ import { useLang } from "./LangProvider";
 const T = dict(
   {
     server: "Server", players: "Players, champions and items", loading: "Loading", lockIn: "Search", go: "Go", champion: "Champion", item: "Item",
+    open: "Search", close: "Close the search",
     placeholder: "Riot ID, champion or item",
     error: "Type a champion or item name, or your full Riot ID: name, #, then tag. Example: Faker#KR1",
   },
   {
     fr: {
       server: "Serveur", players: "Joueurs, champions et objets", loading: "Chargement", lockIn: "Rechercher", go: "OK", champion: "Champion", item: "Objet",
+      open: "Rechercher", close: "Fermer la recherche",
       placeholder: "Riot ID, champion ou objet",
       error: "Tape un nom de champion ou d'objet, ou ton Riot ID complet : nom, #, puis tag. Exemple : Faker#KR1",
     },
@@ -156,7 +159,12 @@ function RegionSelect({ value, onChange, hero, label }: { value: string; onChang
   );
 }
 
-export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion, morph = true }: { variant?: "hero" | "compact"; defaultValue?: string; defaultRegion?: string; morph?: boolean }) {
+/**
+ * `fold`: in a header, on a phone, the bar folds into a round magnifier that unrolls into the field when tapped (the
+ * rest of the header makes way, globals.css .sf-fold); a tap outside, Escape or the cross folds it back. Wider screens
+ * keep the bar.
+ */
+export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion, morph = true, fold = false }: { variant?: "hero" | "compact"; defaultValue?: string; defaultRegion?: string; morph?: boolean; fold?: boolean }) {
   const router = useRouter();
   const lang = useLang();
   const t = T[lang];
@@ -172,6 +180,28 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
   const [active, setActive] = useState(-1);
   const [champs, setChamps] = useState<Champ[]>([]);
   const [gameItems, setGameItems] = useState<GameItem[]>([]);
+  const [unrolled, setUnrolled] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const loupeRef = useRef<HTMLButtonElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  // Rendered at once, then focused within the same tap: a phone only opens its keyboard for a focus made by the tap itself.
+  // The bar takes the whole row, so the circle it opens from is placed where the magnifier was (--sf-r, globals.css).
+  const unroll = () => {
+    const from = loupeRef.current?.getBoundingClientRect().right ?? 0;
+    flushSync(() => setUnrolled(true));
+    const bar = barRef.current;
+    if (bar && from) bar.style.setProperty("--sf-r", `${Math.max(0, Math.round(bar.getBoundingClientRect().right - from))}px`);
+    inputRef.current?.focus();
+  };
+  useEffect(() => {
+    if (!unrolled) return;
+    const fold = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !formRef.current?.contains(e.target as Node)) setUnrolled(false);
+    };
+    document.addEventListener("pointerdown", fold);
+    document.addEventListener("keydown", fold);
+    return () => { document.removeEventListener("pointerdown", fold); document.removeEventListener("keydown", fold); };
+  }, [unrolled]);
 
   useEffect(() => {
     const mine = loadRecent();
@@ -233,6 +263,7 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
     setError("");
     setBusy(true);
     setOpen(false);
+    setUnrolled(false);
     localStorage.setItem(KEY, reg);
     saveRecent({ ...p, region: reg });
     router.push(`/game/${reg}/${riotIdSlug(p.name, p.tag)}`);
@@ -242,6 +273,7 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
     setError("");
     setBusy(true);
     setOpen(false);
+    setUnrolled(false);
     setQ(c.name);
     router.push(`/build/${c.id}`);
   }
@@ -250,6 +282,7 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
     setError("");
     setBusy(true);
     setOpen(false);
+    setUnrolled(false);
     setQ(itemName(x));
     router.push(`/item/${x.id}`);
   }
@@ -302,9 +335,14 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
   const hero = variant === "hero";
   const optionId = (i: number) => `${listId}-o${i}`;
   return (
-    <form onSubmit={submit} noValidate className="relative w-full" role="search">
+    <form ref={formRef} onSubmit={submit} noValidate className={`relative w-full ${fold ? `sf-fold ${unrolled ? "is-unrolled" : ""}` : ""}`} role="search">
+      {fold && (
+        <button ref={loupeRef} type="button" className="sf-fold-btn" onClick={unroll} aria-label={t.open} aria-expanded={unrolled}>
+          <svg aria-hidden viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" /></svg>
+        </button>
+      )}
       <ViewTransition name={morph ? "riot-id" : undefined} share="morph" default="none">
-      <div className={`flex items-stretch ${hero ? "h-14 rounded-xl bg-night/90 p-1.5 ring-1 ring-white/10 focus-within:ring-white/25" : "h-11 rounded-full bg-white/5 p-1 ring-1 ring-white/10 backdrop-blur focus-within:ring-2 focus-within:ring-label focus-within:shadow-[0_0_30px_-6px_var(--color-label)]"}`}>
+      <div ref={barRef} className={`sf-bar flex items-stretch ${hero ? "h-14 rounded-xl bg-night/90 p-1.5 ring-1 ring-white/10 focus-within:ring-white/25" : "h-11 rounded-full bg-white/5 p-1 ring-1 ring-white/10 backdrop-blur focus-within:ring-2 focus-within:ring-label focus-within:shadow-[0_0_30px_-6px_var(--color-label)]"}`}>
         <label className="sr-only" htmlFor={`riot-${variant}`}>Riot ID</label>
         <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={`shrink-0 self-center text-mute ${hero ? "ml-2 size-5 max-sm:hidden sm:ml-3" : "ml-3 size-4"}`}><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" /></svg>
         <input
@@ -332,6 +370,11 @@ export function SearchForm({ variant = "hero", defaultValue = "", defaultRegion,
           className={`min-w-0 flex-1 bg-transparent text-ink placeholder:text-mute/80 focus:outline-none ${hero ? "px-2.5 text-base sm:px-3 sm:text-[17px]" : "px-2.5 text-sm"}`}
         />
         <RegionSelect value={region} onChange={setRegion} hero={hero} label={t.server} />
+        {fold && (
+          <button type="button" className="sf-fold-close" onClick={() => setUnrolled(false)} aria-label={t.close}>
+            <svg aria-hidden viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        )}
         <button
           type="submit"
           disabled={busy}
