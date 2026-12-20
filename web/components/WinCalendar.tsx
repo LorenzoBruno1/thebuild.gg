@@ -111,11 +111,11 @@ export function WinCalendar({ days, from, known, labels }: { days: CalDay[]; fro
   );
   return (
     <div className="pt-month">
-      <p className="pt-month-head">
+      <div className="pt-month-head">
         <h2 className="cap text-[11px] font-bold tracking-wider text-label">{labels.short}</h2>
         {score(short)}
         <button type="button" className="wc-open" onClick={() => setOpen(true)} aria-label={labels.open} title={labels.open}>{expand}</button>
-      </p>
+      </div>
       <div className="wc-zoom" onClick={() => setOpen(true)}>
         <Grid days={recent} from={from} known={known} labels={labels} />
       </div>
