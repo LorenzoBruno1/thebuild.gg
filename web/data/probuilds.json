@@ -1,7 +1,32 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-20T22:12:37.467Z",
+  "updated": "2026-12-20T22:28:04.580Z",
   "games": [
+    {
+      "player": "Doublelift",
+      "region": "NA",
+      "riotId": "Doublelift#NA01",
+      "match": "NA1_5702456755",
+      "at": "2026-12-20T22:23:27.981Z",
+      "champion": "Zeri",
+      "vs": "Xayah",
+      "role": "BOTTOM",
+      "win": true,
+      "kda": [
+        15,
+        6,
+        8
+      ],
+      "keystone": 8008,
+      "items": [
+        1086,
+        3031,
+        3032,
+        3085,
+        3036,
+        3072
+      ]
+    },
     {
       "player": "Alvaro",
       "team": "MKOI",
@@ -26,29 +51,6 @@
         4005,
         1052,
         1052
-      ]
-    },
-    {
-      "player": "Doublelift",
-      "region": "NA",
-      "riotId": "Doublelift#NA01",
-      "match": "NA1_5702427690",
-      "at": "2026-12-20T21:49:33.879Z",
-      "champion": "Braum",
-      "vs": "Nautilus",
-      "role": "UTILITY",
-      "win": false,
-      "kda": [
-        0,
-        7,
-        8
-      ],
-      "keystone": 8465,
-      "items": [
-        3109,
-        3222,
-        3876,
-        2422
       ]
     },
     {
