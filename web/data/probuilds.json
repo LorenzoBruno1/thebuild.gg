@@ -1,7 +1,56 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-20T18:47:35.770Z",
+  "updated": "2026-12-20T22:12:37.467Z",
   "games": [
+    {
+      "player": "Alvaro",
+      "team": "MKOI",
+      "region": "EUW",
+      "riotId": "alvarooo#000",
+      "match": "EUW1_8082947892",
+      "at": "2026-12-20T22:11:16.664Z",
+      "champion": "Zoe",
+      "vs": "Alistar",
+      "role": "UTILITY",
+      "win": false,
+      "kda": [
+        4,
+        6,
+        6
+      ],
+      "keystone": 8112,
+      "items": [
+        3871,
+        6655,
+        3020,
+        4005,
+        1052,
+        1052
+      ]
+    },
+    {
+      "player": "Doublelift",
+      "region": "NA",
+      "riotId": "Doublelift#NA01",
+      "match": "NA1_5702427690",
+      "at": "2026-12-20T21:49:33.879Z",
+      "champion": "Braum",
+      "vs": "Nautilus",
+      "role": "UTILITY",
+      "win": false,
+      "kda": [
+        0,
+        7,
+        8
+      ],
+      "keystone": 8465,
+      "items": [
+        3109,
+        3222,
+        3876,
+        2422
+      ]
+    },
     {
       "player": "SkewMond",
       "team": "KC",
@@ -25,32 +74,6 @@
         3047,
         2517,
         1028
-      ]
-    },
-    {
-      "player": "Alvaro",
-      "team": "MKOI",
-      "region": "EUW",
-      "riotId": "alvarooo#000",
-      "match": "EUW1_8082590402",
-      "at": "2026-12-20T18:06:27.298Z",
-      "champion": "Ambessa",
-      "vs": "Qiyana",
-      "role": "JUNGLE",
-      "win": true,
-      "kda": [
-        6,
-        2,
-        10
-      ],
-      "keystone": 8010,
-      "items": [
-        6698,
-        2020,
-        6333,
-        2422,
-        3133,
-        2517
       ]
     },
     {
@@ -176,31 +199,6 @@
         3870,
         2022,
         1082
-      ]
-    },
-    {
-      "player": "Doublelift",
-      "region": "NA",
-      "riotId": "Doublelift#NA01",
-      "match": "NA1_5702033835",
-      "at": "2026-12-20T04:08:47.259Z",
-      "champion": "Yunara",
-      "vs": "Caitlyn",
-      "role": "BOTTOM",
-      "win": true,
-      "kda": [
-        8,
-        3,
-        8
-      ],
-      "keystone": 8008,
-      "items": [
-        1086,
-        3031,
-        3033,
-        3085,
-        3032,
-        1038
       ]
     },
     {
