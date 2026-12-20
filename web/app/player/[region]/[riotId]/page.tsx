@@ -20,6 +20,7 @@ import { AccountAnalysis, type AnalysisGame } from "@/components/AccountAnalysis
 import { BanAdvice, laneFoes, type BanGame } from "@/components/BanAdvice";
 import { TIER_ROLES, TIER_TEXT, tierlistFor, type Tier, type TierRole } from "@/lib/tierlist";
 import { CountUp } from "@/components/CountUp";
+import { RefreshButton } from "@/components/RefreshButton";
 import { WinCalendar, type CalDay } from "@/components/WinCalendar";
 import { type BuildScore } from "@/lib/buildScore";
 import { fullBuildScore } from "@/lib/buildReview";
@@ -72,7 +73,7 @@ const T = dict(
     rateText: "Too many lookups at once. Try again in a few seconds.", downText: "We can't reach Riot right now. Try again in a moment.",
     retry: "Try again",
     notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
-    update: "Update", inGame: "In game: see the live build", notInGame: "Not in a game right now",
+    update: "Update", updated: "Up to date", inGame: "In game: see the live build", notInGame: "Not in a game right now",
     profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live",
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
     lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
@@ -119,7 +120,7 @@ const T = dict(
       rateText: "Trop de recherches en même temps. Réessaie dans quelques secondes.", downText: "Impossible de joindre Riot pour le moment. Réessaie dans un instant.",
       retry: "Réessayer",
       notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
-      update: "Mettre à jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
+      update: "Mettre à jour", updated: "À jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
       profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct",
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
       lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
@@ -2089,10 +2090,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
       <section className={`${PANEL} rise`} style={{ position: "relative", zIndex: 20 }}>
         <Suspense fallback={null}><BannerArt cluster={reg.cluster} puuid={account.puuid} queue={queue} pick={prefs ? { champion: prefs.bannerChampion, skin: prefs.bannerSkin } : undefined} /></Suspense>
         {/* Reload the whole profile: in the header's top right corner, over the art. */}
-        <a href={self} className="pf-refresh">
-          <svg aria-hidden viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" /><path d="M13.6 2.2v2.7h-2.7" /></svg>
-          {t.update}
-        </a>
+        <RefreshButton href={self} label={t.update} done={t.updated} />
         <div className="flex flex-wrap items-center gap-x-5 gap-y-4 p-5" style={{ position: "relative" }}>
           <span className="relative shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
