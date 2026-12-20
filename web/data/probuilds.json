@@ -1,55 +1,107 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-20T14:19:08.404Z",
+  "updated": "2026-12-20T18:47:35.770Z",
   "games": [
+    {
+      "player": "SkewMond",
+      "team": "KC",
+      "region": "EUW",
+      "riotId": "KC SkewMond#33275",
+      "match": "EUW1_8082626428",
+      "at": "2026-12-20T18:36:13.877Z",
+      "champion": "Zaahen",
+      "vs": "Nocturne",
+      "role": "JUNGLE",
+      "win": true,
+      "kda": [
+        10,
+        4,
+        9
+      ],
+      "keystone": 8010,
+      "items": [
+        3078,
+        6333,
+        3047,
+        2517,
+        1028
+      ]
+    },
+    {
+      "player": "Alvaro",
+      "team": "MKOI",
+      "region": "EUW",
+      "riotId": "alvarooo#000",
+      "match": "EUW1_8082590402",
+      "at": "2026-12-20T18:06:27.298Z",
+      "champion": "Ambessa",
+      "vs": "Qiyana",
+      "role": "JUNGLE",
+      "win": true,
+      "kda": [
+        6,
+        2,
+        10
+      ],
+      "keystone": 8010,
+      "items": [
+        6698,
+        2020,
+        6333,
+        2422,
+        3133,
+        2517
+      ]
+    },
     {
       "player": "Doran",
       "team": "DK",
       "region": "KR",
       "riotId": "어리고싶다#KR1",
-      "match": "KR_8513921800",
-      "at": "2026-12-20T14:14:09.195Z",
-      "champion": "Rumble",
-      "vs": "Jayce",
+      "match": "KR_8514243087",
+      "at": "2026-12-20T17:17:33.275Z",
+      "champion": "Gangplank",
+      "vs": "Rumble",
       "role": "TOP",
-      "win": false,
+      "win": true,
       "kda": [
-        0,
+        14,
         6,
-        1
+        8
       ],
-      "keystone": 8992,
+      "keystone": 8021,
       "items": [
-        1056,
-        2031,
-        6653,
-        3047,
-        3108,
-        1082
+        3158,
+        3508,
+        6699,
+        3036,
+        6676,
+        3031
       ]
     },
     {
       "player": "CoreJJ",
       "region": "KR",
       "riotId": "CoreJJ#LCS",
-      "match": "KR_8513873679",
-      "at": "2026-12-20T13:51:15.184Z",
-      "champion": "Nautilus",
-      "vs": "Pyke",
+      "match": "KR_8514235660",
+      "at": "2026-12-20T17:15:23.120Z",
+      "champion": "Maokai",
+      "vs": "Alistar",
       "role": "UTILITY",
-      "win": true,
+      "win": false,
       "kda": [
-        1,
         2,
-        14
+        5,
+        9
       ],
       "keystone": 8439,
       "items": [
         3109,
         3190,
-        3876,
-        3047,
-        1006
+        3869,
+        1082,
+        3009,
+        1052
       ]
     },
     {
@@ -152,32 +204,6 @@
       ]
     },
     {
-      "player": "SkewMond",
-      "team": "KC",
-      "region": "EUW",
-      "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8081850727",
-      "at": "2026-12-19T22:45:49.210Z",
-      "champion": "DrMundo",
-      "vs": "Quinn",
-      "role": "JUNGLE",
-      "win": true,
-      "kda": [
-        12,
-        0,
-        10
-      ],
-      "keystone": 8021,
-      "items": [
-        3084,
-        3742,
-        6665,
-        3009,
-        4401,
-        2021
-      ]
-    },
-    {
       "player": "Yike",
       "region": "EUW",
       "riotId": "Yiken#1111",
@@ -250,31 +276,6 @@
         3067,
         1004,
         2422
-      ]
-    },
-    {
-      "player": "Alvaro",
-      "team": "MKOI",
-      "region": "EUW",
-      "riotId": "alvarooo#000",
-      "match": "EUW1_8081617473",
-      "at": "2026-12-19T19:58:01.698Z",
-      "champion": "Camille",
-      "vs": "Ivern",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        3,
-        13,
-        23
-      ],
-      "keystone": 9923,
-      "items": [
-        3877,
-        3050,
-        3073,
-        3111,
-        2525
       ]
     },
     {
