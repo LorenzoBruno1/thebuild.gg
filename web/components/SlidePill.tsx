@@ -26,9 +26,12 @@ export function SlidePill({ kind, memo }: { kind: "line" | "fill"; memo?: string
     const tabs = () => Array.from(row.querySelectorAll<HTMLElement>("a, button")).filter((x) => x !== pill);
     const place = (el: HTMLElement | null | undefined, animate: boolean) => {
       if (!el) { pill.style.opacity = "0"; return; }
-      const l = el.offsetLeft, r = row.clientWidth - el.offsetLeft - el.offsetWidth;
-      if (kind === "line") { pill.style.top = `${el.offsetTop + el.offsetHeight - 2}px`; pill.style.height = "2px"; }
-      else { pill.style.top = `${el.offsetTop}px`; pill.style.height = `${el.offsetHeight}px`; }
+      // Measured from the boxes, not offsetLeft: that one is rounded to a whole pixel and left the marker 1px off.
+      const rb = row.getBoundingClientRect(), eb = el.getBoundingClientRect();
+      const l = eb.left - rb.left - row.clientLeft + row.scrollLeft, top = eb.top - rb.top - row.clientTop + row.scrollTop;
+      const r = row.clientWidth - l - eb.width;
+      if (kind === "line") { pill.style.top = `${top + eb.height - 2}px`; pill.style.height = "2px"; }
+      else { pill.style.top = `${top}px`; pill.style.height = `${eb.height}px`; }
       pill.style.opacity = "1";
       // Already there or on its way there: leave the running slide alone (changing `transition` would cut it short).
       if (at && at.l === l && at.r === r) return;
