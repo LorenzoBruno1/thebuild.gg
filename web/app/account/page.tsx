@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountForm } from "@/components/AccountForm";
+import { AccountPrivacy } from "@/components/AccountPrivacy";
 import { Header } from "@/components/Header";
 import { allChampions, ddVersion } from "@/lib/dd";
 import { dict } from "@/lib/i18n";
@@ -24,6 +25,7 @@ const T = dict(
     devText: "Local dev server only, without RSO credentials. Sign in as any Riot ID, no password. This form does not exist in production.",
     riotId: "Riot ID", region: "Server", go: "Sign in (dev)",
     signedAs: "Signed in as", dev: "dev session", profile: "View my profile", signOut: "Sign out",
+    deleted: "Your account was deleted, with everything we kept about it.",
     errors: {
       riotid: "That's not a Riot ID (Name#TAG).", notfound: "No account has that Riot ID on this server.", busy: "Riot's servers are busy. Try again in a few seconds.",
       riot: "Riot didn't answer. Try again.", state: "The sign-in link expired or was opened twice. Start again.", denied: "Sign-in was cancelled.",
@@ -41,6 +43,7 @@ const T = dict(
       devText: "Uniquement sur un serveur de dev local, sans identifiants RSO. Connecte-toi avec n'importe quel Riot ID, sans mot de passe. Ce formulaire n'existe pas en production.",
       riotId: "Riot ID", region: "Serveur", go: "Se connecter (dev)",
       signedAs: "Connecté en tant que", dev: "session de dev", profile: "Voir mon profil", signOut: "Se déconnecter",
+      deleted: "Ton compte a été supprimé, avec tout ce que nous gardions à son sujet.",
       errors: {
         riotid: "Ce n'est pas un Riot ID (Pseudo#TAG).", notfound: "Aucun compte n'a ce Riot ID sur ce serveur.", busy: "Les serveurs de Riot sont surchargés. Réessaie dans quelques secondes.",
         riot: "Riot n'a pas répondu. Réessaie.", state: "Le lien de connexion a expiré ou a été ouvert deux fois. Recommence.", denied: "Connexion annulée.",
@@ -110,6 +113,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         <main className="mx-auto max-w-[640px] space-y-3 px-3 pb-12 pt-8 sm:px-6">
           <section className={`${PANEL} rise space-y-4 p-6`}>
             <h1 className="text-[26px] font-extrabold leading-tight tracking-tight">{t.title}</h1>
+            {sp.deleted === "1" && <p role="status" className="rounded bg-accent/10 px-3 py-2 text-sm text-accent ring-1 ring-accent/30">{t.deleted}</p>}
             <p className="text-sm text-mute">{t.intro}</p>
             {error && <p role="alert" className="rounded bg-enemy/10 px-3 py-2 text-sm text-enemy ring-1 ring-enemy/30">{error}</p>}
             {enabled.riot ? (
@@ -162,6 +166,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
               : <p className="text-xs text-mute">{t.soon}</p>}
           </section>
           {methods}
+          <AccountPrivacy hidden={false} canHide={false} />
           {devForm}
         </main>
       </>
@@ -199,6 +204,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         <AccountForm champions={champions} skins={skins} gameName={s.gameName} tagLine={s.tagLine}
           icon={summoner ? `https://ddragon.leagueoflegends.com/cdn/${ddVersion}/img/profileicon/${summoner.profileIconId}.png` : undefined}
           initial={{ champion: prefs?.bannerChampion, skin: prefs?.bannerSkin, note: prefs?.note }} />
+        <AccountPrivacy hidden={!!prefs?.hidden} canHide />
       </main>
     </>
   );
