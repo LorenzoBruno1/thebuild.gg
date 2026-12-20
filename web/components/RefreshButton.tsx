@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 type Phase = "idle" | "bar" | "fill" | "done";
 
 /**
- * The profile's "Update" pill. On click it flattens into a progress bar while the page is fetched again, fills up when
- * the new page is there, then rounds back into a pill that says the profile is up to date. Without JavaScript it stays
- * a plain link that reloads the page.
+ * The profile's "Update" pill. On click it flattens and stretches into a progress bar while the page is fetched again,
+ * fills up when the new page is there, then rounds back into a green pill that says the profile is up to date.
+ * Without JavaScript it stays a plain link that reloads the page.
  */
 export function RefreshButton({ href, label, done }: { href: string; label: string; done: string }) {
   const router = useRouter();
@@ -15,6 +15,7 @@ export function RefreshButton({ href, label, done }: { href: string; label: stri
   const [phase, setPhase] = useState<Phase>("idle");
   const [p, setP] = useState(0);
   const box = useRef<HTMLAnchorElement>(null);
+  const pill = useRef(0); // the pill's own width, measured on the click
   const [width, setWidth] = useState<number>();
 
   // No real progress to show: the bar creeps towards 90% so it reads as moving, and the page's arrival fills the rest.
@@ -30,7 +31,7 @@ export function RefreshButton({ href, label, done }: { href: string; label: stri
   }, [phase, pending]);
 
   useEffect(() => {
-    if (phase === "fill") { const id = window.setTimeout(() => setPhase("done"), 340); return () => window.clearTimeout(id); }
+    if (phase === "fill") { const id = window.setTimeout(() => { setPhase("done"); setWidth(pill.current); }, 340); return () => window.clearTimeout(id); }
     if (phase === "done") {
       const id = window.setTimeout(() => { setPhase("idle"); setP(0); setWidth(undefined); }, 1800);
       return () => window.clearTimeout(id);
@@ -49,7 +50,12 @@ export function RefreshButton({ href, label, done }: { href: string; label: stri
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (phase !== "idle") return;
-        setWidth(box.current?.offsetWidth); // the bar keeps the pill's width, and so does "up to date" after it
+        const a = box.current;
+        if (!a) return;
+        pill.current = a.offsetWidth;
+        a.style.width = `${pill.current}px`; // from "auto" no width can be animated: pin it first, then stretch it
+        void a.offsetWidth;
+        setWidth(Math.round(pill.current * 1.7));
         setP(0.04);
         setPhase("bar");
         start(() => router.refresh());
