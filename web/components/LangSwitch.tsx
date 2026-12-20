@@ -52,7 +52,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
         {lang}
         <svg aria-hidden viewBox="0 0 10 6" className={`ml-0.5 h-1.5 w-2.5 text-mute transition-transform ${open ? "rotate-180" : ""}`}><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
       </button>
-      <ul id={menuId} hidden={!open} className="menu-out absolute right-0 top-full z-[70] mt-1.5 min-w-40 overflow-hidden rounded-lg bg-night py-1 ring-1 ring-line">
+      <ul id={menuId} hidden={!open} style={{ "--n": LANGS.length } as React.CSSProperties} className="menu-out absolute right-0 top-full z-[70] mt-1.5 min-w-40 overflow-hidden rounded-lg bg-night py-1 ring-1 ring-line">
         {LANGS.map((l, i) => (
           <li key={l.id} className="menu-row" style={{ "--i": i } as React.CSSProperties}>
             <button

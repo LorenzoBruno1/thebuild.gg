@@ -45,7 +45,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </p>
           {/* Google's "preferred source" setting: readers who pick the site see it more in Top Stories. */}
           {lang === "en" && <p className="text-sm"><a href="https://www.google.com/preferences/source?q=thebuild.gg" target="_blank" rel="noopener">Add thebuild.gg as a preferred source on Google</a></p>}
-          <LangSwitch className="ft-lang [&_ul]:bottom-full [&_ul]:top-auto [&_ul]:mb-1.5" />
+          <LangSwitch className="ft-lang [&_ul]:bottom-full [&_ul]:top-auto [&_ul]:mb-1.5 [&_ul]:left-0 [&_ul]:right-auto" />
         </div>
       </div>
       <div className="ft-bottom">

@@ -100,6 +100,15 @@ body::after {
 .menu-out { transform-origin: top right; animation: menu-out 170ms var(--ease-out) both; }
 .menu-out .menu-row { animation: menu-row 160ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 25ms); }
 @media (prefers-reduced-motion: reduce) { .menu-out, .menu-out .menu-row { animation-name: menu-fade; } }
+/* The footer's language menu opens upwards from the left of its button: it grows from that bottom corner and the row nearest the button comes first
+   (--n is the number of rows, set on the list). */
+@keyframes menu-up { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+@keyframes menu-row-up { from { opacity: 0; transform: translateY(5px); } }
+.ft-lang .menu-out { transform-origin: bottom left; }
+@media (prefers-reduced-motion: no-preference) {
+  .ft-lang .menu-out { animation-name: menu-up; }
+  .ft-lang .menu-out .menu-row { animation-name: menu-row-up; animation-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 25ms); }
+}
 /* Hidden hover cards near the right edge must never give the page a sideways scroll. */
 html { overflow-x: hidden; } /* hidden, not clip: Safari does not apply clip to the page itself, and a wide glow then let the page scroll sideways */
 /* Fingers need bigger targets than a mouse. */
