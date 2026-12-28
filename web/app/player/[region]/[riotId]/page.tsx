@@ -76,7 +76,7 @@ const T = dict(
     retry: "Try again",
     hiddenTitle: "Hidden profile", hiddenText: "This player chose to hide their thebuild.gg profile.", hiddenSelf: "Hidden: only you can see this profile.", notOn: (r: string) => `Not on ${r}`, notOnText: (r: string) => [` exists but has never played on ${r}. Pick the right server in the search bar above.`],
     update: "Update", updated: "Up to date", inGame: "In game: see the live build", notInGame: "Not in a game right now",
-    profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live",
+    profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live", tabShort: { overview: "Overview", champs: "Champions", analysis: "Analysis" },
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
     lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lpReading: (p: number) => `reading ${p} %`, mmrPending: (n: number) => `working ${n}/5`, lpWait: "The curve is on its way: we are reading your latest games.",
     readNote: (n: string, of: string) => `Reading your history: ${n} of ${of} games. The stats fill in by themselves.`, lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
@@ -124,7 +124,7 @@ const T = dict(
       retry: "Réessayer",
       hiddenTitle: "Profil masqué", hiddenText: "Ce joueur a choisi de masquer son profil thebuild.gg.", hiddenSelf: "Masqué : toi seul vois ce profil.", notOn: (r: string) => `Pas sur ${r}`, notOnText: (r: string) => [` existe mais n'a jamais joué sur ${r}. Choisis le bon serveur dans la barre de recherche en haut.`],
       update: "Mettre à jour", updated: "À jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
-      profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct",
+      profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct", tabShort: { overview: "Aperçu", champs: "Champions", analysis: "Analyse" },
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
       lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lpReading: (p: number) => `lecture ${p} %`, mmrPending: (n: number) => `calcul ${n}/5`, lpWait: "La courbe arrive : on lit tes dernières parties.",
       readNote: (n: string, of: string) => `On lit ton historique : ${n} parties sur ${of}. Les stats se complètent toutes seules.`, lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
@@ -1909,7 +1909,7 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
         const dayLp = ranked.reduce((x, l) => x + gameDelta(snaps!, l).d, 0);
         return (
           <section key={day}>
-            <h2 className="mb-2 flex items-center gap-4 px-1">
+            <h2 className="mb-2 flex items-center gap-4 whitespace-nowrap px-1 max-sm:gap-3">
               <span className="text-[17px] font-extrabold">{day}</span>
               {/* What the day's solo games moved in total: +22, -20, +21 reads as +23 LP. */}
               {ranked.length > 0 && (
@@ -1919,7 +1919,7 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
                 </span>
               )}
               <span className="mr-auto" />
-              {real.length > 0 && <span className="text-[12px] font-medium text-mute">{t.avgScore} <b className="ml-1 text-[13px] font-extrabold tabular-nums text-ink">{d(avg)}</b></span>}
+              {real.length > 0 && <span className="text-[12px] font-medium text-mute"><span className="max-sm:hidden">{t.avgScore}</span><span className="sm:hidden">{t.avgShort}</span> <b className="ml-1 text-[13px] font-extrabold tabular-nums text-ink">{d(avg)}</b></span>}
               {/* The day's record: one small tile per game in the order played (the same tiles as the last 20 games), then the count. */}
               {real.length > 0 && (
                 <span className="day-rec" title={[wins && t.wins(wins), losses && t.losses(losses)].filter(Boolean).join(" · ")}>
@@ -2165,7 +2165,9 @@ export default async function PlayerPage({ params, searchParams }: Props) {
   const tab = TABS.find((t) => t[0] === q) ?? TABS[0];
   const queue = tab[1];
   const gameHref = `/game/${region}/${riotId}`;
-  const tabCls = (on: boolean) => `-mb-px inline-flex h-11 items-center border-b-2 px-3 text-sm font-semibold ${on ? "ui-tab-on border-label text-ink" : "border-transparent text-mute hover:text-ink"}`;
+  const tabCls = (on: boolean) => `-mb-px inline-flex h-11 shrink-0 items-center whitespace-nowrap border-b-2 px-3 text-sm font-semibold max-sm:px-2 ${on ? "ui-tab-on border-label text-ink" : "border-transparent text-mute hover:text-ink"}`;
+  // On a phone the four tabs keep one line: each takes its short name.
+  const tabLabel = (long: string, short: string) => <><span className="max-sm:hidden">{long}</span><span className="sm:hidden">{short}</span></>;
   const owner = viewer?.puuid === account.puuid;
   // Our champion ladder: recorded from this player's solo games, read by the header badge and the champion list.
   const champRanksP = loadChampRanks(reg.cluster, account.puuid, { name: account.gameName, tag: account.tagLine, region }, solo);
@@ -2209,14 +2211,14 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           </div>
         </div>
         {/* The divider fades out before the splash art, so no line runs across it. */}
-        <nav aria-label={t.profileNav} className="flex gap-1 px-4" style={{ position: "relative", borderTop: "1px solid transparent", borderImage: "linear-gradient(90deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.08) 34%, transparent 52%) 1" }}>
-          {champView || analysisView ? <Link href={self} className={tabCls(false)}>{t.overview}</Link> : <span aria-current="page" className={tabCls(true)}>{t.overview}</span>}
+        <nav aria-label={t.profileNav} className="flex gap-1 px-4 max-sm:px-2" style={{ position: "relative", borderTop: "1px solid transparent", borderImage: "linear-gradient(90deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.08) 34%, transparent 52%) 1" }}>
+          {champView || analysisView ? <Link href={self} className={tabCls(false)}>{tabLabel(t.overview, t.tabShort.overview)}</Link> : <span aria-current="page" className={tabCls(true)}>{tabLabel(t.overview, t.tabShort.overview)}</span>}
           {/* In a game right now: the Live tab turns green with a pulsing dot (no other notice needed). */}
           <Link href={`${gameHref}?from=profile`} title={live ? t.inGame : undefined} className={`${tabCls(false)} ${live ? "gap-2 !text-accent" : ""}`}>
             {live && <span aria-hidden className="size-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)] motion-safe:animate-pulse" />}{t.live}
           </Link>
-          {champView ? <span aria-current="page" className={tabCls(true)}>{t.champsTab}</span> : <Link href={`${self}?view=champions`} className={tabCls(false)}>{t.champsTab}</Link>}
-          {analysisView ? <span aria-current="page" className={tabCls(true)}>{t.analysisTab}</span> : <Link href={`${self}?view=analyse`} className={tabCls(false)}>{t.analysisTab}</Link>}
+          {champView ? <span aria-current="page" className={tabCls(true)}>{tabLabel(t.champsTab, t.tabShort.champs)}</span> : <Link href={`${self}?view=champions`} className={tabCls(false)}>{tabLabel(t.champsTab, t.tabShort.champs)}</Link>}
+          {analysisView ? <span aria-current="page" className={tabCls(true)}>{tabLabel(t.analysisTab, t.tabShort.analysis)}</span> : <Link href={`${self}?view=analyse`} className={tabCls(false)}>{tabLabel(t.analysisTab, t.tabShort.analysis)}</Link>}
         </nav>
       </section>
 
@@ -2261,10 +2263,12 @@ export default async function PlayerPage({ params, searchParams }: Props) {
         </div>
       </section>
 
+      {/* On a phone the side column opens up (display: contents): the queue tabs and the game list come first, right under
+          the top panel, and the side blocks follow. What a player opens the profile for is the last game, not 8 screens down. */}
       <div className="grid gap-3 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <aside className="space-y-3">
+        <aside className="max-lg:contents lg:space-y-3">
           {/* Win rate per champion, right under the rank (with the queue filter it follows). */}
-          <nav aria-label={t.queueNav} className={`${PANEL} grid grid-cols-4 gap-1 p-1`}>
+          <nav aria-label={t.queueNav} className={`${PANEL} grid grid-cols-4 gap-1 p-1 max-lg:-order-2`}>
             {TABS.map(([slug]) => (
               <Link key={slug} href={slug === "all" ? self : `${self}?q=${slug}`} aria-current={slug === tab[0] ? "page" : undefined}
                 className={`inline-flex h-8 items-center justify-center rounded text-sm font-semibold ${slug === tab[0] ? "ui-pill-on bg-white/[0.12] text-ink ring-1 ring-white/15" : "text-mute hover:bg-white/[0.06] hover:text-ink"}`}>{t.tabs[slug]}</Link>
@@ -2291,7 +2295,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
             <PingStats cluster={reg.cluster} puuid={account.puuid} L={L} />
           </Suspense>
         </aside>
-        <div className="min-w-0 space-y-3">
+        <div className="min-w-0 space-y-3 max-lg:-order-1">
           <Suspense key={tab[0]} fallback={<RelayOut><div className="space-y-1.5">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="skel h-16 rounded-md" />)}</div></RelayOut>}>
             <RelayIn><History part="list" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} snaps={snaps} solo={solo} /></RelayIn>
           </Suspense>
