@@ -778,7 +778,7 @@ async function SeasonStats({ cluster, puuid, L }: { cluster: string; puuid: stri
     <section className={`${PANEL} p-4`}>
       <h2 className={HEAD}>{tr("Statistics", "Statistiques")}</h2>
       <p style={{ marginTop: 2, fontSize: 11, color: "var(--color-mute)" }}>
-        {tr(`Solo queue, last 12 months · ${n} games`, `Classé solo, 12 derniers mois · ${n} parties`)}{games.length < data.total - 5 ? tr(` read of ${data.total}`, ` lues sur ${data.total}`) : ""}
+        {tr(`Solo queue, last 12 months · ${n} games`, `Classé solo, 12 derniers mois · ${n} parties`)}{/* Only while the reading goes on: remakes and games Riot lost are not "unread". */}{!data.complete ? tr(` · ${data.read} read of ${data.total}`, ` · ${data.read} lues sur ${data.total}`) : ""}
       </p>
 
       {main && (
