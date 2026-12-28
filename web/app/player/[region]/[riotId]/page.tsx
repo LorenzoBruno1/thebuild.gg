@@ -22,6 +22,7 @@ import { BanAdvice, laneFoes, type BanGame } from "@/components/BanAdvice";
 import { TIER_ROLES, TIER_TEXT, tierlistFor, type Tier, type TierRole } from "@/lib/tierlist";
 import { CountUp } from "@/components/CountUp";
 import { RefreshButton } from "@/components/RefreshButton";
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { WinCalendar, type CalDay } from "@/components/WinCalendar";
 import { type BuildScore } from "@/lib/buildScore";
 import { fullBuildScore } from "@/lib/buildReview";
@@ -77,7 +78,8 @@ const T = dict(
     update: "Update", updated: "Up to date", inGame: "In game: see the live build", notInGame: "Not in a game right now",
     profileNav: "Profile", champsTab: "Champion pool", analysisTab: "Account analysis", analysisLoad: "Reading your last 50 ranked games…", overview: "Overview", live: "Live",
     solo: "Ranked Solo", flex: "Ranked Flex", queueNav: "Queue",
-    lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
+    lpTitle: "LP trend", lpSoon: "The LP curve shows up after a couple of ranked solo games.", lpLast30: "Last 30 days", lpLast7: "Last 7 days", lpLastN: (n: number) => `Last ${n} games`, lpPeak: "Peak", lpReading: (p: number) => `reading ${p} %`, mmrPending: (n: number) => `working ${n}/5`, lpWait: "The curve is on its way: we are reading your latest games.",
+    readNote: (n: string, of: string) => `Reading your history: ${n} of ${of} games. The stats fill in by themselves.`, lp30: (n: number) => `Last 30 days · ${n} solo games`, lpGames: (n: number, since: string) => `last ${n} solo games, since ${since}`,
     mmrEst: "Estimated MMR", lpMmr: (r: string) => `Estimated MMR: ${r}`, lpMmrHelp: "Riot does not publish MMR. This is the average solo rank of the other players in your last five solo games.",
     lpSpan: (n: number, since: string) => `Curve: ${n} solo games since ${since}`,
     lpLoading: (n: number, of: number, since: string) => `Curve: ${n} of ${of} solo games loaded (since ${since}); the older ones arrive in a few minutes, reload to see them`,
@@ -124,7 +126,8 @@ const T = dict(
       update: "Mettre à jour", updated: "À jour", inGame: "En partie : voir le build en direct", notInGame: "Pas en partie en ce moment",
       profileNav: "Profil", champsTab: "Pool de champions", analysisTab: "Analyse du compte", analysisLoad: "Lecture de tes 50 dernières parties classées…", overview: "Vue d'ensemble", live: "En direct",
       solo: "Classé Solo", flex: "Classé Flex", queueNav: "File",
-      lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
+      lpTitle: "Évolution des LP", lpSoon: "La courbe des LP apparaîtra après quelques parties classées en solo.", lpLast30: "30 derniers jours", lpLast7: "7 derniers jours", lpLastN: (n: number) => `${n} dernières parties`, lpPeak: "Pic", lpReading: (p: number) => `lecture ${p} %`, mmrPending: (n: number) => `calcul ${n}/5`, lpWait: "La courbe arrive : on lit tes dernières parties.",
+      readNote: (n: string, of: string) => `On lit ton historique : ${n} parties sur ${of}. Les stats se complètent toutes seules.`, lp30: (n: number) => `30 derniers jours · ${n} parties solo`, lpGames: (n: number, since: string) => `${n} dernières parties solo, depuis le ${since}`,
       mmrEst: "MMR estimé", lpMmr: (r: string) => `MMR estimé : ${r}`, lpMmrHelp: "Riot ne publie pas le MMR. C'est le rang solo moyen des autres joueurs de tes cinq dernières parties solo.",
       lpSpan: (n: number, since: string) => `Courbe : ${n} parties solo depuis le ${since}`,
       lpLoading: (n: number, of: number, since: string) => `Courbe : ${n} parties solo chargées sur ${of} (depuis le ${since}) ; les plus anciennes arrivent en quelques minutes, recharge pour les voir`,
@@ -306,16 +309,23 @@ const loadSolo = cache(async (cluster: string, puuid: string) => {
     if (added) writeSolo(puuid, { ...readSolo(puuid), ...known });
   }
   // Games stored before the statistics existed lack their role, score and length: they are fetched again, newest first.
-  backfill(cluster, puuid, [...ids.filter((id) => known[id] && !known[id].gone && known[id].dur == null), ...ids.filter((id) => !known[id])]);
+  // The newest missing games come first: until they are in, the curve cannot be placed on the rank of today.
+  const lead = ids.findIndex((id) => known[id]);
+  const skipped = lead < 0 ? ids.length : lead;
+  backfill(cluster, puuid, [...ids.slice(0, skipped), ...ids.filter((id) => known[id] && !known[id].gone && known[id].dur == null), ...ids.slice(skipped).filter((id) => !known[id])]);
   const games: SoloGame[] = [];
-  // The newest games not fetched yet are skipped (not a reason to hide the curve); the run stops at the first hole after them.
-  let started = false;
+  // The newest games not fetched yet are skipped here (the curve waits for them, see `skipped`); the run stops at the first hole after them.
+  let started = false, run = 0;
   for (const id of ids) {
     if (!known[id]) { if (started) break; continue; }
     started = true;
+    run++;
     if (!known[id].gone) games.push(known[id]);
   }
-  return { games, complete: games.length === ids.length, total: ids.length };
+  // `run`: the games of the run, those Riot no longer has included (so a gone game does not keep the history "incomplete").
+  // `read`: every game of the list we already have, for the progress shown while the rest arrives.
+  // `skipped`: the newest games not read yet. While there are any, the curve, the peak and the LP totals wait for them.
+  return { games, complete: run === ids.length, total: ids.length, read: ids.filter((id) => known[id]).length, skipped };
 });
 
 /** The player's rank on each champion in our own ladder (recorded from their solo games on each visit). */
@@ -329,32 +339,74 @@ const loadChampRanks = cache(async (cluster: string, puuid: string, who: { name:
   return champRanks(puuid);
 });
 
+/** The average solo rank of the nine other players of one game, when at least five of them are ranked. `paced`: the calls wait their turn (background). */
+async function lobbyOf(cluster: string, platform: string, puuid: string, id: string, paced = false) {
+  if (paced) await turn();
+  const m = await getMatch(cluster, id).catch(() => null);
+  const others = m?.info.participants.filter((p) => p.puuid && p.puuid !== puuid) ?? [];
+  const ranks = paced
+    ? await others.reduce<Promise<PromiseSettledResult<Rank | null>[]>>(async (acc, p) => {
+        const done = await acc;
+        await turn();
+        return [...done, ...(await Promise.allSettled([getSoloRank(platform, p.puuid!)]))];
+      }, Promise.resolve([]))
+    : await Promise.allSettled(others.map((p) => getSoloRank(platform, p.puuid!)));
+  const vs = ranks.flatMap((r) => (r.status === "fulfilled" && r.value ? [ladder(r.value.tier, r.value.rank, r.value.leaguePoints)] : []));
+  return vs.length >= 5 ? Math.round(vs.reduce((a, b) => a + b, 0) / vs.length) : null;
+}
+
+// The lobbies the page had no time for are looked up in the background, at the same slow pace as the missing games.
+const lobbying = ((globalThis as { __tbLobby?: Set<string> }).__tbLobby ??= new Set<string>());
+function lobbyFill(cluster: string, platform: string, puuid: string, ids: string[]) {
+  if (!ids.length || lobbying.has(puuid)) return;
+  lobbying.add(puuid);
+  void (async () => {
+    try {
+      for (const id of ids) {
+        const v = await lobbyOf(cluster, platform, puuid, id, true).catch(() => null);
+        if (v != null) writeLobby(puuid, { ...readLobby(puuid), [id]: v });
+      }
+    } finally {
+      lobbying.delete(puuid);
+    }
+  })();
+}
+
 /**
  * Estimated MMR: the average solo rank of the nine other players in the last five solo games. Riot gives no MMR, so
- * this is what the matchmaker's choices suggest. At most two new games are looked up per visit (nine calls each).
+ * this is what the matchmaker's choices suggest. At most two new games are looked up during the visit (nine calls
+ * each); the others follow in the background. `n`: how many of the last games are known, `of`: how many there are (up to 5).
+ * The number is shown only from three games: an average of one or two lobbies jumps by a division from one visit to the next.
  */
 const loadMmr = cache(async (cluster: string, platform: string, puuid: string) => {
   const ids = (await getMatchIds(cluster, puuid, 420, 20)).slice(0, 5);
   const known = readLobby(puuid);
-  const todo = ids.filter((id) => known[id] == null).slice(0, 2);
-  for (const id of todo) {
-    const m = await getMatch(cluster, id).catch(() => null);
-    const others = m?.info.participants.filter((p) => p.puuid && p.puuid !== puuid) ?? [];
-    const ranks = await Promise.allSettled(others.map((p) => getSoloRank(platform, p.puuid)));
-    const vs = ranks.flatMap((r) => (r.status === "fulfilled" && r.value ? [ladder(r.value.tier, r.value.rank, r.value.leaguePoints)] : []));
-    if (vs.length >= 5) known[id] = Math.round(vs.reduce((a, b) => a + b, 0) / vs.length);
+  const missing = ids.filter((id) => known[id] == null);
+  const now = missing.slice(0, 2);
+  for (const id of now) {
+    const v = await lobbyOf(cluster, platform, puuid, id);
+    if (v != null) known[id] = v;
   }
-  if (todo.length) writeLobby(puuid, known);
+  if (now.length) writeLobby(puuid, { ...readLobby(puuid), ...known });
+  lobbyFill(cluster, platform, puuid, missing.slice(2));
   const got = ids.flatMap((id) => (known[id] != null ? [known[id]] : []));
-  return got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : null;
+  return { v: got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : null, n: got.length, of: ids.length };
 });
 
 /** Estimated MMR in a small box under the solo rank: the average solo rank of the other players of the last solo games. */
 async function MmrBox({ cluster, platform, puuid, solo, L }: { cluster: string; platform: string; puuid: string; solo: Rank; L: L }) {
   const { t } = L;
-  const mmr = await loadMmr(cluster, platform, puuid).catch(() => null);
-  if (mmr == null) return null;
-  const r = unladder(mmr), tier = r.division ? r.tier : APEX.has(solo.tier) ? solo.tier : r.tier;
+  const m = await loadMmr(cluster, platform, puuid).catch(() => null);
+  if (!m || !m.of) return null;
+  // Fewer than three lobbies known: say how far the count is rather than show a number that will move.
+  if (m.v == null || m.n < Math.min(3, m.of)) return (
+    <div title={t.lpMmrHelp} className="rank-box cursor-help">
+      <span className="cap text-mute">MMR</span>
+      <span className="rank-wait">{t.mmrPending(m.n)}</span>
+      <AutoRefresh />
+    </div>
+  );
+  const r = unladder(m.v), tier = r.division ? r.tier : APEX.has(solo.tier) ? solo.tier : r.tier;
   const name = `${t.tier(tier)[0]}${t.tier(tier).slice(1).toLowerCase()}${r.division ? ` ${r.division}` : ""}`;
   return (
     <div title={`${t.lpMmrHelp} (${name})`} className="rank-box cursor-help">
@@ -363,6 +415,22 @@ async function MmrBox({ cluster, platform, puuid, solo, L }: { cluster: string; 
       {/* The mark and the colour say the tier; the text gives the division and the LP. */}
       <b style={{ color: TIER_MARK[tier.toLowerCase()] }}>{r.division ? `${r.division} – ${r.lp} ${t.lp}` : `${r.lp} ${t.lp}`}</b>
     </div>
+  );
+}
+
+/**
+ * While the year of solo games is still being read: one slim line under the banner with how far it is, over a thin bar
+ * that fills. The page reloads its data every 30 s meanwhile, so the numbers below complete themselves.
+ */
+async function ReadingNote({ cluster, puuid, L }: { cluster: string; puuid: string; L: L }) {
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  if (data.complete || !data.total) return null;
+  return (
+    <p className="pf-reading" role="status" style={{ "--p": data.read / data.total } as React.CSSProperties}>
+      {L.t.readNote(L.f.n(data.read), L.f.n(data.total))}
+      <AutoRefresh />
+    </p>
   );
 }
 
@@ -385,10 +453,17 @@ function FlexStrip({ r, L }: { r?: Rank; L: L }) {
 /** The highest solo rank reached over the games we know, beside the estimated MMR. */
 async function PeakBox({ cluster, puuid, solo, snaps, L }: { cluster: string; puuid: string; solo: Rank; snaps: Snap[]; L: L }) {
   const { t } = L;
-  let games;
-  try { ({ games } = await loadSolo(cluster, puuid)); } catch { return null; }
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  // The peak can only rise as older games come in: until the whole year is read, the box says how far the reading is.
+  if (!data.complete) return (
+    <div className="rank-box">
+      <span className="cap text-mute">{t.lpPeak}</span>
+      <span className="rank-wait">{t.lpReading(Math.floor((100 * data.read) / Math.max(1, data.total)))}</span>
+    </div>
+  );
   const vNow = ladder(solo.tier, solo.rank, solo.leaguePoints);
-  const r = unladder(Math.max(vNow, ...lpSeries(games, snaps, vNow).points.map((p) => p.v)));
+  const r = unladder(Math.max(vNow, ...lpSeries(data.games, snaps, vNow).points.map((p) => p.v)));
   const tier = r.division ? r.tier : APEX.has(solo.tier) ? solo.tier : r.tier;
   const name = `${t.tier(tier)[0]}${t.tier(tier).slice(1).toLowerCase()}${r.division ? ` ${r.division}` : ""}`;
   return (
@@ -405,8 +480,15 @@ const signed = (n: number, _est: boolean, lp: string) => `${n > 0 ? "+" : n < 0 
 /** The solo-queue LP curve, game by game, with the total over the last 30 days. Opens larger with a day-by-day table. */
 async function Elo({ cluster, platform, puuid, solo, snaps, L, bare }: { cluster: string; platform: string; puuid: string; solo: Rank; snaps: Snap[]; L: L; bare?: boolean }) {
   const { t } = L;
-  let games, complete, listed;
-  try { ({ games, complete, total: listed } = await loadSolo(cluster, puuid)); } catch { return null; }
+  let games, complete, listed, skipped;
+  try { ({ games, complete, total: listed, skipped } = await loadSolo(cluster, puuid)); } catch { return null; }
+  // The newest games are not read yet: the curve walks back from today's rank, so drawn now it would sit too high or too low.
+  // Same while too few games are in to draw it: the history is on its way, not empty.
+  if (skipped || (!complete && lpSeries(games, snaps, ladder(solo.tier, solo.rank, solo.leaguePoints)).points.length < 2)) return bare ? (
+    <div className="grid h-full place-items-center p-4 text-center">
+      <p><span className="cap block text-[11px] font-bold tracking-wider text-label">{t.lpTitle}</span><span className="mt-1 block text-xs text-mute">{t.lpWait}</span></p>
+    </div>
+  ) : null;
   const now = Date.now(), vNow = ladder(solo.tier, solo.rank, solo.leaguePoints);
   // The curve shows every game we know; the headline counts the last 30 days when the games reach that far back.
   const pts = lpSeries(games, snaps, vNow).points;
@@ -2137,6 +2219,8 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           {analysisView ? <span aria-current="page" className={tabCls(true)}>{t.analysisTab}</span> : <Link href={`${self}?view=analyse`} className={tabCls(false)}>{t.analysisTab}</Link>}
         </nav>
       </section>
+
+      {!analysisView && !champView && <Suspense fallback={null}><ReadingNote cluster={reg.cluster} puuid={account.puuid} L={L} /></Suspense>}
 
       {analysisView ? (
         <Suspense fallback={<RelayOut><div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div></RelayOut>}>

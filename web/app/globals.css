@@ -768,6 +768,12 @@ body:has(.idle-stage) .ft { display: none; }
 .rank-box { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; height: 36px; font-size: 13.5px; white-space: nowrap; }
 .rank-box + .rank-box { border-left: 1px solid rgb(255 255 255 / 0.07); }
 .rank-box .cap { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; } .rank-box b { font-weight: 800; letter-spacing: -0.01em; }
+/* Peak or MMR not known yet: how far the count is, small, in place of the number. */
+.rank-wait { font-size: 11.5px; font-weight: 600; color: var(--color-mute); font-variant-numeric: tabular-nums; }
+/* Profile whose history is still being read: one slim line under the banner, a thin bar filling under it. */
+.pf-reading { position: relative; margin: 0; padding: 0 2px 8px; font-size: 12.5px; font-weight: 600; color: rgb(255 255 255 / 0.82); }
+.pf-reading::before, .pf-reading::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.08); }
+.pf-reading::after { background: var(--color-accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 600ms var(--ease-out); }
 
 /* Enlarged LP chart: a band of figures, the curve, then one line per day on shared columns. */
 .lpd-stats { display: flex; border-top: 1px solid rgb(255 255 255 / 0.07); border-bottom: 1px solid rgb(255 255 255 / 0.07); }
