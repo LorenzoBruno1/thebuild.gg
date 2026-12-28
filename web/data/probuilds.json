@@ -1,231 +1,30 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-20T22:43:49.227Z",
+  "updated": "2026-12-28T21:26:33.360Z",
   "games": [
-    {
-      "player": "Doublelift",
-      "region": "NA",
-      "riotId": "Doublelift#NA01",
-      "match": "NA1_5702456755",
-      "at": "2026-12-20T22:23:27.981Z",
-      "champion": "Zeri",
-      "vs": "Xayah",
-      "role": "BOTTOM",
-      "win": true,
-      "kda": [
-        15,
-        6,
-        8
-      ],
-      "keystone": 8008,
-      "items": [
-        1086,
-        3031,
-        3032,
-        3085,
-        3036,
-        3072
-      ]
-    },
     {
       "player": "Alvaro",
       "team": "MKOI",
       "region": "EUW",
       "riotId": "alvarooo#000",
-      "match": "EUW1_8082947892",
-      "at": "2026-12-20T22:11:16.664Z",
-      "champion": "Zoe",
-      "vs": "Alistar",
+      "match": "EUW1_8090623285",
+      "at": "2026-12-28T20:49:41.788Z",
+      "champion": "Leona",
+      "vs": "Senna",
       "role": "UTILITY",
-      "win": false,
-      "kda": [
-        4,
-        6,
-        6
-      ],
-      "keystone": 8112,
-      "items": [
-        3871,
-        6655,
-        3020,
-        4005,
-        1052,
-        1052
-      ]
-    },
-    {
-      "player": "SkewMond",
-      "team": "KC",
-      "region": "EUW",
-      "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8082626428",
-      "at": "2026-12-20T18:36:13.877Z",
-      "champion": "Zaahen",
-      "vs": "Nocturne",
-      "role": "JUNGLE",
       "win": true,
       "kda": [
-        10,
-        4,
-        9
-      ],
-      "keystone": 8010,
-      "items": [
-        3078,
-        6333,
-        3047,
-        2517,
-        1028
-      ]
-    },
-    {
-      "player": "Doran",
-      "team": "DK",
-      "region": "KR",
-      "riotId": "어리고싶다#KR1",
-      "match": "KR_8514243087",
-      "at": "2026-12-20T17:17:33.275Z",
-      "champion": "Gangplank",
-      "vs": "Rumble",
-      "role": "TOP",
-      "win": true,
-      "kda": [
-        14,
+        1,
         6,
-        8
-      ],
-      "keystone": 8021,
-      "items": [
-        3158,
-        3508,
-        6699,
-        3036,
-        6676,
-        3031
-      ]
-    },
-    {
-      "player": "CoreJJ",
-      "region": "KR",
-      "riotId": "CoreJJ#LCS",
-      "match": "KR_8514235660",
-      "at": "2026-12-20T17:15:23.120Z",
-      "champion": "Maokai",
-      "vs": "Alistar",
-      "role": "UTILITY",
-      "win": false,
-      "kda": [
-        2,
-        5,
-        9
+        16
       ],
       "keystone": 8439,
       "items": [
-        3109,
-        3190,
         3869,
-        1082,
-        3009,
-        1052
-      ]
-    },
-    {
-      "player": "Upset",
-      "region": "EUW",
-      "riotId": "Upset#1006",
-      "match": "EUW1_8082197485",
-      "at": "2026-12-20T11:26:18.776Z",
-      "champion": "Yunara",
-      "vs": "Aphelios",
-      "role": "BOTTOM",
-      "win": true,
-      "kda": [
-        3,
-        3,
-        9
-      ],
-      "keystone": 8008,
-      "items": [
-        2523,
-        6670,
-        3085,
-        1086,
-        3031
-      ]
-    },
-    {
-      "player": "Vladi",
-      "team": "FNC",
-      "region": "EUW",
-      "riotId": "doggokule#000",
-      "match": "EUW1_8082169796",
-      "at": "2026-12-20T11:00:35.308Z",
-      "champion": "Syndra",
-      "vs": "Viktor",
-      "role": "MIDDLE",
-      "win": true,
-      "kda": [
-        5,
-        5,
-        7
-      ],
-      "keystone": 8229,
-      "items": [
-        4645,
-        3152,
-        2421,
-        1082,
-        2503,
-        3175
-      ]
-    },
-    {
-      "player": "Targamas",
-      "region": "EUW",
-      "riotId": "Targamas#5555",
-      "match": "EUW1_8082152077",
-      "at": "2026-12-20T10:25:39.102Z",
-      "champion": "Yuumi",
-      "vs": "Poppy",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        3,
-        0,
-        16
-      ],
-      "keystone": 8214,
-      "items": [
-        3222,
-        3504,
-        3870,
-        2022,
-        1082
-      ]
-    },
-    {
-      "player": "Yike",
-      "region": "EUW",
-      "riotId": "Yiken#1111",
-      "match": "EUW1_8081795882",
-      "at": "2026-12-19T22:06:42.497Z",
-      "champion": "Evelynn",
-      "vs": "JarvanIV",
-      "role": "JUNGLE",
-      "win": false,
-      "kda": [
-        4,
-        10,
-        5
-      ],
-      "keystone": 8112,
-      "items": [
-        3041,
-        3020,
-        3100,
-        1052,
-        1058,
-        1058
+        3190,
+        2525,
+        3111,
+        3067
       ]
     },
     {
@@ -233,24 +32,574 @@
       "team": "G2",
       "region": "EUW",
       "riotId": "02170216#EUW",
-      "match": "EUW1_8081791707",
-      "at": "2026-12-19T22:06:41.645Z",
-      "champion": "Jhin",
-      "vs": "Ezreal",
-      "role": "BOTTOM",
+      "match": "EUW1_8090617358",
+      "at": "2026-12-28T20:48:13.031Z",
+      "champion": "Nautilus",
+      "vs": "Karma",
+      "role": "UTILITY",
       "win": true,
       "kda": [
+        1,
+        7,
+        22
+      ],
+      "keystone": 8439,
+      "items": [
+        3869,
+        3190,
+        3109,
+        3067,
+        3047,
+        1011
+      ]
+    },
+    {
+      "player": "Vladi",
+      "team": "FNC",
+      "region": "EUW",
+      "riotId": "doggokule#000",
+      "match": "EUW1_8090617358",
+      "at": "2026-12-28T20:48:13.031Z",
+      "champion": "Camille",
+      "vs": "Xerath",
+      "role": "MIDDLE",
+      "win": false,
+      "kda": [
+        6,
         5,
+        9
+      ],
+      "keystone": 9923,
+      "items": [
+        1054,
+        3078,
+        3074,
+        3161,
+        3173,
+        3155
+      ]
+    },
+    {
+      "player": "Jackies",
+      "region": "EUW",
+      "riotId": "HF Jackies#FUEGO",
+      "match": "EUW1_8090534497",
+      "at": "2026-12-28T19:28:53.289Z",
+      "champion": "Azir",
+      "vs": "Kayle",
+      "role": "MIDDLE",
+      "win": false,
+      "kda": [
         3,
-        15
+        7,
+        5
+      ],
+      "keystone": 8008,
+      "items": [
+        1056,
+        3115,
+        4630,
+        3175,
+        6653,
+        1026
+      ]
+    },
+    {
+      "player": "Thebausffs",
+      "region": "EUW",
+      "riotId": "Thebausffs#COOL",
+      "match": "EUW1_8090497816",
+      "at": "2026-12-28T19:03:51.762Z",
+      "champion": "Belveth",
+      "vs": "MonkeyKing",
+      "role": "JUNGLE",
+      "win": false,
+      "kda": [
+        4,
+        6,
+        5
+      ],
+      "keystone": 8230,
+      "items": [
+        3146,
+        3089,
+        3100,
+        1052,
+        1052,
+        1001
+      ]
+    },
+    {
+      "player": "Kiin",
+      "team": "HLE",
+      "region": "KR",
+      "riotId": "kiin#KR1",
+      "match": "KR_8527114201",
+      "at": "2026-12-28T18:42:58.746Z",
+      "champion": "Jayce",
+      "vs": "KSante",
+      "role": "TOP",
+      "win": false,
+      "kda": [
+        5,
+        5,
+        1
+      ],
+      "keystone": 8369,
+      "items": [
+        1038,
+        3142,
+        3036,
+        6695,
+        3042,
+        3009
+      ]
+    },
+    {
+      "player": "Canyon",
+      "team": "HLE",
+      "region": "KR",
+      "riotId": "JUGKlNG#kr",
+      "match": "KR_8527092665",
+      "at": "2026-12-28T18:21:51.741Z",
+      "champion": "Taliyah",
+      "vs": "LeeSin",
+      "role": "JUNGLE",
+      "win": true,
+      "kda": [
+        6,
+        6,
+        14
+      ],
+      "keystone": 8369,
+      "items": [
+        3152,
+        3157,
+        1058,
+        1058,
+        2503,
+        3158
+      ]
+    },
+    {
+      "player": "Zeka",
+      "team": "HLE",
+      "region": "KR",
+      "riotId": "suis#kr7",
+      "match": "KR_8527096146",
+      "at": "2026-12-28T18:02:18.780Z",
+      "champion": "Camille",
+      "vs": "Bard",
+      "role": "UTILITY",
+      "win": false,
+      "kda": [
+        2,
+        7,
+        6
+      ],
+      "keystone": 9923,
+      "items": [
+        1001,
+        3073,
+        3877,
+        1036,
+        1036
+      ]
+    },
+    {
+      "player": "Gumayusi",
+      "team": "HLE",
+      "region": "KR",
+      "riotId": "HLE Gumayusi#0298",
+      "match": "KR_8527065991",
+      "at": "2026-12-28T17:49:39.872Z",
+      "champion": "Jhin",
+      "vs": "Corki",
+      "role": "BOTTOM",
+      "win": false,
+      "kda": [
+        3,
+        5,
+        1
       ],
       "keystone": 8021,
       "items": [
-        3094,
+        1055,
         3142,
         2031,
+        3144,
+        1038
+      ]
+    },
+    {
+      "player": "CoreJJ",
+      "region": "KR",
+      "riotId": "CoreJJ#LCS",
+      "match": "KR_8527061503",
+      "at": "2026-12-28T17:39:21.358Z",
+      "champion": "Poppy",
+      "vs": "Bard",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        3,
+        1,
+        20
+      ],
+      "keystone": 9923,
+      "items": [
+        3009,
+        3877,
+        3742,
+        2525,
+        3067
+      ]
+    },
+    {
+      "player": "Nemesis",
+      "region": "EUW",
+      "riotId": "Dzukill#KISS",
+      "match": "EUW1_8090368009",
+      "at": "2026-12-28T17:20:18.798Z",
+      "champion": "Azir",
+      "vs": "Ryze",
+      "role": "MIDDLE",
+      "win": false,
+      "kda": [
+        3,
+        7,
+        1
+      ],
+      "keystone": 8005,
+      "items": [
+        2420,
+        8010,
+        1058,
+        3089,
+        3175,
+        3115
+      ]
+    },
+    {
+      "player": "Lyncas",
+      "team": "G2",
+      "region": "EUW",
+      "riotId": "G2 top boy#lync1",
+      "match": "EUW1_8090377965",
+      "at": "2026-12-28T17:18:44.638Z",
+      "champion": "Jayce",
+      "vs": "Nidalee",
+      "role": "JUNGLE",
+      "win": false,
+      "kda": [
+        1,
+        4,
+        2
+      ],
+      "keystone": 8369,
+      "items": [
+        3179,
+        6699,
+        3134,
+        1001
+      ]
+    },
+    {
+      "player": "Mikyx",
+      "team": "G2",
+      "region": "EUW",
+      "riotId": "RenoirDessendre#Miky",
+      "match": "EUW1_8090307574",
+      "at": "2026-12-28T16:10:36.441Z",
+      "champion": "Bard",
+      "vs": "Karma",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        4,
+        6,
+        12
+      ],
+      "keystone": 8112,
+      "items": [
+        3877,
+        3742,
+        3190,
+        3158,
+        3067,
+        1029
+      ]
+    },
+    {
+      "player": "SkewMond",
+      "team": "KC",
+      "region": "EUW",
+      "riotId": "KC SkewMond#33275",
+      "match": "EUW1_8090150557",
+      "at": "2026-12-28T13:04:29.091Z",
+      "champion": "Jax",
+      "vs": "Camille",
+      "role": "TOP",
+      "win": false,
+      "kda": [
+        4,
+        9,
+        3
+      ],
+      "keystone": 8437,
+      "items": [
+        1055,
+        6631,
+        3091,
+        3158,
+        3078
+      ]
+    },
+    {
+      "player": "Humanoid",
+      "region": "EUW",
+      "riotId": "Marek Brazda1#DOG",
+      "match": "EUW1_8090112258",
+      "at": "2026-12-28T12:28:51.160Z",
+      "champion": "Ezreal",
+      "vs": "Fizz",
+      "role": "BOTTOM",
+      "win": false,
+      "kda": [
+        5,
+        10,
+        4
+      ],
+      "keystone": 8008,
+      "items": [
+        6694,
+        1036,
+        3078,
+        3042,
+        1055
+      ]
+    },
+    {
+      "player": "Doran",
+      "team": "DK",
+      "region": "KR",
+      "riotId": "어리고싶다#KR1",
+      "match": "KR_8525922935",
+      "at": "2026-12-28T05:10:49.064Z",
+      "champion": "Olaf",
+      "vs": "Jax",
+      "role": "TOP",
+      "win": true,
+      "kda": [
+        13,
+        4,
+        8
+      ],
+      "keystone": 8010,
+      "items": [
+        2055,
+        6631,
+        3143,
+        3047,
+        3073,
+        6333
+      ]
+    },
+    {
+      "player": "Doublelift",
+      "region": "NA",
+      "riotId": "Doublelift#NA01",
+      "match": "NA1_5706943759",
+      "at": "2026-12-28T03:58:52.977Z",
+      "champion": "Zeri",
+      "vs": "Yunara",
+      "role": "BOTTOM",
+      "win": true,
+      "kda": [
+        6,
+        3,
+        7
+      ],
+      "keystone": 8008,
+      "items": [
+        1086,
+        3085,
+        3095,
+        3031
+      ]
+    },
+    {
+      "player": "Yike",
+      "region": "EUW",
+      "riotId": "Yiken#1111",
+      "match": "EUW1_8089872629",
+      "at": "2026-12-28T00:23:47.010Z",
+      "champion": "Galio",
+      "vs": "Qiyana",
+      "role": "JUNGLE",
+      "win": false,
+      "kda": [
+        1,
+        6,
+        6
+      ],
+      "keystone": 8230,
+      "items": [
+        3152,
+        4005,
+        3047,
+        2055
+      ]
+    },
+    {
+      "player": "Caps",
+      "team": "G2",
+      "region": "EUW",
+      "riotId": "G2 Caps#1323",
+      "match": "EUW1_8089717673",
+      "at": "2026-12-27T22:17:00.825Z",
+      "champion": "Yone",
+      "vs": "Orianna",
+      "role": "MIDDLE",
+      "win": false,
+      "kda": [
+        8,
+        10,
+        4
+      ],
+      "keystone": 8021,
+      "items": [
+        3172,
+        6673,
+        1054,
         3031,
-        6670
+        1036,
+        1037
+      ]
+    },
+    {
+      "player": "Chovy",
+      "team": "GEN",
+      "region": "KR",
+      "riotId": "허거덩#0303",
+      "match": "KR_8525609404",
+      "at": "2026-12-27T17:28:34.106Z",
+      "champion": "Bard",
+      "vs": "Rakan",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        2,
+        1,
+        15
+      ],
+      "keystone": 8112,
+      "items": [
+        3190,
+        3222,
+        3869,
+        3111,
+        3067
+      ]
+    },
+    {
+      "player": "Upset",
+      "region": "EUW",
+      "riotId": "Upset#1006",
+      "match": "EUW1_8089196844",
+      "at": "2026-12-27T15:27:12.631Z",
+      "champion": "Zeri",
+      "vs": "Yunara",
+      "role": "BOTTOM",
+      "win": true,
+      "kda": [
+        9,
+        5,
+        10
+      ],
+      "keystone": 8008,
+      "items": [
+        3085,
+        3026,
+        3031,
+        3036,
+        1086,
+        3032
+      ]
+    },
+    {
+      "player": "Rekkles",
+      "region": "EUW",
+      "riotId": "Rekkles#1996",
+      "match": "EUW1_8088980672",
+      "at": "2026-12-27T10:35:04.792Z",
+      "champion": "Tristana",
+      "vs": "Gnar",
+      "role": "TOP",
+      "win": true,
+      "kda": [
+        18,
+        3,
+        5
+      ],
+      "keystone": 8008,
+      "items": [
+        3032,
+        3046,
+        3036,
+        1038,
+        3031,
+        3006
+      ]
+    },
+    {
+      "player": "Targamas",
+      "region": "EUW",
+      "riotId": "Targamas#5555",
+      "match": "EUW1_8087335854",
+      "at": "2026-12-25T17:26:03.904Z",
+      "champion": "Lulu",
+      "vs": "Poppy",
+      "role": "UTILITY",
+      "win": false,
+      "kda": [
+        2,
+        7,
+        4
+      ],
+      "keystone": 8214,
+      "items": [
+        3222,
+        2031,
+        3869,
+        3158,
+        3504
+      ]
+    },
+    {
+      "player": "Carzzy",
+      "team": "MKOI",
+      "region": "EUW",
+      "riotId": "hovinko z kose#marek",
+      "match": "EUW1_8084683495",
+      "at": "2026-12-22T19:03:56.292Z",
+      "champion": "Vladimir",
+      "vs": "Katarina",
+      "role": "MIDDLE",
+      "win": false,
+      "kda": [
+        8,
+        10,
+        8
+      ],
+      "keystone": 8008,
+      "items": [
+        4633,
+        3157,
+        3089,
+        3175,
+        3137,
+        4646
       ]
     },
     {
@@ -276,31 +625,6 @@
         3067,
         1004,
         2422
-      ]
-    },
-    {
-      "player": "Nemesis",
-      "region": "EUW",
-      "riotId": "Dzukill#KISS",
-      "match": "EUW1_8081621461",
-      "at": "2026-12-19T19:53:41.072Z",
-      "champion": "Hwei",
-      "vs": "Locke",
-      "role": "MIDDLE",
-      "win": true,
-      "kda": [
-        6,
-        5,
-        7
-      ],
-      "keystone": 8230,
-      "items": [
-        3089,
-        3175,
-        1082,
-        3137,
-        4646,
-        2503
       ]
     },
     {
@@ -354,129 +678,6 @@
       ]
     },
     {
-      "player": "Lyncas",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "G2 top boy#lync1",
-      "match": "EUW1_8080850289",
-      "at": "2026-12-18T23:27:31.358Z",
-      "champion": "LeeSin",
-      "vs": "Khazix",
-      "role": "JUNGLE",
-      "win": false,
-      "kda": [
-        0,
-        2,
-        3
-      ],
-      "keystone": 8010,
-      "items": [
-        3111,
-        3133,
-        1029,
-        3071
-      ]
-    },
-    {
-      "player": "Mikyx",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "RenoirDessendre#Miky",
-      "match": "EUW1_8080806055",
-      "at": "2026-12-18T22:53:27.270Z",
-      "champion": "Lulu",
-      "vs": "Bard",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        4,
-        5,
-        24
-      ],
-      "keystone": 8214,
-      "items": [
-        3870,
-        3504,
-        2065,
-        3041,
-        3158,
-        3108
-      ]
-    },
-    {
-      "player": "Rekkles",
-      "region": "EUW",
-      "riotId": "Rekkles#1996",
-      "match": "EUW1_8080349614",
-      "at": "2026-12-18T16:24:55.094Z",
-      "champion": "Jhin",
-      "vs": "Hwei",
-      "role": "BOTTOM",
-      "win": true,
-      "kda": [
-        14,
-        1,
-        15
-      ],
-      "keystone": 8021,
-      "items": [
-        3095,
-        3142,
-        3094,
-        3026,
-        3031,
-        3036
-      ]
-    },
-    {
-      "player": "Humanoid",
-      "region": "EUW",
-      "riotId": "Marek Brazda1#DOG",
-      "match": "EUW1_8080221214",
-      "at": "2026-12-18T13:48:16.739Z",
-      "champion": "Ryze",
-      "vs": "Sion",
-      "role": "TOP",
-      "win": true,
-      "kda": [
-        6,
-        0,
-        3
-      ],
-      "keystone": 8230,
-      "items": [
-        2522,
-        3040,
-        6657,
-        3158,
-        4630,
-        1056
-      ]
-    },
-    {
-      "player": "Thebausffs",
-      "region": "EUW",
-      "riotId": "Thebausffs#COOL",
-      "match": "EUW1_8080126903",
-      "at": "2026-12-18T11:18:15.478Z",
-      "champion": "Poppy",
-      "vs": "KSante",
-      "role": "TOP",
-      "win": false,
-      "kda": [
-        1,
-        9,
-        2
-      ],
-      "keystone": 8437,
-      "items": [
-        3161,
-        3071,
-        3121,
-        3047
-      ]
-    },
-    {
       "player": "Zeus",
       "team": "T1",
       "region": "KR",
@@ -525,32 +726,6 @@
         3071,
         6620,
         3009
-      ]
-    },
-    {
-      "player": "Caps",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "G2 Caps#1323",
-      "match": "EUW1_8079656101",
-      "at": "2026-12-17T20:44:25.700Z",
-      "champion": "Ryze",
-      "vs": "Anivia",
-      "role": "MIDDLE",
-      "win": false,
-      "kda": [
-        4,
-        8,
-        9
-      ],
-      "keystone": 8992,
-      "items": [
-        2055,
-        3089,
-        1056,
-        3040,
-        6657,
-        3173
       ]
     },
     {
@@ -606,32 +781,6 @@
       ]
     },
     {
-      "player": "Gumayusi",
-      "team": "HLE",
-      "region": "KR",
-      "riotId": "HLE Gumayusi#0298",
-      "match": "KR_8508199176",
-      "at": "2026-12-17T11:12:19.536Z",
-      "champion": "Ezreal",
-      "vs": "Lucian",
-      "role": "BOTTOM",
-      "win": false,
-      "kda": [
-        4,
-        11,
-        12
-      ],
-      "keystone": 8008,
-      "items": [
-        1055,
-        3078,
-        3133,
-        3161,
-        3042,
-        3035
-      ]
-    },
-    {
       "player": "BrokenBlade",
       "team": "MKOI",
       "region": "EUW",
@@ -655,31 +804,6 @@
         3135,
         3020,
         3089
-      ]
-    },
-    {
-      "player": "Carzzy",
-      "team": "MKOI",
-      "region": "EUW",
-      "riotId": "hovinko z kose#marek",
-      "match": "EUW1_8079130978",
-      "at": "2026-12-17T10:43:48.461Z",
-      "champion": "Yunara",
-      "vs": "KogMaw",
-      "role": "BOTTOM",
-      "win": false,
-      "kda": [
-        2,
-        11,
-        6
-      ],
-      "keystone": 8008,
-      "items": [
-        3031,
-        3032,
-        3085,
-        1036,
-        1036
       ]
     },
     {
@@ -761,31 +885,6 @@
       ]
     },
     {
-      "player": "Jackies",
-      "region": "EUW",
-      "riotId": "HF Jackies#FUEGO",
-      "match": "EUW1_8074587629",
-      "at": "2026-12-12T21:24:42.285Z",
-      "champion": "Karma",
-      "vs": "Ryze",
-      "role": "MIDDLE",
-      "win": false,
-      "kda": [
-        10,
-        6,
-        10
-      ],
-      "keystone": 8229,
-      "items": [
-        3089,
-        3108,
-        3175,
-        4628,
-        3137,
-        3118
-      ]
-    },
-    {
       "player": "Rooster",
       "team": "G2",
       "region": "EUW",
@@ -809,108 +908,6 @@
         3123,
         3071,
         1036
-      ]
-    },
-    {
-      "player": "Zeka",
-      "team": "HLE",
-      "region": "KR",
-      "riotId": "suis#kr7",
-      "match": "KR_8495947880",
-      "at": "2026-12-10T09:42:03.194Z",
-      "champion": "Locke",
-      "vs": "Galio",
-      "role": "MIDDLE",
-      "win": false,
-      "kda": [
-        18,
-        9,
-        15
-      ],
-      "keystone": 8112,
-      "items": [
-        3137,
-        3089,
-        3157,
-        3100,
-        3175,
-        4646
-      ]
-    },
-    {
-      "player": "Canyon",
-      "team": "HLE",
-      "region": "KR",
-      "riotId": "JUGKlNG#kr",
-      "match": "KR_8495949832",
-      "at": "2026-12-10T09:15:58.597Z",
-      "champion": "Qiyana",
-      "vs": "LeeSin",
-      "role": "JUNGLE",
-      "win": false,
-      "kda": [
-        3,
-        2,
-        1
-      ],
-      "keystone": 8369,
-      "items": [
-        3134,
-        2022,
-        6699,
-        1001
-      ]
-    },
-    {
-      "player": "Kiin",
-      "team": "HLE",
-      "region": "KR",
-      "riotId": "kiin#KR1",
-      "match": "KR_8495907971",
-      "at": "2026-12-10T08:57:16.703Z",
-      "champion": "Rumble",
-      "vs": "Jayce",
-      "role": "TOP",
-      "win": true,
-      "kda": [
-        8,
-        1,
-        6
-      ],
-      "keystone": 8992,
-      "items": [
-        3041,
-        3152,
-        3157,
-        4630,
-        6653,
-        3047
-      ]
-    },
-    {
-      "player": "Chovy",
-      "team": "GEN",
-      "region": "KR",
-      "riotId": "허거덩#0303",
-      "match": "KR_8494543516",
-      "at": "2026-12-09T11:52:03.253Z",
-      "champion": "TwistedFate",
-      "vs": "Irelia",
-      "role": "MIDDLE",
-      "win": true,
-      "kda": [
-        13,
-        3,
-        15
-      ],
-      "keystone": 8229,
-      "items": [
-        2065,
-        6657,
-        3916,
-        3171,
-        3100,
-        3094
       ]
     },
     {
