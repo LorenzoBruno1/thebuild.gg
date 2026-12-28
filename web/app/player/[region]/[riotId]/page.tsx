@@ -1118,6 +1118,42 @@ function laneDiff(l: Line) {
   return gaps[0] && Math.abs(gaps[0].d) >= DIFF_MIN ? { ...gaps[0], up: gaps[0].d > 0 } : null;
 }
 
+/**
+ * One sentence on the last game, the first thing a player wants after it ("my fault or the team's?"), and under it the
+ * numbers that back it: the player's game score, the four teammates' average (60 is an average game) and the lane that
+ * decided it. Says what the scores say, kind when the player did their part, plain when they did not.
+ */
+function LastVerdict({ l, L }: { l: Line; L: L }) {
+  const fr = L.lang === "fr";
+  const mine = [...l.teams[0]].sort((a, b) => b.score - a.score);
+  const pos = mine.findIndex((p) => p.puuid === l.me.puuid) + 1;
+  const mates = l.teams[0].filter((p) => p.puuid !== l.me.puuid);
+  if (!pos || mates.length < 4) return null;
+  const avg = Math.round(mates.reduce((x, p) => x + p.score, 0) / mates.length);
+  const diff = laneDiff(l);
+  const mvp = l.me.tag === "MVP", ace = l.me.tag === "ACE";
+  const head = fr
+    ? l.win
+      ? mvp ? "Victoire, et c'est toi le MVP." : pos === 1 ? "Victoire, avec le meilleur score de ton équipe." : pos <= 3 ? "Victoire, et tu as fait ta part." : "Victoire d'équipe : les autres ont tiré plus fort."
+      : ace || pos === 1 ? "Défaite, mais tu as fait ta part : meilleur score de ton équipe." : pos === 2 ? "Défaite, mais tu as fait ta part : 2e score de ton équipe." : avg < 50 ? "Défaite : toute l'équipe est passée à côté." : "Défaite, et pas ta meilleure partie."
+    : l.win
+      ? mvp ? "A win, and you were the MVP." : pos === 1 ? "A win, with your team's best score." : pos <= 3 ? "A win, and you did your part." : "A team win: the others pulled harder."
+      : ace || pos === 1 ? "A loss, but you did your part: your team's best score." : pos === 2 ? "A loss, but you did your part: your team's 2nd score." : avg < 50 ? "A loss: the whole team missed it." : "A loss, and not your best game.";
+  const champ = (id: number) => championByKey(id)?.name ?? "?";
+  const lane = diff && (fr
+    ? `${ROLE_SHORT[diff.role]} diff : ${champ(diff.a.championId)} ${diff.a.score} contre ${champ(diff.b.championId)} ${diff.b.score}`
+    : `${ROLE_SHORT[diff.role]} diff: ${champ(diff.a.championId)} ${diff.a.score} vs ${champ(diff.b.championId)} ${diff.b.score}`);
+  return (
+    <div className={`lv ${l.win ? "is-win" : "is-loss"}`}>
+      <p className="lv-head"><span className="lv-cap">{fr ? "Dernière partie" : "Last game"}</span>{head}</p>
+      <p className="lv-proof">
+        {fr ? <>Ton score <b>{l.me.score}</b> · tes coéquipiers <b>{avg}</b> en moyenne (60 : une partie moyenne)</> : <>Your score <b>{l.me.score}</b> · your teammates <b>{avg}</b> on average (60 is an average game)</>}
+        {lane && <> · {lane}</>}
+      </p>
+    </div>
+  );
+}
+
 function Detail({ l, region, puuid, L, dr }: { l: Line; region: string; puuid: string; L: L; /** The game's deserved rank for the profile's player: its level serves for the nine others too. */ dr?: GameRank | null }) {
   const { t, d } = L;
   const top = Math.max(1, ...l.teams.flat().map((p) => p.totalDamageDealtToChampions));
@@ -1942,8 +1978,10 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
         )}
       </section>
   );
+  const last = lines.find((l) => !l.remake);
   return (
     <>
+      {last && <LastVerdict l={last} L={L} />}
       {[...days].map(([day, ls]) => {
         const real = ls.filter((l) => !l.remake), wins = real.filter((l) => l.win).length, losses = real.length - wins;
         const avg = real.length ? real.reduce((x, l) => x + l.me.score, 0) / real.length : 0;

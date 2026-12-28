@@ -771,6 +771,13 @@ body:has(.idle-stage) .ft { display: none; }
 /* Under the last games' tiles, during a losing streak: what usually comes next. White, a touch bigger than the captions. */
 .tilt-note { cursor: help; font-size: 11px; font-weight: 700; color: var(--color-ink); white-space: nowrap; }
 .tilt-note.is-pause { color: var(--color-enemy); }
+/* The sentence on the last game, above the game list: a thin bar in the result's colour on the left, no box. */
+.lv { margin: 0 0 14px; padding: 2px 0 2px 14px; border-left: 3px solid var(--lv, var(--color-ally)); }
+.lv.is-loss { --lv: var(--color-enemy); }
+.lv-head { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--color-ink); }
+.lv-cap { margin-right: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-label); }
+.lv-proof { margin: 3px 0 0; font-size: 12.5px; color: rgb(255 255 255 / 0.72); font-variant-numeric: tabular-nums; }
+.lv-proof b { font-weight: 800; color: var(--color-ink); }
 /* Peak or MMR not known yet: how far the count is, small, in place of the number. */
 .rank-wait { font-size: 11.5px; font-weight: 600; color: var(--color-mute); font-variant-numeric: tabular-nums; }
 /* Profile whose history is still being read: one slim line under the banner, a thin bar filling under it. */
