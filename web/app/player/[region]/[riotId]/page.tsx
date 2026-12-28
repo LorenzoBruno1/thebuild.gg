@@ -66,6 +66,8 @@ const T = dict(
     ax: { combat: "Combat", presence: "Presence", vision: "Vision", survival: "Deaths", damage: "Damage", farm: "Farm" },
     axHelp: { combat: "KDA: (kills + assists) / deaths. Average is 3.", presence: "Kill participation: share of the team's kills you took part in.", vision: "Vision score per minute, against your role.", survival: "Deaths per game: fewer is better (average 5).", damage: "Share of the team's damage to champions, against your role.", farm: "CS per minute, against your role." },
     older: "Oldest", newer: "Latest", streak: (n: number, w: boolean) => `${n} ${w ? "wins" : "losses"} in a row`,
+    tilt: (n: number, p: string, pause: boolean) => `After ${n} losses you win ${p} · ${pause ? "break?" : "you hold up"}`,
+    tiltHelp: (games: string, n: number, p: string, avg: string) => `Over your last 12 months of solo queue: ${games} games played right after ${n} or more losses in a row in the same session, ${p} won (your average: ${avg}).`,
     lastGames: (n: number) => `Last ${n} games`, wrLabel: (n: string) => `${n} win rate`, winRate: "Win rate", killPart: "Kill participation",
     wins: (n: number) => `${n} win${n > 1 ? "s" : ""}`, losses: (n: number) => `${n} loss${n > 1 ? "es" : ""}`,
     failed: (n: number) => `${n} game${n > 1 ? "s" : ""} could not be loaded (Riot's servers are busy). Reload to see them.`,
@@ -114,6 +116,8 @@ const T = dict(
       ax: { combat: "Combat", presence: "Présence", vision: "Vision", survival: "Morts", damage: "Dégâts", farm: "Farm" },
       axHelp: { combat: "KDA : (kills + assists) / morts. La moyenne est de 3.", presence: "Participation aux kills : part des kills de l'équipe où tu étais.", vision: "Score de vision par minute, comparé à ton rôle.", survival: "Morts par partie : moins c'est mieux (moyenne 5).", damage: "Part des dégâts de l'équipe aux champions, comparée à ton rôle.", farm: "CS par minute, comparé à ton rôle." },
       older: "Plus ancienne", newer: "Plus récente", streak: (n: number, w: boolean) => `${n} ${w ? "victoires" : "défaites"} d'affilée`,
+      tilt: (n: number, p: string, pause: boolean) => `Après ${n} défaites, tu gagnes ${p} · ${pause ? "pause ?" : "tu tiens le coup"}`,
+      tiltHelp: (games: string, n: number, p: string, avg: string) => `Sur tes 12 derniers mois en solo : ${games} parties jouées juste après ${n} défaites d'affilée ou plus dans la même session, ${p} de victoires (ta moyenne : ${avg}).`,
       lastGames: (n: number) => `${n} dernières parties`, wrLabel: (n: string) => `${n} de victoires`, winRate: "Victoires", killPart: "Participation aux kills",
       wins: (n: number) => `${n} victoire${n > 1 ? "s" : ""}`, losses: (n: number) => `${n} défaite${n > 1 ? "s" : ""}`,
       failed: (n: number) => `${n} partie${n > 1 ? "s" : ""} n'${n > 1 ? "ont" : "a"} pas pu être chargée${n > 1 ? "s" : ""} (serveurs de Riot surchargés). Recharge pour les voir.`,
@@ -1774,6 +1778,26 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
   return <div className="text-center"><p className="cap text-[10px] font-bold text-mute">{label}</p>{children}</div>;
 }
 
+/**
+ * The tilt check beside a losing streak still going on: over the year of solo games, the win rate of the games played
+ * right after `n` losses in a row in the same session (two hours without a game end one), against the player's average.
+ * `pause`: noticeably below the average. Null when fewer than 15 such games exist (too few to say anything).
+ */
+async function tiltOf(cluster: string, puuid: string, n: number) {
+  let data;
+  try { data = await loadSolo(cluster, puuid); } catch { return null; }
+  const games = data.games.filter((g) => !g.remake).sort((a, b) => a.end - b.end);
+  let run = 0, after = 0, won = 0;
+  games.forEach((g, i) => {
+    if (i > 0 && g.end - (g.dur ?? 0) * 1000 - games[i - 1].end > 2 * 3_600_000) run = 0;
+    if (run >= n) { after++; if (g.win) won++; }
+    run = g.win ? 0 : run + 1;
+  });
+  if (after < 15) return null;
+  const wr = won / after, avg = games.filter((g) => g.win).length / Math.max(1, games.length);
+  return { n, games: after, wr, avg, pause: wr < avg - 0.03 };
+}
+
 async function History({ cluster, puuid, queue, region, L, snaps, solo, part, form }: { cluster: string; puuid: string; queue?: number; region: string; L: L; snaps?: Snap[]; solo?: Rank | null; part: "summary" | "list" | "top"; /** Design trial: "lab" shows the proposals for this block under it. */ form?: string }) {
   const { t, f, d } = L;
   let lines, failed;
@@ -1789,6 +1813,8 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
   const real = lines.filter((l) => !l.remake), streak = { win: real[0]?.win ?? false, n: 0 };
   for (const l of real) { if (l.win !== streak.win) break; streak.n++; }
   const wr = pct(all.wins, all.games), n = Math.max(1, all.games);
+  // A losing streak in a session still going on (last game under two hours ago): what usually comes next.
+  const tilt = part === "top" && !streak.win && streak.n >= 2 && now - real[0].end < 2 * 3_600_000 ? await tiltOf(cluster, puuid, Math.min(3, streak.n)) : null;
   const kp = Math.round((100 * played.reduce((x, l) => x + l.kp, 0)) / Math.max(1, played.length));
   // The player's game score over these games (remakes left out), in place of the kill participation on the top panel.
   const avgScore = Math.round(played.reduce((x, l) => x + l.me.score, 0) / Math.max(1, played.length));
@@ -1855,7 +1881,11 @@ async function History({ cluster, puuid, queue, region, L, snaps, solo, part, fo
           <div className="pill-dots" aria-hidden>
             {[...lines].reverse().map((l) => <i key={l.id} className={star(l) === "MVP" ? "is-mvp" : star(l) === "ACE" ? "is-ace" : ""} />)}
           </div>
-          <p className="top-foot flex justify-between text-[10px] text-mute" style={{ marginTop: 0 }}><span>{t.older}</span><span>{t.newer}</span></p>
+          {/* During a losing streak still going on, the line under the tiles says what usually comes next, in place of the captions. */}
+          <p className={`top-foot flex gap-2 text-[10px] text-mute ${tilt ? "justify-center" : "justify-between"}`} style={{ marginTop: 0 }}>
+            {tilt ? <span className={`tilt-note ${tilt.pause ? "is-pause" : ""}`} title={t.tiltHelp(f.n(tilt.games), tilt.n, f.pct(tilt.wr, 0), f.pct(tilt.avg, 0))}>{t.tilt(tilt.n, f.pct(tilt.wr, 0), tilt.pause)}</span>
+              : <><span>{t.older}</span><span>{t.newer}</span></>}
+          </p>
         </div>
         {form === "lab" && <FormLab lines={lines} L={L} kp={kp} />}
       </div>
