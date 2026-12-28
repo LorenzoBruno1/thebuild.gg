@@ -36,6 +36,7 @@ import { BANNER_FADE, BANNER_IMG, bannerSrc, isSkin } from "@/lib/skins";
 import { getPrefs, type Prefs } from "@/lib/userPrefs";
 import { RiotError, getAccount, getActiveGame, getMatch, getMatchIds, getRanks, getSoloRank, getSummoner, type MatchPlayer, type Rank } from "@/lib/riot";
 import { REGION_TZ, loadSolo, turn } from "./solo";
+import { nextRankGoal, type Gap } from "./goal";
 
 type Props = { params: Promise<{ region: string; riotId: string }>; searchParams: Promise<{ q?: string; view?: string; sort?: string; form?: string }> };
 
@@ -335,6 +336,51 @@ async function ReadingNote({ cluster, puuid, L }: { cluster: string; puuid: stri
     <p className="pf-reading" role="status" style={{ "--p": data.read / data.total } as React.CSSProperties}>
       {L.t.readNote(L.f.n(data.read), L.f.n(data.total))}
       <AutoRefresh />
+    </p>
+  );
+}
+
+const GOAL_TIER: Record<string, [string, string]> = {
+  BRONZE: ["Bronze", "Bronze"], SILVER: ["Silver", "Argent"], GOLD: ["Gold", "Or"], PLATINUM: ["Platinum", "Platine"], EMERALD: ["Emerald", "Émeraude"], DIAMOND: ["Diamond", "Diamant"],
+};
+const GOAL_ROLE: Record<string, [string, string]> = { TOP: ["top", "top"], JUNGLE: ["jungle", "jungle"], MIDDLE: ["mid", "mid"], BOTTOM: ["ADC", "ADC"], UTILITY: ["support", "support"] };
+/** One gap in words: what to add (or remove) to play like the median player of the rank above. */
+function gapText(g: Gap, L: L) {
+  const fr = L.lang === "fr", a = Math.abs(g.by), sign = g.by > 0 ? "+" : "−", sx = a >= 2 ? "s" : "";
+  switch (g.key) {
+    case "cs": return `${sign}${L.d(a, 1)} CS/min`;
+    case "vision": return fr ? `${sign}${L.d(a, 2)} de vision/min` : `${sign}${L.d(a, 2)} vision/min`;
+    case "wards": return fr ? `${sign}${L.d(a, 1)} balise${sx} posée${sx} par partie` : `${sign}${L.d(a, 1)} wards a game`;
+    case "control": return fr ? `${sign}${L.d(a, 1)} balise${sx} de contrôle par partie` : `${sign}${L.d(a, 1)} control wards a game`;
+    case "deaths": return fr ? `${sign}${L.d(a, 1)} mort${sx} par partie` : `${sign}${L.d(a, 1)} deaths a game`;
+    case "kp": return fr ? `${sign}${Math.round(a * 100)} pts de participation aux kills` : `${sign}${Math.round(a * 100)} pts kill participation`;
+    case "dmg": return fr ? `${sign}${Math.round(a)} dégâts/min` : `${sign}${Math.round(a)} damage/min`;
+    case "gold": return fr ? `${sign}${Math.round(a)} or/min` : `${sign}${Math.round(a)} gold/min`;
+  }
+}
+/**
+ * What separates the player from the rank above, as one slim line under the banner: the two widest gaps between their
+ * recent ranked games at their main position and the median player of the next rank there, with the way to the full
+ * comparison (the account analysis). When nothing is short, it says so: the numbers already match, only wins are missing.
+ */
+async function GoalLine({ cluster, puuid, solo, href, L }: { cluster: string; puuid: string; solo?: Rank | null; href: string; L: L }) {
+  if (!solo) return null;
+  const fr = L.lang === "fr";
+  let lines;
+  try { ({ lines } = await loadLines(cluster, puuid)); } catch { return null; }
+  const goal = nextRankGoal(lines, solo.tier);
+  if (!goal) return null;
+  const tier = GOAL_TIER[goal.next]?.[fr ? 1 : 0] ?? goal.next, role = GOAL_ROLE[goal.role]?.[fr ? 1 : 0] ?? goal.role;
+  const help = fr ? `Tes ${goal.games} dernières parties classées en ${role}, comparées au joueur ${tier} médian au même poste.` : `Your last ${goal.games} ranked games as ${role}, against the median ${tier} player in that position.`;
+  return (
+    <p className="pf-goal" title={help}>
+      <b style={{ color: TIER_MARK[goal.next.toLowerCase()] }}>{fr ? `Objectif ${tier}` : `Next: ${tier}`}</b>
+      <span className="pf-goal-text">
+        {goal.gaps.length
+          ? goal.gaps.map((g) => gapText(g, L)).join(" · ")
+          : fr ? `tes chiffres en ${role} valent déjà ceux d'un ${tier} : il ne manque que les victoires` : `your ${role} numbers already match a ${tier}'s: only the wins are missing`}
+      </span>
+      <Link href={href} className="pf-goal-link">{fr ? "voir l'analyse" : "see the analysis"} →</Link>
     </p>
   );
 }
@@ -2203,6 +2249,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
       </section>
 
       {!analysisView && !champView && <Suspense fallback={null}><ReadingNote cluster={reg.cluster} puuid={account.puuid} L={L} /></Suspense>}
+      {!analysisView && !champView && <Suspense fallback={null}><GoalLine cluster={reg.cluster} puuid={account.puuid} solo={solo} href={`${self}?view=analyse`} L={L} /></Suspense>}
 
       {analysisView ? (
         <Suspense fallback={<RelayOut><div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div></RelayOut>}>
