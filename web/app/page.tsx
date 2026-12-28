@@ -17,7 +17,7 @@ import probuilds from "@/data/probuilds.json";
 import patchNotes from "@/data/patch-notes.json";
 import { abilities, allChampions, championById } from "@/lib/dd";
 import { itemText } from "@/lib/items";
-import { TIER_ROLES, TIERS, tierlist } from "@/lib/tierlist";
+import { TIER_ROLES, TIERS, partner, partnerRows, tierlist } from "@/lib/tierlist";
 import { COMMON, dict, fmt, type Lang } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { AccountLink } from "@/components/AccountLink";
@@ -111,8 +111,6 @@ function Bar({ label, sub, href, cta, id, end }: { label: string; sub?: string; 
   );
 }
 
-/** Riot names patches by year (26.23) while Data Dragon keeps the old numbering (16.23): show the official one. */
-const officialPatch = (dd: string) => dd.replace(/^(\d+)\./, (_, m) => `${Number(m) + 10}.`);
 
 /** Keep "67 %" and "17 s" on one line. */
 const nbsp = (x: string) => x.replace(/ (%|s\b)/g, "\u00a0$1");
@@ -266,7 +264,7 @@ export default async function Home() {
   const t = T[lang];
   const f = fmt(lang);
   const roles = COMMON[lang].roles;
-  const { rows, picks, patch, games } = tierlist;
+  const { picks } = tierlist;
   const draft = await drafts();
 
   // An item shown in the dock's builds never floats in the field as well.
@@ -277,8 +275,10 @@ export default async function Home() {
     .filter(([id], i, all) => (i >= 8 && floating.includes(id)) || (!built.has(id) && !floating.includes(id) && all.findIndex((x) => x[0] === id) === i));
   const motes = MOTES.filter(([id]) => !built.has(id));
 
-  // All roles in one ranking (score order), names and numbers ready for the client table.
-  const ranked = [...rows].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
+  // All roles in one ranking (score order), names and numbers ready for the client table. The same list as the tier
+  // list page opens on (Skill Capped's tiers beside our win rates), so the two never name a different best champion;
+  // a champion we have no games for is passed over, its row would read 0 %.
+  const ranked = [...partnerRows].filter((r) => !r.bare).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
   const tierRows: HomeTierRow[] = ranked.flatMap((r) => {
     const c = championById(r.id);
     return c ? [{ id: c.id, name: c.name, role: r.role, tier: r.tier, wr: r.wr, pr: r.pr, g: r.g }] : [];
@@ -340,7 +340,7 @@ export default async function Home() {
         <div aria-hidden className="glass-backdrop" style={{ position: "absolute", left: -120, right: -120, top: -60, bottom: -120, zIndex: -1, pointerEvents: "none" }} />
         <style dangerouslySetInnerHTML={{ __html: TRIO_CSS }} />
         <div className="home-trio">
-          <div style={{ gridArea: "ha" }}><Bar label={t.tierList} sub={t.patch(officialPatch(patch))} /></div>
+          <div style={{ gridArea: "ha" }}><Bar label={t.tierList} sub={t.patch(partner.patch)} /></div>
           <div style={{ gridArea: "hb" }}><Bar label={t.patchTitle} sub={`${NOTES.patch} · ${new Date(NOTES.date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long" })}`} end /></div>
           <div style={{ gridArea: "tl" }}><HomeTierList rows={tierRows} fmt={tierFmt}
             labels={{ all: t.allRoles, champion: t.colChampion, tier: t.colTier, winRate: COMMON[lang].winRate, pickRate: t.colPick, games: t.colGames, full: t.fullTierList, roles }} /></div>
