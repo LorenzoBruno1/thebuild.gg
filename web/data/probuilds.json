@@ -1,61 +1,87 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-28T21:26:33.360Z",
+  "updated": "2026-12-28T22:23:12.634Z",
   "games": [
+    {
+      "player": "Vladi",
+      "team": "FNC",
+      "region": "EUW",
+      "riotId": "doggokule#000",
+      "match": "EUW1_8090756204",
+      "at": "2026-12-28T22:13:06.634Z",
+      "champion": "TwistedFate",
+      "vs": "Akali",
+      "role": "MIDDLE",
+      "win": true,
+      "kda": [
+        0,
+        1,
+        2
+      ],
+      "keystone": 8229,
+      "items": [
+        1056,
+        6657,
+        3100,
+        1082,
+        3170,
+        1042
+      ]
+    },
+    {
+      "player": "SkewMond",
+      "team": "KC",
+      "region": "EUW",
+      "riotId": "KC SkewMond#33275",
+      "match": "EUW1_8090715188",
+      "at": "2026-12-28T21:52:12.392Z",
+      "champion": "Jayce",
+      "vs": "Aatrox",
+      "role": "JUNGLE",
+      "win": true,
+      "kda": [
+        12,
+        4,
+        11
+      ],
+      "keystone": 8369,
+      "items": [
+        6699,
+        2520,
+        3158,
+        3814,
+        3036
+      ]
+    },
     {
       "player": "Alvaro",
       "team": "MKOI",
       "region": "EUW",
       "riotId": "alvarooo#000",
-      "match": "EUW1_8090623285",
-      "at": "2026-12-28T20:49:41.788Z",
-      "champion": "Leona",
-      "vs": "Senna",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        1,
-        6,
-        16
-      ],
-      "keystone": 8439,
-      "items": [
-        3869,
-        3190,
-        2525,
-        3111,
-        3067
-      ]
-    },
-    {
-      "player": "Hans Sama",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "02170216#EUW",
-      "match": "EUW1_8090617358",
-      "at": "2026-12-28T20:48:13.031Z",
+      "match": "EUW1_8090674435",
+      "at": "2026-12-28T21:35:56.109Z",
       "champion": "Nautilus",
-      "vs": "Karma",
+      "vs": "Sona",
       "role": "UTILITY",
       "win": true,
       "kda": [
-        1,
-        7,
-        22
+        6,
+        8,
+        31
       ],
       "keystone": 8439,
       "items": [
         3869,
         3190,
         3109,
-        3067,
-        3047,
-        1011
+        2525,
+        3111,
+        3050
       ]
     },
     {
-      "player": "Vladi",
-      "team": "FNC",
+      "player": "Hans Sama",
+      "team": "G2",
       "region": "EUW",
       "riotId": "doggokule#000",
       "match": "EUW1_8090617358",
@@ -328,31 +354,6 @@
         3158,
         3067,
         1029
-      ]
-    },
-    {
-      "player": "SkewMond",
-      "team": "KC",
-      "region": "EUW",
-      "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8090150557",
-      "at": "2026-12-28T13:04:29.091Z",
-      "champion": "Jax",
-      "vs": "Camille",
-      "role": "TOP",
-      "win": false,
-      "kda": [
-        4,
-        9,
-        3
-      ],
-      "keystone": 8437,
-      "items": [
-        1055,
-        6631,
-        3091,
-        3158,
-        3078
       ]
     },
     {
