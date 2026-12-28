@@ -3973,3 +3973,29 @@ a.rec-cell:hover { background: rgb(255 255 255 / 0.04); }
 /* The profile's own player, when it is hidden: one small line under the note. */
 .pf-hidden { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-label); }
 
+/* Year recap page: the words on the left, the picture on the right (on a phone, the picture first). */
+.recap-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 48px; align-items: start; }
+@media (max-width: 860px) { .recap-page { grid-template-columns: minmax(0, 1fr); gap: 24px; } .recap-page .recap { order: -1; } }
+.recap-back { display: inline-block; font-size: 13px; font-weight: 600; color: var(--color-mute); transition: color 150ms var(--ease-out); }
+.recap-back:hover { color: var(--color-ink); }
+.recap-title { margin: 14px 0 0; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--color-ink); }
+.recap-intro { margin: 10px 0 0; font-size: 16px; color: rgb(242 245 241 / 0.86); }
+.recap-list { margin: 26px 0 0; padding: 0; list-style: none; }
+.recap-list li { padding: 11px 0; border-top: 1px solid rgb(255 255 255 / 0.07); font-size: 15px; color: rgb(242 245 241 / 0.8); }
+.recap-list li b { font-weight: 800; color: var(--color-ink); }
+.recap-list li span { margin-right: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-label); }
+.recap-how { margin: 14px 0 0; font-size: 12.5px; color: var(--color-mute); }
+.recap-card { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 18px; background: var(--color-deep); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 80px -30px rgb(0 0 0 / 0.8); opacity: 0; transform: translateY(8px) scale(0.98); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+.recap-card.is-ready { opacity: 1; transform: none; }
+.recap-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.recap-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 800; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.recap-btn:active { transform: scale(0.97); }
+.recap-btn:disabled { opacity: 0.5; }
+.recap-btn.is-ghost { color: var(--color-ink); background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+@media (hover: hover) and (pointer: fine) { .recap-btn.is-ghost:hover { background: rgb(255 255 255 / 0.1); } }
+@media (prefers-reduced-motion: reduce) { .recap-card { transition: none; transform: none; } }
+/* Profile banner: the way to the year recap, a small green pill beside the champion and level badges. */
+.recap-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--color-accent-hi); background: rgb(124 191 110 / 0.12); box-shadow: inset 0 0 0 1px rgb(124 191 110 / 0.35); transition: box-shadow 200ms var(--ease-out), transform 160ms var(--ease-out); }
+.recap-pill:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .recap-pill:hover { box-shadow: inset 0 0 0 1px rgb(124 191 110 / 0.6), 0 0 18px -6px rgb(124 191 110 / 0.7); } }
+

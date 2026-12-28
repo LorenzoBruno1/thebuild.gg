@@ -2182,6 +2182,11 @@ export default async function PlayerPage({ params, searchParams }: Props) {
             <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
               <Suspense fallback={null}><ChampBadge ranks={champRanksP} L={L} /></Suspense>
               <Suspense fallback={null}><Level cluster={reg.cluster} puuid={account.puuid} solo={solo} L={L} /></Suspense>
+              {/* The year recap, one picture to share: a small pill beside the badges. */}
+              <Link href={`${self}/recap`} className="recap-pill">
+                <svg aria-hidden viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 0.8l1.6 4.5 4.6 1.6-4.6 1.6L8 13l-1.6-4.5L1.8 6.9l4.6-1.6z" /></svg>
+                {L.lang === "fr" ? "Récap" : "Recap"} {new Date().getFullYear()}
+              </Link>
             </p>
           </div>
         </div>
