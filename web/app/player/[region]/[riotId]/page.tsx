@@ -1558,17 +1558,29 @@ function FormLab({ lines, L, kp }: { lines: Line[]; L: L; kp: number }) {
 }
 
 /** The player's place among everyone we track on their main (their most played ranked champion), as a badge under the name: "#100 Nidalee of 1,400". */
+/** How many players a champion's ladder needs before the banner shows the player's rank on it. */
+const CHAMP_FIELD_MIN = 30;
 async function ChampBadge({ ranks, L }: { ranks: Promise<Map<number, { rank: number; total: number; games: number }>>; L: L }) {
   const rk = await ranks.catch(() => null);
   if (!rk?.size) return null;
   const [id, r] = [...rk].sort(([, a], [, b]) => b.games - a.games)[0];
   const ch = championByKey(id);
   if (!ch) return null;
+  const fr = L.lang === "fr";
+  // A rank among a handful of players says "nobody is here" more than "you are good": below 30, the badge names the
+  // main champion and its games instead, until the field is big enough for "#3 of 412" to mean something.
+  if (r.total < CHAMP_FIELD_MIN) return (
+    <Link href={`/build/${ch.id}`} title={fr ? "Ton champion le plus joué en classé solo" : "Your most played champion in ranked solo"} className="champ-badge">
+      <span className="cb-face"><Icon kind="champion" id={ch.id} alt="" size={24} /></span>
+      <span className="cb-rank">{ch.name}</span>
+      <span className="cb-on">{fr ? `${L.f.n(r.games)} parties` : `${L.f.n(r.games)} games`}</span>
+    </Link>
+  );
   return (
     <Link href={`/build/${ch.id}`} title={L.t.champRankHelp(r.total)} className="champ-badge">
       <span className="cb-face"><Icon kind="champion" id={ch.id} alt="" size={24} /></span>
       <span className="cb-rank">#{L.f.n(r.rank)}</span>
-      <span className="cb-on">{ch.name} {L.lang === "fr" ? "sur" : "of"} {L.f.n(r.total)}</span>
+      <span className="cb-on">{ch.name} {fr ? "sur" : "of"} {L.f.n(r.total)}</span>
     </Link>
   );
 }
@@ -2106,7 +2118,7 @@ async function ChampionsTab({ cluster, puuid, snaps, ranks, lang, sort, self }: 
     const rated = mine.map((l) => builds.get(l.id)).filter((b) => b != null);
     const r = ladder.get(c.key);
     return {
-      ...c, role: [...roles].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "", rank: r && { rank: r.rank, total: r.total },
+      ...c, role: [...roles].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "", rank: r && r.total >= CHAMP_FIELD_MIN ? { rank: r.rank, total: r.total } : undefined,
       recent: n ? { n, score: mine.reduce((x, l) => x + l.me.score, 0) / n, cs: mine.reduce((x, l) => x + l.cs / Math.max(1, l.minutes), 0) / n, kp: mine.reduce((x, l) => x + l.kp, 0) / n,
         build: rated.length ? rated.reduce((x, b) => x + b.pct, 0) / rated.length : undefined } : undefined,
     };
