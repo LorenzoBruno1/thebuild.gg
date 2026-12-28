@@ -1117,6 +1117,12 @@ main { counter-reset: hud; }
 /* The build over the game clock. */
 .tl { padding-bottom: 14px; }
 .tl-scroll { margin-top: 14px; padding: 0 20px 6px; }
+/* Home tier list columns. On a phone the pick rate and games go, the tier and win rate narrow: the champion keeps its name. */
+.htl .htl-n { width: 40px; } .htl .htl-tier { width: 64px; } .htl .htl-wr { width: 176px; } .htl .tl-pr { width: 84px; } .htl .tl-g { width: 92px; }
+@media (max-width: 640px) {
+  .htl .tl-pr, .htl .tl-g { display: none; }
+  .htl .htl-n { width: 30px; padding-left: 8px; } .htl .htl-tier { width: 46px; } .htl .htl-wr { width: 78px; }
+}
 @media (max-width: 900px) { .tl-scroll { overflow-x: auto; } .tl-plot { min-width: 820px; } }
 .tl-plot { position: relative; }
 .tl-grid { position: absolute; inset: 30px 0 0; pointer-events: none; }

@@ -59,21 +59,22 @@ export function HomeTierList({ rows: allRows, labels, fmt: allFmt, ranks, defaul
       {/* No scrolling: on wide screens the card has a fixed height (first screen), so show exactly the rows that fit. */}
       <div className="tl-scroll" ref={box}>
         {/* Fixed layout: every column keeps its place whatever the champion names are; a long name is cut with an ellipsis. */}
-        <table className="w-full text-sm" style={{ tableLayout: "fixed" }}>
+        {/* Column widths live in CSS (.htl-*), so a phone can narrow them and drop the pick rate and games: the name always shows. */}
+        <table className="htl w-full text-sm" style={{ tableLayout: "fixed" }}>
           <thead>
             <tr className="text-left font-cond text-xs font-bold uppercase tracking-[0.08em] text-mute">
-              <th className="py-2 pl-4 font-bold" style={{ width: 40 }}>#</th>
+              <th className="htl-n py-2 pl-4 font-bold">#</th>
               <th className="py-2 font-bold">{labels.champion}</th>
-              <th className="py-2 text-center font-bold" style={{ width: 64 }}>{labels.tier}</th>
-              <th className="py-2 text-center font-bold" style={{ width: 176 }}>{labels.winRate}</th>
-              <th className="tl-pr py-2 pr-4 text-right font-bold" style={{ width: 84, fontSize: 10 }}>{labels.pickRate}</th>
-              <th className="tl-g py-2 pr-4 text-right font-bold" style={{ width: 92 }}>{labels.games}</th>
+              <th className="htl-tier py-2 text-center font-bold">{labels.tier}</th>
+              <th className="htl-wr py-2 text-center font-bold">{labels.winRate}</th>
+              <th className="tl-pr py-2 pr-4 text-right font-bold" style={{ fontSize: 10 }}>{labels.pickRate}</th>
+              <th className="tl-g py-2 pr-4 text-right font-bold">{labels.games}</th>
             </tr>
           </thead>
           <tbody>
             {shown.map(({ r, i }, n) => (
               <tr key={`${r.id}-${r.role}`} className="transition-colors hover:bg-white/[0.05]">
-                <td className="py-0.5 pl-4 font-cond font-bold text-mute">
+                <td className="htl-n py-0.5 pl-4 font-cond font-bold text-mute">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {role === "ALL" ? <img src={`/dd/position/${r.role}.svg`} alt="" width={16} height={16} className="size-4 opacity-80" /> : n + 1}
                 </td>
