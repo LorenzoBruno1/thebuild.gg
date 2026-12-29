@@ -293,7 +293,7 @@ export default async function MatchPage({ params }: Props) {
   const duelCharts = a.duel ? ([[t("Gold", "Or"), a.duel.gold, "gold"], ["CS", a.duel.cs, "n"], [t("Experience", "Expérience"), a.duel.xp, "gold"]] as const) : [];
 
   return shell(<AnalysisGate>
-    <main className="mr mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gap: 12 }}>
+    <main className="mr mx-auto max-w-[1240px] px-3 pb-16 pt-5 sm:px-6" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 12 }}>
       <Link href={back} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--color-mute)" }} className="hover:text-ink">← {t("Back to", "Retour au profil de")} {rid.name}</Link>
 
       {/* The game in one glance: the result, the KDA, three scored cards and what the runes brought in. */}
