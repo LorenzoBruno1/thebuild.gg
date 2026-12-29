@@ -1,31 +1,83 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-28T22:40:27.974Z",
+  "updated": "2026-12-29T01:37:06.624Z",
   "games": [
+    {
+      "player": "Alvaro",
+      "team": "MKOI",
+      "region": "EUW",
+      "riotId": "alvarooo#000",
+      "match": "EUW1_8090955902",
+      "at": "2026-12-29T01:16:43.441Z",
+      "champion": "Pyke",
+      "vs": "Nautilus",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        17,
+        11,
+        20
+      ],
+      "keystone": 9923,
+      "items": [
+        3869,
+        3142,
+        3179,
+        3009,
+        3814,
+        3155
+      ]
+    },
     {
       "player": "Vladi",
       "team": "FNC",
       "region": "EUW",
       "riotId": "doggokule#000",
-      "match": "EUW1_8090756204",
-      "at": "2026-12-28T22:13:06.634Z",
-      "champion": "TwistedFate",
-      "vs": "Akali",
-      "role": "MIDDLE",
-      "win": true,
+      "match": "EUW1_8090830991",
+      "at": "2026-12-28T23:19:06.890Z",
+      "champion": "Heimerdinger",
+      "vs": "Ekko",
+      "role": "UTILITY",
+      "win": false,
       "kda": [
-        0,
-        1,
-        2
+        4,
+        13,
+        16
       ],
       "keystone": 8229,
       "items": [
-        1056,
-        6657,
-        3100,
-        1082,
-        3170,
-        1042
+        3871,
+        2503,
+        3020,
+        3116,
+        6653,
+        4630
+      ]
+    },
+    {
+      "player": "Caps",
+      "team": "G2",
+      "region": "EUW",
+      "riotId": "G2 Caps#1323",
+      "match": "EUW1_8090801416",
+      "at": "2026-12-28T23:01:58.261Z",
+      "champion": "Locke",
+      "vs": "Galio",
+      "role": "MIDDLE",
+      "win": true,
+      "kda": [
+        15,
+        10,
+        7
+      ],
+      "keystone": 8112,
+      "items": [
+        3089,
+        3175,
+        3157,
+        4645,
+        3135,
+        3100
       ]
     },
     {
@@ -33,50 +85,25 @@
       "team": "KC",
       "region": "EUW",
       "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8090715188",
-      "at": "2026-12-28T21:52:12.392Z",
-      "champion": "Jayce",
+      "match": "EUW1_8090789494",
+      "at": "2026-12-28T22:44:28.862Z",
+      "champion": "Naafiri",
       "vs": "Aatrox",
       "role": "JUNGLE",
-      "win": true,
-      "kda": [
-        12,
-        4,
-        11
-      ],
-      "keystone": 8369,
-      "items": [
-        6699,
-        2520,
-        3158,
-        3814,
-        3036
-      ]
-    },
-    {
-      "player": "Alvaro",
-      "team": "MKOI",
-      "region": "EUW",
-      "riotId": "alvarooo#000",
-      "match": "EUW1_8090674435",
-      "at": "2026-12-28T21:35:56.109Z",
-      "champion": "Nautilus",
-      "vs": "Sona",
-      "role": "UTILITY",
-      "win": true,
+      "win": false,
       "kda": [
         6,
-        8,
-        31
+        7,
+        20
       ],
-      "keystone": 8439,
+      "keystone": 8010,
       "items": [
-        3869,
-        3190,
-        3109,
-        2525,
+        3071,
+        6699,
+        6333,
         3111,
-        3050
+        3156,
+        6695
       ]
     },
     {
@@ -450,32 +477,6 @@
         4005,
         3047,
         2055
-      ]
-    },
-    {
-      "player": "Caps",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "G2 Caps#1323",
-      "match": "EUW1_8089717673",
-      "at": "2026-12-27T22:17:00.825Z",
-      "champion": "Yone",
-      "vs": "Orianna",
-      "role": "MIDDLE",
-      "win": false,
-      "kda": [
-        8,
-        10,
-        4
-      ],
-      "keystone": 8021,
-      "items": [
-        3172,
-        6673,
-        1054,
-        3031,
-        1036,
-        1037
       ]
     },
     {
