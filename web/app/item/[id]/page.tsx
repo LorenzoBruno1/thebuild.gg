@@ -284,7 +284,7 @@ function Combos({ list, lang }: { list: Combo[]; lang: Lang }) {
         <li key={c.items.join("-")}>
           <span className="ip-combo-items">
             {c.items.map((x, i) => (
-              <span key={x} className="contents">
+              <span key={`${x}-${i}`} className="contents">{/* a start can hold the same item twice (Doran's Ring + 2 potions) */}
                 {i > 0 && <span className="ip-plus" aria-hidden>+</span>}
                 <Link href={`/item/${x}`} title={itemText(x, lang)?.name} className={i === 0 ? "is-self" : ""}><Icon kind="item" id={x} alt={itemText(x, lang)?.name ?? ""} size={44} className="rounded-lg" /></Link>
               </span>
