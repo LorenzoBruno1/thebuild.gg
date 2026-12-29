@@ -1,31 +1,82 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-29T13:31:56.681Z",
+  "updated": "2026-12-29T14:50:19.751Z",
   "games": [
+    {
+      "player": "CoreJJ",
+      "region": "KR",
+      "riotId": "CoreJJ#LCS",
+      "match": "KR_8528233360",
+      "at": "2026-12-29T14:33:55.294Z",
+      "champion": "Alistar",
+      "vs": "Poppy",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        2,
+        3,
+        12
+      ],
+      "keystone": 8360,
+      "items": [
+        3009,
+        3190,
+        3869,
+        3067,
+        1031,
+        1006
+      ]
+    },
     {
       "player": "SkewMond",
       "team": "KC",
       "region": "EUW",
       "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8091201415",
-      "at": "2026-12-29T13:24:16.576Z",
-      "champion": "Nautilus",
-      "vs": "Alistar",
-      "role": "UTILITY",
+      "match": "EUW1_8091248388",
+      "at": "2026-12-29T14:20:43.303Z",
+      "champion": "Zyra",
+      "vs": "Khazix",
+      "role": "JUNGLE",
       "win": true,
       "kda": [
-        1,
-        2,
-        23
+        10,
+        5,
+        11
       ],
-      "keystone": 8439,
+      "keystone": 8112,
       "items": [
-        3869,
-        3190,
-        3109,
-        3111,
-        1033,
-        1029
+        6653,
+        3157,
+        1082,
+        3020,
+        4645,
+        4632
+      ]
+    },
+    {
+      "player": "Kiin",
+      "team": "HLE",
+      "region": "KR",
+      "riotId": "kiin#KR1",
+      "match": "KR_8528143855",
+      "at": "2026-12-29T14:11:08.052Z",
+      "champion": "TwistedFate",
+      "vs": "Gangplank",
+      "role": "TOP",
+      "win": true,
+      "kda": [
+        4,
+        7,
+        12
+      ],
+      "keystone": 8021,
+      "items": [
+        2523,
+        3095,
+        1038,
+        3094,
+        6672,
+        3047
       ]
     },
     {
@@ -51,31 +102,6 @@
         3078,
         1036,
         1055
-      ]
-    },
-    {
-      "player": "CoreJJ",
-      "region": "KR",
-      "riotId": "CoreJJ#LCS",
-      "match": "KR_8527914356",
-      "at": "2026-12-29T12:24:37.514Z",
-      "champion": "Thresh",
-      "vs": "Alistar",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        2,
-        2,
-        25
-      ],
-      "keystone": 8439,
-      "items": [
-        3109,
-        3190,
-        3876,
-        2524,
-        3009,
-        3076
       ]
     },
     {
@@ -279,32 +305,6 @@
         3175,
         6653,
         1026
-      ]
-    },
-    {
-      "player": "Kiin",
-      "team": "HLE",
-      "region": "KR",
-      "riotId": "kiin#KR1",
-      "match": "KR_8527114201",
-      "at": "2026-12-28T18:42:58.746Z",
-      "champion": "Jayce",
-      "vs": "KSante",
-      "role": "TOP",
-      "win": false,
-      "kda": [
-        5,
-        5,
-        1
-      ],
-      "keystone": 8369,
-      "items": [
-        1038,
-        3142,
-        3036,
-        6695,
-        3042,
-        3009
       ]
     },
     {
