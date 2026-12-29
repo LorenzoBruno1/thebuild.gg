@@ -278,7 +278,7 @@ export function LpChart({ start, points, trendStart, trend, ticks, days, labels,
       )}
 
       <dialog ref={dlg} className={`lpd ${shown ? "is-in" : ""}`} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === dlg.current) setOpen(false); }}
-        style={{ width: "min(960px, calc(100vw - 32px))", maxHeight: "calc(100vh - 48px)", margin: "auto", padding: 0, border: 0, borderRadius: 16, background: "rgb(20 25 23 / 0.92)", backdropFilter: "blur(18px)", color: "inherit", boxShadow: "0 0 0 1px rgb(255 255 255 / 0.12), 0 40px 80px -20px rgb(0 0 0 / 0.9)", overflow: "auto" }}>
+        style={{ width: "min(960px, calc(100vw - 32px))", maxHeight: "calc(100dvh - 48px)", margin: "auto", padding: 0, border: 0, borderRadius: 16, background: "rgb(20 25 23 / 0.92)", backdropFilter: "blur(18px)", color: "inherit", boxShadow: "0 0 0 1px rgb(255 255 255 / 0.12), 0 40px 80px -20px rgb(0 0 0 / 0.9)", overflow: "auto" }}>
         {open && (
           <div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 18px 14px 24px" }}>
