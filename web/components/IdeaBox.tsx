@@ -26,9 +26,9 @@ const T = dict(
   },
   {
     fr: {
-      title: ["Une idée pour thebuild ?", "Un truc qui te gêne ?"],
+      title: ["Une idée pour thebuild\u00a0?", "Un truc qui te gêne\u00a0?"], // no-break space: the "?" never sits alone on a phone line
       sub: "On lit tout, et ce qui revient le plus passe en premier.",
-      kind: "C'est quoi ?",
+      kind: "C'est quoi\u00a0?",
       kinds: { idea: "Une idée", annoy: "Ça me gêne", bug: "Une erreur" },
       label: "Ton message",
       ph: { idea: "Ex. : le récap de mon année", annoy: "Ex. : une page trop lente", bug: "Ex. : un chiffre faux" },
