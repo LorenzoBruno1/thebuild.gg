@@ -1317,6 +1317,15 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .tabbar a:active { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) { .tabbar a:hover { color: var(--color-ink); } }
 }
+/* A phone held sideways has little height: a slimmer bar, icon and label on one line. */
+@media (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  :root { --tabbar-h: calc(46px + env(safe-area-inset-bottom)); }
+  .tabbar a { flex-direction: row; gap: 8px; height: 46px; }
+  .tabbar svg { width: 21px; height: 21px; }
+}
+/* Windows (and a Mac set to always show scrollbars): the bar takes room, so keep that room on every page; otherwise
+   the whole page jumps sideways between a short page and a long one. Overlay scrollbars (Mac, phones) are not affected. */
+html { scrollbar-gutter: stable; }
 /* Touch screens. Safari zooms into a text field under 16px when it gets the focus, and never zooms back out. */
 @media (pointer: coarse) {
   input:not([type="radio"], [type="checkbox"], [type="range"], [type="hidden"]), select, textarea { font-size: max(16px, 1em) !important; }
