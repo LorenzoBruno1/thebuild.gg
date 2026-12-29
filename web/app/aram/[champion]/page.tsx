@@ -51,7 +51,7 @@ export default async function AramChampionPage(props: Props) {
 
         <section className="space-y-3">
           <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">Most built items</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {[...a.boots.slice(0, 1), ...a.items.slice(0, 8)].map((i) => (
               <li key={i.item} className="flex items-center gap-3 bg-night px-3 py-2.5 ring-1 ring-line">
                 <ItemIcon id={i.item} size={36} />

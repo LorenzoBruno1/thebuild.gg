@@ -81,7 +81,7 @@ export default async function ArenaTierListPage() {
             </div>
           )}
         </div>
-        <div className="overflow-x-auto bg-night ring-1 ring-line">
+        <div className="relative overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[680px] border-collapse text-sm">
             <thead className="text-left text-xs text-mute">
               <tr className="border-b border-line">

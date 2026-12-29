@@ -197,7 +197,7 @@ function Drivers({ info, lang }: { info: ItemInfo; lang: Lang }) {
     return side(f) && w < 0 ? b : a;
   };
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {info.drivers.map((d) => {
         const ally = d.feature.startsWith("ally");
         const up = side(d.feature) || d.w > 0; // for damage type and range the sign picks the side, bought more against it

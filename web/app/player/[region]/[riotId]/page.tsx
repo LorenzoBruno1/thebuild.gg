@@ -1100,7 +1100,7 @@ function Detail({ l, region, puuid, L, dr }: { l: Line; region: string; puuid: s
   const top = Math.max(1, ...l.teams.flat().map((p) => p.totalDamageDealtToChampions));
   const everyone = l.teams.flat().map((p) => p.puuid).filter(Boolean);
   return (
-    <div className="row-detail space-y-3 overflow-x-auto p-3">
+    <div className="row-detail relative space-y-3 overflow-x-auto p-3">
       {/* The full analysis of this game: a wide frosted button at the top of the details. */}
       {!l.remake && (
         <Link href={`/player/${region}/${riotIdSlug(l.me.riotIdGameName ?? "", l.me.riotIdTagline ?? "")}/match/${l.id}`} className="an-cta">

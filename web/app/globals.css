@@ -818,7 +818,9 @@ body:has(.idle-stage) .ft { display: none; }
 
 /* Champion page, matchup line: everything centred. My champion, VS, a "?" tile that opens the champion list. */
 .mu { padding: 10px 20px 12px; text-align: center; }
-.mu-duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; margin-top: 6px; }
+.mu-duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px; margin-top: 6px; }
+/* A phone: both halves stay equal, so my champion's name is never pushed off the left edge; the "pick" line wraps. */
+@media (max-width: 560px) { .mu-duel { gap: 10px; } .mu-ask { gap: 8px; font-size: 12.5px; line-height: 1.25; text-align: left; } .mu-side { gap: 8px; } }
 .mu-side { display: flex; align-items: center; gap: 12px; font-size: 16px; min-width: 0; }
 .mu-side.is-me { justify-content: flex-end; }
 .mu-side b { font-weight: 800; letter-spacing: -0.01em; }
@@ -1510,6 +1512,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .bc-item.is-start { flex: 0.8 1 0; display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgb(255 255 255 / 0.1); }
 .bc-item.is-start .bc-ic { display: flex; align-items: center; justify-content: center; gap: 5px; }
 .bc-start { position: relative; display: inline-flex; }
+.bc-sopt { display: contents; }
 /* Under each starting set, its win rate, on the line of the item names; two sets stack with "or" between them. */
 .bc-wr { font-size: 12px; font-weight: 500; line-height: 1.25; color: var(--color-mute); white-space: nowrap; }
 .bc-wr b { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
@@ -1588,6 +1591,13 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 @media (max-width: 760px) {
   .bc-clock { margin-left: 0; text-align: left; }
   .bc-row { flex-wrap: wrap; gap: 14px 6px; } .bc-item, .bc-item.is-boots { flex: 1 1 30%; border-left: 0; }
+  /* The start gets a full line of its own above the six items: its sets side by side, "or" between them. */
+  .bc-item.is-start, .bc-item.is-start.is-two { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px;
+    padding-bottom: 14px; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  .bc-item.is-start .bc-when { flex: 1 1 100%; text-align: center; }
+  .bc-sopt { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bc-item.is-start .bc-ic, .bc-item.is-start.is-two .bc-ic { height: auto; margin: 4px 0 0; }
+  .bc-item.is-start .bc-or { margin: 0; }
   .bc-foot { grid-template-columns: 1fr; }
   .bc-opt { padding: 0 12px; }
 }

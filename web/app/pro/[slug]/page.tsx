@@ -79,7 +79,7 @@ export default async function ProPage({ params }: Props) {
 
         <section className="space-y-3">
           <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">Champion pool</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {p.champions.slice(0, 8).map((c) => (
               <li key={c.champion}>
                 <Link href={`/build/${c.champion}`} className="flex items-center gap-3 bg-night px-3 py-2.5 ring-1 ring-line hover:ring-label">

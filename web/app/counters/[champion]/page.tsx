@@ -105,7 +105,7 @@ export default async function CountersPage(props: Props) {
 
         <section className="space-y-3">
           <h2 className="font-cond text-xl font-bold uppercase tracking-[0.04em]">Every {ROLE_LABEL[role]} matchup</h2>
-          <div className="overflow-x-auto bg-night ring-1 ring-line">
+          <div className="relative overflow-x-auto bg-night ring-1 ring-line">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead className="text-left text-xs text-mute">
                 <tr className="border-b border-line">

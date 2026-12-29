@@ -181,13 +181,16 @@ export function BuildCoach({ start, pace, items, boots, builds, foes, t, starter
             {starter.options.map((o, i) => (
               <Fragment key={i}>
                 {i > 0 && <span className="bc-or">{starter.or}</span>}
-                <span className="bc-ic">
-                  {o.items.map(([id, k]) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <span key={id} className="bc-start"><img src={icon("item", id)} alt={items[id]?.name ?? ""} title={items[id]?.name} width={36} height={36} />{k > 1 && <em>{k}</em>}</span>
-                  ))}
+                {/* One starting set: its items over its win rate (a box of its own only on phones, globals.css). */}
+                <span className="bc-sopt">
+                  <span className="bc-ic">
+                    {o.items.map(([id, k]) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <span key={id} className="bc-start"><img src={icon("item", id)} alt={items[id]?.name ?? ""} title={items[id]?.name} width={36} height={36} />{k > 1 && <em>{k}</em>}</span>
+                    ))}
+                  </span>
+                  <span className="bc-wr"><b className={o.good ? "text-ally" : "text-enemy"}>{o.winRate}</b> {starter.win}</span>
                 </span>
-                <span className="bc-wr"><b className={o.good ? "text-ally" : "text-enemy"}>{o.winRate}</b> {starter.win}</span>
               </Fragment>
             ))}
           </li>

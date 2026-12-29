@@ -35,7 +35,7 @@ export default async function ProIndexPage() {
         <h1 className="font-cond text-3xl font-bold uppercase tracking-[0.02em] sm:text-4xl">Pro builds</h1>
         <p className="max-w-2xl text-[15px] text-mute">{n(pros.length)} pro players and what they play in ranked solo queue, most active first.</p>
         <Byline updated={updated} />
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {pros.map((p) => (
             <li key={p.slug}>
               <Link href={`/pro/${p.slug}`} className="flex items-center gap-3 bg-night px-3 py-2.5 ring-1 ring-line hover:ring-label">

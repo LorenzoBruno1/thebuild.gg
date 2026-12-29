@@ -221,7 +221,7 @@ export default async function TierListPage({ searchParams }: Props) {
           </span>
         </div>
 
-        <div className="mt-4 overflow-x-auto bg-night ring-1 ring-line">
+        <div className="relative mt-4 overflow-x-auto bg-night ring-1 ring-line">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead className="text-left text-xs text-mute">
               <tr className="border-b border-line">
