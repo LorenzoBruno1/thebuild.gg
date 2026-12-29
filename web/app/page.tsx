@@ -295,10 +295,11 @@ export default async function Home() {
       <HomeHeader>
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <nav className="flex items-center gap-1 font-cond text-sm font-bold uppercase tracking-[0.08em]">
-            <NavPill href="/tier-list">{COMMON[lang].nav.tierList}</NavPill>
-            <NavPill href="/build" className="hidden sm:block">{COMMON[lang].nav.champions}</NavPill>
-            <NavPill href="/item" className="hidden sm:block">{COMMON[lang].nav.items}</NavPill>
-            <NavPill href="/build" className="hidden md:block">{COMMON[lang].nav.buildVsComp}</NavPill>
+            {/* Under 1024px the tab bar at the bottom carries these links (components/TabBar.tsx). */}
+            <NavPill href="/tier-list" className="hidden lg:block">{COMMON[lang].nav.tierList}</NavPill>
+            <NavPill href="/build" className="hidden lg:block">{COMMON[lang].nav.champions}</NavPill>
+            <NavPill href="/item" className="hidden lg:block">{COMMON[lang].nav.items}</NavPill>
+            <NavPill href="/build" className="hidden xl:block">{COMMON[lang].nav.buildVsComp}</NavPill>
             {/* The patch page lost its pill above the title with the new first screen: it lives in the bar now, and steps aside when the bar's own search slides in. */}
             <NavPill href="/patch" className="hidden lg:block group-data-[docked=true]:lg:hidden">Patch {NOTES.patch}</NavPill>
           </nav>

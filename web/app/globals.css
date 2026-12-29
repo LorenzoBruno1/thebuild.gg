@@ -1256,6 +1256,42 @@ main { counter-reset: hud; }
 /* Site header: transparent at the top of the page, solid page colour once scrolled. Never a line or a shadow. */
 .site-head { background: transparent; transition: background-color 200ms ease; }
 .site-head.is-scrolled { background: var(--color-deep); }
+
+/* ---- App shell. Every screen, from a small phone to a wide monitor; installed on a home screen it opens full screen. ----
+   The page runs under the notch and the home bar (viewport-fit=cover): its sides, the header and the tab bar keep clear of them. */
+:root { --tabbar-h: 0px; }
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.site-head, .home-head { padding-top: env(safe-area-inset-top); }
+/* Installed (full screen), there is no browser back button: the header shows its own, on every page but the home page. */
+.hdr-back { display: none; }
+@media (display-mode: standalone) {
+  .hdr-back { display: grid; place-items: center; flex: none; width: 36px; height: 40px; margin-right: -6px; border-radius: 10px; color: var(--color-ink); transition: transform 160ms var(--ease-out); }
+  .hdr-back:active { transform: scale(0.97); }
+  .hdr-back + a .hdr-word { display: none; }
+  @media (min-width: 640px) { .hdr-back + a .hdr-word { display: block; } }
+  /* No rubber band past the header and the tab bar. */
+  html { overscroll-behavior-y: none; }
+}
+/* The tab bar: the app's menu on phones and tablets, where the header has no room for its links. Within reach of the
+   thumb, above the home bar; the page ends above it. Its one line on top is the only edge, like the header's. */
+.tabbar { display: none; }
+@media (max-width: 1023.98px) {
+  :root { --tabbar-h: calc(60px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: var(--tabbar-h); }
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 45; display: grid; grid-template-columns: repeat(5, minmax(0, 128px)); justify-content: center;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: rgb(14 18 16 / 0.88); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
+  .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 60px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.01em; color: rgb(255 255 255 / 0.56); -webkit-touch-callout: none; user-select: none;
+    transition: color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+  .tabbar svg { width: 24px; height: 24px; }
+  .tabbar a[aria-current="page"] { color: var(--color-ink); }
+  .tabbar a[aria-current="page"] svg { color: var(--color-accent-hi); }
+  /* The current tab lights the bar's top line above it. */
+  .tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; width: 30px; height: 2px; margin-left: -15px; border-radius: 0 0 2px 2px; background: var(--color-accent-hi); box-shadow: 0 0 14px var(--color-accent); }
+  .tabbar a:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .tabbar a:hover { color: var(--color-ink); } }
+}
 @media (max-width: 700px) { .vs-kind { display: none; } .vs-sides { margin-top: 18px; } }
 /* The role, as a small tag beside the champion's name. */
 .role-tag { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;

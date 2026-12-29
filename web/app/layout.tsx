@@ -5,6 +5,7 @@ import { COMMON } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/LangProvider";
+import { TabBar } from "@/components/TabBar";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -25,9 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
     // Large previews for Discover; full snippets so AI answers can quote any passage.
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    // Added to the home screen of an iPhone or an iPad, the site opens full screen, under a see-through status bar
+    // (the header makes room for it, globals.css). The manifest (app/manifest.ts) does the same for Android and Windows.
+    appleWebApp: { capable: true, title: "thebuild", statusBarStyle: "black-translucent" },
+    // Safari would turn scores and game counts into phone links.
+    formatDetection: { telephone: false, date: false, address: false, email: false },
   };
 }
-export const viewport: Viewport = { themeColor: "#0e1210" };
+// "cover": the page runs under the notch and the home bar too; the header, the tab bar and the page's sides keep clear
+// of them with the safe-area insets (globals.css).
+export const viewport: Viewport = { themeColor: "#0e1210", viewportFit: "cover" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
@@ -39,6 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LangProvider lang={lang}>
         <div className="flex-1">{children}</div>
         <Footer lang={lang} />
+        <TabBar />
         </LangProvider>
       </body>
     </html>

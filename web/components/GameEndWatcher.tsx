@@ -35,7 +35,7 @@ export function GameEndWatcher({ region, puuid, gameId, profile, labels }: { reg
   }, [region, puuid, gameId, profile, router, state]);
   if (state === "live") return null;
   return (
-    <div role="status" className="fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit items-center gap-3 rounded-full bg-[#16201a]/95 px-5 py-2.5 text-sm font-semibold shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] ring-1 ring-accent/40 backdrop-blur">
+    <div role="status" className="fixed inset-x-0 bottom-[calc(var(--tabbar-h)+20px)] z-50 mx-auto flex w-fit items-center gap-3 rounded-full bg-[#16201a]/95 px-5 py-2.5 text-sm font-semibold shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] ring-1 ring-accent/40 backdrop-blur">
       <span aria-hidden className="size-2 rounded-full bg-accent motion-safe:animate-pulse" />
       {state === "over" ? labels.over : labels.ready}
       {href && <Link href={href} className="text-accent underline underline-offset-2">{labels.open}</Link>}
