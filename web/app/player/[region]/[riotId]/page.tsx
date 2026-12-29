@@ -2261,9 +2261,10 @@ export default async function PlayerPage({ params, searchParams }: Props) {
             sort={(["games", "wr", "kda", "lp"] as const).find((x) => x === sort) ?? "games"} self={self} /></RelayIn>
         </Suspense>
       ) : (<>
-      {/* Rank and LP history in one panel: they tell the same story. */}
-      <section className={`${PANEL} grid lg:grid-cols-[308px_minmax(0,1fr)_minmax(0,360px)] xl:grid-cols-[320px_minmax(0,1fr)_440px]`}>
-        <div className="flex flex-col border-white/[0.07] max-lg:border-b lg:border-r">
+      {/* Rank and LP history in one panel: they tell the same story. A tablet: the rank beside the last 20 games, the curve
+          under both at full width. */}
+      <section className={`${PANEL} grid md:grid-cols-2 lg:grid-cols-[308px_minmax(0,1fr)_minmax(0,360px)] xl:grid-cols-[320px_minmax(0,1fr)_440px]`}>
+        <div className="flex flex-col border-white/[0.07] max-md:border-b md:border-r md:max-lg:border-b">
           <RankCard bare title={t.solo} r={solo} L={L}
             extra={solo && (
               // The peak and the estimated MMR on one plain line split by a thin rule; a hairline closes it above the Flex line.
@@ -2275,7 +2276,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           {/* Flex: a small strip closing the rank column only, so it takes nothing from the rest of the panel. */}
           <FlexStrip r={ranks.find((r) => r.queueType === "RANKED_FLEX_SR")} L={L} />
         </div>
-        <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-col md:max-lg:order-last md:max-lg:col-span-2">
           {solo && snaps && (
             <Suspense fallback={<RelayOut><div className="skel m-4 h-40 rounded-lg" /></RelayOut>}>
               <RelayIn><Elo bare cluster={reg.cluster} platform={reg.platform} puuid={account.puuid} solo={solo} snaps={snaps} L={L} /></RelayIn>
@@ -2283,7 +2284,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           )}
         </div>
         {/* The last 20 games (follow the queue filter), beside the curve. */}
-        <div className="flex min-w-0 flex-col border-white/[0.07] max-lg:border-t lg:border-l">
+        <div className="flex min-w-0 flex-col border-white/[0.07] max-md:border-t md:max-lg:border-b lg:border-l">
           <Suspense key={`t-${tab[0]}`} fallback={<RelayOut><div className="skel m-4 h-32 rounded-lg" /></RelayOut>}>
             <RelayIn><History part="top" cluster={reg.cluster} puuid={account.puuid} queue={queue} region={region} L={L} form={form} /></RelayIn>
           </Suspense>

@@ -768,8 +768,9 @@ async function Hero({ me, mate, foe, foe2, role, patch, data, style, roles, role
               <RoleLinks role={role} roles={roles} roleHref={roleHref} names={ROLE_NAME} share={roleShare} />
             </nav>
           </div>
-          {/* Name, skin and kit, then the numbers: one column, even gaps, centred against the art. */}
-          <div className="flex min-w-0 flex-col justify-center gap-7 p-5 sm:p-7 lg:py-8 lg:pl-10 lg:pr-2">
+          {/* Name, skin and kit, then the numbers: one column, even gaps, centred against the art. A tablet, under the art:
+              the name on the left, the numbers on the right, instead of a column with half the width empty. */}
+          <div className="flex min-w-0 flex-col justify-center gap-7 p-5 sm:p-7 md:max-lg:flex-row md:max-lg:items-center md:max-lg:justify-between lg:py-8 lg:pl-10 lg:pr-2">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.02] tracking-tight">{me.name}</h2>
