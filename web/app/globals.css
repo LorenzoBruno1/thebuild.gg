@@ -1229,7 +1229,8 @@ main { counter-reset: hud; }
 @keyframes tl-row { from { opacity: 0; transform: translateY(10px); } }
 @keyframes tl-bar { from { clip-path: inset(-12px 100% -12px 0); } to { clip-path: inset(-12px 0 -12px 0); } }
 @keyframes tl-done { from { opacity: 0; transform: scale(0.4); } }
-@media (max-width: 760px) { .mu-names { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mu-vs { display: none; } .mu-names .cap { white-space: nowrap; } }
+/* Without the VS, the matchup line keeps two equal halves: otherwise "pick an opponent" took the VS slot and pushed my champion's name off the left edge (360 px). */
+@media (max-width: 760px) { .mu-names { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mu-vs { display: none; } .mu-duel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mu-names .cap { white-space: nowrap; } }
 /* ============ Spotlight demo (app/projecteur): a dark stage lit by two pilot lights and the pointer ============ */
 @property --sx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 @property --sy { syntax: "<length-percentage>"; inherits: true; initial-value: 40%; }
@@ -3431,6 +3432,9 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
   .rn-users ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rn-users li, .rn-users li:nth-child(n) { padding: 0 10px; border-left: 0; }
 }
+/* A small phone: a long one-word rune name ("Électrocution", "Conditionnement") shrinks a little, then breaks with a hyphen, instead of being cut at the card's edge.
+   The rune page tabs: each one fits the screen with its win rate (its name wraps), and the next one peeks out on the right to show the row slides. */
+@media (max-width: 480px) { .rn-text h2 { font-size: clamp(22px, 6.6vw, 30px); -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; } .cr-tabs { gap: 24px; } .cr-tab { max-width: 84%; } .cr-tab:only-child { max-width: 100%; } .cr-tab > span { min-width: 0; } }
 @media (max-width: 640px) { .rn-medal { width: 120px !important; height: 120px !important; margin-right: 16px; } .rn-medal img { width: 84px; height: 84px; } .rn-users ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rn-mates li a { grid-template-columns: 36px minmax(0, 1fr) 52px 52px; } .rn-mates .rn-bar { display: none; } }
 
 /* Home, lane counters: one glass panel on the full width, a column per role behind thin rules, three duels in each. */
