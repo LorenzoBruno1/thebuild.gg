@@ -95,11 +95,12 @@ const PRO_GAMES = (probuilds as unknown as { games: ProGame[] }).games;
 
 function Bar({ label, sub, href, cta, id, end }: { label: string; sub?: string; href?: string; cta?: string; id?: string; end?: boolean }) {
   return (
-    <div id={id} className="flex scroll-mt-6 items-center gap-3" style={end ? { flexDirection: "row-reverse" } : undefined}>
-      <h2 className="flex items-baseline gap-2.5 font-cond text-base font-bold uppercase tracking-[0.08em]">
+    <div id={id} className={`flex scroll-mt-6 items-center gap-3 ${end ? "min-[1120px]:flex-row-reverse" : ""}`}>
+      {/* On a phone the small line under the title goes under it rather than squeezing it onto two lines. */}
+      <h2 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-cond text-base font-bold uppercase tracking-[0.08em]">
         <span aria-hidden className="size-1.5 -translate-y-0.5 self-center rounded-full bg-accent" />
-        <span className="text-ink">{label}</span>
-        {sub && <span className="text-sm text-mute">{sub}</span>}
+        <span className="whitespace-nowrap text-ink">{label}</span>
+        {sub && <span className="whitespace-nowrap text-sm text-mute">{sub}</span>}
       </h2>
       <span aria-hidden className="h-px flex-1 bg-line" />
       {href && (
@@ -139,6 +140,12 @@ const TRIO_CSS = `/* Frosted glass panels (home tier list and patch columns): a 
    each list scrolling inside its card. Two headings: the tier list, and the patch changes over the two patch columns. */
 .home-trio { display: grid; gap: 0.6rem 1rem; grid-template-areas: "ha" "tl" "hb" "pc" "pi"; }
 .home-trio > * { min-width: 0; }
+@media (max-width: 1119.98px) {
+  .pc-body { min-height: 0 !important; flex: 1 1 auto !important; }
+  .pc-in { position: static !important; overflow: visible !important; }
+  .pc-in [data-patch], .pc-in [data-patch] > div { height: auto !important; }
+  .pc-in .patch-col { overflow: visible !important; }
+}
 @media (min-width: 1024px) { .home-trio { grid-template-columns: 1fr 1fr; grid-template-areas: "ha ha" "tl tl" "hb hb" "pc pi"; } }
 @media (min-width: 1120px) {
   .first-screen { display: flex; flex-direction: column; height: calc(100svh - 4rem); min-height: 560px; }
@@ -181,7 +188,8 @@ function PatchCard({ title, sub, label, area, t, children, fill }: { title: stri
         <span className="truncate text-xs text-mute">{sub}</span>
       </div>
       {/* The list scrolls inside whatever height the tier list gives the row, so this column never makes the row taller. */}
-      <div style={{ position: "relative", minHeight: 200, flex: "1 1 0%" }}><div style={fill ? { position: "absolute", inset: 0 } : { position: "absolute", inset: 0, overflowY: "auto", paddingBottom: 8 }}>{children}</div></div>
+      {/* Under 1120px the cards stack: the list then takes its own height instead of scrolling inside the page (TRIO_CSS). */}
+      <div className="pc-body" style={{ position: "relative", minHeight: 200, flex: "1 1 0%" }}><div className="pc-in" style={fill ? { position: "absolute", inset: 0 } : { position: "absolute", inset: 0, overflowY: "auto", paddingBottom: 8 }}>{children}</div></div>
       <Link href="/patch" className="block border-t border-white/[0.05] py-2.5 text-center font-cond text-xs font-bold uppercase tracking-[0.08em] text-mute transition-colors hover:bg-white/[0.05] hover:text-ink">
         {t.source} <span aria-hidden>→</span>
       </Link>
