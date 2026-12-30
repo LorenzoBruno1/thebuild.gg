@@ -771,11 +771,12 @@ body:has(.idle-stage) .ft { display: none; }
 
 /* The teammates' level, under the time: green for a good team, red for a bad one, grey in between. */
 .crew { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; cursor: help; }
-.crew.is-vhigh { color: #10140f; background: var(--color-accent-hi); }
-.crew.is-high { color: var(--color-accent-hi); background: color-mix(in oklab, var(--color-accent-hi) 16%, transparent); }
+/* Tints, never solid fills: a solid green or red pill was far too loud in the match list (2026-12-30). "Très" levels get a stronger tint and lighter text. */
+.crew.is-vhigh { color: color-mix(in srgb, var(--color-accent-hi) 82%, white); background: color-mix(in srgb, var(--color-accent-hi) 30%, transparent); }
+.crew.is-high { color: var(--color-accent-hi); background: color-mix(in srgb, var(--color-accent-hi) 12%, transparent); }
 .crew.is-mid { color: var(--color-mute); background: rgb(255 255 255 / 0.06); }
-.crew.is-low { color: var(--color-enemy); background: color-mix(in srgb, var(--color-enemy) 15%, transparent); }
-.crew.is-vlow { color: #fff; background: color-mix(in srgb, var(--color-enemy) 78%, black); }
+.crew.is-low { color: var(--color-enemy); background: color-mix(in srgb, var(--color-enemy) 12%, transparent); }
+.crew.is-vlow { color: color-mix(in srgb, var(--color-enemy) 78%, white); background: color-mix(in srgb, var(--color-enemy) 30%, transparent); }
 
 /* Peak and MMR under the rank: one full-width band between two hairlines, two equal cells split by a vertical rule. */
 .rank-meta { display: flex; margin: auto -20px -8px; border-top: 1px solid rgb(255 255 255 / 0.07); }
