@@ -359,11 +359,12 @@ function gapText(g: Gap, L: L) {
   }
 }
 /**
- * What separates the player from the rank above, as one slim line under the banner: the two widest gaps between their
- * recent ranked games at their main position and the median player of the next rank there, with the way to the full
- * comparison (the account analysis). When nothing is short, it says so: the numbers already match, only wins are missing.
+ * What separates the player from the rank above, as one slim line opening the account analysis tab: the two widest gaps
+ * between their recent ranked games at their main position and the median player of the next rank there. When nothing
+ * is short, it says so: the numbers already match, only wins are missing. (It sat under the banner of the overview until
+ * 2026-12-30: Emma wanted the overview lighter.)
  */
-async function GoalLine({ cluster, puuid, solo, href, L }: { cluster: string; puuid: string; solo?: Rank | null; href: string; L: L }) {
+async function GoalLine({ cluster, puuid, solo, L }: { cluster: string; puuid: string; solo?: Rank | null; L: L }) {
   if (!solo) return null;
   const fr = L.lang === "fr";
   let lines;
@@ -380,7 +381,6 @@ async function GoalLine({ cluster, puuid, solo, href, L }: { cluster: string; pu
           ? goal.gaps.map((g) => gapText(g, L)).join(" · ")
           : fr ? `tes chiffres en ${role} valent déjà ceux d'un ${tier} : il ne manque que les victoires` : `your ${role} numbers already match a ${tier}'s: only the wins are missing`}
       </span>
-      <Link href={href} className="pf-goal-link">{fr ? "voir l'analyse" : "see the analysis"} →</Link>
     </p>
   );
 }
@@ -2211,7 +2211,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
       </section>
 
       {!analysisView && !champView && <Suspense fallback={null}><ReadingNote cluster={reg.cluster} puuid={account.puuid} L={L} /></Suspense>}
-      {!analysisView && !champView && <Suspense fallback={null}><GoalLine cluster={reg.cluster} puuid={account.puuid} solo={solo} href={`${self}?view=analyse`} L={L} /></Suspense>}
+      {analysisView && <Suspense fallback={null}><GoalLine cluster={reg.cluster} puuid={account.puuid} solo={solo} L={L} /></Suspense>}
 
       {analysisView ? (
         <Suspense fallback={<RelayOut><div className={`${PANEL} aa-wait`}><p>{t.analysisLoad}</p><div className="skel h-40 rounded-lg" /><div className="skel h-72 rounded-lg" /></div></RelayOut>}>

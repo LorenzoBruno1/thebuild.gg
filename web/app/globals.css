@@ -789,11 +789,9 @@ body:has(.idle-stage) .ft { display: none; }
 /* Under the last games' tiles, during a losing streak: what usually comes next. White, a touch bigger than the captions. */
 .tilt-note { cursor: help; font-size: 11px; font-weight: 700; color: var(--color-ink); white-space: nowrap; }
 .tilt-note.is-pause { color: var(--color-enemy); }
-/* Under the banner: what separates the player from the rank above, one slim line, the tier in its colour. */
+/* Top of the account analysis tab: what separates the player from the rank above, one slim line, the tier in its colour. */
 .pf-goal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; padding: 0 2px; font-size: 13px; font-weight: 600; color: rgb(255 255 255 / 0.86); cursor: help; }
 .pf-goal > b { font-weight: 800; }
-.pf-goal-link { font-size: 12.5px; font-weight: 700; color: var(--color-accent-hi); cursor: pointer; transition: color 150ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .pf-goal-link:hover { color: var(--color-ink); } }
 /* Peak or MMR not known yet: how far the count is, small, in place of the number. */
 .rank-wait { font-size: 11.5px; font-weight: 600; color: var(--color-mute); font-variant-numeric: tabular-nums; }
 /* Profile whose history is still being read: one slim line under the banner, a thin bar filling under it. */
