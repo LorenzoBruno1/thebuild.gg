@@ -1,79 +1,55 @@
 {
   "patch": "16.24",
-  "updated": "2026-12-30T16:21:01.373Z",
+  "updated": "2026-12-30T17:06:05.498Z",
   "games": [
     {
       "player": "CoreJJ",
       "region": "KR",
       "riotId": "CoreJJ#LCS",
-      "match": "KR_8529911844",
-      "at": "2026-12-30T16:20:02.984Z",
-      "champion": "Rell",
-      "vs": "Galio",
+      "match": "KR_8529959795",
+      "at": "2026-12-30T17:03:20.707Z",
+      "champion": "Nautilus",
+      "vs": "Karma",
       "role": "UTILITY",
       "win": false,
       "kda": [
         1,
-        11,
-        6
+        8,
+        15
       ],
       "keystone": 8439,
       "items": [
-        3111,
+        3109,
         2031,
-        3877,
+        3876,
         3050,
-        1029,
-        1028
+        3009,
+        1011
       ]
     },
     {
-      "player": "SkewMond",
-      "team": "KC",
+      "player": "Thebausffs",
       "region": "EUW",
-      "riotId": "KC SkewMond#33275",
-      "match": "EUW1_8092432053",
-      "at": "2026-12-30T16:19:02.767Z",
-      "champion": "Zaahen",
-      "vs": "Viego",
-      "role": "JUNGLE",
+      "riotId": "Thebausffs#COOL",
+      "match": "EUW1_8092457454",
+      "at": "2026-12-30T17:02:35.076Z",
+      "champion": "Sion",
+      "vs": "Malphite",
+      "role": "TOP",
       "win": true,
       "kda": [
-        5,
-        3,
-        8
+        13,
+        6,
+        7
       ],
-      "keystone": 8010,
+      "keystone": 8437,
       "items": [
-        3078,
-        6631,
-        2422,
-        2019
-      ]
-    },
-    {
-      "player": "Hans Sama",
-      "team": "G2",
-      "region": "EUW",
-      "riotId": "02170216#EUW",
-      "match": "EUW1_8092431120",
-      "at": "2026-12-30T16:13:23.621Z",
-      "champion": "Draven",
-      "vs": "Kalista",
-      "role": "BOTTOM",
-      "win": true,
-      "kda": [
-        9,
-        1,
-        3
-      ],
-      "keystone": 8008,
-      "items": [
-        3032,
-        1018,
-        1036,
-        1086,
-        3031
+        2501,
+        3084,
+        3068,
+        3748,
+        2502,
+        3009
       ]
     },
     {
@@ -81,50 +57,123 @@
       "team": "G2",
       "region": "EUW",
       "riotId": "RenoirDessendre#Miky",
-      "match": "EUW1_8092411231",
-      "at": "2026-12-30T16:12:12.803Z",
-      "champion": "Bard",
-      "vs": "Thresh",
+      "match": "EUW1_8092464209",
+      "at": "2026-12-30T17:01:38.024Z",
+      "champion": "Alistar",
+      "vs": "Nautilus",
       "role": "UTILITY",
-      "win": false,
+      "win": true,
       "kda": [
-        4,
-        12,
-        10
+        0,
+        11,
+        22
       ],
-      "keystone": 8112,
+      "keystone": 8360,
       "items": [
-        3877,
-        3742,
-        3222,
-        3111,
-        3067,
-        1031
+        3869,
+        3009,
+        3190,
+        8020,
+        2022
+      ]
+    },
+    {
+      "player": "SkewMond",
+      "team": "KC",
+      "region": "EUW",
+      "riotId": "KC SkewMond#33275",
+      "match": "EUW1_8092464209",
+      "at": "2026-12-30T17:01:38.024Z",
+      "champion": "XinZhao",
+      "vs": "Aatrox",
+      "role": "JUNGLE",
+      "win": true,
+      "kda": [
+        7,
+        3,
+        14
+      ],
+      "keystone": 8010,
+      "items": [
+        3071,
+        3748,
+        3047,
+        6333,
+        1057
       ]
     },
     {
       "player": "Nemesis",
       "region": "EUW",
       "riotId": "Dzukill#KISS",
-      "match": "EUW1_8092419699",
-      "at": "2026-12-30T16:09:01.949Z",
-      "champion": "Ryze",
-      "vs": "Tristana",
-      "role": "MIDDLE",
-      "win": false,
+      "match": "EUW1_8092464512",
+      "at": "2026-12-30T16:58:16.581Z",
+      "champion": "Aurora",
+      "vs": "Yasuo",
+      "role": "TOP",
+      "win": true,
       "kda": [
-        1,
-        11,
-        2
+        8,
+        4,
+        7
       ],
-      "keystone": 8992,
+      "keystone": 8112,
       "items": [
-        1026,
-        3802,
-        3040,
-        1056,
-        3175,
-        6657
+        3157,
+        3108,
+        3158,
+        3089,
+        4645,
+        4646
+      ]
+    },
+    {
+      "player": "Hans Sama",
+      "team": "G2",
+      "region": "EUW",
+      "riotId": "02170216#EUW",
+      "match": "EUW1_8092457882",
+      "at": "2026-12-30T16:37:14.303Z",
+      "champion": "Kalista",
+      "vs": "Xayah",
+      "role": "BOTTOM",
+      "win": true,
+      "kda": [
+        10,
+        4,
+        5
+      ],
+      "keystone": 8008,
+      "items": [
+        1086,
+        3124,
+        1042,
+        3087
+      ]
+    },
+    {
+      "player": "Targamas",
+      "region": "EUW",
+      "riotId": "Targamas#5555",
+      "match": "EUW1_8092417163",
+      "at": "2026-12-30T16:22:12.334Z",
+      "champion": "Lulu",
+      "vs": "Zoe",
+      "role": "UTILITY",
+      "win": true,
+      "kda": [
+        2,
+        4,
+        25
+      ],
+      "keystone": 8214,
+      "items": [
+        3222,
+        3107,
+        3869,
+        3504,
+        3158,
+        3067
       ]
     },
     {
@@ -153,31 +202,6 @@
       ]
     },
     {
-      "player": "Thebausffs",
-      "region": "EUW",
-      "riotId": "Thebausffs#COOL",
-      "match": "EUW1_8092385338",
-      "at": "2026-12-30T15:44:59.625Z",
-      "champion": "Volibear",
-      "vs": "Darius",
-      "role": "TOP",
-      "win": true,
-      "kda": [
-        18,
-        4,
-        0
-      ],
-      "keystone": 8230,
-      "items": [
-        3146,
-        3089,
-        4645,
-        3087,
-        4646,
-        3020
-      ]
-    },
-    {
       "player": "Alvaro",
       "team": "MKOI",
       "region": "EUW",
@@ -200,31 +224,6 @@
         2065,
         2525,
         3158
-      ]
-    },
-    {
-      "player": "Targamas",
-      "region": "EUW",
-      "riotId": "Targamas#5555",
-      "match": "EUW1_8092370151",
-      "at": "2026-12-30T15:30:42.008Z",
-      "champion": "Renata",
-      "vs": "Galio",
-      "role": "UTILITY",
-      "win": true,
-      "kda": [
-        2,
-        6,
-        18
-      ],
-      "keystone": 8465,
-      "items": [
-        3222,
-        3869,
-        3190,
-        3009,
-        3109,
-        3067
       ]
     },
     {
