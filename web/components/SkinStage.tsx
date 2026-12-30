@@ -37,9 +37,9 @@ export function SkinProvider({ id, skins, base, children, value, onPick }: {
 
 
 /**
- * The whole splash, feathered over two blurred copies of itself laid exactly under it (a light blur, then a strong one,
- * so the blur grows smoothly), sinking into the card's dark background: only a faint blurred glow of the skin's colours
- * stays behind, so every skin looks set into the card, dark or light (see .splash-* in globals.css).
+ * The whole splash, dissolving on its left side straight into the card's dark background with a wide eased fade; only a
+ * faint blurred glow of the skin's colours stays behind, so every skin looks set into the card, dark or light (see
+ * .splash-* in globals.css).
  */
 export function SkinArt({ name }: { name: string }) {
   const c = useContext(Ctx)!;
@@ -67,12 +67,6 @@ export function SkinArt({ name }: { name: string }) {
         <img key={src} src={src} alt="" className="splash-back" />
         <div className="splash-shade" />
       </div>
-      {/* The same art, blurred and laid exactly under the sharp one: the sharp art melts into it, and it melts into the
-          blurred backdrop, so there is no edge whatever the skin's colours. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={`${src}-far`} src={src} alt="" aria-hidden className={`splash-mid is-far splash-in${dark ? " is-dark" : ""}`} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={`${src}-mid`} src={src} alt="" aria-hidden className="splash-mid splash-in" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={src} src={src} crossOrigin="anonymous" onLoad={(e) => measure(e.currentTarget)} alt={c.num === 0 ? name : c.all.find((s) => s.num === c.num)?.name ?? name} width={1215} height={717} className="splash-full splash-in" />
     </>

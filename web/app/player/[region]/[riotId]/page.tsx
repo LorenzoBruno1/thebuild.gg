@@ -32,7 +32,8 @@ import { TYPICAL, gameDelta, ladder, lpSeries, readLobby, recordLp, unladder, wr
 import { ago, kda, lineOf, SCORE_BASE, scoreParts, summarize, type Line, type Rated, type ScoreKey, deserved, deservedOver, rankOf, scoreGap, type Deserved } from "@/lib/profile";
 import { parseRiotId, regionInfo, riotIdSlug } from "@/lib/regions";
 import { getSession, type Session } from "@/lib/session";
-import { BANNER_FADE, BANNER_IMG, bannerSrc, isSkin } from "@/lib/skins";
+import { BANNER_IMG, bannerSrc, isSkin } from "@/lib/skins";
+import { BANNER_FADE_EASED } from "@/components/fades";
 import { getPrefs, type Prefs } from "@/lib/userPrefs";
 import { RiotError, getAccount, getActiveGame, getMatch, getMatchIds, getRanks, getSoloRank, getSummoner, type MatchPlayer, type Rank } from "@/lib/riot";
 import { REGION_TZ, loadSolo, turn } from "./solo";
@@ -900,7 +901,7 @@ async function BannerArt({ cluster, puuid, queue, pick }: { cluster: string; puu
     ch = top ? championByKey(top.championId) : null;
   }
   if (!ch) return null;
-  const fade = BANNER_FADE;
+  const fade = BANNER_FADE_EASED;
   return (
     <div aria-hidden className="rise" style={{ position: "absolute", top: 0, right: 0, bottom: 0, width: "min(62%, 760px)", overflow: "hidden", borderRadius: "inherit", pointerEvents: "none", maskImage: fade, WebkitMaskImage: fade }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

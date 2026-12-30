@@ -2,7 +2,8 @@
 import { useActionState, useMemo, useState } from "react";
 import { savePrefsAction, type SaveState } from "@/app/account/actions";
 import { dict } from "@/lib/i18n";
-import { BANNER_FADE, BANNER_IMG, bannerSrc } from "@/lib/skins";
+import { BANNER_IMG, bannerSrc } from "@/lib/skins";
+import { BANNER_FADE_EASED } from "@/components/fades";
 import { ChampionPicker } from "./ChampionPicker";
 import { useLang } from "./LangProvider";
 import { SkinName, SkinPicker, SkinProvider, type Skin } from "./SkinStage";
@@ -49,7 +50,7 @@ export function AccountForm({ champions, skins, initial, gameName, tagLine, icon
   const [state, action, pending] = useActionState<SaveState, FormData>(savePrefsAction, {});
   const name = useMemo(() => champions.find((c) => c.id === champ)?.name ?? "", [champ, champions]);
   const n = count(note);
-  const fade = BANNER_FADE;
+  const fade = BANNER_FADE_EASED;
   const pick = (id: string) => { setChamp(id); setSkin(0); };
 
   const preview = (
