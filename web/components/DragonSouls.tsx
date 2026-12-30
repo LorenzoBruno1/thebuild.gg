@@ -7,8 +7,8 @@ import { dict, fmt, type Lang } from "@/lib/i18n";
  * Its own section of the champion page, under the statistics: the win rate when the champion's team takes each dragon soul,
  * best first, from our high-elo games (data/souls.json, written by souls.py, all roles together). Each soul has its dragon's
  * colour and portrait (public/objectives/souls/dragon-*.png); the best one, or those tied with it, keeps that colour on its
- * win rate and is named under the title. All six souls are always there (Emma, 2026-12-30): one with fewer games than
- * SOUL_MIN is shown dimmed, its win rate in grey, and never counts as the best. Each soul opens its own page (/dragon-soul/…).
+ * win rate and is named under the title. All six souls are always there, alike and best first, each with its games
+ * underneath (Emma, 2026-12-30: dimming the ones under SOUL_MIN only puzzled her). Each soul opens its own page (/dragon-soul/…).
  */
 export const SOULS = { cloud: "#a9d4f5", mountain: "#c9a184", infernal: "#f0843c", ocean: "#72d3c2", hextech: "#74bfe6", chemtech: "#a6d14b" } as const;
 export type Soul = keyof typeof SOULS;
@@ -56,10 +56,9 @@ export function DragonSouls({ championId, championName, lang }: { championId: st
   const data = SOUL_TABLE.champions[championId] ?? {};
   const rows = SOUL_KEYS.map((k) => ({ k, games: data[k]?.games ?? 0, winRate: data[k]?.winRate ?? 0 }));
   if (!rows.some((x) => x.games)) return null;
-  // Souls with enough games first, best first; then the dimmed ones, the same way.
-  const sure = rows.filter((x) => x.games >= SOUL_MIN).sort((a, b) => b.winRate - a.winRate);
-  const souls = [...sure, ...rows.filter((x) => x.games < SOUL_MIN).sort((a, b) => b.games && a.games ? b.winRate - a.winRate : b.games - a.games)];
-  const best = sure.length ? bestOf(sure) : [];
+  // Best first; a soul without any game (never in souls.json) goes last.
+  const souls = rows.sort((a, b) => (b.games ? b.winRate : -1) - (a.games ? a.winRate : -1));
+  const best = bestOf(souls.filter((x) => x.games));
 
   return (
     <section id="souls" className="card cs scroll-mt-20 p-4 sm:p-6">
@@ -72,7 +71,7 @@ export function DragonSouls({ championId, championName, lang }: { championId: st
       )}
       <ul className="cs-souls">
         {souls.map((x) => (
-          <li key={x.k} className={best.includes(x) ? "is-best" : x.games < SOUL_MIN ? "is-few" : undefined} style={{ "--s": SOULS[x.k] } as React.CSSProperties}>
+          <li key={x.k} className={best.includes(x) ? "is-best" : !x.games ? "is-few" : undefined} style={{ "--s": SOULS[x.k] } as React.CSSProperties}>
             <Link href={`/dragon-soul/${x.k}`} title={x.games < SOUL_MIN ? `${t.open(t.soul[x.k])}. ${t.few}.` : t.open(t.soul[x.k])}>
               <img src={`/objectives/souls/dragon-${x.k}.png?v=${SOUL_ART}`} alt="" width={64} height={64} />
               <span className="cs-soul-name">{t.soul[x.k]}</span>
