@@ -3539,6 +3539,10 @@ a.cr-foe:hover .cr-list-name { color: var(--rn); }
 .cs-souls small { font-size: 12px; color: var(--color-mute); }
 .cs-souls li.is-best b { color: var(--s); text-shadow: 0 0 18px color-mix(in oklab, var(--s) 45%, transparent); }
 .cs-souls li.is-best img { box-shadow: 0 0 0 2px var(--s), 0 0 26px -4px color-mix(in oklab, var(--s) 80%, transparent); }
+/* A soul with few games: there, but quieter (dimmed portrait without glow, win rate in grey). */
+.cs-souls li.is-few img { opacity: 0.5; box-shadow: 0 0 0 2px color-mix(in oklab, var(--s) 45%, transparent); }
+.cs-souls li.is-few .cs-soul-name { color: color-mix(in oklab, var(--s) 60%, var(--color-mute)); }
+.cs-souls li.is-few b { color: var(--color-mute); }
 /* Dragon souls section (components/DragonSouls.tsx): the verdict under the section title, smaller than it, then the souls. */
 .sl-best { margin: 18px 0 24px; font-size: 15px; font-weight: 500; color: var(--color-ink); }
 .sl-best b { font-weight: 700; }
